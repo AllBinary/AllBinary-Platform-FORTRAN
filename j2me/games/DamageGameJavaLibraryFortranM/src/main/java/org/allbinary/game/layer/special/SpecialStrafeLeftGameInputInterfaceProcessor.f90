@@ -58,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_specialGameInputInterface%jm_strafeLeft_0()
   end subroutine
 end module SpecialStrafeLeftGameInputInterfaceProcessor_m

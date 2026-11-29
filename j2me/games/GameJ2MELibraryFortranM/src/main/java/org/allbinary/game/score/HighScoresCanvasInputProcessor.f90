@@ -14,6 +14,7 @@
 ! package org.allbinary.game.score
 module HighScoresCanvasInputProcessor_m
   use JR_m
+  use Graphics_m
   use PlayerGameInput_m
   use GameKeyEvent_m
   use HighScoresCanvas_m
@@ -76,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%PlayerGameInput%jm_onPressGameKeyEvent_1(j_gameKeyEvent)
         call this%jm_update_0()
   end subroutine
@@ -90,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%PlayerGameInput%jm_onDownGameKeyEvent_1(j_gameKeyEvent)
         call this%jm_update_0()
   end subroutine
@@ -104,6 +107,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%PlayerGameInput%jm_onUpGameKeyEvent_1(j_gameKeyEvent)
         call this%jm_update_0()
   end subroutine

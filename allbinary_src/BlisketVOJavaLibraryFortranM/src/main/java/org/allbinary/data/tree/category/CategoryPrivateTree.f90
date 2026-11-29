@@ -1,120 +1,151 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tree.category
+module CategoryPrivateTree_m
+  use JR_m
+  use CategoryComponent_m
+  use CategoryData_m
+  use CategoryFactoryInterface_m
+  use CategoryInterface_m
+  use LogUtil_m
+  use CryptFileWriter_m
+  use AbFile_m
+  use CommonStrings_m
+  use Document_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tree.category
-unit CategoryPrivateTree;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CategoryFactoryInterface, CategoryInterface, LogUtil;
-
-type
-  {AB:TYPES}
-  TCategoryPrivateTree = class(TObject)
-  public
-    logUtil: TLogUtil;
-    categoryFactoryInterface: ICategoryFactoryInterface;
-    procedure InitFields;
-        constructor Create(categoryFactoryInterface_: ICategoryFactoryInterface);
-        procedure save(categoryInterface_: ICategoryInterface); virtual;
-        procedure delete_(categoryInterface_: ICategoryInterface); virtual;
-  end;
-
-implementation
-uses
-  CategoryComponent, CategoryData, CryptFileWriter, AbFile, CommonStrings, Document;
+  type, extends(JObject) :: CategoryPrivateTree
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CategoryFactoryInterface), pointer :: f_categoryFactoryInterface => null()
+  contains
+    procedure :: jm_save_1 => CategoryPrivateTree_jm_save_1
+    procedure :: jm_delete_1 => CategoryPrivateTree_jm_delete_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TCategoryPrivateTree.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function CategoryPrivateTree_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CategoryPrivateTree), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CategoryPrivateTree)
+      jresult => object
+    end select
+  end function
+
+  recursive function CategoryPrivateTree_jnew_1(j_categoryFactoryInterface) result(this)
+    class(CategoryFactoryInterface), target, optional :: j_categoryFactoryInterface
+    class(CategoryPrivateTree), pointer :: this
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CategoryPrivateTree'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        associate (jstatic_N70900 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N70900%jm_contains_1(jtemp1%f_CATEGORY)) then
+            j_commonStrings => CommonStrings_jm_getInstance_0()
+            call this%f_logUtil%jm_putF_3(j_commonStrings%f_START, this, 'CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)')
+        end if
+        end associate
+        this%f_categoryFactoryInterface => j_categoryFactoryInterface
+  end function
 
-constructor TCategoryPrivateTree.Create(categoryFactoryInterface_: ICategoryFactoryInterface);
-var
-  commonStrings_: TCommonStrings;
-begin
-    inherited Create;
-    InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY) then begin
-            commonStrings_ := TCommonStrings.getInstance();
-            Self.logUtil.putF(commonStrings_.START, TJava.Box(Self), 'CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)');
-        end;
-        Self.categoryFactoryInterface := categoryFactoryInterface_;
-end;
-    
+  recursive subroutine CategoryPrivateTree_jm_save_1(this, j_categoryInterface)
+    class(CategoryPrivateTree), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+    class(Document), pointer :: j_document
+    class(CryptFileWriter), pointer :: j_cryptFileWriter
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(CategoryComponent), pointer :: jtemp3
+    class(CategoryData), pointer :: jtemp4
+    class(CategoryData), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N71131 => LogConfigTypes_jstatic_LOGGING())
+        jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N71131%jm_contains_1(jtemp2%f_SQLLOGGING)) then
+            call this%f_logUtil%jm_putF_3(('Saving Category File: ' // j_categoryInterface%jm_getFilePath_0()), this, 'save()')
+        end if
+        end associate
+        jtemp3 => CategoryComponent_jnew_1(j_categoryInterface)
+        j_document => jtemp3%jm_toXmlDoc_0()
+        jtemp4 => CategoryData_jm_getInstance_0()
+        jtemp5 => CategoryData_jm_getInstance_0()
+        j_cryptFileWriter => CryptFileWriter_jnew_2(jtemp4%f_UNCRYPTED_EXTENSION, jtemp5%f_ENCRYPTED_EXTENSION)
+        call j_cryptFileWriter%jm_write_2(j_categoryInterface%jm_getFilePath_0(), j_document)
+        associate (jstatic_N71450 => LogConfigTypes_jstatic_LOGGING())
+        jtemp6 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N71450%jm_contains_1(jtemp6%f_SQLLOGGING)) then
+            call this%f_logUtil%jm_putF_3('end', this, 'save()')
+        end if
+        end associate
+  end subroutine
 
-// throws Exception
-procedure TCategoryPrivateTree.save(categoryInterface_: ICategoryInterface);
-var
-  document_: TDocument;
-  cryptFileWriter_: TCryptFileWriter;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-            Self.logUtil.putF('Saving Category File: ' + TJava.ToString(categoryInterface_.getFilePath()), TJava.Box(Self), 'save()');
-        end;
-        document_ := TCategoryComponent.Create(categoryInterface_).toXmlDoc();
-        cryptFileWriter_ := TCryptFileWriter.Create(TCategoryData.getInstance().UNCRYPTED_EXTENSION, TCategoryData.getInstance().ENCRYPTED_EXTENSION);
-        cryptFileWriter_.write(categoryInterface_.getFilePath(), document_);
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-            Self.logUtil.putF('end', TJava.Box(Self), 'save()');
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
-
-// throws Exception
-procedure TCategoryPrivateTree.delete_(categoryInterface_: ICategoryInterface);
-var
-  categoryFile: TAbFile;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        if categoryInterface_.isLeaf() then begin
-            categoryFile := TAbFile.createAbFileFromAbPath(categoryInterface_.getFilePath());
-            if categoryFile.delete_() then begin
-                if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                    Self.logUtil.putF('Removed: ' + TJava.ToString(categoryInterface_.getFilePath()), TJava.Box(Self), 'delete(CategoryInterface)');
-                end;
-            end;
-        end else begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                Self.logUtil.putF('Not a leaf unable to remove', TJava.Box(Self), 'delete(CategoryInterface)');
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine CategoryPrivateTree_jm_delete_1(this, j_categoryInterface)
+    class(CategoryPrivateTree), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+    class(AbFile), pointer :: j_categoryFile
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (j_categoryInterface%jm_isLeaf_0()) then
+            j_categoryFile => AbFile_jm_createAbFileFromAbPath_1(j_categoryInterface%jm_getFilePath_0())
+            if (j_categoryFile%jm_delete_0()) then
+                associate (jstatic_N71825 => LogConfigTypes_jstatic_LOGGING())
+                jtemp8 => LogConfigTypeFactory_jm_getInstance_0()
+                if (jstatic_N71825%jm_contains_1(jtemp8%f_SQLLOGGING)) then
+                    call this%f_logUtil%jm_putF_3(('Removed: ' // j_categoryInterface%jm_getFilePath_0()), this, 'delete(CategoryInterface)')
+                end if
+                end associate
+            end if
+        else
+            associate (jstatic_N71633 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71633%jm_contains_1(jtemp7%f_SQLLOGGING)) then
+                call this%f_logUtil%jm_putF_3('Not a leaf unable to remove', this, 'delete(CategoryInterface)')
+            end if
+            end associate
+        end if
+  end subroutine
+end module CategoryPrivateTree_m
 

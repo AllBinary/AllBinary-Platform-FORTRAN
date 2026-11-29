@@ -1,96 +1,113 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.business.context.modules.storefront.generator
+module GeneratorStoreFrontContextView_m
+  use JR_m
+  use LogUtil_m
+  use StringUtil_m
+  use TransformsGeneratorUtil_m
+  use TransformInfoInterface_m
+  use TransformInfosData_m
+  use HttpStoreComponentView_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.business.context.modules.storefront.generator
-unit GeneratorStoreFrontContextView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, TransformInfoInterface, HttpStoreComponentView;
-
-type
-  {AB:TYPES}
-  TGeneratorStoreFrontContextView = class(THttpStoreComponentView)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function view(group: string): string; overload; virtual;
-        function view: string; overload; virtual;
-  end;
-
-implementation
-uses
-  StringUtil, TransformsGeneratorUtil, TransformInfosData;
+  type, extends(HttpStoreComponentView) :: GeneratorStoreFrontContextView
+  contains
+    procedure :: jm_view_1 => GeneratorStoreFrontContextView_jm_view_1
+    procedure :: jm_view_0 => GeneratorStoreFrontContextView_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TGeneratorStoreFrontContextView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function GeneratorStoreFrontContextView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GeneratorStoreFrontContextView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GeneratorStoreFrontContextView)
+      jresult => object
+    end select
+  end function
 
-constructor TGeneratorStoreFrontContextView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            Self.logUtil.putF('View Name: ' + transformInfoInterface_.getName(), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        end;
-end;
-    
+  recursive function GeneratorStoreFrontContextView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(GeneratorStoreFrontContextView), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'GeneratorStoreFrontContextView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+        associate (jstatic_N69770 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N69770%jm_contains_1(jtemp1%f_VIEW)) then
+            call this%f_logUtil%jm_putF_3(('View Name: ' // j_transformInfoInterface%jm_getName_0()), this, this%f_commonStrings%f_CONSTRUCTOR)
+        end if
+        end associate
+  end function
 
-// throws Exception
-function TGeneratorStoreFrontContextView.view(group: string): string;
-var
-  result_: string;
-begin
-        result_ := TTransformsGeneratorUtil.getInstance().generateComponentsFromObjectConfig(Self.abeClientInformation, Self.getTransformInfoInterface(), group);
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT) then begin
-            Exit(result_);
-        end else begin
-            Exit(TStringUtil.getInstance().EMPTY_STRING);
-        end;
-end;
-    
+  recursive function GeneratorStoreFrontContextView_jm_view_1(this, j_group) result(jresult)
+    class(GeneratorStoreFrontContextView), target :: this
+    character(len=*), intent(in) :: j_group
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_result
+    class(TransformsGeneratorUtil), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(StringUtil), pointer :: jtemp4
+        jtemp2 => TransformsGeneratorUtil_jm_getInstance_0()
+        j_result = jtemp2%jm_generateComponentsFromObjectConfig_3(this%f_abeClientInformation, this%jm_getTransformInfoInterface_0(), j_group)
+        associate (jstatic_N70042 => LogConfigTypes_jstatic_LOGGING())
+        jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N70042%jm_contains_1(jtemp3%f_JSPEXTRAOUTPUT)) then
+            jresult = j_result
+            return
+        else
+            jtemp4 => StringUtil_jm_getInstance_0()
+            jresult = jtemp4%f_EMPTY_STRING
+            return
+        end if
+        end associate
+  end function
 
-// throws Exception
-function TGeneratorStoreFrontContextView.view: string;
-begin
-        try
-            Exit(Self.view(TTransformInfosData.getInstance().ALL));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function GeneratorStoreFrontContextView_jm_view_0(this) result(jresult)
+    class(GeneratorStoreFrontContextView), target :: this
+    character(len=:), allocatable :: jresult
+    class(TransformInfosData), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp5 => TransformInfosData_jm_getInstance_0()
+            jresult = this%jm_view_1(jtemp5%f_ALL)
+            return
+  end function
+end module GeneratorStoreFrontContextView_m
 

@@ -79,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp5 => CommonLabels_jm_getInstance_0()
             jtemp4 => StringMaker_jnew_0()

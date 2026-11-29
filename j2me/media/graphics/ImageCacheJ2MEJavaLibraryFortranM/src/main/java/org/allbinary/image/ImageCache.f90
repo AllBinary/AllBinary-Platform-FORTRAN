@@ -15,6 +15,7 @@
 module ImageCache_m
   use JR_m
   use InputStream_m
+  use Image_m
   use NullImage_m
   use J2MEUtil_m
   use TsUtil_m
@@ -111,12 +112,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gdResources => GDResources_jm_getInstance_0()
         j_resourceStringArray = j_gdResources%f_resourceStringArray
         j_size = size(j_resourceStringArray, 1)
         j_index = 0
         do while ((j_index < j_size))
-            if (JR_same(j_resourceStringArray((j_index) + 1)%v, j_key)) then
+            if (JR_strEquals(j_resourceStringArray((j_index) + 1)%v, JR_toString(j_key))) then
                 jresult = j_index
                 return
             end if
@@ -146,6 +148,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_foundIndex = this%jm_getIndexWH_2(j_width, j_height)
         j_image => this%jm_getFromAvailable_3(j_foundIndex, j_width, j_height)
         if (JR_same(j_image, NullImage_jstatic_NULL_IMAGE())) then
@@ -194,10 +197,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_image => this%jm_getImage_1(j_key)
         if (JR_same(j_image, NullImage_jstatic_NULL_IMAGE())) then
             j_resourceUtil => ResourceUtil_jm_getInstance_0()
-            j_resourceInputStream => j_resourceUtil%jm_getResourceAsStream_1(j_key)
+            j_resourceInputStream => j_resourceUtil%jm_getResourceAsStream_1(JR_toString(j_key))
             if ((.not. associated(j_resourceInputStream))) then
                 jtemp8 => StringUtil_jm_getInstance_0()
                 jtemp7 => StringMaker_jnew_0()

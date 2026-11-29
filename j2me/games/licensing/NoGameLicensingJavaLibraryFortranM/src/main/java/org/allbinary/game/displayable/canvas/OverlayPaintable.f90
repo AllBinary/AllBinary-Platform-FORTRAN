@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module OverlayPaintable_m
   use JR_m
+  use Graphics_m
   use InitUpdatePaintable_m
   use LogUtil_m
   use CommonStrings_m
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             continue
   end subroutine

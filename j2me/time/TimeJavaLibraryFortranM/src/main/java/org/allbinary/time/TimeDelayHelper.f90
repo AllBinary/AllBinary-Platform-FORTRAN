@@ -68,6 +68,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TimeDelayHelper'
     this%f_startTime = int((-1), 8)
@@ -221,6 +222,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_elapsedTimeAtPause /= Long_jstatic_MIN_VALUE())) then
             this%f_startTime = (JR_currentTimeMillis() + this%f_elapsedTimeAtPause)
             this%f_elapsedTimeAtPause = Long_jstatic_MIN_VALUE()

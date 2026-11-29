@@ -29,8 +29,8 @@ module BasicWeaponPartCircularPool_m
     procedure :: jm_getInstance_4 => BasicWeaponPartCircularPool_jm_getInstance_4
   end type
 
-  class(BasicWeaponPartCircularPool), pointer, save :: BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL => null()
-  logical, save :: BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = .false.
+  class(BasicWeaponPartCircularPool), pointer, save :: BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PA_83c15924 => null()
+  logical, save :: BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PAR_f464d94a = .false.
 
 contains
 
@@ -45,22 +45,22 @@ contains
     end select
   end function
 
-  function BasicWeaponPartCircularPool_jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL() result(jresult)
+  function BasicWeaponPartCircularPool_jstatic_NULL_BASIC_WEAPON__f5a65858() result(jresult)
     class(BasicWeaponPartCircularPool), pointer :: jresult
-    if (.not. BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL) then
-      BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = .true.
-      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL => BasicWeaponPartCircularPool_jnew_0()
+    if (.not. BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PAR_f464d94a) then
+      BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PAR_f464d94a = .true.
+      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PA_83c15924 => BasicWeaponPartCircularPool_jnew_0()
     end if
-    jresult => BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL
+    jresult => BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PA_83c15924
   end function
 
-  subroutine BasicWeaponPartCircularPool_jsetstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(jvalue)
+  subroutine BasicWeaponPartCircularPool_jsetstatic_NULL_BASIC_WEAP_d673dadc(jvalue)
     class(BasicWeaponPartCircularPool), target, optional :: jvalue
-    BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = .true.
+    BasicWeaponPartCircularPool_jset_NULL_BASIC_WEAPON_PAR_f464d94a = .true.
     if (present(jvalue)) then
-      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL => jvalue
+      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PA_83c15924 => jvalue
     else
-      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL => null()
+      BasicWeaponPartCircularPool_jcell_NULL_BASIC_WEAPON_PA_83c15924 => null()
     end if
   end subroutine
 
@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicWeaponPart%jm_init_4(j_sourceLayerInterface, j_weaponProperties, j_scoreableInterface, j_relativeRelationship)
         jresult => this%f_basicWeaponPart
         return

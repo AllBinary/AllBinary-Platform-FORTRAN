@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_operatingSystems => OperatingSystems_jm_getInstance_0()
             jtemp1 => SystemProperties_jm_getInstance_0()

@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module BasicPopupMenuPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use AndroidUtil_m
   use J2MEUtil_m
   use Animation_m
@@ -57,7 +59,7 @@ module BasicPopupMenuPaintable_m
   type, extends(UpdateMyFontInterface) :: BasicPopupMenuPaintable_jas_UpdateMyFontInterface
     class(BasicPopupMenuPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => BasicPopupMenuPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => BasicPopupMenuPaintable_jas_UpdateMyFontInterface_jm_u_37381afa
   end type
 
   character(len=:), allocatable, save :: BasicPopupMenuPaintable_jcell_NAME
@@ -73,6 +75,8 @@ contains
     select type (object)
     class is (BasicPopupMenuPaintable)
       jresult => object
+    class is (BasicPopupMenuPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -84,7 +88,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine BasicPopupMenuPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine BasicPopupMenuPaintable_jas_UpdateMyFontInterface_jm_u_37381afa(this, j_graphics)
     class(BasicPopupMenuPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -112,6 +116,7 @@ contains
     class(BasicPopupMenuPaintable), pointer :: this
     class(BasicColorFactory), pointer :: jtemp1
     class(NullAnimationFactory), pointer :: jtemp2
+    logical :: jsc_N69499
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -119,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicPopupMenuPaintable'
     this%f_label = ''
@@ -126,7 +132,7 @@ contains
     this%f_drawStringUtil => DrawVerticalStringUtil_jm_getInstance_0()
     
     
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(BasicPopupMenuPaintable_jas_UpdateMyFontInterface_jnew(this))
     
     
     
@@ -135,7 +141,11 @@ contains
         this%f_foregroundBasicColor => j_foregroundBasicColor
         this%f_label = BasicPopupMenuPaintable_jstatic_NAME()
         this%f_rectangle => j_rectangle
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N69499 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N69499) then
+            jsc_N69499 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N69499) then
             jtemp2 => NullAnimationFactory_jm_getFactoryInstance_0()
             this%f_animationInterface => jtemp2%jm_getInstance_1(0)
         else
@@ -155,6 +165,8 @@ contains
     class(OpenGLFeatureFactory), pointer :: jtemp3
     class(OpenGLFeatureUtil), pointer :: jtemp4
     class(SWTJOGLProcessor), pointer :: jtemp5
+    logical :: jsc_N70117
+    logical :: jsc_N70121
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -162,6 +174,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         j_features => Features_jm_getInstance_0()
         jtemp3 => OpenGLFeatureFactory_jm_getInstance_0()
@@ -170,14 +183,24 @@ contains
         j_BORDER = 0
         if ((J2MEUtil_jm_isHTML_0() .or. j_isOpenGL)) then
             j_BORDER = (MyFontProcessor_jm_defaultCharWidth_1(j_font) / 2)
-        else if (((AndroidUtil_jm_isAndroid_0() .or. J2MEUtil_jm_isJ2SE_0()) .or. SWTUtil_jstatic_isSWT())) then
+        else
+            jsc_N70121 = AndroidUtil_jm_isAndroid_0()
+        if (.not. jsc_N70121) then
+            jsc_N70121 = J2MEUtil_jm_isJ2SE_0()
+        end if
+        jsc_N70117 = jsc_N70121
+        if (.not. jsc_N70117) then
+            jsc_N70117 = SWTUtil_jstatic_isSWT()
+        end if
+        if (jsc_N70117) then
             j_BORDER = MyFontProcessor_jm_defaultCharWidth_1(j_font)
         else
             j_BORDER = (MyFontProcessor_jm_defaultCharWidth_1(j_font) * 2)
         end if
+        end if
         this%f_BORDER = j_BORDER
-        associate (jstatic_N69877 => BasicPopupMenuPaintable_jstatic_NAME())
-        this%f_heightOffset = (this%f_rectangle%jm_getHeight_0() - ((j_font%jm_getHeight_0() * jstatic_N69877%jm_length_0())))
+        associate (jstatic_N70451 => BasicPopupMenuPaintable_jstatic_NAME())
+        this%f_heightOffset = (this%f_rectangle%jm_getHeight_0() - ((j_font%jm_getHeight_0() * len(jstatic_N70451))))
         end associate
         jtemp4 => OpenGLFeatureUtil_jm_getInstance_0()
         if (jtemp4%jm_isAnyThreed_0()) then
@@ -199,6 +222,7 @@ contains
     integer(4) :: j_width
     integer(4) :: j_height
     class(RectangleFilledAnimation), pointer :: j_rectangleFilledAnimation
+    logical :: jsc_N70985
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -206,10 +230,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_rectangle => j_rectangle
         j_width = this%f_rectangle%jm_getWidth_0()
         j_height = this%f_rectangle%jm_getHeight_0()
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N70985 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N70985) then
+            jsc_N70985 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N70985) then
             continue
         else
             j_rectangleFilledAnimation => RectangleFilledAnimation_jcast(this%f_animationInterface)
@@ -233,6 +262,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_point => this%f_rectangle%jm_getPoint_0()
         j_x = j_point%jm_getX_0()

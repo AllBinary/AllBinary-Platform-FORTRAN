@@ -1,79 +1,86 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file.visitor
+module ExcludeFileExtensionsBooleanFileVisitor_m
+  use JR_m
+  use AbFile_m
+  use BasicArrayList_m
+  use Boolean_m
+  use BooleanFileVisitor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file.visitor
-unit ExcludeFileExtensionsBooleanFileVisitor;
+  type, extends(BooleanFileVisitor) :: ExcludeFileExtensionsBooleanFileVisitor
+  contains
+    procedure :: jm_visit_1 => ExcludeFileExtensionsBooleanFileVisitor_jm_visit_1
+    procedure :: jm_visit_2 => ExcludeFileExtensionsBooleanFileVisitor_jm_visit_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile, BasicArrayList, BooleanFileVisitor;
+  function ExcludeFileExtensionsBooleanFileVisitor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ExcludeFileExtensionsBooleanFileVisitor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ExcludeFileExtensionsBooleanFileVisitor)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TExcludeFileExtensionsBooleanFileVisitor = class(TBooleanFileVisitor)
-  public
-        constructor Create(filterStringBasicArrayList: TBasicArrayList);
-        function visit(file_: TAbFile): Boolean; overload; override;
-        function visit(file_: TAbFile; fileNameString: string): Boolean; overload; override;
-  end;
+  recursive function ExcludeFileExtensionsBooleanFileVisitor_jnew_1(j_filterStringBasicArrayList) result(this)
+    class(BasicArrayList), target, optional :: j_filterStringBasicArrayList
+    class(ExcludeFileExtensionsBooleanFileVisitor), pointer :: this
+    allocate(this)
+    this%jclass = 'ExcludeFileExtensionsBooleanFileVisitor'
+        continue ! super()
+  end function
 
-implementation
+  recursive function ExcludeFileExtensionsBooleanFileVisitor_jm_visit_1(this, j_anyType) result(jresult)
+    class(ExcludeFileExtensionsBooleanFileVisitor), target :: this
+    class(AbFile), target, optional :: j_anyType
+    logical :: jresult
+    class(BasicArrayList), pointer :: jtemp1
+        jtemp1 => this%jm_getFilterStringBasicArrayList_0()
+        if ((jtemp1%jm_size_0() == 0)) then
+            jresult = .true.
+            return
+        end if
+        jresult = this%BooleanFileVisitor%jm_visit_1(j_anyType)
+        return
+  end function
 
-{AB:CODE}
-    
-
-constructor TExcludeFileExtensionsBooleanFileVisitor.Create(filterStringBasicArrayList: TBasicArrayList);
-begin
-        inherited Create(filterStringBasicArrayList);
-end;
-    
-
-function TExcludeFileExtensionsBooleanFileVisitor.visit(file_: TAbFile): Boolean;
-begin
-        if (Self.getFilterStringBasicArrayList().size()) = (0) then begin
-            Exit(True);
-        end;
-        Exit(inherited visit(file_));
-end;
-    
-
-function TExcludeFileExtensionsBooleanFileVisitor.visit(file_: TAbFile; fileNameString: string): Boolean;
-var
-  fileNameAndExtension: string;
-  startIndex: Integer;
-  fileName: string;
-begin
-        fileNameAndExtension := file_.getPath();
-        if (System.Length(fileNameAndExtension)) > (System.Length(fileNameString)) then begin
-            startIndex := (System.Length(fileNameAndExtension)) - (System.Length(fileNameString));
-            fileName := Copy(fileNameAndExtension, (startIndex) + 1, MaxInt);
-            if (CompareStr(fileName, fileNameString)) = (0) then begin
-                Exit(False);
-            end;
-        end;
-        Exit(True);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ExcludeFileExtensionsBooleanFileVisitor_jm_visit_2(this, j_file, j_fileNameString) result(jresult)
+    class(ExcludeFileExtensionsBooleanFileVisitor), target :: this
+    class(AbFile), target, optional :: j_file
+    character(len=*), intent(in) :: j_fileNameString
+    logical :: jresult
+    character(len=:), allocatable :: j_fileNameAndExtension
+    integer(4) :: j_startIndex
+    character(len=:), allocatable :: j_fileName
+        j_fileNameAndExtension = j_file%jm_getPath_0()
+        if ((len(j_fileNameAndExtension) > len(j_fileNameString))) then
+            j_startIndex = (len(j_fileNameAndExtension) - len(j_fileNameString))
+            j_fileName = JR_substring(j_fileNameAndExtension, j_startIndex)
+            if ((JR_compareTo(j_fileName, j_fileNameString) == 0)) then
+                jresult = .false.
+                return
+            end if
+        end if
+        jresult = .true.
+        return
+  end function
+end module ExcludeFileExtensionsBooleanFileVisitor_m
 

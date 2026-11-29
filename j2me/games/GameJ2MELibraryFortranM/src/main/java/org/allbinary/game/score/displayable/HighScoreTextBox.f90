@@ -14,6 +14,10 @@
 ! package org.allbinary.game.score.displayable
 module HighScoreTextBox_m
   use JR_m
+  use CommandListener_m
+  use Font_m
+  use Graphics_m
+  use TextField_m
   use PostGameCommandFactory_m
   use GameInfo_m
   use HighScore_m
@@ -31,6 +35,7 @@ module HighScoreTextBox_m
   use AbeClientInformationInterface_m
   use InApplicationPurchaseFactory_m
   use HighScoreUtil_m
+  use ABTextFieldItem_m
   implicit none
 
   type, extends(CustomTextBox) :: HighScoreTextBox
@@ -87,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HighScoreTextBox'
     this%f_virtualKeyboardEventHandler => VirtualKeyboardEventHandler_jm_getInstance_0()
@@ -118,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         jtemp5 => PostGameCommandFactory_jm_getInstance_0()
         call jtemp5%jm_addCommands_1(this)
@@ -134,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_virtualKeyboardEventHandler%jm_open_0()
         this%f_paintable => NullPaintable_jm_getInstance_0()
         call this%CustomTextBox%jm_open_0()
@@ -148,6 +156,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_virtualKeyboardEventHandler%jm_close_0()
         this%f_paintable => this%f_pleaseWait
         call this%f_repaintBehavior%jm_onChangeRepaint_1(this)
@@ -174,15 +183,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => this%jm_getTextFieldItem_0()
         j_name = jtemp6%jm_getString_0()
         call this%f_highScoreUtil%jm_update_1(j_name)
         call this%CustomTextBox%jm_update_0()
   end subroutine
 
-  recursive subroutine HighScoreTextBox_jm_paint_1(this, j_graphics)
+  recursive subroutine HighScoreTextBox_jm_paint_1(this, j_g)
     class(HighScoreTextBox), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -190,8 +200,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%CustomTextBox%jm_paint_1(j_graphics)
-        call this%f_paintable%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%CustomTextBox%jm_paint_1(j_g)
+        call this%f_paintable%jm_paint_1(j_g)
   end subroutine
 
   recursive subroutine HighScoreTextBox_jm_saveHighScore_0(this)
@@ -203,6 +214,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_highScoreUtil%jm_saveHighScore_0()
   end subroutine
 
@@ -215,6 +227,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_highScoreUtil%jm_submit_1(this)
   end subroutine
 end module HighScoreTextBox_m

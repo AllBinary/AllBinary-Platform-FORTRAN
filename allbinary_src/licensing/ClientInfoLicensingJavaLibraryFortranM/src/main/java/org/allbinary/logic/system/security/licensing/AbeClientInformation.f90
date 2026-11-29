@@ -76,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp1 => OperatingSystemFactory_jm_getInstance_0()
             call this%jm_setOperatingSystemInterface_1(jtemp1%jm_getOperatingSystemInstance_0())

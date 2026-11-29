@@ -14,6 +14,7 @@
 ! package org.allbinary.game.commands
 module GameCommandsFactory_m
   use JR_m
+  use Command_m
   use CanvasStrings_m
   use NullUtil_m
   use StringUtil_m

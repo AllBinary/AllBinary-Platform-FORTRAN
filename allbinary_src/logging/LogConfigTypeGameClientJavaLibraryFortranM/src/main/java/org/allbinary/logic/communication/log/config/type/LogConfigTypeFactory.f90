@@ -68,17 +68,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LogConfigTypeFactory'
     this%f_NO_DESCRIPTION = ''
     this%f_NO_DESCRIPTION = 'No Description'
     this%f_OS => LogConfigType_jnew_2('Operating System', this%f_NO_DESCRIPTION)
     this%f_FACTORYERROR => LogConfigType_jnew_2('Factory Error', this%f_NO_DESCRIPTION)
-        associate (jstatic_N66161 => LogConfigTypes_jstatic_LOGGING())
-        jdiscardBoolean = jstatic_N66161%jm_add_1(this%f_OS)
+        associate (jstatic_N66204 => LogConfigTypes_jstatic_LOGGING())
+        jdiscardBoolean = jstatic_N66204%jm_add_1(this%f_OS)
         end associate
-        associate (jstatic_N66200 => LogConfigTypes_jstatic_LOGGING())
-        jdiscardBoolean = jstatic_N66200%jm_add_1(this%f_FACTORYERROR)
+        associate (jstatic_N66243 => LogConfigTypes_jstatic_LOGGING())
+        jdiscardBoolean = jstatic_N66243%jm_add_1(this%f_FACTORYERROR)
         end associate
   end function
 

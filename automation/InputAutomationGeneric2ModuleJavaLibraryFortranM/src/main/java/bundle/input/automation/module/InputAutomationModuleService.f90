@@ -1,79 +1,72 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package bundle.input.automation.module
+module InputAutomationModuleService_m
+  use JR_m
+  use InputAutomationModuleFactoryInterface_m
+  use InputAutomationModuleServiceInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package bundle.input.automation.module
-unit InputAutomationModuleService;
+  type, extends(InputAutomationModuleServiceInterface) :: InputAutomationModuleService
+    type(JRef), allocatable :: f_inputAutomationModuleInterfaceArray(:)
+  contains
+    procedure :: jm_getInputAutomationModuleInterfaceArray_0 => InputAutomationModuleService_jm_getInputAutomationModu_b78c8c8d
+    procedure :: jm_setInputAutomationModuleInterfaceArray_1 => InputAutomationModuleService_jm_setInputAutomationModu_ccf3d702
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, InputAutomationModuleFactoryInterface, InputAutomationModuleServiceInterface;
+  function InputAutomationModuleService_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationModuleService), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationModuleService)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInputAutomationModuleService = class(TInterfacedObject, IInputAutomationModuleServiceInterface)
-  public
-    inputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(inputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>);
-        function getInputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>; virtual;
-        procedure setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TInputAutomationModuleService.InitFields;
-begin
-  
-end;
-
-function TInputAutomationModuleService.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function InputAutomationModuleService_jnew_1(j_inputAutomationModuleInterfaceArray) result(this)
+    type(JRef) :: j_inputAutomationModuleInterfaceArray(:)
+    class(InputAutomationModuleService), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleService'
     
+        call this%jm_setInputAutomationModuleInterfaceArray_1(j_inputAutomationModuleInterfaceArray)
+  end function
 
-constructor TInputAutomationModuleService.Create(inputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>);
-begin
-    inherited Create;
-    InitFields;
-        Self.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray);
-end;
-    
+  recursive function InputAutomationModuleService_jm_getInputAutomationModu_b78c8c8d(this) result(jresult)
+    class(InputAutomationModuleService), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%f_inputAutomationModuleInterfaceArray
+        return
+  end function
 
-function TInputAutomationModuleService.getInputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>;
-begin
-        Exit(Self.inputAutomationModuleInterfaceArray);
-end;
-    
-
-procedure TInputAutomationModuleService.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray: TArray<IInputAutomationModuleFactoryInterface>);
-begin
-        Self.inputAutomationModuleInterfaceArray := inputAutomationModuleInterfaceArray;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationModuleService_jm_setInputAutomationModu_ccf3d702(this, j_inputAutomationModuleInterfaceArray)
+    class(InputAutomationModuleService), target :: this
+    type(JRef) :: j_inputAutomationModuleInterfaceArray(:)
+        this%f_inputAutomationModuleInterfaceArray = j_inputAutomationModuleInterfaceArray
+  end subroutine
+end module InputAutomationModuleService_m
 

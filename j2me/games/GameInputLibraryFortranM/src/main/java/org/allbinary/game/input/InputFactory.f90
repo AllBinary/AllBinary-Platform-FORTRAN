@@ -129,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_id < 0)) then
             j_id = (-j_id)
         end if

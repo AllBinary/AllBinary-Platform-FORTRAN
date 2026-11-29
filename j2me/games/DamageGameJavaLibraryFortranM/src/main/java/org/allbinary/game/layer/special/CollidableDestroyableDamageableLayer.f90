@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer.special
 module CollidableDestroyableDamageableLayer_m
   use JR_m
+  use Graphics_m
   use CollidableNeverCollideBehaviorFactory_m
   use DamageableInterface_m
   use DestroyableInterface_m
@@ -63,7 +64,7 @@ module CollidableDestroyableDamageableLayer_m
     procedure :: jm_isDestroyed_0 => CollidableDestroyableDamageableLayer_jm_isDestroyed_0
     procedure :: jm_getGroupInterface_0 => CollidableDestroyableDamageableLayer_jm_getGroupInterface_0
     procedure :: jm_setGroupInterface_1 => CollidableDestroyableDamageableLayer_jm_setGroupInterface_1
-    procedure :: jm_setAllBinaryGameLayerManager_1 => CollidableDestroyableDamageableLayer_jm_setAllBinaryGameLayerManager_1
+    procedure :: jm_setAllBinaryGameLayerManager_1 => CollidableDestroyableDamageableLayer_jm_setAllBinaryGa_e5ef6472
     procedure :: jm_isReadyForExplosion_0 => CollidableDestroyableDamageableLayer_jm_isReadyForExplosion_0
     procedure :: jm_setReadyForExplosion_1 => CollidableDestroyableDamageableLayer_jm_setReadyForExplosion_1
     procedure :: jm_getInitWidth_0 => CollidableDestroyableDamageableLayer_jm_getInitWidth_0
@@ -102,45 +103,45 @@ module CollidableDestroyableDamageableLayer_m
   type, extends(DestroyableInterface) :: CollidableDestroyableDamageableLayer_jas_DestroyableInterface
     class(CollidableDestroyableDamageableLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_isDestroyed_0 => CollidableDestroyableDamageableLayer_jas_DestroyableInterface_jm_isDestroyed_0
+    procedure :: jm_isDestroyed_0 => CollidableDestroyableDamageableLayer_jas_DestroyableIn_0accee71
   end type
 
   ! CollidableDestroyableDamageableLayer used as a DamageableInterface
   type, extends(DamageableInterface) :: CollidableDestroyableDamageableLayer_jas_DamageableInterface
     class(CollidableDestroyableDamageableLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_damage_2 => CollidableDestroyableDamageableLayer_jas_DamageableInterface_jm_damage_2
-    procedure :: jm_getDamage_1 => CollidableDestroyableDamageableLayer_jas_DamageableInterface_jm_getDamage_1
+    procedure :: jm_damage_2 => CollidableDestroyableDamageableLayer_jas_DamageableInt_c3a3e002
+    procedure :: jm_getDamage_1 => CollidableDestroyableDamageableLayer_jas_DamageableInt_84f90837
   end type
 
   ! CollidableDestroyableDamageableLayer used as a PickupCompositeInterface
-  type, extends(PickupCompositeInterface) :: CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface
+  type, extends(PickupCompositeInterface) :: CollidableDestroyableDamageableLayer_jas_PickupComposi_ba8e087b
     class(CollidableDestroyableDamageableLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_getPickupBehavior_0 => CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface_jm_getPickupBehavior_0
-    procedure :: jm_setPickupBehavior_1 => CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface_jm_setPickupBehavior_1
+    procedure :: jm_getPickupBehavior_0 => CollidableDestroyableDamageableLayer_jas_PickupComposi_614babdd
+    procedure :: jm_setPickupBehavior_1 => CollidableDestroyableDamageableLayer_jas_PickupComposi_054840ea
   end type
 
   ! CollidableDestroyableDamageableLayer used as a SpecialGameInputInterface
-  type, extends(SpecialGameInputInterface) :: CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface
+  type, extends(SpecialGameInputInterface) :: CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed
     class(CollidableDestroyableDamageableLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_up_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_up_0
-    procedure :: jm_down_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_down_0
-    procedure :: jm_right_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_right_0
-    procedure :: jm_left_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_left_0
-    procedure :: jm_strafeLeft_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_strafeLeft_0
-    procedure :: jm_strafeRight_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_strafeRight_0
-    procedure :: jm_fire_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_fire_2
-    procedure :: jm_special1_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special1_2
-    procedure :: jm_special2_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special2_2
-    procedure :: jm_special3_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special3_2
-    procedure :: jm_special4_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special4_2
-    procedure :: jm_special5_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special5_2
+    procedure :: jm_up_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_4efb6fb6
+    procedure :: jm_down_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_60d9bd7d
+    procedure :: jm_right_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_93d43e63
+    procedure :: jm_left_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_6debf3a2
+    procedure :: jm_strafeLeft_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_c97c7211
+    procedure :: jm_strafeRight_0 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_aa538dd4
+    procedure :: jm_fire_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_63ec7a13
+    procedure :: jm_special1_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61e4f5
+    procedure :: jm_special2_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61e8b6
+    procedure :: jm_special3_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61ec77
+    procedure :: jm_special4_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61f038
+    procedure :: jm_special5_2 => CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61f3f9
   end type
 
-  class(JObject), pointer, save :: CollidableDestroyableDamageableLayer_jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER => null()
-  logical, save :: CollidableDestroyableDamageableLayer_jset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = .false.
+  class(JObject), pointer, save :: CollidableDestroyableDamageableLayer_jcell_NULL_COLLID_413e788f => null()
+  logical, save :: CollidableDestroyableDamageableLayer_jset_NULL_COLLIDA_de5e3bcf = .false.
   character(len=:), allocatable, save :: CollidableDestroyableDamageableLayer_jcell_READYFOREXPLOSION
   logical, save :: CollidableDestroyableDamageableLayer_jset_READYFOREXPLOSION = .false.
 
@@ -154,10 +155,18 @@ contains
     select type (object)
     class is (CollidableDestroyableDamageableLayer)
       jresult => object
+    class is (CollidableDestroyableDamageableLayer_jas_DestroyableInterface)
+      jresult => object%jtarget
+    class is (CollidableDestroyableDamageableLayer_jas_DamageableInterface)
+      jresult => object%jtarget
+    class is (CollidableDestroyableDamageableLayer_jas_PickupComposi_ba8e087b)
+      jresult => object%jtarget
+    class is (CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed)
+      jresult => object%jtarget
     end select
   end function
 
-  function CollidableDestroyableDamageableLayer_jas_DestroyableInterface_jnew(object) result(jresult)
+  function CollidableDestroyableDamageableLayer_jas_DestroyableIn_c8d538e3(object) result(jresult)
     class(CollidableDestroyableDamageableLayer), target :: object
     class(CollidableDestroyableDamageableLayer_jas_DestroyableInterface), pointer :: jresult
     allocate(jresult)
@@ -165,13 +174,13 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function CollidableDestroyableDamageableLayer_jas_DestroyableInterface_jm_isDestroyed_0(this) result(jresult)
+  recursive function CollidableDestroyableDamageableLayer_jas_DestroyableIn_0accee71(this) result(jresult)
     class(CollidableDestroyableDamageableLayer_jas_DestroyableInterface), target :: this
     logical :: jresult
     jresult = this%jtarget%jm_isDestroyed_0()
   end function
 
-  function CollidableDestroyableDamageableLayer_jas_DamageableInterface_jnew(object) result(jresult)
+  function CollidableDestroyableDamageableLayer_jas_DamageableInt_e1f41052(object) result(jresult)
     class(CollidableDestroyableDamageableLayer), target :: object
     class(CollidableDestroyableDamageableLayer_jas_DamageableInterface), pointer :: jresult
     allocate(jresult)
@@ -179,138 +188,138 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_DamageableInterface_jm_damage_2(this, j_damage, j_damageType)
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_DamageableInt_c3a3e002(this, j_damage, j_damageType)
     class(CollidableDestroyableDamageableLayer_jas_DamageableInterface), target :: this
     integer(4), value :: j_damage
     integer(4), value :: j_damageType
     call this%jtarget%jm_damage_2(j_damage, j_damageType)
   end subroutine
 
-  recursive function CollidableDestroyableDamageableLayer_jas_DamageableInterface_jm_getDamage_1(this, j_damageType) result(jresult)
+  recursive function CollidableDestroyableDamageableLayer_jas_DamageableInt_84f90837(this, j_damageType) result(jresult)
     class(CollidableDestroyableDamageableLayer_jas_DamageableInterface), target :: this
     integer(4), value :: j_damageType
     integer(4) :: jresult
     jresult = this%jtarget%jm_getDamage_1(j_damageType)
   end function
 
-  function CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface_jnew(object) result(jresult)
+  function CollidableDestroyableDamageableLayer_jas_PickupComposi_2c479e3a(object) result(jresult)
     class(CollidableDestroyableDamageableLayer), target :: object
-    class(CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface), pointer :: jresult
+    class(CollidableDestroyableDamageableLayer_jas_PickupComposi_ba8e087b), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'CollidableDestroyableDamageableLayer'
     jresult%jtarget => object
   end function
 
-  recursive function CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface_jm_getPickupBehavior_0(this) result(jresult)
-    class(CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface), target :: this
+  recursive function CollidableDestroyableDamageableLayer_jas_PickupComposi_614babdd(this) result(jresult)
+    class(CollidableDestroyableDamageableLayer_jas_PickupComposi_ba8e087b), target :: this
     class(PickupBehavior), pointer :: jresult
     jresult => this%jtarget%jm_getPickupBehavior_0()
   end function
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface_jm_setPickupBehavior_1(this, j_pickupBehavior)
-    class(CollidableDestroyableDamageableLayer_jas_PickupCompositeInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_PickupComposi_054840ea(this, j_pickupBehavior)
+    class(CollidableDestroyableDamageableLayer_jas_PickupComposi_ba8e087b), target :: this
     class(PickupBehavior), target, optional :: j_pickupBehavior
     call this%jtarget%jm_setPickupBehavior_1(j_pickupBehavior)
   end subroutine
 
-  function CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jnew(object) result(jresult)
+  function CollidableDestroyableDamageableLayer_jas_SpecialGameIn_ddcf7508(object) result(jresult)
     class(CollidableDestroyableDamageableLayer), target :: object
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), pointer :: jresult
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'CollidableDestroyableDamageableLayer'
     jresult%jtarget => object
   end function
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_up_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_4efb6fb6(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_up_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_down_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_60d9bd7d(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_down_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_right_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_93d43e63(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_right_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_left_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_6debf3a2(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_left_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_strafeLeft_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_c97c7211(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_strafeLeft_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_strafeRight_0(this)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_aa538dd4(this)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     call this%jtarget%jm_strafeRight_0()
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_fire_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_63ec7a13(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_fire_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special1_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61e4f5(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_special1_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special2_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61e8b6(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_special2_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special3_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61ec77(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_special3_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special4_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61f038(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_special4_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface_jm_special5_2(this, j_layerManager, j_gameKeyEvent)
-    class(CollidableDestroyableDamageableLayer_jas_SpecialGameInputInterface), target :: this
+  recursive subroutine CollidableDestroyableDamageableLayer_jas_SpecialGameIn_1f61f3f9(this, j_layerManager, j_gameKeyEvent)
+    class(CollidableDestroyableDamageableLayer_jas_SpecialGameIn_8172a8ed), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
     call this%jtarget%jm_special5_2(j_layerManager, j_gameKeyEvent)
   end subroutine
 
-  function CollidableDestroyableDamageableLayer_jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() result(jresult)
+  function CollidableDestroyableDamageableLayer_jstatic_NULL_COLL_9ee91903() result(jresult)
     class(JObject), pointer :: jresult
     class(NullUtil), pointer :: jtemp1
-    if (.not. CollidableDestroyableDamageableLayer_jset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) then
-      CollidableDestroyableDamageableLayer_jset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = .true.
+    if (.not. CollidableDestroyableDamageableLayer_jset_NULL_COLLIDA_de5e3bcf) then
+      CollidableDestroyableDamageableLayer_jset_NULL_COLLIDA_de5e3bcf = .true.
       jtemp1 => NullUtil_jm_getInstance_0()
-    CollidableDestroyableDamageableLayer_jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER => jtemp1%f_NULL_OBJECT
+    CollidableDestroyableDamageableLayer_jcell_NULL_COLLID_413e788f => jtemp1%f_NULL_OBJECT
     end if
-    jresult => CollidableDestroyableDamageableLayer_jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+    jresult => CollidableDestroyableDamageableLayer_jcell_NULL_COLLID_413e788f
   end function
 
-  subroutine CollidableDestroyableDamageableLayer_jsetstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(jvalue)
+  subroutine CollidableDestroyableDamageableLayer_jsetstatic_NULL_C_38fb4aa1(jvalue)
     class(JObject), target, optional :: jvalue
-    CollidableDestroyableDamageableLayer_jset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = .true.
+    CollidableDestroyableDamageableLayer_jset_NULL_COLLIDA_de5e3bcf = .true.
     if (present(jvalue)) then
-      CollidableDestroyableDamageableLayer_jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER => jvalue
+      CollidableDestroyableDamageableLayer_jcell_NULL_COLLID_413e788f => jvalue
     else
-      CollidableDestroyableDamageableLayer_jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER => null()
+      CollidableDestroyableDamageableLayer_jcell_NULL_COLLID_413e788f => null()
     end if
   end subroutine
 
@@ -323,7 +332,7 @@ contains
     jresult = CollidableDestroyableDamageableLayer_jcell_READYFOREXPLOSION
   end function
 
-  subroutine CollidableDestroyableDamageableLayer_jsetstatic_READYFOREXPLOSION(jvalue)
+  subroutine CollidableDestroyableDamageableLayer_jsetstatic_READYF_21a30320(jvalue)
     character(len=*), intent(in) :: jvalue
     CollidableDestroyableDamageableLayer_jset_READYFOREXPLOSION = .true.
     CollidableDestroyableDamageableLayer_jcell_READYFOREXPLOSION = jvalue
@@ -363,12 +372,12 @@ contains
     class(BasicGroupFactory), pointer :: jtemp3
     class(StringUtil), pointer :: jtemp4
         jtemp2 => NullUtil_jm_getInstance_0()
-        if (JR_same(CollidableDestroyableDamageableLayer_jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(), jtemp2%f_NULL_OBJECT)) then
+        if (JR_same(CollidableDestroyableDamageableLayer_jstatic_NULL_COLL_9ee91903(), jtemp2%f_NULL_OBJECT)) then
             jtemp3 => BasicGroupFactory_jm_getInstance_0()
             jtemp4 => StringUtil_jm_getInstance_0()
-            call CollidableDestroyableDamageableLayer_jsetstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer_jnew_4(jtemp3%f_NONE_ARRAY, jtemp4%f_EMPTY_STRING, RectangleFactory_jstatic_SINGLETON(), ViewPositionBase_jstatic_NULL_VIEW_POSITION()))
+            call CollidableDestroyableDamageableLayer_jsetstatic_NULL_C_38fb4aa1(CollidableDestroyableDamageableLayer_jnew_4(jtemp3%f_NONE_ARRAY, jtemp4%f_EMPTY_STRING, RectangleFactory_jstatic_SINGLETON(), ViewPositionBase_jstatic_NULL_VIEW_POSITION()))
         end if
-        jresult => CollidableDestroyableDamageableLayer_jcast(CollidableDestroyableDamageableLayer_jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER())
+        jresult => CollidableDestroyableDamageableLayer_jcast(CollidableDestroyableDamageableLayer_jstatic_NULL_COLL_9ee91903())
         return
   end function
 
@@ -381,6 +390,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPosition_3(this%f_initX, this%f_initY, this%f_initZ)
   end subroutine
 
@@ -404,6 +414,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CollidableCompositeLayer%jm_paint_1(j_graphics)
   end subroutine
 
@@ -440,7 +451,7 @@ contains
         this%f_groupInterface = j_teamInterface
   end subroutine
 
-  recursive subroutine CollidableDestroyableDamageableLayer_jm_setAllBinaryGameLayerManager_1(this, j_allBinaryGameLayerManager)
+  recursive subroutine CollidableDestroyableDamageableLayer_jm_setAllBinaryGa_e5ef6472(this, j_allBinaryGameLayerManager)
     class(CollidableDestroyableDamageableLayer), target :: this
     class(AllBinaryGameLayerManager), target, optional :: j_allBinaryGameLayerManager
         this%f_allBinaryGameLayerManagerP => j_allBinaryGameLayerManager
@@ -656,6 +667,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_positionStrings => PositionStrings_jm_getInstance_0()
         call this%CollidableCompositeLayer%jm_toStringAppend_1(j_stringBuffer)
@@ -698,6 +710,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         call this%jm_toStringAppend_1(j_stringBuffer)
         jresult = j_stringBuffer%jm_toString_0()

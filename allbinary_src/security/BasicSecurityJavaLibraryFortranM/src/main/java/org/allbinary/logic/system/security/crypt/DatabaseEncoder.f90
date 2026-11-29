@@ -57,7 +57,7 @@ contains
     class(StringMaker), pointer :: j_stringBuffer
     integer(4) :: j_index
     class(CommonStrings), pointer :: j_commonStrings
-    class(Byte), pointer :: jtemp1
+    integer(4) :: jtemp1
     class(CommonSeps), pointer :: jtemp2
     class(StringUtil), pointer :: jtemp3
     class(JObject), pointer :: jdiscardRef
@@ -67,13 +67,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_array = j_value
             j_stringBuffer => StringMaker_jnew_0()
             j_index = 0
             do while ((j_index < size(j_array, 1)))
-                jtemp1 => j_array((j_index) + 1)
-                jdiscardRef => j_stringBuffer%jm_append_1(jtemp1%jm_toString_0())
+                jtemp1 = j_array((j_index) + 1)
+                jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(jtemp1))
                 if ((j_index < (size(j_array, 1) - 1))) then
                     jtemp2 => CommonSeps_jm_getInstance_0()
                     jdiscardRef => j_stringBuffer%jm_append_1(jtemp2%f_SPACE)
@@ -103,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp4 => CommonSeps_jm_getInstance_0()
             j_tokenizer => Tokenizer_jnew_1(jtemp4%f_SPACE)
@@ -112,7 +114,7 @@ contains
             continue
             j_index = 0
             do while ((j_index < j_size))
-                j_byteOfData = j_vector%f_objectArray((j_index) + 1)%v
+                j_byteOfData = JR_toString(j_vector%f_objectArray((j_index) + 1)%v)
                 j_decode((j_index) + 1) = Byte_jm_parseByte_1(j_byteOfData)
                 j_index = j_index + 1
             end do

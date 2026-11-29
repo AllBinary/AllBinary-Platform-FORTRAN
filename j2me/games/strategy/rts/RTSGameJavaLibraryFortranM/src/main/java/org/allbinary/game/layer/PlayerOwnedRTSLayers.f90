@@ -1,72 +1,68 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit PlayerOwnedRTSLayers;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module PlayerOwnedRTSLayers_m
+  use JR_m
+  use StringMaker_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TPlayerOwnedRTSLayers = class(TObject)
-  public
-    rtsLayerList: TBasicArrayList;
-    procedure InitFields;
-    constructor Create;
-        function toString: string; virtual;
-  end;
-
-implementation
-uses
-  StringMaker, BasicArrayListD;
+  type, extends(JObject) :: PlayerOwnedRTSLayers
+    class(BasicArrayList), pointer :: f_rtsLayerList => null()
+  contains
+    procedure :: jm_toString_0 => PlayerOwnedRTSLayers_jm_toString_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPlayerOwnedRTSLayers.InitFields;
-begin
-  Self.rtsLayerList := TBasicArrayListD.Create();
-end;
+  function PlayerOwnedRTSLayers_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PlayerOwnedRTSLayers), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PlayerOwnedRTSLayers)
+      jresult => object
+    end select
+  end function
 
-constructor TPlayerOwnedRTSLayers.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  function PlayerOwnedRTSLayers_jnew_0() result(this)
+    class(PlayerOwnedRTSLayers), pointer :: this
+    allocate(this)
+    this%jclass = 'PlayerOwnedRTSLayers'
+    this%f_rtsLayerList => BasicArrayListD_jnew_0()
+  end function
 
-function TPlayerOwnedRTSLayers.toString: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append('All: ');
-        stringBuffer.appendint(Self.rtsLayerList.size());
-        Exit(stringBuffer.toString());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PlayerOwnedRTSLayers_jm_toString_0(this) result(jresult)
+    class(PlayerOwnedRTSLayers), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1('All: ')
+        jdiscardRef => j_stringBuffer%jm_appendint_1(this%f_rtsLayerList%jm_size_0())
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
+end module PlayerOwnedRTSLayers_m
 

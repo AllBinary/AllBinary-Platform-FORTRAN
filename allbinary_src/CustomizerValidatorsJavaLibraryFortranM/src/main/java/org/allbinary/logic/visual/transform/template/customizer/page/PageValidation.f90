@@ -1,174 +1,238 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.template.customizer.page
+module PageValidation_m
+  use JR_m
+  use HashMap_m
+  use PageData_m
+  use DomNodeInterface_m
+  use DomSearchHelper_m
+  use LogUtil_m
+  use Validation_m
+  use StringMaker_m
+  use TitleData_m
+  use TitleValidation_m
+  use Document_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.template.customizer.page
-unit PageValidation;
+  type, extends(Validation) :: PageValidation
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(TitleValidation), pointer :: f_title => null()
+  contains
+    procedure :: jm_getFormData_1 => PageValidation_jm_getFormData_1
+    procedure :: jm_isValid_0 => PageValidation_jm_isValid_0
+    procedure :: jm_validationInfo_0 => PageValidation_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => PageValidation_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => PageValidation_jm_toValidationInfoNode_1
+    procedure :: jm_toXmlNode_1 => PageValidation_jm_toXmlNode_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil, Validation, TitleValidation, Document, Node;
-
-type
-  {AB:TYPES}
-  TPageValidation = class(TValidation, IDomNodeInterface)
-  public
-    logUtil: TLogUtil;
-    title: TTitleValidation;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(document_: TDocument); overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        procedure getFormData(hashMap_: TJavaHashMap<TObject, TObject>); virtual;
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  PageData, DomSearchHelper, StringMaker, TitleData;
+  ! PageValidation used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: PageValidation_jas_DomNodeInterface
+    class(PageValidation), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => PageValidation_jas_DomNodeInterface_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPageValidation.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function PageValidation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PageValidation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PageValidation)
+      jresult => object
+    class is (PageValidation_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TPageValidation.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function PageValidation_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(PageValidation), target :: object
+    class(PageValidation_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'PageValidation'
+    jresult%jtarget => object
+  end function
+
+  recursive function PageValidation_jas_DomNodeInterface_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(PageValidation_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
+
+  recursive function PageValidation_jnew_0() result(this)
+    class(PageValidation), pointer :: this
+    allocate(this)
+    this%jclass = 'PageValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_title => TitleValidation_jnew_0()
+  end function
 
-constructor TPageValidation.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.title := TTitleValidation.Create();
-end;
+  recursive function PageValidation_jnew_1(j_document) result(this)
+    class(Document), target, optional :: j_document
+    class(PageValidation), pointer :: this
+    class(Node), pointer :: j_node
+    class(TitleData), pointer :: jtemp1
+    class(PageData), pointer :: jtemp2
+    allocate(this)
+    this%jclass = 'PageValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        jtemp2 => PageData_jm_getInstance_0()
+        jtemp1 => TitleData_jm_getInstance_0()
+        j_node => DomSearchHelper_jm_getNode_2(jtemp1%f_NAME, j_document%jm_getElementsByTagName_1(jtemp2%f_NAME))
+        this%f_title => TitleValidation_jnew_1(j_node)
+  end function
 
-constructor TPageValidation.Create(document_: TDocument);
-var
-  node_: TNode;
-begin
-    inherited Create;
-    InitFields;
-        node_ := TDomSearchHelper.getNode(TTitleData.getInstance().NAME, document_.getElementsByTagName(TPageData.getInstance().NAME));
-        Self.title := TTitleValidation.Create(node_);
-end;
+  recursive function PageValidation_jnew_1b(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageValidation), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'PageValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        call this%jm_getFormData_1(j_hashMap)
+  end function
 
-constructor TPageValidation.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.getFormData(hashMap_);
-end;
-    
+  recursive subroutine PageValidation_jm_getFormData_1(this, j_hashMap)
+    class(PageValidation), target :: this
+    class(HashMap), target, optional :: j_hashMap
+        this%f_title => TitleValidation_jnew_1(j_hashMap)
+  end subroutine
 
-procedure TPageValidation.getFormData(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-        Self.title := TTitleValidation.Create(hashMap_);
-end;
-    
+  recursive function PageValidation_jm_isValid_0(this) result(jresult)
+    class(PageValidation), target :: this
+    logical :: jresult
+    logical :: j_valid
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    logical :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_valid = .true.
+            associate (jstatic_N70077 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N70077%jm_contains_1(jtemp3%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3('PageValidation', this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            jtemp4 = this%f_title%jm_isValid_0()
+            if ((.not. jtemp4)) then
+                j_valid = .false.
+            end if
+            associate (jstatic_N70267 => LogConfigTypes_jstatic_LOGGING())
+            jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N70267%jm_contains_1(jtemp5%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('PageValidation: ' // JR_toString(j_valid)), this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            jresult = j_valid
+            return
+  end function
 
-function TPageValidation.isValid: Boolean;
-var
-  valid: Boolean;
-begin
-        try
-            valid := True;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('PageValidation', TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            if not ((Self.title.isValid())) then begin
-                valid := False;
-            end;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('PageValidation: ' + BoolToStr(valid, True), TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            Exit(valid);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put('Failed to validate form', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function PageValidation_jm_validationInfo_0(this) result(jresult)
+    class(PageValidation), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    logical :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jtemp7 = this%f_title%jm_isValid_0()
+            if ((.not. jtemp7)) then
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_title%jm_validationInfo_0())
+            end if
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TPageValidation.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            if not ((Self.title.isValid())) then begin
-                stringBuffer.append(Self.title.validationInfo());
-            end;
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('Error Validating Form');
-            end;
-        end;
-end;
-    
+  recursive function PageValidation_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(PageValidation), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TPageValidation.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function PageValidation_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(PageValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TPageValidation.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function PageValidation_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(PageValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(PageData), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp9 => PageData_jm_getInstance_0()
+        j_node => j_document%jm_createElement_1(jtemp9%f_NAME)
+        call j_node%jm_appendChild_1(this%f_title%jm_toXmlNode_1(j_document))
+        jresult => j_node
+        return
+  end function
+end module PageValidation_m
 
-// throws Exception
-function TPageValidation.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-begin
-        node_ := document_.createElement(TPageData.getInstance().NAME);
-        node_.appendChild(Self.title.toXmlNode(document_));
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function PageValidation_jnew_0_jext() result(this)
+  use PageValidation_m, only: JObject, PageValidation_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => PageValidation_jnew_0()
+end function
 

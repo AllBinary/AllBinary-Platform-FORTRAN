@@ -80,7 +80,12 @@ contains
     class(ThreadUtil), target :: this
     class(Thread), target, optional :: j_thread
     logical :: jresult
-        if ((present(j_thread) .and. j_thread%jm_isAlive_0())) then
+    logical :: jsc_N66052
+        jsc_N66052 = present(j_thread)
+        if (jsc_N66052) then
+            jsc_N66052 = j_thread%jm_isAlive_0()
+        end if
+        if (jsc_N66052) then
             jresult = .true.
             return
         else
@@ -100,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => ThreadUtil_jm_getInstance_0()
         if (jtemp1%jm_isRunning_1(j_thread)) then
             call this%f_logUtil%jm_putF_3('Waiting for Thread To Join/End', this, this%f_JOIN)

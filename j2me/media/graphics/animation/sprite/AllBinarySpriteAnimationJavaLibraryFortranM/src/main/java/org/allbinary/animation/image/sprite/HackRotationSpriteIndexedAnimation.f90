@@ -14,11 +14,15 @@
 ! package org.allbinary.animation.image.sprite
 module HackRotationSpriteIndexedAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use RotationAnimation_m
   use PrimitiveIntUtil_m
   use AngleInfo_m
   use CircularIndexUtil_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(RotationAnimation) :: HackRotationSpriteIndexedAnimation
@@ -89,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1(j_frame)
         call this%jm_paintXY_3(j_g, j_x, j_y)
   end subroutine
@@ -105,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setPosition_2(j_x, j_y)
         call this%jm_paint_1(j_graphics)
   end subroutine
@@ -119,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_paint_1(j_g)
   end subroutine
 
@@ -131,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_nextFrame_0()
   end subroutine
 
@@ -143,6 +151,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_prevFrame_0()
   end subroutine
 
@@ -163,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setFrame_1(j_index)
   end subroutine
 

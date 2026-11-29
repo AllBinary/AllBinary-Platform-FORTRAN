@@ -1,37 +1,29 @@
-// Generated Code Do Not Modify
-unit BooleanTest;
+! Generated Code Do Not Modify
+module BooleanTest_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TBooleanTest = class(TObject)
-  public
-    constructor Create;
-  end;
-
-implementation
-uses
-  Assertions, DisplayName, Test;
+  type, extends(JObject) :: BooleanTest
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TBooleanTest.Create;
-begin
-  inherited Create;
-end;
+  function BooleanTest_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BooleanTest), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BooleanTest)
+      jresult => object
+    end select
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  function BooleanTest_jnew_0() result(this)
+    class(BooleanTest), pointer :: this
+    allocate(this)
+    this%jclass = 'BooleanTest'
+  end function
+end module BooleanTest_m
 

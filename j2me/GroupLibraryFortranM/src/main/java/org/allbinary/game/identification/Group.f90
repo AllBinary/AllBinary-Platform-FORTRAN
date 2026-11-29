@@ -58,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'Group'
     this%f_name = ''
@@ -90,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_name = j_name
         j_groupCommonFactory => GroupCommonFactory_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()

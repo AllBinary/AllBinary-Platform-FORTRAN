@@ -1,97 +1,84 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.smtp.configuration.user
+module UserEmailConfigurationMapping_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use TableMappingInterface_m
+  use StdUtil_m
+  use UserEmailConfigurationInterface_m
+  use UserEmailConfigurationData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.smtp.configuration.user
-unit UserEmailConfigurationMapping;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, TableMappingInterface, UserEmailConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TUserEmailConfigurationMapping = class(TInterfacedObject, ITableMappingInterface)
-  public
-    userEmailConfigurationInterface: IUserEmailConfigurationInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(userEmailConfigurationInterface_: IUserEmailConfigurationInterface);
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function getKey: TObject; virtual;
-        function toVector: TBasicArrayList; virtual;
-  end;
-
-implementation
-uses
-  UserEmailConfigurationData, BasicArrayListD, StdUtil;
+  type, extends(TableMappingInterface) :: UserEmailConfigurationMapping
+    class(UserEmailConfigurationInterface), pointer :: f_userEmailConfigurationInterface => null()
+  contains
+    procedure :: jm_toHashMap_0 => UserEmailConfigurationMapping_jm_toHashMap_0
+    procedure :: jm_getKey_0 => UserEmailConfigurationMapping_jm_getKey_0
+    procedure :: jm_toVector_0 => UserEmailConfigurationMapping_jm_toVector_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserEmailConfigurationMapping.InitFields;
-begin
-  
-end;
+  function UserEmailConfigurationMapping_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserEmailConfigurationMapping), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserEmailConfigurationMapping)
+      jresult => object
+    end select
+  end function
 
-function TUserEmailConfigurationMapping.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserEmailConfigurationMapping_jnew_1(j_userEmailConfigurationInterface) result(this)
+    class(UserEmailConfigurationInterface), target, optional :: j_userEmailConfigurationInterface
+    class(UserEmailConfigurationMapping), pointer :: this
+    allocate(this)
+    this%jclass = 'UserEmailConfigurationMapping'
     
+        this%f_userEmailConfigurationInterface => j_userEmailConfigurationInterface
+  end function
 
-constructor TUserEmailConfigurationMapping.Create(userEmailConfigurationInterface_: IUserEmailConfigurationInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.userEmailConfigurationInterface := userEmailConfigurationInterface_;
-end;
-    
+  recursive function UserEmailConfigurationMapping_jm_toHashMap_0(this) result(jresult)
+    class(UserEmailConfigurationMapping), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(StdUtil), pointer :: jtemp1
+        jtemp1 => StdUtil_jm_getInstance_0()
+        j_hashMap => jtemp1%jm_createHashMap_0()
+        jresult => j_hashMap
+        return
+  end function
 
-function TUserEmailConfigurationMapping.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-begin
-        hashMap_ := TStdUtil.getInstance().createHashMap();
-        Exit(hashMap_);
-end;
-    
+  recursive function UserEmailConfigurationMapping_jm_getKey_0(this) result(jresult)
+    class(UserEmailConfigurationMapping), target :: this
+    class(JObject), pointer :: jresult
+        jresult => JR_boxString(UserEmailConfigurationData_jstatic_NAME())
+        return
+  end function
 
-// throws Exception
-function TUserEmailConfigurationMapping.getKey: TObject;
-begin
-        Exit(TJava.Box(TUserEmailConfigurationData.NAME));
-end;
-    
-
-// throws Exception
-function TUserEmailConfigurationMapping.toVector: TBasicArrayList;
-var
-  vector: TBasicArrayList;
-begin
-        vector := TBasicArrayListD.Create();
-        Exit(vector);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserEmailConfigurationMapping_jm_toVector_0(this) result(jresult)
+    class(UserEmailConfigurationMapping), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+        j_vector => BasicArrayListD_jnew_0()
+        jresult => j_vector
+        return
+  end function
+end module UserEmailConfigurationMapping_m
 

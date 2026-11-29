@@ -14,6 +14,7 @@
 ! package org.allbinary.game.health
 module HealthBar_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   use AllBinaryLayer_m
   use HealthListenerInterface_m
@@ -50,6 +51,8 @@ contains
     select type (object)
     class is (HealthBar)
       jresult => object
+    class is (HealthBar_jas_HealthListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -79,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HealthBar'
     
@@ -100,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_onHealthChange_1(((this%f_healthInterface%jm_getHealth_0() * this%f_allbinaryLayer%jm_getWidth_0()) / this%f_healthInterface%jm_getMaxHealth_0()))
   end subroutine
 
@@ -113,6 +118,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, 0, 0)
   end subroutine
 
@@ -126,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, 0, 0, 0)
   end subroutine
 end module HealthBar_m

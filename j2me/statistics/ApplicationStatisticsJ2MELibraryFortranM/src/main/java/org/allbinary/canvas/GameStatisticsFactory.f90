@@ -83,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_stringBuffer%jm_length_0() > 12000)) then
             jdiscardRef => this%f_stringBuffer%jm_delete_2(0, this%f_stringBuffer%jm_length_0())
             jdiscardRef => this%f_stringBuffer%jm_append_1('Old Stats Cleared')

@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module MyFormUtil_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Features_m
   use PointFactory_m
   use Rectangle_m

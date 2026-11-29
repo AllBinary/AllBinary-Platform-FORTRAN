@@ -21,6 +21,7 @@ module GameFrameRunnable_m
   use GameTickTimeDelayHelperFactory_m
   use GameRunnable_m
   use AllBinaryGameCanvas_m
+  use TimeDelayHelper_m
   implicit none
 
   type, extends(GameRunnable) :: GameFrameRunnable
@@ -63,6 +64,7 @@ contains
     class(AllBinaryGameCanvas), pointer :: j_allBinaryGameCanvas
     class(CommonStrings), pointer :: j_commonStrings
     class(TimeDelayHelper), pointer :: jtemp1
+    logical :: jsc_N74617
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -70,13 +72,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_allBinaryGameCanvas => this%f_allBinaryGameCanvas
             jtemp1 => j_allBinaryGameCanvas%jm_getLoopTimeHelperP_0()
             call jtemp1%jm_setStartTime_1(this%f_gameTickTimeDelayHelper%jm_setStartTime_0())
             call this%f_gameTickDisplayInfoSingleton%jm_update_0()
             call j_allBinaryGameCanvas%jm_processGame_0()
-            if (((.not. j_allBinaryGameCanvas%jm_isRunning_0()) .or. j_allBinaryGameCanvas%jm_isPaused_0())) then
+            jsc_N74617 = (.not. j_allBinaryGameCanvas%jm_isRunning_0())
+            if (.not. jsc_N74617) then
+                jsc_N74617 = j_allBinaryGameCanvas%jm_isPaused_0()
+            end if
+            if (jsc_N74617) then
                 call j_allBinaryGameCanvas%jm_notifyDonePainting_0()
             end if
   end subroutine

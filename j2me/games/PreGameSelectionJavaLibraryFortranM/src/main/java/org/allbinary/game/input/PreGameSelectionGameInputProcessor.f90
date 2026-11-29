@@ -1,207 +1,270 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module PreGameSelectionGameInputProcessor_m
+  use JR_m
+  use Canvas_m
+  use BasicArrayList_m
+  use LockedFeatureNotificationUtil_m
+  use LockedUtil_m
+  use Processor_m
+  use AllBinaryGameCanvas_m
+  use PreGameSelectorPaintable_m
+  use GameKeyEventHandler_m
+  use GameKeyEventUtil_m
+  use GameState_m
+  use AllBinaryLayerManager_m
+  use LogUtil_m
+  use CommonStrings_m
+  use SecondaryPlayerQueueFactory_m
+  use SelectSound_m
+  use ABRunnable_m
+  use ThreadObjectUtil_m
+  use TimeDelayHelper_m
+  use GameInputProcessorInterface_m
+  use PlayerGameInputCompositeInterface_m
+  use PlayerGameInput_m
+  use GameInputProcessorComposite_m
+  use PlayerQueue_m
+  use PreGameScrollSelectionForm_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit PreGameSelectionGameInputProcessor;
+  type, extends(Processor) :: PreGameSelectionGameInputProcessor
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(AllBinaryGameCanvas), pointer :: f_gameCanvas => null()
+    class(PreGameSelectorPaintable), pointer :: f_preGameSelectorPaintable => null()
+    class(TimeDelayHelper), pointer :: f_inputTimeHelper => null()
+    class(GameState), pointer :: f_nextGameState => null()
+    class(PlayerGameInput), pointer :: f_playerGameInput => null()
+    integer(4) :: f_lockedIndex = 0
+    class(ABRunnable), pointer :: f_abRunnable => null()
+  contains
+    procedure :: jm_process_0 => PreGameSelectionGameInputProcessor_jm_process_0
+    procedure :: jm_onInput_1 => PreGameSelectionGameInputProcessor_jm_onInput_1
+    procedure :: jm_getPreGameSelectorPaintable_0 => PreGameSelectionGameInputProcessor_jm_getPreGameSelect_1d257f3d
+    procedure :: jm_processInput_1 => PreGameSelectionGameInputProcessor_jm_processInput_1
+    procedure :: jm_initInputProcessors_0 => PreGameSelectionGameInputProcessor_jm_initInputProcessors_0
+    procedure :: jm_getName_0 => PreGameSelectionGameInputProcessor_jm_getName_0
+    procedure :: jm_getPlayerGameInput_0 => PreGameSelectionGameInputProcessor_jm_getPlayerGameInput_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! PreGameSelectionGameInputProcessor used as a GameInputProcessorInterface
+  type, extends(GameInputProcessorInterface) :: PreGameSelectionGameInputProcessor_jas_GameInputProces_ace126ae
+    class(PreGameSelectionGameInputProcessor), pointer :: jtarget => null()
+  contains
+    procedure :: jm_onInput_1 => PreGameSelectionGameInputProcessor_jas_GameInputProces_fc653812
+  end type
 
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, Processor, AllBinaryGameCanvas, PreGameSelectorPaintable, GameState, AllBinaryLayerManager, LogUtil, ABRunnable, TimeDelayHelper, PlayerGameInput, GameInputProcessorInterface, PlayerGameInputCompositeInterface, GameInputInterface, NamedInterface;
-
-type
-  {AB:TYPES}
-  TPreGameSelectionRunnable = class(TABRunnable)
-  public
-    inputProcessor: TPreGameSelectionGameInputProcessor;
-    procedure InitFields;
-        constructor Create(inputProcessor: TPreGameSelectionGameInputProcessor);
-        procedure run; override;
-  end;
-  TPreGameSelectionGameInputProcessor = class(TProcessor, IGameInputProcessorInterface, IPlayerGameInputCompositeInterface, IGameInputInterface, INamedInterface)
-  public
-    logUtil: TLogUtil;
-    gameCanvas: TAllBinaryGameCanvas;
-    preGameSelectorPaintable: TPreGameSelectorPaintable;
-    inputTimeHelper: TTimeDelayHelper;
-    nextGameState: TGameState;
-    playerGameInput: TPlayerGameInput;
-    lockedIndex: Integer;
-    abRunnable: TABRunnable;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(gameCanvas: TAllBinaryGameCanvas; preGameSelectorPaintable_: TPreGameSelectorPaintable; nextGameState: TGameState; lockedIndex: Integer);
-        procedure process; virtual;
-        procedure onInput(list: TBasicArrayList); virtual;
-        function getPreGameSelectorPaintable: TPreGameSelectorPaintable; virtual;
-        procedure processInput(layerManager: TAllBinaryLayerManager); virtual;
-        procedure initInputProcessors; virtual;
-        function getName: string; virtual;
-        function getPlayerGameInput: TPlayerGameInput; virtual;
-  end;
-
-implementation
-uses
-  GameInputProcessorComposite, Canvas, LockedFeatureNotificationUtil, LockedUtil, GameKeyEventHandler, GameKeyEventUtil, CommonStrings, SecondaryPlayerQueueFactory, SelectSound, ThreadObjectUtil;
+  ! PreGameSelectionGameInputProcessor used as a PlayerGameInputCompositeInterface
+  type, extends(PlayerGameInputCompositeInterface) :: PreGameSelectionGameInputProcessor_jas_PlayerGameInput_d2fe5578
+    class(PreGameSelectionGameInputProcessor), pointer :: jtarget => null()
+  contains
+    procedure :: jm_getPlayerGameInput_0 => PreGameSelectionGameInputProcessor_jas_PlayerGameInput_55d11607
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPreGameSelectionRunnable.InitFields;
-begin
-  
-end;
+  function PreGameSelectionGameInputProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PreGameSelectionGameInputProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PreGameSelectionGameInputProcessor)
+      jresult => object
+    class is (PreGameSelectionGameInputProcessor_jas_GameInputProces_ace126ae)
+      jresult => object%jtarget
+    class is (PreGameSelectionGameInputProcessor_jas_PlayerGameInput_d2fe5578)
+      jresult => object%jtarget
+    end select
+  end function
+
+  function PreGameSelectionGameInputProcessor_jas_GameInputProces_3e3e67e7(object) result(jresult)
+    class(PreGameSelectionGameInputProcessor), target :: object
+    class(PreGameSelectionGameInputProcessor_jas_GameInputProces_ace126ae), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'PreGameSelectionGameInputProcessor'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine PreGameSelectionGameInputProcessor_jas_GameInputProces_fc653812(this, j_list)
+    class(PreGameSelectionGameInputProcessor_jas_GameInputProces_ace126ae), target :: this
+    class(BasicArrayList), target, optional :: j_list
+    call this%jtarget%jm_onInput_1(j_list)
+  end subroutine
+
+  function PreGameSelectionGameInputProcessor_jas_PlayerGameInput_39e0e75d(object) result(jresult)
+    class(PreGameSelectionGameInputProcessor), target :: object
+    class(PreGameSelectionGameInputProcessor_jas_PlayerGameInput_d2fe5578), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'PreGameSelectionGameInputProcessor'
+    jresult%jtarget => object
+  end function
+
+  recursive function PreGameSelectionGameInputProcessor_jas_PlayerGameInput_55d11607(this) result(jresult)
+    class(PreGameSelectionGameInputProcessor_jas_PlayerGameInput_d2fe5578), target :: this
+    class(PlayerGameInput), pointer :: jresult
+    jresult => this%jtarget%jm_getPlayerGameInput_0()
+  end function
+
+  recursive function PreGameSelectionGameInputProcessor_jnew_4(j_gameCanvas, j_preGameSelectorPaintable, j_nextGameState, j_lockedIndex) result(this)
+    class(AllBinaryGameCanvas), target, optional :: j_gameCanvas
+    class(PreGameSelectorPaintable), target, optional :: j_preGameSelectorPaintable
+    class(GameState), target, optional :: j_nextGameState
+    integer(4), value :: j_lockedIndex
+    class(PreGameSelectionGameInputProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'PreGameSelectionGameInputProcessor'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-    constructor TPreGameSelectionRunnable.Create(inputProcessor: TPreGameSelectionGameInputProcessor);
-begin
-        inherited Create;
-        InitFields;
-            Self.inputProcessor := inputProcessor;
-end;
     
-
-    procedure TPreGameSelectionRunnable.run;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-            try
-                Self.setRunning(True);
-                TSecondaryPlayerQueueFactory.getInstance().add(TSelectSound.getInstance());
-                Self.inputProcessor.gameCanvas.setGameState(Self.inputProcessor.nextGameState);
-                TGameKeyEventHandler.getInstance().removeListener(Self.inputProcessor.getPlayerGameInput());
-                Self.setRunning(False);
-            except
-                on e: SysUtils.Exception do begin
-                Self.setRunning(False);
-                logUtil_ := TLogUtil.getInstance();
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.RUN, TJava.Box(e));
-                end;
-            end;
-end;
-
-procedure TPreGameSelectionGameInputProcessor.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  Self.inputTimeHelper := TTimeDelayHelper.Create(650);
-  
-  
-  
-  Self.abRunnable := TPreGameSelectionRunnable.Create(Self);
-end;
-
-function TPreGameSelectionGameInputProcessor.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+    this%f_inputTimeHelper => TimeDelayHelper_jnew_1(650)
     
-
-constructor TPreGameSelectionGameInputProcessor.Create(gameCanvas: TAllBinaryGameCanvas; preGameSelectorPaintable_: TPreGameSelectorPaintable; nextGameState: TGameState; lockedIndex: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.gameCanvas := gameCanvas;
-        Self.preGameSelectorPaintable := preGameSelectorPaintable_;
-        Self.nextGameState := nextGameState;
-        Self.playerGameInput := TGameInputProcessorComposite.Create('Pre Game Selection', Self);
-        Self.lockedIndex := lockedIndex;
-end;
     
-
-// throws Exception
-procedure TPreGameSelectionGameInputProcessor.process;
-begin
-        Self.getPlayerGameInput().update();
-end;
     
+    this%f_abRunnable => PreGameSelectionRunnable_jnew_1(this)
+        this%f_gameCanvas => j_gameCanvas
+        this%f_preGameSelectorPaintable => j_preGameSelectorPaintable
+        this%f_nextGameState => j_nextGameState
+        this%f_playerGameInput => GameInputProcessorComposite_jnew_2('Pre Game Selection', PreGameSelectionGameInputProcessor_jas_GameInputProces_3e3e67e7(this))
+        this%f_lockedIndex = j_lockedIndex
+  end function
 
-// throws Exception
-procedure TPreGameSelectionGameInputProcessor.onInput(list: TBasicArrayList);
-var
-  size: Integer;
-  anyType: TObject;
-  key: Integer;
-  selectedIndex: Integer;
-  index: Integer;
-begin
-        size := list.size();
-        for index := 0 to size - 1 do begin
-            anyType := TJava.Box(list.get(index));
-            key := TGameKeyEventUtil.getKey(TJava.Box(anyType));
-            if ((((key) = (TCanvas.LEFT)) or ((key) = (TCanvas.RIGHT))) or ((key) = (TCanvas.UP))) or ((key) = (TCanvas.DOWN)) then begin
-                if Self.inputTimeHelper.isTimeTNT() then begin
-                    TSecondaryPlayerQueueFactory.getInstance().add(TSelectSound.getInstance());
-                    Self.getPreGameSelectorPaintable().getPreGameSelectionForm().processInputKey(key);
-                    Break;
-                end;
-            end else if (key) = (TCanvas.KEY_NUM0) then begin
-                selectedIndex := Self.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex();
-                if ((selectedIndex) < (Self.lockedIndex)) or (not (TLockedUtil.getInstance().isLocked())) then begin
-                    if not (Self.abRunnable.isRunning()) then begin
-                        Self.abRunnable.setRunning(True);
-                        TThreadObjectUtil.getInstance().processThread(Self.abRunnable);
-                    end;
-                    Break;
-                end else begin
-                    TLockedFeatureNotificationUtil.getInstance().fire();
-                end;
-            end;
-        end;
-        list.clear();
-end;
-    
+  recursive subroutine PreGameSelectionGameInputProcessor_jm_process_0(this)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    class(PlayerGameInput), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp3 => this%jm_getPlayerGameInput_0()
+        call jtemp3%jm_update_0()
+  end subroutine
 
-function TPreGameSelectionGameInputProcessor.getPreGameSelectorPaintable: TPreGameSelectorPaintable;
-begin
-        Exit(Self.preGameSelectorPaintable);
-end;
-    
+  recursive subroutine PreGameSelectionGameInputProcessor_jm_onInput_1(this, j_list)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    class(BasicArrayList), target, optional :: j_list
+    integer(4) :: j_size
+    class(JObject), pointer :: j_anyType
+    integer(4) :: j_key
+    integer(4) :: j_selectedIndex
+    integer(4) :: j_index
+    class(PreGameScrollSelectionForm), pointer :: jtemp4
+    class(LockedUtil), pointer :: jtemp5
+    class(LockedFeatureNotificationUtil), pointer :: jtemp6
+    class(ThreadObjectUtil), pointer :: jtemp7
+    class(PlayerQueue), pointer :: jtemp8
+    class(PreGameScrollSelectionForm), pointer :: jtemp9
+    class(PreGameSelectorPaintable), pointer :: jtemp10
+    logical :: jsc_N85345
+    logical :: jsc_N85349
+    logical :: jsc_N85353
+    logical :: jsc_N85570
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_size = j_list%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_anyType => j_list%jm_get_1(j_index)
+            j_key = GameKeyEventUtil_jm_getKey_1(j_anyType)
+            jsc_N85353 = (j_key == Canvas_jstatic_LEFT())
+            if (.not. jsc_N85353) then
+                jsc_N85353 = (j_key == Canvas_jstatic_RIGHT())
+            end if
+            jsc_N85349 = jsc_N85353
+            if (.not. jsc_N85349) then
+                jsc_N85349 = (j_key == Canvas_jstatic_UP())
+            end if
+            jsc_N85345 = jsc_N85349
+            if (.not. jsc_N85345) then
+                jsc_N85345 = (j_key == Canvas_jstatic_DOWN())
+            end if
+            if (jsc_N85345) then
+                if (this%f_inputTimeHelper%jm_isTimeTNT_0()) then
+                    jtemp8 => SecondaryPlayerQueueFactory_jm_getInstance_0()
+                    call jtemp8%jm_add_1(SelectSound_jm_getInstance_0())
+                    jtemp10 => this%jm_getPreGameSelectorPaintable_0()
+                    jtemp9 => jtemp10%jm_getPreGameSelectionForm_0()
+                    jdiscardInt = jtemp9%jm_processInputKey_1(j_key)
+                    exit
+                end if
+            else if ((j_key == Canvas_jstatic_KEY_NUM0())) then
+                jtemp4 => this%f_preGameSelectorPaintable%jm_getPreGameSelectionForm_0()
+                j_selectedIndex = jtemp4%jm_getSelectedIndex_0()
+                jsc_N85570 = (j_selectedIndex < this%f_lockedIndex)
+                if (.not. jsc_N85570) then
+                    jtemp5 => LockedUtil_jm_getInstance_0()
+                    jsc_N85570 = (.not. jtemp5%jm_isLocked_0())
+                end if
+                if (jsc_N85570) then
+                    if ((.not. this%f_abRunnable%jm_isRunning_0())) then
+                        call this%f_abRunnable%jm_setRunning_1(.true.)
+                        jtemp7 => ThreadObjectUtil_jm_getInstance_0()
+                        call jtemp7%jm_processThread_1(this%f_abRunnable)
+                    end if
+                    exit
+                else
+                    jtemp6 => LockedFeatureNotificationUtil_jm_getInstance_0()
+                    call jtemp6%jm_fire_0()
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+        call j_list%jm_clear_0()
+  end subroutine
 
-// throws Exception
-procedure TPreGameSelectionGameInputProcessor.processInput(layerManager: TAllBinaryLayerManager);
-begin
-end;
-    
+  recursive function PreGameSelectionGameInputProcessor_jm_getPreGameSelect_1d257f3d(this) result(jresult)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    class(PreGameSelectorPaintable), pointer :: jresult
+        jresult => this%f_preGameSelectorPaintable
+        return
+  end function
 
-procedure TPreGameSelectionGameInputProcessor.initInputProcessors;
-begin
-end;
-    
+  recursive subroutine PreGameSelectionGameInputProcessor_jm_processInput_1(this, j_layerManager)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    class(AllBinaryLayerManager), target, optional :: j_layerManager
+    continue
+  end subroutine
 
-function TPreGameSelectionGameInputProcessor.getName: string;
-begin
-        Exit(Self.toString());
-end;
-    
+  recursive subroutine PreGameSelectionGameInputProcessor_jm_initInputProcessors_0(this)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    continue
+  end subroutine
 
-function TPreGameSelectionGameInputProcessor.getPlayerGameInput: TPlayerGameInput;
-begin
-        Exit(Self.playerGameInput);
-end;
+  recursive function PreGameSelectionGameInputProcessor_jm_getName_0(this) result(jresult)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%jm_toString_0()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PreGameSelectionGameInputProcessor_jm_getPlayerGameInput_0(this) result(jresult)
+    class(PreGameSelectionGameInputProcessor), target :: this
+    class(PlayerGameInput), pointer :: jresult
+        jresult => this%f_playerGameInput
+        return
+  end function
+end module PreGameSelectionGameInputProcessor_m
 

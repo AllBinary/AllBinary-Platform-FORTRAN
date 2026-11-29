@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form.item
 module CommandTextItemArrayFactory_m
   use JR_m
+  use Command_m
   use ImageItem_m
   use BasicColor_m
   use DisplayInfoSingleton_m
@@ -79,6 +80,9 @@ contains
     class(ScreenInfo), pointer :: jtemp1
     class(ScreenInfo), pointer :: jtemp2
     class(StringUtil), pointer :: jtemp3
+    logical :: jsc_N69623
+    logical :: jsc_N69630
+    logical :: jsc_N69700
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -86,15 +90,28 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_vectorUtil => VectorUtil_jm_getInstance_0()
         j_size = j_vectorUtil%jm_getSize_1(j_vector)
         call this%f_list%jm_clear_0()
         continue
         j_priorityLimit = 7
         j_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
-        jtemp1 => ScreenInfo_jm_getInstance_0()
-        jtemp2 => ScreenInfo_jm_getInstance_0()
-        j_isLargeEnoughDisplayForBigMenu = (((j_displayInfo%jm_isPortrait_0() .and. (j_displayInfo%jm_getLastHeight_0() >= jtemp1%f_MEDIUM_WIDTH))) .or. (((.not. j_displayInfo%jm_isPortrait_0()) .and. (j_displayInfo%jm_getLastWidth_0() >= jtemp2%f_MEDIUM_WIDTH))))
+        jsc_N69630 = j_displayInfo%jm_isPortrait_0()
+        if (jsc_N69630) then
+            jtemp1 => ScreenInfo_jm_getInstance_0()
+            jsc_N69630 = (j_displayInfo%jm_getLastHeight_0() >= jtemp1%f_MEDIUM_WIDTH)
+        end if
+        jsc_N69623 = (jsc_N69630)
+        if (.not. jsc_N69623) then
+            jsc_N69700 = (.not. j_displayInfo%jm_isPortrait_0())
+            if (jsc_N69700) then
+                jtemp2 => ScreenInfo_jm_getInstance_0()
+                jsc_N69700 = (j_displayInfo%jm_getLastWidth_0() >= jtemp2%f_MEDIUM_WIDTH)
+            end if
+            jsc_N69623 = (jsc_N69700)
+        end if
+        j_isLargeEnoughDisplayForBigMenu = jsc_N69623
         if (((.not. j_isLargeEnoughDisplayForBigMenu) .and. (j_size > 3))) then
             j_priorityLimit = 3
         end if

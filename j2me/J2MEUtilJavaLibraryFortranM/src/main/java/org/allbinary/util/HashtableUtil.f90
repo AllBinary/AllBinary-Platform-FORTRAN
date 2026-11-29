@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_enumeration => j_fromHashtable%jm_keys_0()
         continue
         continue
@@ -138,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => BasicArrayListS_jnew_1(j_hashtable%jm_size_0())
         j_enumeration => j_hashtable%jm_keys_0()
         do while (this%f_enumerationUtil%jm_hasMoreElements_1(j_enumeration))

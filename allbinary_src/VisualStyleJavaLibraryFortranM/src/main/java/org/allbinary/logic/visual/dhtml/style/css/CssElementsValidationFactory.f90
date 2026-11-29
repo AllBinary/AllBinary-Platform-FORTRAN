@@ -1,86 +1,89 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.dhtml.style.css
+module CssElementsValidationFactory_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use ValidationInterface_m
+  use Node_m
+  use CssElementValidationFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.dhtml.style.css
-unit CssElementsValidationFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TCssElementsValidationFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(cssElementStyleNodeList: TBasicArrayList): TBasicArrayList; overload; static;
-        class function getInstance(hashMap_: TJavaHashMap<TObject, TObject>): TBasicArrayList; overload; static;
-  end;
-
-implementation
-uses
-  CssElementValidationFactory, BasicArrayListD, StdUtil, ValidationInterface, Node;
+  type, extends(JObject) :: CssElementsValidationFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TCssElementsValidationFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function CssElementsValidationFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CssElementsValidationFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CssElementsValidationFactory)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class function TCssElementsValidationFactory.getInstance(cssElementStyleNodeList: TBasicArrayList): TBasicArrayList;
-var
-  styles: TBasicArrayList;
-  size: Integer;
-  cssElementStyleNode: TNode;
-  cssValidationInterface: IValidationInterface;
-  index: Integer;
-begin
-        styles := TBasicArrayListD.Create();
-        size := cssElementStyleNodeList.size();
-        
-        
-        for index := 0 to size - 1 do begin
-            cssElementStyleNode := TNode(TJava.ToObject(cssElementStyleNodeList.get(index)));
-            cssValidationInterface := (TJava.ToObject(TCssElementValidationFactory.getInstance(cssElementStyleNode)) as IValidationInterface);
-            styles.add(TJava.Box(cssValidationInterface));
-        end;
-        Exit(styles);
-end;
-    
+  recursive function CssElementsValidationFactory_jnew_0() result(this)
+    class(CssElementsValidationFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'CssElementsValidationFactory'
+        continue
+  end function
 
-class function TCssElementsValidationFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>): TBasicArrayList;
-var
-  styles: TBasicArrayList;
-begin
-        styles := TBasicArrayListD.Create();
-        Exit(styles);
-end;
+  recursive function CssElementsValidationFactory_jm_getInstance_1(j_cssElementStyleNodeList) result(jresult)
+    class(BasicArrayList), target, optional :: j_cssElementStyleNodeList
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_styles
+    integer(4) :: j_size
+    class(Node), pointer :: j_cssElementStyleNode
+    class(ValidationInterface), pointer :: j_cssValidationInterface
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_styles => BasicArrayListD_jnew_0()
+        j_size = j_cssElementStyleNodeList%jm_size_0()
+        continue
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_cssElementStyleNode => Node_jcast(j_cssElementStyleNodeList%jm_get_1(j_index))
+            j_cssValidationInterface => ValidationInterface_jcast(CssElementValidationFactory_jm_getInstance_1(j_cssElementStyleNode))
+            jdiscardBoolean = j_styles%jm_add_1(j_cssValidationInterface)
+            j_index = j_index + 1
+        end do
+        jresult => j_styles
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function CssElementsValidationFactory_jm_getInstance_1b(j_hashMap) result(jresult)
+    class(HashMap), target, optional :: j_hashMap
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_styles
+        j_styles => BasicArrayListD_jnew_0()
+        jresult => j_styles
+        return
+  end function
+end module CssElementsValidationFactory_m
 

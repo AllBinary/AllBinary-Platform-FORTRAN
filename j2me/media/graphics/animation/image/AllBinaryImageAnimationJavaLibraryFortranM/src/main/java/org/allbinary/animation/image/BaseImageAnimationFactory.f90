@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module BaseImageAnimationFactory_m
   use JR_m
+  use Image_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use AnimationInterfaceFactoryInterface_m
@@ -38,7 +39,7 @@ module BaseImageAnimationFactory_m
     procedure :: jm_getImage_0 => BaseImageAnimationFactory_jm_getImage_0
     procedure :: jm_getSequenceArray_0 => BaseImageAnimationFactory_jm_getSequenceArray_0
     procedure :: jm_setInitialScale_1 => BaseImageAnimationFactory_jm_setInitialScale_1
-    procedure :: jm_getAnimationFactoryInitializationVisitorP_0 => BaseImageAnimationFactory_jm_getAnimationFactoryInitializationVisitorP_0
+    procedure :: jm_getAnimationFactoryInitializationVisitorP_0 => BaseImageAnimationFactory_jm_getAnimationFactoryInitia_33f10f42
     procedure :: jm_getScalePropertiesP_0 => BaseImageAnimationFactory_jm_getScalePropertiesP_0
     procedure :: jm_toString_0 => BaseImageAnimationFactory_jm_toString_0
   end type
@@ -131,7 +132,7 @@ contains
         end if
   end subroutine
 
-  recursive function BaseImageAnimationFactory_jm_getAnimationFactoryInitializationVisitorP_0(this) result(jresult)
+  recursive function BaseImageAnimationFactory_jm_getAnimationFactoryInitia_33f10f42(this) result(jresult)
     class(BaseImageAnimationFactory), target :: this
     class(AnimationFactoryInitializationVisitor), pointer :: jresult
         jresult => this%f_animationFactoryInitializationVisitor
@@ -158,6 +159,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_commonLabels => CommonLabels_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()

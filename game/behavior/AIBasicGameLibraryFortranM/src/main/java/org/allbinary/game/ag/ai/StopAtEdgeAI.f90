@@ -21,6 +21,7 @@ module StopAtEdgeAI_m
   use DisplayInfoSingleton_m
   use AllBinaryLayer_m
   use AllBinaryLayerManager_m
+  use BasicDecimal_m
   implicit none
 
   type, extends(BasicAI) :: StopAtEdgeAI
@@ -79,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_velocityInterfaceCompositeInterface => VelocityInterfaceCompositeInterface_jcast(j_ownerLayerInterface)
         j_velocityProperties => j_velocityInterfaceCompositeInterface%jm_getVelocityProperties_0()

@@ -69,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
   end subroutine
 
@@ -86,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         j_groupCommonFactory => GroupCommonFactory_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()

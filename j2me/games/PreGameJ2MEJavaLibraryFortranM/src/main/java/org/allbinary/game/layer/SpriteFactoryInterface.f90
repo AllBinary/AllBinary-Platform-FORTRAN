@@ -14,6 +14,8 @@
 ! package org.allbinary.game.layer
 module SpriteFactoryInterface_m
   use JR_m
+  use Image_m
+  use Sprite_m
   implicit none
 
   type, extends(JObject) :: SpriteFactoryInterface

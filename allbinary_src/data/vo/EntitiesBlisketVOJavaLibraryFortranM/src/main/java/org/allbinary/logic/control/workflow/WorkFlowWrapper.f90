@@ -1,154 +1,140 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.workflow
+module WorkFlowWrapper_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Integer_m
+  use WorkFlowInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.workflow
-unit WorkFlowWrapper;
+  type, extends(WorkFlowInterface) :: WorkFlowWrapper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(JObject), pointer :: f_anyType => null()
+  contains
+    procedure :: jm_getWorkFlowObject_0 => WorkFlowWrapper_jm_getWorkFlowObject_0
+    procedure :: jm_getName_0 => WorkFlowWrapper_jm_getName_0
+    procedure :: jm_getStoreName_0 => WorkFlowWrapper_jm_getStoreName_0
+    procedure :: jm_process_0 => WorkFlowWrapper_jm_process_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, CommonStrings, WorkFlowInterface;
+  function WorkFlowWrapper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WorkFlowWrapper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WorkFlowWrapper)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TWorkFlowWrapper = class(TInterfacedObject, IWorkFlowInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    anyType: TObject;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(anyType: TObject);
-        function getWorkFlowObject: TObject; virtual;
-        function getName: string; virtual;
-        function getStoreName: string; virtual;
-        function process: Integer; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TWorkFlowWrapper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-end;
-
-function TWorkFlowWrapper.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function WorkFlowWrapper_jnew_1(j_anyType) result(this)
+    class(JObject), target, optional :: j_anyType
+    class(WorkFlowWrapper), pointer :: this
+    allocate(this)
+    this%jclass = 'WorkFlowWrapper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
+        this%f_anyType => j_anyType
+  end function
 
-constructor TWorkFlowWrapper.Create(anyType: TObject);
-begin
-    inherited Create;
-    InitFields;
-        Self.anyType := TJava.Box(anyType);
-end;
-    
+  recursive function WorkFlowWrapper_jm_getWorkFlowObject_0(this) result(jresult)
+    class(WorkFlowWrapper), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%f_anyType
+        return
+  end function
 
-function TWorkFlowWrapper.getWorkFlowObject: TObject;
-begin
-        Exit(TJava.Box(Self.anyType));
-end;
-    
+  recursive function WorkFlowWrapper_jm_getName_0(this) result(jresult)
+    class(WorkFlowWrapper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_helperClass
+    class(Method), pointer :: j_method
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_helperClass = JR_className(this%f_anyType)
+            j_method => j_helperClass%jm_getMethod_2('getName', null())
+            j_result = JR_toString(j_method%jm_invoke_2(this%f_anyType, null()))
+            jresult = j_result
+            return
+  end function
 
-// throws Exception
-function TWorkFlowWrapper.getName: string;
-var
-  helperClass: TClass;
-  method_: TMethod;
-  result_: string;
-  error: string;
-begin
-        try
-            helperClass := TJava.ToObject(Self.anyType).ClassType;
-            method_ := helperClass.getMethod('getName', nil);
-            result_ := TJava.UnboxString(TJava.ToObject(method_.invoke(Self.anyType, nil)));
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Reflection Exception';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getName()', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create(error);
-            end;
-        end;
-end;
-    
+  recursive function WorkFlowWrapper_jm_getStoreName_0(this) result(jresult)
+    class(WorkFlowWrapper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_helperClass
+    class(Method), pointer :: j_method
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_helperClass = JR_className(this%f_anyType)
+            j_method => j_helperClass%jm_getMethod_2('getStoreName', null())
+            j_result = JR_toString(j_method%jm_invoke_2(this%f_anyType, null()))
+            jresult = j_result
+            return
+  end function
 
-// throws Exception
-function TWorkFlowWrapper.getStoreName: string;
-var
-  helperClass: TClass;
-  method_: TMethod;
-  result_: string;
-  error: string;
-begin
-        try
-            helperClass := TJava.ToObject(Self.anyType).ClassType;
-            method_ := helperClass.getMethod('getStoreName', nil);
-            result_ := TJava.UnboxString(TJava.ToObject(method_.invoke(Self.anyType, nil)));
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Reflection Exception';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getStoreName()', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create(error);
-            end;
-        end;
-end;
-    
-
-// throws Exception
-function TWorkFlowWrapper.process: Integer;
-var
-  helperClass: TClass;
-  method_: TMethod;
-  result_: Integer;
-  error: string;
-begin
-        try
-            helperClass := TJava.ToObject(Self.anyType).ClassType;
-            method_ := helperClass.getMethod(Self.commonStrings.PROCESS, nil);
-            result_ := Integer(method_.invoke(Self.anyType, nil));
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Reflection Exception';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.PROCESS, TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create(error);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function WorkFlowWrapper_jm_process_0(this) result(jresult)
+    class(WorkFlowWrapper), target :: this
+    integer(4) :: jresult
+    character(len=:), allocatable :: j_helperClass
+    class(Method), pointer :: j_method
+    integer(4) :: j_result
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_helperClass = JR_className(this%f_anyType)
+            j_method => j_helperClass%jm_getMethod_2(this%f_commonStrings%f_PROCESS, null())
+            j_result = JR_unboxInt(j_method%jm_invoke_2(this%f_anyType, null()))
+            jresult = j_result
+            return
+  end function
+end module WorkFlowWrapper_m
 

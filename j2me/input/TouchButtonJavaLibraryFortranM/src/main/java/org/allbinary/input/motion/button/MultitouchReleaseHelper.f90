@@ -19,6 +19,7 @@ module MultitouchReleaseHelper_m
   use TouchButtonRecognizer_m
   use CancelTouchButtonInputFactory_m
   use TouchButtonInput_m
+  use UpGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(ReleaseHelper) :: MultitouchReleaseHelper
@@ -57,7 +58,7 @@ contains
     class(GameKeyEvent), pointer :: j_gameKeyEvent
     integer(4) :: j_index
     class(CancelTouchButtonInputFactory), pointer :: jtemp1
-    class(JObject), pointer :: jtemp2
+    class(UpGameKeyEventHandlerBase), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -65,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => CancelTouchButtonInputFactory_jm_getInstance_0()
         j_cancelTouchButtonInput => jtemp1%jm_getCancel_1(j_touchButtonInput)
         continue

@@ -1,95 +1,75 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit BasicTable;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module BasicTable_m
+  use JR_m
+  use CommonStrings_m
+  use BasicTableInterface_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(BasicTableInterface) :: BasicTable
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_drop_0 => BasicTable_jm_drop_0
+    procedure :: jm_create_0 => BasicTable_jm_create_0
+    procedure :: jm_restore_0 => BasicTable_jm_restore_0
+    procedure :: jm_backup_0 => BasicTable_jm_backup_0
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CommonStrings, BasicTableInterface;
+contains
 
-type
-  {AB:TYPES}
-  TBasicTable = class(TInterfacedObject, IBasicTableInterface)
-  public
-    commonStrings: TCommonStrings;
-    procedure InitFields;
-    function JavaObject: TObject;
-    constructor Create;
-        function drop: string; virtual;
-        function create_: string; virtual;
-        function restore: string; virtual;
-        function backup: string; virtual;
-  end;
+  function BasicTable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicTable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicTable)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function BasicTable_jnew_0() result(this)
+    class(BasicTable), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicTable'
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+  end function
 
-{AB:CODE}
+  recursive function BasicTable_jm_drop_0(this) result(jresult)
+    class(BasicTable), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-procedure TBasicTable.InitFields;
-begin
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
+  recursive function BasicTable_jm_create_0(this) result(jresult)
+    class(BasicTable), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TBasicTable.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function BasicTable_jm_restore_0(this) result(jresult)
+    class(BasicTable), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-constructor TBasicTable.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-// throws Exception
-function TBasicTable.drop: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TBasicTable.create_: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TBasicTable.restore: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TBasicTable.backup: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicTable_jm_backup_0(this) result(jresult)
+    class(BasicTable), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
+end module BasicTable_m
 

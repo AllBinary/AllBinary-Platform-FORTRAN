@@ -90,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_graphicsPipe => BasicGraphicsPipeline_jnew_1(j_vector)
         call j_graphicsPipe%jm_createMatrix_0()
         call j_graphicsPipe%jm_rotateToAngle_1(this%f_angleFactory%jm_getAt_1(this%jm_getNextRandomAngle_1(j_howMuch)))

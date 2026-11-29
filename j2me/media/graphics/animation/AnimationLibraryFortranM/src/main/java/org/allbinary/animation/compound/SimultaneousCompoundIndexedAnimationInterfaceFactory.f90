@@ -23,8 +23,8 @@ module SimultaneousCompoundIndexedAnimationInterfaceFactory_m
 
   type, extends(CompoundAnimationInterfaceFactory) :: SimultaneousCompoundIndexedAnimationInterfaceFactory
   contains
-    procedure :: jm_createArray_1 => SimultaneousCompoundIndexedAnimationInterfaceFactory_jm_createArray_1
-    procedure :: jm_createAnimation_1 => SimultaneousCompoundIndexedAnimationInterfaceFactory_jm_createAnimation_1
+    procedure :: jm_createArray_1 => SimultaneousCompoundIndexedAnimationInterfaceFactory_j_d087d208
+    procedure :: jm_createAnimation_1 => SimultaneousCompoundIndexedAnimationInterfaceFactory_j_cd4975f3
   end type
 
 
@@ -50,7 +50,7 @@ contains
         continue ! super()
   end function
 
-  recursive function SimultaneousCompoundIndexedAnimationInterfaceFactory_jm_createArray_1(this, j_size) result(jresult)
+  recursive function SimultaneousCompoundIndexedAnimationInterfaceFactory_j_d087d208(this, j_size) result(jresult)
     class(SimultaneousCompoundIndexedAnimationInterfaceFactory), target :: this
     integer(4), value :: j_size
     type(JRef), allocatable :: jresult(:)
@@ -58,7 +58,7 @@ contains
         return
   end function
 
-  recursive function SimultaneousCompoundIndexedAnimationInterfaceFactory_jm_createAnimation_1(this, j_animationInterfaceArray) result(jresult)
+  recursive function SimultaneousCompoundIndexedAnimationInterfaceFactory_j_cd4975f3(this, j_animationInterfaceArray) result(jresult)
     class(SimultaneousCompoundIndexedAnimationInterfaceFactory), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
     class(Animation), pointer :: jresult

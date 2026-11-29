@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.caption
 module CaptionIndexedAnimation_m
   use JR_m
+  use Graphics_m
+  use Player_m
   use Animation_m
   use AnimationBehavior_m
   use AnimationEventHandler_m
@@ -22,6 +24,7 @@ module CaptionIndexedAnimation_m
   use AllBinaryEventObject_m
   use GameTickTimeDelayHelperFactory_m
   use TimeDelayHelper_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(IndexedAnimation) :: CaptionIndexedAnimation
@@ -81,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CaptionIndexedAnimation'
     
@@ -110,7 +114,7 @@ contains
 
   recursive subroutine CaptionIndexedAnimation_jm_nextFrame_0(this)
     class(CaptionIndexedAnimation), target :: this
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp1
+    class(GameTickTimeDelayHelper), pointer :: jtemp1
     class(AnimationEventHandler), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -119,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         if (this%f_timeDelayHelper%jm_isTime_1(jtemp1%f_startTime)) then
             call this%f_movieIndexedAnimationInterface%jm_nextFrame_0()
@@ -150,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_movieIndexedAnimationInterface%jm_previousFrame_0()
   end subroutine
 
@@ -163,6 +169,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_movieIndexedAnimationInterface%jm_setFrame_1(j_index)
   end subroutine
 
@@ -205,6 +212,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, (j_x + this%f_captionDx), (j_y + this%f_captionDy))
         call this%f_movieIndexedAnimationInterface%jm_paintXY_3(j_graphics, ((j_x + this%f_captionDx) + this%f_dx), ((j_y + this%f_captionDy) + this%f_dy))
   end subroutine
@@ -222,6 +230,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, (j_x + this%f_captionDx), (j_y + this%f_captionDy), j_z)
         call this%f_movieIndexedAnimationInterface%jm_paintThreedXYZ_4(j_graphics, ((j_x + this%f_captionDx) + this%f_dx), ((j_y + this%f_captionDy) + this%f_dy), j_z)
   end subroutine

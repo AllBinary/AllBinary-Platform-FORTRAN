@@ -71,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ImageTypeUtil'
     this%f_PNG = ''
@@ -85,16 +86,18 @@ contains
         jdiscardBoolean = this%f_list%jm_add_1(JR_boxString(this%f_PNG))
   end function
 
-  recursive function ImageTypeUtil_jm_isSupported_1(this, j_mediaFileType) result(jresult)
+  recursive function ImageTypeUtil_jm_isSupported_1(this, j_mediaFileType_jin) result(jresult)
     class(ImageTypeUtil), target :: this
-    character(len=*), intent(in) :: j_mediaFileType
+    character(len=*), intent(in) :: j_mediaFileType_jin
+    character(len=:), allocatable :: j_mediaFileType
     logical :: jresult
     character(len=:), allocatable :: j_name
     integer(4) :: j_index
+        j_mediaFileType = j_mediaFileType_jin
         j_mediaFileType = JR_toLowerCase(j_mediaFileType)
         j_index = (this%f_list%jm_size_0() - 1)
         do while ((j_index >= 0))
-            j_name = this%f_list%jm_get_1(j_index)
+            j_name = JR_toString(this%f_list%jm_get_1(j_index))
             if ((JR_compareTo(j_mediaFileType, j_name) == 0)) then
                 jresult = .true.
                 return

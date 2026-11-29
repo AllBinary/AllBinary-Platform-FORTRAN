@@ -14,6 +14,9 @@
 ! package org.allbinary.game.score
 module HighScoresCanvasLevelChangeInputProcessor_m
   use JR_m
+  use Canvas_m
+  use Font_m
+  use Graphics_m
   use GameKeyEventHandler_m
   use GameKeyEventUtil_m
   use HighScoresCanvas_m
@@ -24,6 +27,7 @@ module HighScoresCanvasLevelChangeInputProcessor_m
   use UpdateMyFontProcessor_m
   use BasicArrayList_m
   use HighScoresCanvasInputProcessor_m
+  use GameInfo_m
   implicit none
 
   type, extends(HighScoresCanvasInputProcessor) :: HighScoresCanvasLevelChangeInputProcessor
@@ -33,7 +37,7 @@ module HighScoresCanvasLevelChangeInputProcessor_m
     integer(4) :: f_anchor = 0
     integer(4) :: f_fontHeight = 0
   contains
-    procedure :: jm_updateMeasurement_1 => HighScoresCanvasLevelChangeInputProcessor_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => HighScoresCanvasLevelChangeInputProcessor_jm_updateMea_9803c547
     procedure :: jm_open_0 => HighScoresCanvasLevelChangeInputProcessor_jm_open_0
     procedure :: jm_close_0 => HighScoresCanvasLevelChangeInputProcessor_jm_close_0
     procedure :: jm_update_0 => HighScoresCanvasLevelChangeInputProcessor_jm_update_0
@@ -41,10 +45,10 @@ module HighScoresCanvasLevelChangeInputProcessor_m
   end type
 
   ! HighScoresCanvasLevelChangeInputProcessor used as a UpdateMyFontInterface
-  type, extends(UpdateMyFontInterface) :: HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface
+  type, extends(UpdateMyFontInterface) :: HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_5858ac74
     class(HighScoresCanvasLevelChangeInputProcessor), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_eed8f954
   end type
 
 
@@ -58,19 +62,21 @@ contains
     select type (object)
     class is (HighScoresCanvasLevelChangeInputProcessor)
       jresult => object
+    class is (HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_5858ac74)
+      jresult => object%jtarget
     end select
   end function
 
-  function HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface_jnew(object) result(jresult)
+  function HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_6b918de1(object) result(jresult)
     class(HighScoresCanvasLevelChangeInputProcessor), target :: object
-    class(HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface), pointer :: jresult
+    class(HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_5858ac74), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'HighScoresCanvasLevelChangeInputProcessor'
     jresult%jtarget => object
   end function
 
-  recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
-    class(HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMyFontInterface), target :: this
+  recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_eed8f954(this, j_graphics)
+    class(HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_5858ac74), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
   end subroutine
@@ -83,13 +89,13 @@ contains
     this%f_INSTRUCTIONS = ''
     this%f_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
     this%f_INSTRUCTIONS = '(Right = Next Track, Left = Previous Track)'
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(HighScoresCanvasLevelChangeInputProcessor_jas_UpdateMy_6b918de1(this))
     this%f_anchor = Anchor_jstatic_TOP_LEFT()
     this%f_fontHeight = 0
         continue ! super()
   end function
 
-  recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jm_updateMea_9803c547(this, j_graphics)
     class(HighScoresCanvasLevelChangeInputProcessor), target :: this
     class(Graphics), target, optional :: j_graphics
     class(Font), pointer :: j_font
@@ -108,8 +114,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameKeyEventHandler_jm_getInstance_0()
-        call jtemp1%jm_addListener_1(this)
+        call jtemp1%jm_addListener_1(PlayerGameInput_jas_GameKeyEventListenerInterface_jnew(this))
   end subroutine
 
   recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jm_close_0(this)
@@ -122,8 +129,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => GameKeyEventHandler_jm_getInstance_0()
-        call jtemp2%jm_removeListener_1(this)
+        call jtemp2%jm_removeListener_1(PlayerGameInput_jas_GameKeyEventListenerInterface_jnew(this))
   end subroutine
 
   recursive subroutine HighScoresCanvasLevelChangeInputProcessor_jm_update_0(this)
@@ -145,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getGameKeyEventList_0()
         j_size = j_list%jm_size_0()
         j_index = 0
@@ -172,7 +181,7 @@ contains
     class(Graphics), target, optional :: j_graphics
     integer(4) :: j_width
     integer(4) :: j_topScoresWidth
-    class(JObject), pointer :: jtemp8
+    class(Font), pointer :: jtemp8
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -180,6 +189,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_width = this%f_displayInfoSingleton%jm_getLastWidth_0()
         jtemp8 => j_graphics%jm_getFont_0()

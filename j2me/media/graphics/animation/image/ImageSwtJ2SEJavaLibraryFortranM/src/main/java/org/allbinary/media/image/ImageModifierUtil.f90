@@ -1,277 +1,326 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageModifierUtil;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageModifierUtil_m
+  use JR_m
+  use Image_m
+  use Features_m
+  use BasicColor_m
+  use OpenGLFeatureFactory_m
+  use ModifierOpenGLESImageProcessor_m
+  use OpenGLESImage_m
+  use LogUtil_m
+  use CommonStrings_m
+  use PreLogUtil_m
+  use ImageData_m
+  use SwtImmutableImage_m
+  use SwtMutableImage_m
+  use ImageCopyUtil_m
+  use SwtOpenGLESImageBridge_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ImageModifierUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(ImageCopyUtil), pointer :: f_imageCopyUtil => null()
+    class(Features), pointer :: f_features => null()
+  contains
+    procedure :: jm_setBasicColorP_1 => ImageModifierUtil_jm_setBasicColorP_1
+    procedure :: jm_setColor_4 => ImageModifierUtil_jm_setColor_4
+    procedure :: jm_changeColor_4 => ImageModifierUtil_jm_changeColor_4
+    procedure :: jm_setAlpha_4 => ImageModifierUtil_jm_setAlpha_4
+    procedure :: jm_setAlphaSWT_2 => ImageModifierUtil_jm_setAlphaSWT_2
+    procedure :: jm_getImageArray_1 => ImageModifierUtil_jm_getImageArray_1
+    procedure :: jm_handleImage_3 => ImageModifierUtil_jm_handleImage_3
+    procedure :: jm_reset_0 => ImageModifierUtil_jm_reset_0
+  end type
 
-interface
+  class(ImageModifierUtil), pointer, save :: ImageModifierUtil_jcell_instance => null()
+  logical, save :: ImageModifierUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, Features, BasicColor, LogUtil, ImageCopyUtil;
+contains
 
-type
-  {AB:TYPES}
-  TImageModifierUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    imageCopyUtil: TImageCopyUtil;
-    features: TFeatures;
-    class var instance: TImageModifierUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstanceOrCreate: TImageModifierUtil; static;
-        procedure setBasicColorP(basicColor_: TBasicColor); virtual;
-        procedure setColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor); virtual;
-        procedure changeColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor); virtual;
-        procedure setAlpha(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; alphaInt: Integer); virtual;
-        procedure setAlphaSWT(image_: TImage; alphaInt: Integer); virtual;
-        function getImageArray(originalImageArray: TArray<TImage>): TArray<TImage>; virtual;
-        procedure handleImage(imageArray: TArray<TImage>; index: Integer; image_: TImage); virtual;
-        procedure reset; virtual;
-  end;
+  function ImageModifierUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageModifierUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageModifierUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  OpenGLFeatureFactory, ModifierOpenGLESImageProcessor, OpenGLESImage, CommonStrings, PreLogUtil, ImageData, SwtImmutableImage, SwtMutableImage;
+  function ImageModifierUtil_jstatic_instance() result(jresult)
+    class(ImageModifierUtil), pointer :: jresult
+    if (.not. ImageModifierUtil_jset_instance) then
+      ImageModifierUtil_jset_instance = .true.
+      ImageModifierUtil_jcell_instance => ImageModifierUtil_jnew_0()
+    end if
+    jresult => ImageModifierUtil_jcell_instance
+  end function
 
+  subroutine ImageModifierUtil_jsetstatic_instance(jvalue)
+    class(ImageModifierUtil), target, optional :: jvalue
+    ImageModifierUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageModifierUtil_jcell_instance => jvalue
+    else
+      ImageModifierUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function ImageModifierUtil_jnew_0() result(this)
+    class(ImageModifierUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageModifierUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_imageCopyUtil => ImageCopyUtil_jm_getInstance_0()
+    this%f_features => Features_jm_getInstance_0()
+  end function
 
-procedure TImageModifierUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.imageCopyUtil := TImageCopyUtil.getInstance();
-  Self.features := TFeatures.getInstance();
-end;
+  recursive function ImageModifierUtil_jm_getInstanceOrCreate_0() result(jresult)
+    class(ImageModifierUtil), pointer :: jresult
+        jresult => ImageModifierUtil_jstatic_instance()
+        return
+  end function
 
-constructor TImageModifierUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_setBasicColorP_1(this, j_basicColor)
+    class(ImageModifierUtil), target :: this
+    class(BasicColor), target, optional :: j_basicColor
+    continue
+  end subroutine
 
-class function TImageModifierUtil.getInstanceOrCreate: TImageModifierUtil;
-begin
-        Exit(TImageModifierUtil.instance);
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_setColor_4(this, j_unusedOriginalImage, j_image, j_imageIndex, j_basicColor)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_unusedOriginalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    class(BasicColor), target, optional :: j_basicColor
+    class(Image), pointer :: j_newBufferedImage
+    class(SwtImmutableImage), pointer :: j_swtImage
+    class(SwtMutableImage), pointer :: j_swtImage_t2
+    integer(4) :: j_r
+    integer(4) :: j_g
+    integer(4) :: j_b
+    integer(4) :: j_width
+    integer(4) :: j_height
+    class(ImageData), pointer :: j_imageData
+    integer(4) :: j_rx
+    integer(4) :: j_gx
+    integer(4) :: j_bx
+    integer(4) :: j_index3
+    integer(4) :: j_index2
+    integer(4) :: j_index
+        continue
+        if (j_image%jm_isMutable_0()) then
+            j_swtImage_t2 => SwtMutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage_t2%jm_getImage_0())
+        else
+            j_swtImage => SwtImmutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage%jm_getImage_0())
+        end if
+        j_r = j_basicColor%f_red
+        j_g = j_basicColor%f_green
+        j_b = j_basicColor%f_blue
+        j_width = j_image%jm_getWidth_0()
+        j_height = j_image%jm_getHeight_0()
+        j_imageData => j_newBufferedImage%jm_getImageData_0()
+        if ((j_imageData%f_depth == 24)) then
+            continue
+            continue
+            continue
+            continue
+            j_index = 0
+            do while ((j_index < j_width))
+                j_index2 = 0
+                do while ((j_index2 < j_height))
+                    j_index3 = (((j_index2 * j_imageData%f_bytesPerLine)) + ((j_index * 4)))
+                    j_rx = shiftl((iand(j_imageData%f_data((j_index3) + 1), int(z'FF', 4))), iand(16, 31))
+                    j_gx = shiftl((iand(j_imageData%f_data(((j_index3 + 1)) + 1), int(z'FF', 4))), iand(8, 31))
+                    j_bx = (iand(j_imageData%f_data(((j_index3 + 2)) + 1), int(z'FF', 4)))
+                    if ((((j_rx /= 0) .or. (j_gx /= 0)) .or. (j_bx /= 0))) then
+                        j_imageData%f_data((j_index3) + 1) = JR_i8(j_r)
+                        j_imageData%f_data(((j_index3 + 1)) + 1) = JR_i8(j_g)
+                        j_imageData%f_data(((j_index3 + 2)) + 1) = JR_i8(j_b)
+                    end if
+                    j_index2 = j_index2 + 1
+                end do
+                j_index = j_index + 1
+            end do
+        end if
+  end subroutine
 
-procedure TImageModifierUtil.setBasicColorP(basicColor_: TBasicColor);
-begin
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_changeColor_4(this, j_unusedOriginalImage, j_image, j_imageIndex, j_basicColor)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_unusedOriginalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    class(BasicColor), target, optional :: j_basicColor
+    class(OpenGLESImage), pointer :: j_openGLESImage
+    class(Image), pointer :: j_newBufferedImage
+    class(SwtImmutableImage), pointer :: j_swtImage
+    class(SwtMutableImage), pointer :: j_swtImage_t2
+    real(4) :: j_MAX
+    real(4) :: j_r
+    real(4) :: j_g
+    real(4) :: j_b
+    integer(4) :: j_rx
+    integer(4) :: j_gx
+    integer(4) :: j_bx
+    class(ImageData), pointer :: j_imageData
+    integer(4) :: j_size
+    integer(4) :: j_index
+    class(OpenGLFeatureFactory), pointer :: jtemp1
+        jtemp1 => OpenGLFeatureFactory_jm_getInstance_0()
+        if (this%f_features%jm_isFeature_1(jtemp1%f_OPENGL)) then
+            if ((j_image%jm_getType_0() >= OpenGLESImage_jstatic_TYPE())) then
+                j_openGLESImage => SwtOpenGLESImageBridge_jm_getOpenGLESImage_1(j_image)
+                j_openGLESImage%f_imageProcessor => ModifierOpenGLESImageProcessor_jm_getInstance_0()
+                j_openGLESImage%f_openGLESImageProperties%f_redf = j_basicColor%jm_getRedComponent_0()
+                j_openGLESImage%f_openGLESImageProperties%f_greenf = j_basicColor%jm_getGreenComponent_0()
+                j_openGLESImage%f_openGLESImageProperties%f_bluef = j_basicColor%jm_getBlueComponent_0()
+                return
+            end if
+        end if
+        continue
+        if (j_image%jm_isMutable_0()) then
+            j_swtImage_t2 => SwtMutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage_t2%jm_getImage_0())
+        else
+            j_swtImage => SwtImmutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage%jm_getImage_0())
+        end if
+        j_MAX = 255.0
+        j_r = ((real(j_basicColor%f_red, 4)) / j_MAX)
+        j_g = ((real(j_basicColor%f_green, 4)) / j_MAX)
+        j_b = ((real(j_basicColor%f_blue, 4)) / j_MAX)
+        continue
+        continue
+        continue
+        j_imageData => j_newBufferedImage%jm_getImageData_0()
+        if ((j_imageData%f_depth == 24)) then
+            j_size = size(j_imageData%f_data, 1)
+            j_index = 0
+            do while ((j_index < j_size))
+                j_rx = shiftl((iand(j_imageData%f_data((j_index) + 1), int(z'FF', 4))), iand(16, 31))
+                j_gx = shiftl((iand(j_imageData%f_data(((j_index + 1)) + 1), int(z'FF', 4))), iand(8, 31))
+                j_bx = (iand(j_imageData%f_data(((j_index + 2)) + 1), int(z'FF', 4)))
+                j_rx = JR_d2i(real((j_rx * j_r), 8))
+                j_gx = JR_d2i(real((j_gx * j_g), 8))
+                j_bx = JR_d2i(real((j_bx * j_b), 8))
+                j_imageData%f_data((j_index) + 1) = JR_i8(j_rx)
+                j_imageData%f_data(((j_index + 1)) + 1) = JR_i8(j_gx)
+                j_imageData%f_data(((j_index + 2)) + 1) = JR_i8(j_bx)
+                j_index = (j_index + 4)
+            end do
+        end if
+  end subroutine
 
-procedure TImageModifierUtil.setColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor);
-var
-  newBufferedImage: TImage;
-  swtImage: TSwtImmutableImage;
-  swtImage_2: TSwtMutableImage;
-  r: SmallInt;
-  g: SmallInt;
-  b: SmallInt;
-  width: Integer;
-  height: Integer;
-  imageData_: TImageData;
-  rx: Integer;
-  gx: Integer;
-  bx: Integer;
-  index3: Integer;
-  index2: Integer;
-  index: Integer;
-begin
-        
-        if image_.isMutable() then begin
-            swtImage_2 := TSwtMutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage_2.getImage()));
-        end else begin
-            swtImage := TSwtImmutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage.getImage()));
-        end;
-        r := basicColor_.red;
-        g := basicColor_.green;
-        b := basicColor_.blue;
-        width := image_.getWidth();
-        height := image_.getHeight();
-        imageData_ := newBufferedImage.getImageData();
-        if (imageData_.depth) = (24) then begin
-            
-            
-            
-            
-            for index := 0 to width - 1 do begin
-                for index2 := 0 to height - 1 do begin
-                    index3 := (((index2) * (imageData_.bytesPerLine))) + (((index) * (4)));
-                    rx := (((imageData_.data[index3]) and ($FF))) shl (16);
-                    gx := (((imageData_.data[(index3) + (1)]) and ($FF))) shl (8);
-                    bx := ((imageData_.data[(index3) + (2)]) and ($FF));
-                    if (((rx) <> (0)) or ((gx) <> (0))) or ((bx) <> (0)) then begin
-                        imageData_.data[index3] := ShortInt(r);
-                        imageData_.data[(index3) + (1)] := ShortInt(g);
-                        imageData_.data[(index3) + (2)] := ShortInt(b);
-                    end;
-                end;
-            end;
-        end;
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_setAlpha_4(this, j_unusedOriginalImage, j_image, j_imageIndex, j_alphaInt)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_unusedOriginalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    integer(4), value :: j_alphaInt
+    class(OpenGLESImage), pointer :: j_openGLESImage
+    class(OpenGLFeatureFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp2 => OpenGLFeatureFactory_jm_getInstance_0()
+        if (this%f_features%jm_isFeature_1(jtemp2%f_OPENGL)) then
+            if ((j_image%jm_getType_0() >= OpenGLESImage_jstatic_TYPE())) then
+                j_openGLESImage => SwtOpenGLESImageBridge_jm_getOpenGLESImage_1(j_image)
+                j_openGLESImage%f_imageProcessor => ModifierOpenGLESImageProcessor_jm_getInstance_0()
+                j_openGLESImage%f_openGLESImageProperties%f_alphaf = ((real(j_alphaInt, 4)) / 255.0)
+                return
+            end if
+        end if
+        call this%jm_setAlphaSWT_2(j_image, j_alphaInt)
+  end subroutine
 
-procedure TImageModifierUtil.changeColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor);
-var
-  openGLESImage_: TOpenGLESImage;
-  newBufferedImage: TImage;
-  swtImage: TSwtImmutableImage;
-  swtImage_2: TSwtMutableImage;
-  MAX: Single;
-  r: Single;
-  g: Single;
-  b: Single;
-  rx: Integer;
-  gx: Integer;
-  bx: Integer;
-  imageData_: TImageData;
-  size: Integer;
-  index: Integer;
-begin
-        if Self.features.isFeature(TOpenGLFeatureFactory.getInstance().OPENGL) then begin
-            if (image_.getType()) >= (TOpenGLESImage.TYPE_) then begin
-                openGLESImage_ := (TOpenGLESImage(TJava.ToObject(image_)));
-                openGLESImage_.imageProcessor := TModifierOpenGLESImageProcessor.getInstance();
-                openGLESImage_.openGLESImageProperties.redf := basicColor_.getRedComponent();
-                openGLESImage_.openGLESImageProperties.greenf := basicColor_.getGreenComponent();
-                openGLESImage_.openGLESImageProperties.bluef := basicColor_.getBlueComponent();
-                Exit;
-            end;
-        end;
-        
-        if image_.isMutable() then begin
-            swtImage_2 := TSwtMutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage_2.getImage()));
-        end else begin
-            swtImage := TSwtImmutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage.getImage()));
-        end;
-        MAX := 255.0;
-        r := (((1.0 * (basicColor_.red)))) / (MAX);
-        g := (((1.0 * (basicColor_.green)))) / (MAX);
-        b := (((1.0 * (basicColor_.blue)))) / (MAX);
-        
-        
-        
-        imageData_ := newBufferedImage.getImageData();
-        if (imageData_.depth) = (24) then begin
-            size := System.Length(imageData_.data);
-            index := 0;
-            while (index) < (size) do begin
-                rx := (((imageData_.data[index]) and ($FF))) shl (16);
-                gx := (((imageData_.data[(index) + (1)]) and ($FF))) shl (8);
-                bx := ((imageData_.data[(index) + (2)]) and ($FF));
-                rx := Integer(Trunc((rx) * (r)));
-                gx := Integer(Trunc((gx) * (g)));
-                bx := Integer(Trunc((bx) * (b)));
-                imageData_.data[index] := ShortInt(rx);
-                imageData_.data[(index) + (1)] := ShortInt(gx);
-                imageData_.data[(index) + (2)] := ShortInt(bx);
-                index := (index) + (4);
-            end;
-        end;
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_setAlphaSWT_2(this, j_image, j_alphaInt)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_alphaInt
+    integer(4) :: j_alpha
+    class(Image), pointer :: j_newBufferedImage
+    class(SwtImmutableImage), pointer :: j_swtImage
+    class(SwtMutableImage), pointer :: j_swtImage_t2
+    class(JObject), pointer :: jtemp3
+        j_alpha = JR_i8(j_alphaInt)
+        continue
+        if (j_image%jm_isMutable_0()) then
+            j_swtImage_t2 => SwtMutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage_t2%jm_getImage_0())
+        else
+            j_swtImage => SwtImmutableImage_jcast(j_image)
+            j_newBufferedImage => Image_jcast(j_swtImage%jm_getImage_0())
+        end if
+        jtemp3 => j_newBufferedImage%jm_getImageData_0()
+        jtemp3%f_alpha = j_alpha
+  end subroutine
 
-procedure TImageModifierUtil.setAlpha(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; alphaInt: Integer);
-var
-  openGLESImage_: TOpenGLESImage;
-begin
-        if Self.features.isFeature(TOpenGLFeatureFactory.getInstance().OPENGL) then begin
-            if (image_.getType()) >= (TOpenGLESImage.TYPE_) then begin
-                openGLESImage_ := (TOpenGLESImage(TJava.ToObject(image_)));
-                openGLESImage_.imageProcessor := TModifierOpenGLESImageProcessor.getInstance();
-                openGLESImage_.openGLESImageProperties.alphaf := ((alphaInt)) / (255.0);
-                Exit;
-            end;
-        end;
-        Self.setAlphaSWT(image_, alphaInt);
-end;
-    
+  recursive function ImageModifierUtil_jm_getImageArray_1(this, j_originalImageArray) result(jresult)
+    class(ImageModifierUtil), target :: this
+    type(JRef) :: j_originalImageArray(:)
+    type(JRef), allocatable :: jresult(:)
+    type(JRef), allocatable :: j_newImageArray(:)
+    integer(4) :: j_size
+    class(Image), pointer :: j_originalImage
+    class(Image), pointer :: j_image
+    integer(4) :: j_index
+    class(CommonStrings), pointer :: j_commonStrings
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_newImageArray = JR_newRefArray(size(j_originalImageArray, 1))
+            j_size = size(j_newImageArray, 1)
+            continue
+            j_index = 0
+            do while ((j_index < j_size))
+                j_originalImage => Image_jcast(j_originalImageArray((j_index) + 1)%v)
+                j_image => this%f_imageCopyUtil%jm_createImage_1(j_originalImage)
+                j_newImageArray((j_index) + 1)%v => j_image
+                j_index = j_index + 1
+            end do
+            jresult = j_newImageArray
+            return
+  end function
 
-procedure TImageModifierUtil.setAlphaSWT(image_: TImage; alphaInt: Integer);
-var
-  alpha: ShortInt;
-  newBufferedImage: TImage;
-  swtImage: TSwtImmutableImage;
-  swtImage_2: TSwtMutableImage;
-begin
-        alpha := ShortInt(alphaInt);
-        
-        if image_.isMutable() then begin
-            swtImage_2 := TSwtMutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage_2.getImage()));
-        end else begin
-            swtImage := TSwtImmutableImage(TJava.ToObject(image_));
-            newBufferedImage := TImage(TJava.ToObject(swtImage.getImage()));
-        end;
-        newBufferedImage.getImageData().alpha := alpha;
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_handleImage_3(this, j_imageArray, j_index, j_image)
+    class(ImageModifierUtil), target :: this
+    type(JRef) :: j_imageArray(:)
+    integer(4), value :: j_index
+    class(Image), target, optional :: j_image
+    continue
+  end subroutine
 
-function TImageModifierUtil.getImageArray(originalImageArray: TArray<TImage>): TArray<TImage>;
-var
-  newImageArray: TArray<TImage>;
-  size: Integer;
-  originalImage: TImage;
-  image_: TImage;
-  index: Integer;
-  commonStrings_: TCommonStrings;
-begin
-        try
-            newImageArray := TJava.NewArray<TImage>(System.Length(originalImageArray));
-            size := System.Length(newImageArray);
-            
-            for index := 0 to size - 1 do begin
-                originalImage := originalImageArray[index];
-                image_ := Self.imageCopyUtil.createImage(originalImage);
-                newImageArray[index] := image_;
-            end;
-            Exit(newImageArray);
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            TPreLogUtil.putOE(commonStrings_.EXCEPTION, TJava.Box(Self), 'getImageArray', TJava.Box(e));
-            Exit(originalImageArray);
-            end;
-        end;
-end;
-    
-
-procedure TImageModifierUtil.handleImage(imageArray: TArray<TImage>; index: Integer; image_: TImage);
-begin
-end;
-    
-
-procedure TImageModifierUtil.reset;
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageModifierUtil.instance := TImageModifierUtil.Create();
-  {AB:END}
-
-end.
+  recursive subroutine ImageModifierUtil_jm_reset_0(this)
+    class(ImageModifierUtil), target :: this
+    continue
+  end subroutine
+end module ImageModifierUtil_m
 

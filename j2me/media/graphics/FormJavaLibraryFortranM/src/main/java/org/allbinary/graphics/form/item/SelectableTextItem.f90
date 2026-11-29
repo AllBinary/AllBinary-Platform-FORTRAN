@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form.item
 module SelectableTextItem_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use ABTextItem_m
   use ABStringComponent_m
@@ -72,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_stringComponent => this%jm_getLabelStringComponent_0()
         if (associated(j_stringComponent)) then

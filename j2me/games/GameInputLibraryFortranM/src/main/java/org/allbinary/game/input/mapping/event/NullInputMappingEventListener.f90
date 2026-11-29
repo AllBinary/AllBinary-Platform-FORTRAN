@@ -25,8 +25,8 @@ module NullInputMappingEventListener_m
     procedure :: jm_onEvent_1 => NullInputMappingEventListener_jm_onEvent_1
   end type
 
-  class(NullInputMappingEventListener), pointer, save :: NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_EVENT_LISTENER => null()
-  logical, save :: NullInputMappingEventListener_jset_NULL_INPUT_MAPPING_EVENT_LISTENER = .false.
+  class(NullInputMappingEventListener), pointer, save :: NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_196853c8 => null()
+  logical, save :: NullInputMappingEventListener_jset_NULL_INPUT_MAPPING__fd80332c = .false.
 
 contains
 
@@ -41,22 +41,22 @@ contains
     end select
   end function
 
-  function NullInputMappingEventListener_jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER() result(jresult)
+  function NullInputMappingEventListener_jstatic_NULL_INPUT_MAPPI_ce9b5254() result(jresult)
     class(NullInputMappingEventListener), pointer :: jresult
-    if (.not. NullInputMappingEventListener_jset_NULL_INPUT_MAPPING_EVENT_LISTENER) then
-      NullInputMappingEventListener_jset_NULL_INPUT_MAPPING_EVENT_LISTENER = .true.
-      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_EVENT_LISTENER => NullInputMappingEventListener_jnew_0()
+    if (.not. NullInputMappingEventListener_jset_NULL_INPUT_MAPPING__fd80332c) then
+      NullInputMappingEventListener_jset_NULL_INPUT_MAPPING__fd80332c = .true.
+      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_196853c8 => NullInputMappingEventListener_jnew_0()
     end if
-    jresult => NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_EVENT_LISTENER
+    jresult => NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_196853c8
   end function
 
-  subroutine NullInputMappingEventListener_jsetstatic_NULL_INPUT_MAPPING_EVENT_LISTENER(jvalue)
+  subroutine NullInputMappingEventListener_jsetstatic_NULL_INPUT_MA_ae19af1a(jvalue)
     class(NullInputMappingEventListener), target, optional :: jvalue
-    NullInputMappingEventListener_jset_NULL_INPUT_MAPPING_EVENT_LISTENER = .true.
+    NullInputMappingEventListener_jset_NULL_INPUT_MAPPING__fd80332c = .true.
     if (present(jvalue)) then
-      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_EVENT_LISTENER => jvalue
+      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_196853c8 => jvalue
     else
-      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_EVENT_LISTENER => null()
+      NullInputMappingEventListener_jcell_NULL_INPUT_MAPPING_196853c8 => null()
     end if
   end subroutine
 

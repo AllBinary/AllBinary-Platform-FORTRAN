@@ -92,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => CommonStrings_jm_getInstance_0()
         call this%f_logUtil%jm_putF_3(jtemp1%f_NOT_IMPLEMENTED, this, 'setLoadingPaths')
   end subroutine
@@ -143,8 +144,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 = JR_className(j_resource)
-        j_inputStream => jtemp2%jm_getResourceAsStream_1(j_resource)
+        j_inputStream => InputStream_jr_resource(j_resource)
         if ((.not. associated(j_inputStream))) then
             j_inputStream => this%jm_getResourceAsStreamAtStart_2(j_resource, 2)
             if ((.not. associated(j_inputStream))) then
@@ -154,18 +156,18 @@ contains
                     j_index = JR_lastIndexOf(j_resource, iachar('/'))
                     j_resourcePath = JR_substring(j_resource, (j_index + 1))
                     jtemp3 = JR_className(j_resource)
-                    j_inputStream => jtemp3%jm_getResourceAsStream_1(j_resourcePath)
+                    j_inputStream => InputStream_jr_resource(j_resourcePath)
                     if ((.not. associated(j_inputStream))) then
                         j_resourcePath = JR_substring(j_resource, j_index)
                         jtemp4 = JR_className(j_resource)
-                        j_inputStream => jtemp4%jm_getResourceAsStream_1(j_resourcePath)
+                        j_inputStream => InputStream_jr_resource(j_resourcePath)
                         if ((.not. associated(j_inputStream))) then
                             j_RES = 'res'
                             jtemp6 => j_stringMaker%jm_append_1(j_RES)
                             jtemp5 => jtemp6%jm_append_1(JR_substring(j_resource, j_index))
                             j_resourcePath = jtemp5%jm_toString_0()
                             jtemp7 = JR_className(j_resource)
-                            j_inputStream => jtemp7%jm_getResourceAsStream_1(j_resourcePath)
+                            j_inputStream => InputStream_jr_resource(j_resourcePath)
                             if ((.not. associated(j_inputStream))) then
                                 jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                                 jtemp10 => j_stringMaker%jm_append_1('/')
@@ -173,7 +175,7 @@ contains
                                 jtemp8 => jtemp9%jm_append_1(JR_substring(j_resource, j_index))
                                 j_resourcePath = jtemp8%jm_toString_0()
                                 jtemp11 = JR_className(j_resource)
-                                j_inputStream => jtemp11%jm_getResourceAsStream_1(j_resourcePath)
+                                j_inputStream => InputStream_jr_resource(j_resourcePath)
                                 jtemp12 => CommonSeps_jm_getInstance_0()
                                 j_COLON = jtemp12%f_COLON
                                 if ((.not. associated(j_inputStream))) then
@@ -183,7 +185,7 @@ contains
                                     jtemp13 => jtemp14%jm_append_1(JR_substring(j_resource, j_index))
                                     j_resourcePath = jtemp13%jm_toString_0()
                                     jtemp16 = JR_className(j_resource)
-                                    j_inputStream => jtemp16%jm_getResourceAsStream_1(j_resourcePath)
+                                    j_inputStream => InputStream_jr_resource(j_resourcePath)
                                     if ((.not. associated(j_inputStream))) then
                                         jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                                         jtemp19 => j_stringMaker%jm_append_1(j_RES)
@@ -191,7 +193,7 @@ contains
                                         jtemp17 => jtemp18%jm_append_1(JR_substring(j_resource, (j_index + 1)))
                                         j_resourcePath = jtemp17%jm_toString_0()
                                         jtemp20 = JR_className(j_resource)
-                                        j_inputStream => jtemp20%jm_getResourceAsStream_1(j_resourcePath)
+                                        j_inputStream => InputStream_jr_resource(j_resourcePath)
                                         if ((.not. associated(j_inputStream))) then
                                             j_RESOURCE_STRING = 'resource'
                                             jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
@@ -200,7 +202,7 @@ contains
                                             jtemp21 => jtemp22%jm_append_1(JR_substring(j_resource, j_index))
                                             j_resourcePath = jtemp21%jm_toString_0()
                                             jtemp24 = JR_className(j_resource)
-                                            j_inputStream => jtemp24%jm_getResourceAsStream_1(j_resourcePath)
+                                            j_inputStream => InputStream_jr_resource(j_resourcePath)
                                             if ((.not. associated(j_inputStream))) then
                                                 jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                                                 jtemp27 => j_stringMaker%jm_append_1(j_RESOURCE_STRING)
@@ -208,7 +210,7 @@ contains
                                                 jtemp25 => jtemp26%jm_append_1(JR_substring(j_resource, (j_index + 1)))
                                                 j_resourcePath = jtemp25%jm_toString_0()
                                                 jtemp28 = JR_className(j_resource)
-                                                j_inputStream => jtemp28%jm_getResourceAsStream_1(j_resourcePath)
+                                                j_inputStream => InputStream_jr_resource(j_resourcePath)
                                                 if ((.not. associated(j_inputStream))) then
                                                     jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                                                     jtemp30 => j_stringMaker%jm_append_1('Unable to obtain: ')
@@ -245,7 +247,7 @@ contains
         j_index = JR_indexOf(j_resource, jtemp31%f_COLON)
         j_resourcePath = JR_substring(j_resource, (j_index + j_startIndex))
         jtemp32 = JR_className(j_resource)
-        j_inputStream => jtemp32%jm_getResourceAsStream_1(j_resourcePath)
+        j_inputStream => InputStream_jr_resource(j_resourcePath)
         if (associated(j_inputStream)) then
             jresult => j_inputStream
             return

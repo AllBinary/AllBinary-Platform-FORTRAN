@@ -1,44 +1,51 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info
+module CompositeTransformInfoInterface_m
+  use JR_m
+  use TransformInfoInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info
-unit CompositeTransformInfoInterface;
+  type, extends(JObject) :: CompositeTransformInfoInterface
+  contains
+    procedure :: jm_getTransformInfoInterface_0 => CompositeTransformInfoInterface_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TransformInfoInterface;
+  function CompositeTransformInfoInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CompositeTransformInfoInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CompositeTransformInfoInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  ICompositeTransformInfoInterface = interface(IJavaObject) ['ICompositeTransformInfoInterface']
-        function getTransformInfoInterface: ITransformInfoInterface;
-  end;
-  TCompositeTransformInfoInterface = ICompositeTransformInfoInterface;
+  function CompositeTransformInfoInterface_jnew_0() result(this)
+    class(CompositeTransformInfoInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'CompositeTransformInfoInterface'
+  end function
 
-implementation
-
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function CompositeTransformInfoInterface_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(CompositeTransformInfoInterface), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+    error stop 'AbstractMethodError: CompositeTransformInfoInterface.getTransformInfoInterface'
+  end function
+end module CompositeTransformInfoInterface_m
 

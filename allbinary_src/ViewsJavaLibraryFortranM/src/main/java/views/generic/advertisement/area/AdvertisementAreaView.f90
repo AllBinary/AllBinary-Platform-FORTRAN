@@ -1,117 +1,148 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.generic.advertisement.area
+module AdvertisementAreaView_m
+  use JR_m
+  use AdvertisementAreaData_m
+  use AdvertisementAreaInterface_m
+  use AdvertisementAreasEntityFactory_m
+  use AdvertisementAreasEntityInterface_m
+  use DomNodeInterface_m
+  use LogUtil_m
+  use TransformInfoInterface_m
+  use Document_m
+  use Node_m
+  use HttpStoreComponentView_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.generic.advertisement.area
-unit AdvertisementAreaView;
+  type, extends(HttpStoreComponentView) :: AdvertisementAreaView
+    character(len=:), allocatable :: f_advertisementAreaName
+  contains
+    procedure :: jm_toXmlNode_1 => AdvertisementAreaView_jm_toXmlNode_1
+    procedure :: jm_addDomNodeInterfaces_0 => AdvertisementAreaView_jm_addDomNodeInterfaces_0
+    procedure :: jm_view_0 => AdvertisementAreaView_jm_view_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil, TransformInfoInterface, Document, Node, HttpStoreComponentView;
-
-type
-  {AB:TYPES}
-  TAdvertisementAreaView = class(THttpStoreComponentView, IDomNodeInterface)
-  public
-    logUtil: TLogUtil;
-    advertisementAreaName: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        procedure addDomNodeInterfaces; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  AdvertisementAreaData, AdvertisementAreaInterface, AdvertisementAreasEntityFactory, AdvertisementAreasEntityInterface;
+  ! AdvertisementAreaView used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: AdvertisementAreaView_jas_DomNodeInterface
+    class(AdvertisementAreaView), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => AdvertisementAreaView_jas_DomNodeInterface_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAdvertisementAreaView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function AdvertisementAreaView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementAreaView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementAreaView)
+      jresult => object
+    class is (AdvertisementAreaView_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TAdvertisementAreaView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function AdvertisementAreaView_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(AdvertisementAreaView), target :: object
+    class(AdvertisementAreaView_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'AdvertisementAreaView'
+    jresult%jtarget => object
+  end function
+
+  recursive function AdvertisementAreaView_jas_DomNodeInterface_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(AdvertisementAreaView_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
+
+  recursive function AdvertisementAreaView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(AdvertisementAreaView), pointer :: this
+    class(HashMap), pointer :: jtemp1
+    class(AdvertisementAreaData), pointer :: jtemp2
+    allocate(this)
+    this%jclass = 'AdvertisementAreaView'
+    this%f_advertisementAreaName = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        continue ! super()
+        jtemp2 => AdvertisementAreaData_jm_getInstance_0()
+        jtemp1 => this%jm_getPropertiesHashMap_0()
+        this%f_advertisementAreaName = JR_toString(jtemp1%jm_get_1(jtemp2%f_NAME))
+  end function
 
-constructor TAdvertisementAreaView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-        Self.advertisementAreaName := TJava.UnboxString(TJava.ToObject(Self.getPropertiesHashMap().get(TAdvertisementAreaData.getInstance().NAME)));
-end;
-    
+  recursive function AdvertisementAreaView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(AdvertisementAreaView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(AdvertisementAreasEntityInterface), pointer :: j_advertisementAreasEntityInterface
+    class(AdvertisementAreaInterface), pointer :: j_advertisementAreaInterface
+    class(TransformInfoInterface), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_advertisementAreasEntityInterface => AdvertisementAreasEntityFactory_jm_getInstance_0()
+            jtemp3 => this%jm_getTransformInfoInterface_0()
+            j_advertisementAreaInterface => j_advertisementAreasEntityInterface%jm_get_2(jtemp3%jm_getStoreName_0(), this%f_advertisementAreaName)
+            jresult => null()
+            return
+  end function
 
-// throws Exception
-function TAdvertisementAreaView.toXmlNode(document_: TDocument): TNode;
-var
-  advertisementAreasEntityInterface_: IAdvertisementAreasEntityInterface;
-  advertisementAreaInterface_: IAdvertisementAreaInterface;
-begin
-        try
-            advertisementAreasEntityInterface_ := TAdvertisementAreasEntityFactory.getInstance();
-            advertisementAreaInterface_ := advertisementAreasEntityInterface_.get(Self.getTransformInfoInterface().getStoreName(), Self.advertisementAreaName);
-            Exit(nil);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR) then begin
-                Self.logUtil.put(Self.commonStrings.FAILURE, TJava.Box(Self), 'toXmlNode', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive subroutine AdvertisementAreaView_jm_addDomNodeInterfaces_0(this)
+    class(AdvertisementAreaView), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_addDomNodeInterface_1(DomNodeInterface_jcast(this))
+  end subroutine
 
-procedure TAdvertisementAreaView.addDomNodeInterfaces;
-begin
-        Self.addDomNodeInterface((TJava.ToObject(Self) as IDomNodeInterface));
-end;
-    
-
-// throws Exception
-function TAdvertisementAreaView.view: string;
-begin
-        try
-            Self.addDomNodeInterfaces();
-            Exit(inherited view());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AdvertisementAreaView_jm_view_0(this) result(jresult)
+    class(AdvertisementAreaView), target :: this
+    character(len=:), allocatable :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_addDomNodeInterfaces_0()
+            jresult = this%HttpStoreComponentView%jm_view_0()
+            return
+  end function
+end module AdvertisementAreaView_m
 

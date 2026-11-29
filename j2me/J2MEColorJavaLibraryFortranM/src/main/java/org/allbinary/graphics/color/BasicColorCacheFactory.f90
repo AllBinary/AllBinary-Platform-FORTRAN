@@ -89,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_hashtable%jm_put_2(j_basicDefaultColor%jm_intValue_0(), j_basicDefaultColor)
   end subroutine
 
@@ -105,6 +106,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_basicColor => BasicColor_jcast(this%f_hashtable%jm_get_1(j_integer))
         if ((.not. associated(j_basicColor))) then
             jtemp2 => BasicColorFactory_jm_getInstance_0()

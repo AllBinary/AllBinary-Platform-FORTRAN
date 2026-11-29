@@ -14,6 +14,8 @@
 ! package org.allbinary.game.input
 module TestingInputSingleton_m
   use JR_m
+  use Canvas_m
+  use Graphics_m
   use GameKeyEvent_m
   use AllBinaryGameLayer_m
   use RectangleFactory_m
@@ -46,7 +48,7 @@ module TestingInputSingleton_m
   type, extends(GameInputInterface) :: TestingInputSingleton_jas_GameInputInterface
     class(TestingInputSingleton), pointer :: jtarget => null()
   contains
-    procedure :: jm_initInputProcessors_0 => TestingInputSingleton_jas_GameInputInterface_jm_initInputProcessors_0
+    procedure :: jm_initInputProcessors_0 => TestingInputSingleton_jas_GameInputInterface_jm_initIn_f1d3ae1d
     procedure :: jm_processInput_1 => TestingInputSingleton_jas_GameInputInterface_jm_processInput_1
   end type
 
@@ -63,6 +65,8 @@ contains
     select type (object)
     class is (TestingInputSingleton)
       jresult => object
+    class is (TestingInputSingleton_jas_GameInputInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -74,7 +78,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine TestingInputSingleton_jas_GameInputInterface_jm_initInputProcessors_0(this)
+  recursive subroutine TestingInputSingleton_jas_GameInputInterface_jm_initIn_f1d3ae1d(this)
     class(TestingInputSingleton_jas_GameInputInterface), target :: this
     call this%jtarget%jm_initInputProcessors_0()
   end subroutine
@@ -115,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TestingInputSingleton'
     jtemp1 => InputFactory_jm_getInstance_0()
@@ -147,6 +152,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_testInputInterface => j_aTestInputInterface
         this%f_testInputPaintable => j_testInputInterface
         this%f_inputProcessorArray((Canvas_jstatic_UP()) + 1)%v => GameInputProcessor_jnew_0()
@@ -173,6 +179,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_key = 0
         continue
         j_size = j_list%jm_size_0()
@@ -198,6 +205,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_processInputList_2(j_allBinaryLayerManager, this%jm_getGameKeyEventList_0())
         jtemp3 => this%jm_getGameKeyEventList_0()
         call jtemp3%jm_clear_0()
@@ -213,6 +221,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_testInputPaintable%jm_paint_1(j_graphics)
   end subroutine
 

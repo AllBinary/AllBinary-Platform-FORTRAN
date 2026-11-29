@@ -14,6 +14,8 @@
 ! package org.allbinary.game.ag.layer.hud.basic
 module PlayerGameNotificationHud_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use GameAdStateFactory_m
   use Processor_m
   use GameAdState_m
@@ -42,6 +44,7 @@ module PlayerGameNotificationHud_m
   type, extends(GameNotificationHud) :: PlayerGameNotificationHud
     class(GameTickTimeDelayHelper), pointer :: f_gameTickTimeDelayHelper => null()
     character(len=:), allocatable :: f_EMPTY_STRING
+    class(DisplayInfoSingleton), pointer :: f_displayInfo_jc => null()
     class(TimeDelayHelper), pointer :: f_timeDelayHelper => null()
     class(CircularIndexUtil), pointer :: f_circularIndexUtil => null()
     class(GameNotification), pointer :: f_gameNotification => null()
@@ -71,7 +74,7 @@ module PlayerGameNotificationHud_m
   type, extends(UpdateMyFontInterface) :: PlayerGameNotificationHud_jas_UpdateMyFontInterface
     class(PlayerGameNotificationHud), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => PlayerGameNotificationHud_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => PlayerGameNotificationHud_jas_UpdateMyFontInterface_jm_acd4993c
   end type
 
 
@@ -85,6 +88,8 @@ contains
     select type (object)
     class is (PlayerGameNotificationHud)
       jresult => object
+    class is (PlayerGameNotificationHud_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -96,7 +101,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine PlayerGameNotificationHud_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine PlayerGameNotificationHud_jas_UpdateMyFontInterface_jm_acd4993c(this, j_graphics)
     class(PlayerGameNotificationHud_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -118,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PlayerGameNotificationHud'
     this%f_EMPTY_STRING = ''
@@ -127,7 +133,7 @@ contains
     this%f_gameTickTimeDelayHelper => GameTickTimeDelayHelperFactory_jm_getInstance_0()
     jtemp1 => StringUtil_jm_getInstance_0()
     this%f_EMPTY_STRING = jtemp1%f_EMPTY_STRING
-    this%f_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
+    this%f_displayInfo_jc => DisplayInfoSingleton_jm_getInstance_0()
     this%f_timeDelayHelper => TimeDelayHelper_jnew_1(0)
     
     this%f_gameNotification => GameNotification_jnew_0()
@@ -145,7 +151,7 @@ contains
         this%f_circularIndexUtil => CircularIndexUtil_jm_createInstance_1(0)
         j_gameNotificationEventHandler => GameNotificationEventHandler_jm_getInstance_0()
         call j_gameNotificationEventHandler%jm_removeAllListeners_0()
-        call j_gameNotificationEventHandler%jm_addListenerInterface_1(this)
+        call j_gameNotificationEventHandler%jm_addListenerInterface_1(GameNotificationHud_jas_GameNotificationListenerInterface_jnew(this))
   end function
 
   recursive subroutine PlayerGameNotificationHud_jm_updateMeasurement_1(this, j_graphics)
@@ -161,6 +167,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%GameNotificationHud%jm_updateMeasurement_1(j_graphics)
             j_font => j_graphics%jm_getFont_0()
@@ -181,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_point => CustomGPoint_jm_getInstance3_2(0, 0)
         call this%f_point%jm_setX_1(j_x)
         call this%f_point%jm_setY_1(j_y)
@@ -204,6 +212,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_permanent) then
             if ((.not. JR_strEquals(this%f_lastString, j_string))) then
                 this%f_lastString = j_string
@@ -230,6 +239,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_timeDelayHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
             jtemp6 => GameAdStateFactory_jm_getInstance_0()
             j_gameAdState => jtemp6%jm_getCurrentInstance_0()
@@ -250,7 +260,7 @@ contains
 
   recursive subroutine PlayerGameNotificationHud_jm_setAndRemove_0(this)
     class(PlayerGameNotificationHud), target :: this
-        this%f_string = this%f_gameNotification%f_stringList%jm_removeAt_1(0)
+        this%f_string = JR_toString(this%f_gameNotification%f_stringList%jm_removeAt_1(0))
         this%f_processor => this%f_setAndRemoveProcessor
   end subroutine
 
@@ -265,7 +275,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%jm_setX_1(shifta(((this%f_displayInfo%jm_getLastWidth_0() - this%f_width)), iand(1, 31)))
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_setX_1(shifta(((this%f_displayInfo_jc%jm_getLastWidth_0() - this%f_width)), iand(1, 31)))
         call this%f_point%jm_setX_1(this%jm_getX_0())
         call this%f_point%jm_setY_1(this%jm_getY_0())
         j_time = JR_unboxInt(this%f_gameNotification%f_timeList%jm_removeAt_1(0))
@@ -281,7 +292,7 @@ contains
     class(PlayerGameNotificationHud), target :: this
     integer(4) :: j_index
         j_index = this%f_circularIndexUtil%jm_getIndex_0()
-        this%f_string = this%f_permanentGameNotification%f_stringList%f_objectArray((j_index) + 1)%v
+        this%f_string = JR_toString(this%f_permanentGameNotification%f_stringList%f_objectArray((j_index) + 1)%v)
         this%f_processor => this%f_nextUnremoveableProcessor
   end subroutine
 
@@ -296,8 +307,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_circularIndexUtil%jm_getIndex_0()
-        call this%jm_setX_1(shifta(((this%f_displayInfo%jm_getLastWidth_0() - this%f_width)), iand(1, 31)))
+        call this%jm_setX_1(shifta(((this%f_displayInfo_jc%jm_getLastWidth_0() - this%f_width)), iand(1, 31)))
         call this%f_point%jm_setX_1(this%jm_getX_0())
         call this%f_point%jm_setY_1(this%jm_getY_0())
         j_time = JR_unboxInt(this%f_permanentGameNotification%f_timeList%f_objectArray((j_index) + 1)%v)
@@ -315,6 +327,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_gameNotification%jm_clear_0()
         call this%f_permanentGameNotification%jm_clear_0()
   end subroutine
@@ -329,6 +342,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%GameNotificationHud%jm_paintString_2(j_graphics, this%f_string)
   end subroutine

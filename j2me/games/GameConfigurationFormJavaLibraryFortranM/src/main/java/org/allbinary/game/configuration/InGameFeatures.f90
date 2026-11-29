@@ -23,6 +23,7 @@ module InGameFeatures_m
   use OrientationData_m
   use BasicArrayList_m
   use BasicArrayListD_m
+  use ABHashtable_m
   implicit none
 
   type, extends(Init) :: InGameFeatures
@@ -69,6 +70,8 @@ contains
     class(TouchFeatureFactory), pointer :: jtemp4
     class(TouchFeatureFactory), pointer :: jtemp5
     class(TouchFeatureFactory), pointer :: jtemp6
+    logical :: jsc_N67580
+    logical :: jsc_N67584
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -76,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_LABEL = 'Screen Buttons'
         j_orientationData => OrientationData_jm_getInstance_0()
         jtemp2 => GameFeatureChoiceGroups_jm_getExclusiveInstance_0()
@@ -96,9 +100,17 @@ contains
         end if
         j_features => Features_jm_getInstance_0()
         jtemp4 => TouchFeatureFactory_jm_getInstance_0()
-        jtemp5 => TouchFeatureFactory_jm_getInstance_0()
-        jtemp6 => TouchFeatureFactory_jm_getInstance_0()
-        if (((j_features%jm_isFeature_1(jtemp4%f_SHOW_SCREEN_BUTTONS) .or. j_features%jm_isFeature_1(jtemp5%f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) .or. j_features%jm_isFeature_1(jtemp6%f_HIDE_SCREEN_BUTTONS))) then
+        jsc_N67584 = j_features%jm_isFeature_1(jtemp4%f_SHOW_SCREEN_BUTTONS)
+        if (.not. jsc_N67584) then
+            jtemp5 => TouchFeatureFactory_jm_getInstance_0()
+            jsc_N67584 = j_features%jm_isFeature_1(jtemp5%f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
+        end if
+        jsc_N67580 = jsc_N67584
+        if (.not. jsc_N67580) then
+            jtemp6 => TouchFeatureFactory_jm_getInstance_0()
+            jsc_N67580 = j_features%jm_isFeature_1(jtemp6%f_HIDE_SCREEN_BUTTONS)
+        end if
+        if (jsc_N67580) then
             j_exclusiveScreenButtonsVector => BasicArrayListD_jnew_0()
             j_touchFeatureFactory => TouchFeatureFactory_jm_getInstance_0()
             jdiscardBoolean = j_exclusiveScreenButtonsVector%jm_add_1(j_touchFeatureFactory%f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
@@ -122,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_orientationData => OrientationData_jm_getInstance_0()
         j_inGameExclusiveOrientationSensorVector => BasicArrayListD_jnew_0()
         jtemp7 => SensorFeatureFactory_jm_getInstance_0()
@@ -141,9 +154,19 @@ contains
     class(ABHashtable), pointer :: jtemp10
     class(GameFeatureChoiceGroups), pointer :: jtemp11
     class(OrientationData), pointer :: jtemp12
+    logical :: jsc_N68388
+    logical :: jsc_N68392
         j_features => Features_jm_getInstance_0()
         j_touchFeatureFactory => TouchFeatureFactory_jm_getInstance_0()
-        if (((j_features%jm_isFeature_1(j_touchFeatureFactory%f_SHOW_SCREEN_BUTTONS) .or. j_features%jm_isFeature_1(j_touchFeatureFactory%f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)) .or. j_features%jm_isFeature_1(j_touchFeatureFactory%f_HIDE_SCREEN_BUTTONS))) then
+        jsc_N68392 = j_features%jm_isFeature_1(j_touchFeatureFactory%f_SHOW_SCREEN_BUTTONS)
+        if (.not. jsc_N68392) then
+            jsc_N68392 = j_features%jm_isFeature_1(j_touchFeatureFactory%f_AUTO_HIDE_SHOW_SCREEN_BUTTONS)
+        end if
+        jsc_N68388 = jsc_N68392
+        if (.not. jsc_N68388) then
+            jsc_N68388 = j_features%jm_isFeature_1(j_touchFeatureFactory%f_HIDE_SCREEN_BUTTONS)
+        end if
+        if (jsc_N68388) then
             jresult = .true.
             return
         end if

@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image.sprite
 module SpriteIndexedAnimationFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use AndroidUtil_m
   use Animation_m
   use AnimationBehaviorFactory_m
@@ -37,10 +39,10 @@ module SpriteIndexedAnimationFactory_m
   end type
 
   ! SpriteIndexedAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_2462aa91
     class(SpriteIndexedAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_bdba1d79
   end type
 
 
@@ -54,19 +56,21 @@ contains
     select type (object)
     class is (SpriteIndexedAnimationFactory)
       jresult => object
+    class is (SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_2462aa91)
+      jresult => object%jtarget
     end select
   end function
 
-  function SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_5d92d9e4(object) result(jresult)
     class(SpriteIndexedAnimationFactory), target :: object
-    class(SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_2462aa91), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'SpriteIndexedAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(SpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_bdba1d79(this, j_animationInterface) result(jresult)
+    class(SpriteIndexedAnimationFactory_jas_ProceduralAnimationI_2462aa91), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
@@ -120,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_spriteIndexedAnimationFactory => SpriteIndexedAnimationFactory_jnew_8(j_image, j_basicColorArray, PrimitiveIntUtil_jm_getArrayInstance_0(), j_width, j_height, 0, 0, j_animationBehaviorFactory)
         call j_spriteIndexedAnimationFactory%jm_initHWH_0()
         jresult => j_spriteIndexedAnimationFactory
@@ -152,8 +157,13 @@ contains
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
     class(Sprite), pointer :: j_sprite
+    logical :: jsc_N70301
         j_sprite => this%f_animationFactorySpriteScaleUtil%jm_createImage_5(this%jm_getImage_0(), this%f_animationFactoryInitializationVisitor%f_width, this%f_animationFactoryInitializationVisitor%f_height, this%f_scaleProperties%f_scaleWidth, this%f_scaleProperties%f_scaleHeight)
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+        jsc_N70301 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N70301) then
+            jsc_N70301 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N70301) then
             jresult => AdjustedSpriteIndexedAnimation_jnew_6(j_sprite, this%jm_getImage_0(), this%f_basicColorArray, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
             return
         else

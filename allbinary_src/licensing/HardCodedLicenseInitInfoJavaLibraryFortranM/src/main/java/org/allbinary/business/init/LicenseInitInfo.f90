@@ -73,7 +73,7 @@ contains
     class(LicenseInitInfo), target :: this
     integer(4), value :: j_index
     character(len=:), allocatable :: jresult
-        jresult = this%f_serverList%jm_get_1(j_index)
+        jresult = JR_toString(this%f_serverList%jm_get_1(j_index))
         return
   end function
 
@@ -99,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_serverList%jm_clear_0()
   end subroutine
 
@@ -113,6 +114,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_serverList%jm_addAt_2(j_index, JR_boxString(j_value))
   end subroutine
 
@@ -126,6 +128,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_serverList%jm_add_1(JR_boxString(j_value))
   end subroutine
 
@@ -139,7 +142,7 @@ contains
   recursive subroutine LicenseInitInfo_jm_setServerList_1(this, j_servers)
     class(LicenseInitInfo), target :: this
     class(BasicArrayList), target, optional :: j_servers
-        if ((DebugFactory_jm_getInstance_0() == NoDebug_jm_getInstance_0())) then
+        if (JR_same(DebugFactory_jm_getInstance_0(), NoDebug_jm_getInstance_0())) then
             this%f_serverList => j_servers
         end if
   end subroutine

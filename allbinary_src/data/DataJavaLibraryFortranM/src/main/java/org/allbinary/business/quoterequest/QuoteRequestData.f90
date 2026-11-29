@@ -1,77 +1,88 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.quoterequest
+module QuoteRequestData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.quoterequest
-unit QuoteRequestData;
+  type, extends(JObject) :: QuoteRequestData
+    character(len=:), allocatable :: f_ID
+    character(len=:), allocatable :: f_PROJECT_INFO
+    character(len=:), allocatable :: f_CUSTOMER_COMMENTS
+    character(len=:), allocatable :: f_BUDGET
+    character(len=:), allocatable :: f_TIMEFRAME
+    character(len=:), allocatable :: f_COMMENTS
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(QuoteRequestData), pointer, save :: QuoteRequestData_jcell_instance => null()
+  logical, save :: QuoteRequestData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function QuoteRequestData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(QuoteRequestData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (QuoteRequestData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TQuoteRequestData = class(TObject)
-  public
-    ID: string;
-    PROJECT_INFO: string;
-    CUSTOMER_COMMENTS: string;
-    BUDGET: string;
-    TIMEFRAME: string;
-    COMMENTS: string;
-    class var instance: TQuoteRequestData;
-    procedure InitFields;
-        class function getInstance: TQuoteRequestData; static;
-        constructor Create;
-  end;
+  function QuoteRequestData_jstatic_instance() result(jresult)
+    class(QuoteRequestData), pointer :: jresult
+    if (.not. QuoteRequestData_jset_instance) then
+      QuoteRequestData_jset_instance = .true.
+      QuoteRequestData_jcell_instance => QuoteRequestData_jnew_0()
+    end if
+    jresult => QuoteRequestData_jcell_instance
+  end function
 
-implementation
+  subroutine QuoteRequestData_jsetstatic_instance(jvalue)
+    class(QuoteRequestData), target, optional :: jvalue
+    QuoteRequestData_jset_instance = .true.
+    if (present(jvalue)) then
+      QuoteRequestData_jcell_instance => jvalue
+    else
+      QuoteRequestData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function QuoteRequestData_jnew_0() result(this)
+    class(QuoteRequestData), pointer :: this
+    allocate(this)
+    this%jclass = 'QuoteRequestData'
+    this%f_ID = ''
+    this%f_PROJECT_INFO = ''
+    this%f_CUSTOMER_COMMENTS = ''
+    this%f_BUDGET = ''
+    this%f_TIMEFRAME = ''
+    this%f_COMMENTS = ''
+    this%f_ID = 'QUOTEREQUEST_ID'
+    this%f_PROJECT_INFO = 'QUOTEREQUEST_PROJECT_INFO'
+    this%f_CUSTOMER_COMMENTS = 'QUOTEREQUEST_CUSTOMER_COMMENTS'
+    this%f_BUDGET = 'QUOTEREQUEST_BUDGET'
+    this%f_TIMEFRAME = 'QUOTEREQUEST_TIMEFRAME'
+    this%f_COMMENTS = 'QUOTEREQUEST_COMMENTS'
+        continue
+  end function
 
-procedure TQuoteRequestData.InitFields;
-begin
-  Self.ID := 'QUOTEREQUEST_ID';
-  Self.PROJECT_INFO := 'QUOTEREQUEST_PROJECT_INFO';
-  Self.CUSTOMER_COMMENTS := 'QUOTEREQUEST_CUSTOMER_COMMENTS';
-  Self.BUDGET := 'QUOTEREQUEST_BUDGET';
-  Self.TIMEFRAME := 'QUOTEREQUEST_TIMEFRAME';
-  Self.COMMENTS := 'QUOTEREQUEST_COMMENTS';
-end;
-    
-
-class function TQuoteRequestData.getInstance: TQuoteRequestData;
-begin
-        Exit(TQuoteRequestData.instance);
-end;
-    
-
-constructor TQuoteRequestData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TQuoteRequestData.instance := TQuoteRequestData.Create();
-  {AB:END}
-
-end.
+  recursive function QuoteRequestData_jm_getInstance_0() result(jresult)
+    class(QuoteRequestData), pointer :: jresult
+        jresult => QuoteRequestData_jstatic_instance()
+        return
+  end function
+end module QuoteRequestData_m
 

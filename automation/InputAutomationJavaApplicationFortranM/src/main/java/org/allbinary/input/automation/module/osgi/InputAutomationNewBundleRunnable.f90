@@ -1,312 +1,444 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.osgi
+module InputAutomationNewBundleRunnable_m
+  use JR_m
+  use File_m
+  use FileFilter_m
+  use FileInputStream_m
+  use URL_m
+  use HashMap_m
+  use Set_m
+  use JarInputStream_m
+  use Manifest_m
+  use Bundle_m
+  use BundleContext_m
+  use Constants_m
+  use InputAutomationBundleActivator_m
+  use StdUtil_m
+  use LogUtil_m
+  use FileWrapperUtil_m
+  use SubDirectory_m
+  use BasicFileFilterUtil_m
+  use CommonLabels_m
+  use CommonStrings_m
+  use RunnableInterface_m
+  use TimeDelayHelper_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use System_m
+  use Thread_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.osgi
-unit InputAutomationNewBundleRunnable;
+  type, extends(RunnableInterface) :: InputAutomationNewBundleRunnable
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(InputAutomationBundleActivator), pointer :: f_inputAutomationBundleActivator => null()
+    logical :: f_running = .false.
+    class(BasicArrayList), pointer :: f_fileBasicArrayList => null()
+  contains
+    procedure :: jm_setThread_1 => InputAutomationNewBundleRunnable_jm_setThread_1
+    procedure :: jm_isRunning_0 => InputAutomationNewBundleRunnable_jm_isRunning_0
+    procedure :: jm_setRunning_1 => InputAutomationNewBundleRunnable_jm_setRunning_1
+    procedure :: jm_updateModules_0 => InputAutomationNewBundleRunnable_jm_updateModules_0
+    procedure :: jm_getAllJarSymbolicNameHashMap_0 => InputAutomationNewBundleRunnable_jm_getAllJarSymbolicN_6857c98d
+    procedure :: jm_getJarModuleFileBasicArrayList_0 => InputAutomationNewBundleRunnable_jm_getJarModuleFileBa_31460542
+    procedure :: jm_getInstalledJarSymbolicNameBasicArrayList_0 => InputAutomationNewBundleRunnable_jm_getInstalledJarSym_79844e93
+    procedure :: jm_isInstalled_1 => InputAutomationNewBundleRunnable_jm_isInstalled_1
+    procedure :: jm_findNewModules_0 => InputAutomationNewBundleRunnable_jm_findNewModules_0
+    procedure :: jm_install_1 => InputAutomationNewBundleRunnable_jm_install_1
+    procedure :: jm_run_0 => InputAutomationNewBundleRunnable_jm_run_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: InputAutomationNewBundleRunnable_jcell_FILE
+  logical, save :: InputAutomationNewBundleRunnable_jset_FILE = .false.
+  character(len=:), allocatable, save :: InputAutomationNewBundleRunnable_jcell_JAR_DIR_PROP
+  logical, save :: InputAutomationNewBundleRunnable_jset_JAR_DIR_PROP = .false.
+  character(len=:), allocatable, save :: InputAutomationNewBundleRunnable_jcell_INPUT_AUTMATION_7ee56253
+  logical, save :: InputAutomationNewBundleRunnable_jset_INPUT_AUTMATION__9eec92c5 = .false.
+  integer(4), save :: InputAutomationNewBundleRunnable_jcell_MODULES_START_LEVEL
+  logical, save :: InputAutomationNewBundleRunnable_jset_MODULES_START_LEVEL = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Bundle, InputAutomationBundleActivator, LogUtil, CommonStrings, RunnableInterface, BasicArrayList;
+  function InputAutomationNewBundleRunnable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationNewBundleRunnable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationNewBundleRunnable)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInputAutomationNewBundleRunnable = class(TInterfacedObject, IRunnableInterface, IRunnable)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    inputAutomationBundleActivator: TInputAutomationBundleActivator;
-    running: Boolean;
-    fileBasicArrayList: TBasicArrayList;
-    class var FILE_: string;
-    class var JAR_DIR_PROP: string;
-    class var INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: string;
-    class var MODULES_START_LEVEL: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(inputAutomationBundleActivator_: TInputAutomationBundleActivator);
-        procedure setThread(thread: TThread); virtual;
-        function isRunning: Boolean; virtual;
-        procedure setRunning(running: Boolean); virtual;
-        procedure updateModules;
-        function getAllJarSymbolicNameHashMap: TJavaHashMap<TObject, TObject>;
-        function getJarModuleFileBasicArrayList: TBasicArrayList;
-        function getInstalledJarSymbolicNameBasicArrayList: TBasicArrayList;
-        function isInstalled(symbolicName: string): Boolean;
-        function findNewModules: TBasicArrayList;
-        function install(url_: TURL): TBundle;
-        procedure run; virtual;
-  end;
+  function InputAutomationNewBundleRunnable_jstatic_FILE() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. InputAutomationNewBundleRunnable_jset_FILE) then
+      InputAutomationNewBundleRunnable_jset_FILE = .true.
+      InputAutomationNewBundleRunnable_jcell_FILE = 'file:'
+    end if
+    jresult = InputAutomationNewBundleRunnable_jcell_FILE
+  end function
 
-implementation
-uses
-  BundleContext, Constants, StdUtil, FileWrapperUtil, SubDirectory, BasicFileFilterUtil, CommonLabels, TimeDelayHelper, BasicArrayListD;
+  subroutine InputAutomationNewBundleRunnable_jsetstatic_FILE(jvalue)
+    character(len=*), intent(in) :: jvalue
+    InputAutomationNewBundleRunnable_jset_FILE = .true.
+    InputAutomationNewBundleRunnable_jcell_FILE = jvalue
+  end subroutine
 
+  function InputAutomationNewBundleRunnable_jstatic_JAR_DIR_PROP() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. InputAutomationNewBundleRunnable_jset_JAR_DIR_PROP) then
+      InputAutomationNewBundleRunnable_jset_JAR_DIR_PROP = .true.
+      InputAutomationNewBundleRunnable_jcell_JAR_DIR_PROP = 'org.knopflerfish.gosg.jars'
+    end if
+    jresult = InputAutomationNewBundleRunnable_jcell_JAR_DIR_PROP
+  end function
 
-{AB:CODE}
+  subroutine InputAutomationNewBundleRunnable_jsetstatic_JAR_DIR_PROP(jvalue)
+    character(len=*), intent(in) :: jvalue
+    InputAutomationNewBundleRunnable_jset_JAR_DIR_PROP = .true.
+    InputAutomationNewBundleRunnable_jcell_JAR_DIR_PROP = jvalue
+  end subroutine
 
-procedure TInputAutomationNewBundleRunnable.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  
-end;
+  function InputAutomationNewBundleRunnable_jstatic_INPUT_AUTMATI_47646e07() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. InputAutomationNewBundleRunnable_jset_INPUT_AUTMATION__9eec92c5) then
+      InputAutomationNewBundleRunnable_jset_INPUT_AUTMATION__9eec92c5 = .true.
+      InputAutomationNewBundleRunnable_jcell_INPUT_AUTMATION_7ee56253 = 'ia/auto'
+    end if
+    jresult = InputAutomationNewBundleRunnable_jcell_INPUT_AUTMATION_7ee56253
+  end function
 
-function TInputAutomationNewBundleRunnable.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  subroutine InputAutomationNewBundleRunnable_jsetstatic_INPUT_AUTM_8ff5eb57(jvalue)
+    character(len=*), intent(in) :: jvalue
+    InputAutomationNewBundleRunnable_jset_INPUT_AUTMATION__9eec92c5 = .true.
+    InputAutomationNewBundleRunnable_jcell_INPUT_AUTMATION_7ee56253 = jvalue
+  end subroutine
+
+  function InputAutomationNewBundleRunnable_jstatic_MODULES_START_LEVEL() result(jresult)
+    integer(4) :: jresult
+    if (.not. InputAutomationNewBundleRunnable_jset_MODULES_START_LEVEL) then
+      InputAutomationNewBundleRunnable_jset_MODULES_START_LEVEL = .true.
+      InputAutomationNewBundleRunnable_jcell_MODULES_START_LEVEL = 8
+    end if
+    jresult = InputAutomationNewBundleRunnable_jcell_MODULES_START_LEVEL
+  end function
+
+  subroutine InputAutomationNewBundleRunnable_jsetstatic_MODULES_START_LEVEL(jvalue)
+    integer(4), value :: jvalue
+    InputAutomationNewBundleRunnable_jset_MODULES_START_LEVEL = .true.
+    InputAutomationNewBundleRunnable_jcell_MODULES_START_LEVEL = jvalue
+  end subroutine
+
+  recursive function InputAutomationNewBundleRunnable_jnew_1(j_inputAutomationBundleActivator) result(this)
+    class(InputAutomationBundleActivator), target, optional :: j_inputAutomationBundleActivator
+    class(InputAutomationNewBundleRunnable), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationNewBundleRunnable'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TInputAutomationNewBundleRunnable.Create(inputAutomationBundleActivator_: TInputAutomationBundleActivator);
-begin
-    inherited Create;
-    InitFields;
-        Self.inputAutomationBundleActivator := inputAutomationBundleActivator_;
-        Self.fileBasicArrayList := TBasicArrayListD.Create();
-end;
     
-
-// throws Exception
-procedure TInputAutomationNewBundleRunnable.setThread(thread: TThread);
-begin
-end;
     
+        this%f_inputAutomationBundleActivator => j_inputAutomationBundleActivator
+        this%f_fileBasicArrayList => BasicArrayListD_jnew_0()
+  end function
 
-function TInputAutomationNewBundleRunnable.isRunning: Boolean;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Exit(Self.running);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive subroutine InputAutomationNewBundleRunnable_jm_setThread_1(this, j_thread)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(Thread), target, optional :: j_thread
+    continue
+  end subroutine
 
-procedure TInputAutomationNewBundleRunnable.setRunning(running: Boolean);
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.running := running;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_isRunning_0(this) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    logical :: jresult
+        jresult = this%f_running
+        return
+  end function
 
-// throws Exception
-procedure TInputAutomationNewBundleRunnable.updateModules;
-var
-  list: TBasicArrayList;
-  size: Integer;
-  bundle_: TBundle;
-  index: Integer;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'updateModules');
-        list := Self.findNewModules();
-        size := list.size();
-        
-        for index := 0 to size - 1 do begin
-            bundle_ := Self.install(TURL(TJava.ToObject(list.get(index))));
-            if (bundle_) <> (nil) then begin
-                bundle_.start(TInputAutomationNewBundleRunnable.MODULES_START_LEVEL);
-            end;
-        end;
-end;
-    
+  recursive subroutine InputAutomationNewBundleRunnable_jm_setRunning_1(this, j_isRunning)
+    class(InputAutomationNewBundleRunnable), target :: this
+    logical, value :: j_isRunning
+        this%f_running = j_isRunning
+  end subroutine
 
-// throws Exception
-function TInputAutomationNewBundleRunnable.getAllJarSymbolicNameHashMap: TJavaHashMap<TObject, TObject>;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  jarFileBasicArrayList: TBasicArrayList;
-  size: Integer;
-  file_: TFile;
-  fileInputStream_: TFileInputStream;
-  jarInputStream_: TJarInputStream;
-  manifest_: TManifest;
-  symbolicName: string;
-  index: Integer;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'getAllJarSymbolicNameHashMap');
-        hashMap_ := TStdUtil.getInstance().createHashMap();
-        jarFileBasicArrayList := Self.getJarModuleFileBasicArrayList();
-        Self.logUtil.putF('Jar Module Files: ' + TJava.ToString(jarFileBasicArrayList), TJava.Box(Self), 'getAllJarSymbolicNameHashMap');
-        size := jarFileBasicArrayList.size();
-        
-        for index := 0 to size - 1 do begin
-            file_ := TFile(TJava.ToObject(jarFileBasicArrayList.get(index)));
-            if not (file_.isDirectory()) then begin
-                fileInputStream_ := TFileInputStream.Create(file_);
-                jarInputStream_ := TJarInputStream.Create(fileInputStream_);
-                manifest_ := jarInputStream_.getManifest();
-                if (manifest_) = (nil) then begin
-                end else begin
-                    symbolicName := manifest_.getMainAttributes().getValue(TConstants.BUNDLE_SYMBOLICNAME);
-                    if (symbolicName) <> ('') then begin
-                        hashMap_.put(TJava.Box(symbolicName), TJava.Box(TURL.Create((TInputAutomationNewBundleRunnable.FILE_) + (file_.getAbsolutePath()))));
-                    end;
-                end;
-            end;
-        end;
-        Exit(hashMap_);
-end;
-    
+  recursive subroutine InputAutomationNewBundleRunnable_jm_updateModules_0(this)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(BasicArrayList), pointer :: j_list
+    integer(4) :: j_size
+    class(Bundle), pointer :: j_bundle
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'updateModules')
+        j_list => this%jm_findNewModules_0()
+        j_size = j_list%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_bundle => this%jm_install_1(URL_jcast(j_list%jm_get_1(j_index)))
+            if (associated(j_bundle)) then
+                call j_bundle%jm_start_1(InputAutomationNewBundleRunnable_jstatic_MODULES_START_LEVEL())
+            end if
+            j_index = j_index + 1
+        end do
+  end subroutine
 
-function TInputAutomationNewBundleRunnable.getJarModuleFileBasicArrayList: TBasicArrayList;
-var
-  baseJarPath: string;
-  jarFileFilter: IFileFilter;
-  path: string;
-  file_: TFile;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'getJarModuleFileBasicArrayList');
-        baseJarPath := TJava.GetProperty(TInputAutomationNewBundleRunnable.JAR_DIR_PROP);
-        if baseJarPath.StartsWith(TInputAutomationNewBundleRunnable.FILE_) then begin
-            baseJarPath := Copy(baseJarPath, (System.Length(TInputAutomationNewBundleRunnable.FILE_)) + 1, MaxInt);
-        end;
-        jarFileFilter := TBasicFileFilterUtil.getInstance('.jar');
-        path := baseJarPath + TJava.ToString(TInputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH);
-        Self.logUtil.putF('Path: ' + path, TJava.Box(Self), 'getJarModuleFileBasicArrayList');
-        file_ := TFile.Create(path);
-        Self.logUtil.putF('File: ' + TJava.ToString(file_.getAbsolutePath()) + ' isDirectory: ' + TJava.ToString(file_.isDirectory()), TJava.Box(Self), 'getJarModuleFileBasicArrayList');
-        Exit(TSubDirectory.getInstance().search(jarFileFilter, TFileWrapperUtil.wrapFile(file_)));
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_getAllJarSymbolicN_6857c98d(this) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(BasicArrayList), pointer :: j_jarFileBasicArrayList
+    integer(4) :: j_size
+    class(File), pointer :: j_file
+    class(FileInputStream), pointer :: j_fileInputStream
+    class(JarInputStream), pointer :: j_jarInputStream
+    class(Manifest), pointer :: j_manifest
+    character(len=:), allocatable :: j_symbolicName
+    integer(4) :: j_index
+    class(StdUtil), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getAllJarSymbolicNameHashMap')
+        jtemp1 => StdUtil_jm_getInstance_0()
+        j_hashMap => jtemp1%jm_createHashMap_0()
+        j_jarFileBasicArrayList => this%jm_getJarModuleFileBasicArrayList_0()
+        call this%f_logUtil%jm_putF_3(('Jar Module Files: ' // JR_toString(j_jarFileBasicArrayList)), this, 'getAllJarSymbolicNameHashMap')
+        j_size = j_jarFileBasicArrayList%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_file => File_jcast(j_jarFileBasicArrayList%jm_get_1(j_index))
+            if ((.not. j_file%jm_isDirectory_0())) then
+                j_fileInputStream => FileInputStream_jnew_1(j_file)
+                j_jarInputStream => JarInputStream_jnew_1(j_fileInputStream)
+                j_manifest => j_jarInputStream%jm_getManifest_0()
+                if ((.not. associated(j_manifest))) then
+                    continue
+                else
+                    jtemp2 => j_manifest%jm_getMainAttributes_0()
+                    j_symbolicName = jtemp2%jm_getValue_1(Constants_jstatic_BUNDLE_SYMBOLICNAME())
+                    if (.true.) then
+                        jdiscardRef => j_hashMap%jm_put_2(j_symbolicName, URL_jnew_1((InputAutomationNewBundleRunnable_jstatic_FILE() // j_file%jm_getAbsolutePath_0())))
+                    end if
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+        jresult => j_hashMap
+        return
+  end function
 
-// throws Exception
-function TInputAutomationNewBundleRunnable.getInstalledJarSymbolicNameBasicArrayList: TBasicArrayList;
-var
-  vector: TBasicArrayList;
-  bundleContext_: TBundleContext;
-  bundleArray: TArray<TBundle>;
-  bundle_: TBundle;
-  index: Integer;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'getInstalledJarSymbolicNameBasicArrayList');
-        vector := TBasicArrayListD.Create();
-        bundleContext_ := TInputAutomationBundleActivator.getBundleContext();
-        bundleArray := bundleContext_.getBundles();
-        if (bundleArray) <> (nil) then begin
-            Self.logUtil.putF('bundleArray: ' + IntToStr(System.Length(bundleArray)), TJava.Box(Self), 'getInputAutomationModuleServices');
-            for index := 0 to System.Length(bundleArray) - 1 do begin
-                bundle_ := bundleArray[index];
-                vector.add(TJava.Box(bundle_.getSymbolicName()));
-            end;
-        end;
-        Exit(vector);
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_getJarModuleFileBa_31460542(this) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(BasicArrayList), pointer :: jresult
+    character(len=:), allocatable :: j_baseJarPath
+    class(FileFilter), pointer :: j_jarFileFilter
+    character(len=:), allocatable :: j_path
+    class(File), pointer :: j_file
+    class(SubDirectory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getJarModuleFileBasicArrayList')
+        j_baseJarPath = System_jm_getProperty_1(InputAutomationNewBundleRunnable_jstatic_JAR_DIR_PROP())
+        if (JR_startsWith(j_baseJarPath, InputAutomationNewBundleRunnable_jstatic_FILE())) then
+            associate (jstatic_N74971 => InputAutomationNewBundleRunnable_jstatic_FILE())
+            j_baseJarPath = JR_substring(j_baseJarPath, jstatic_N74971%jm_length_0())
+            end associate
+        end if
+        j_jarFileFilter => BasicFileFilterUtil_jm_getInstance_1('.jar')
+        j_path = (j_baseJarPath // InputAutomationNewBundleRunnable_jstatic_INPUT_AUTMATI_47646e07())
+        call this%f_logUtil%jm_putF_3(('Path: ' // j_path), this, 'getJarModuleFileBasicArrayList')
+        j_file => File_jnew_1(j_path)
+        call this%f_logUtil%jm_putF_3(((('File: ' // j_file%jm_getAbsolutePath_0()) // ' isDirectory: ') // JR_boolString(j_file%jm_isDirectory_0())), this, 'getJarModuleFileBasicArrayList')
+        jtemp3 => SubDirectory_jm_getInstance_0()
+        jresult => jtemp3%jm_search_2(j_jarFileFilter, FileWrapperUtil_jm_wrapFile_1(j_file))
+        return
+  end function
 
-// throws Exception
-function TInputAutomationNewBundleRunnable.isInstalled(symbolicName: string): Boolean;
-var
-  list: TBasicArrayList;
-  size: Integer;
-  nextSymbolicName: string;
-  index: Integer;
-begin
-        Self.logUtil.putF(TJava.ToString(TCommonLabels.getInstance().START) + symbolicName, TJava.Box(Self), 'isInstalled');
-        list := Self.getInstalledJarSymbolicNameBasicArrayList();
-        size := list.size();
-        
-        for index := 0 to size - 1 do begin
-            nextSymbolicName := TJava.UnboxString(TJava.ToObject(list.get(index)));
-            if (CompareStr(nextSymbolicName, symbolicName)) = (0) then begin
-                Exit(True);
-            end;
-        end;
-        Exit(False);
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_getInstalledJarSym_79844e93(this) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+    class(BundleContext), pointer :: j_bundleContext
+    type(JRef), allocatable :: j_bundleArray(:)
+    class(Bundle), pointer :: j_bundle
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getInstalledJarSymbolicNameBasicArrayList')
+        j_vector => BasicArrayListD_jnew_0()
+        j_bundleContext => InputAutomationBundleActivator_jm_getBundleContext_0()
+        j_bundleArray = j_bundleContext%jm_getBundles_0()
+        if (allocated(j_bundleArray)) then
+            call this%f_logUtil%jm_putF_3(('bundleArray: ' // JR_intString(size(j_bundleArray, 1))), this, 'getInputAutomationModuleServices')
+            j_index = 0
+            do while ((j_index < size(j_bundleArray, 1)))
+                j_bundle => Bundle_jcast(j_bundleArray((j_index) + 1)%v)
+                jdiscardBoolean = j_vector%jm_add_1(JR_boxString(j_bundle%jm_getSymbolicName_0()))
+                j_index = j_index + 1
+            end do
+        end if
+        jresult => j_vector
+        return
+  end function
 
-// throws Exception
-function TInputAutomationNewBundleRunnable.findNewModules: TBasicArrayList;
-var
-  vector: TBasicArrayList;
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  set_: ISet;
-  symbolicNameArray: TArray<TObject>;
-  size: Integer;
-  symbolicName: string;
-  index: Integer;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'findNewModules');
-        vector := TBasicArrayListD.Create();
-        hashMap_ := Self.getAllJarSymbolicNameHashMap();
-        Self.logUtil.putF('All: ' + TJava.ToString(hashMap_), TJava.Box(Self), 'findNewModules');
-        set_ := hashMap_.keySet();
-        symbolicNameArray := set_.toArray();
-        size := System.Length(symbolicNameArray);
-        for index := 0 to size - 1 do begin
-            symbolicName := TJava.UnboxString(TJava.ToObject(symbolicNameArray[index]));
-            if not (Self.isInstalled(symbolicName)) then begin
-                vector.add(TJava.Box(hashMap_.get(TJava.Box(symbolicName))));
-            end;
-        end;
-        Exit(vector);
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_isInstalled_1(this, j_symbolicName) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    character(len=*), intent(in) :: j_symbolicName
+    logical :: jresult
+    class(BasicArrayList), pointer :: j_list
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_nextSymbolicName
+    integer(4) :: j_index
+    class(CommonLabels), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp4 => CommonLabels_jm_getInstance_0()
+        call this%f_logUtil%jm_putF_3((jtemp4%f_START // j_symbolicName), this, 'isInstalled')
+        j_list => this%jm_getInstalledJarSymbolicNameBasicArrayList_0()
+        j_size = j_list%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_nextSymbolicName = JR_toString(j_list%jm_get_1(j_index))
+            if ((JR_compareTo(j_nextSymbolicName, j_symbolicName) == 0)) then
+                jresult = .true.
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .false.
+        return
+  end function
 
-// throws Exception
-function TInputAutomationNewBundleRunnable.install(url_: TURL): TBundle;
-var
-  bundleContext_: TBundleContext;
-begin
-        Self.logUtil.putF((TCommonLabels.getInstance().START) + (url_), TJava.Box(Self), 'install');
-        bundleContext_ := TInputAutomationBundleActivator.getBundleContext();
-        Exit(bundleContext_.installBundle(url_.toString()));
-end;
-    
+  recursive function InputAutomationNewBundleRunnable_jm_findNewModules_0(this) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+    class(HashMap), pointer :: j_hashMap
+    class(JObject), pointer :: j_set
+    type(JRef), allocatable :: j_symbolicNameArray(:)
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_symbolicName
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'findNewModules')
+        j_vector => BasicArrayListD_jnew_0()
+        j_hashMap => this%jm_getAllJarSymbolicNameHashMap_0()
+        call this%f_logUtil%jm_putF_3(('All: ' // JR_toString(j_hashMap)), this, 'findNewModules')
+        j_set => j_hashMap%jm_keySet_0()
+        j_symbolicNameArray = j_set%jm_toArray_0()
+        j_size = size(j_symbolicNameArray, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            j_symbolicName = JR_toString(j_symbolicNameArray((j_index) + 1)%v)
+            if ((.not. this%jm_isInstalled_1(j_symbolicName))) then
+                jdiscardBoolean = j_vector%jm_add_1(j_hashMap%jm_get_1(j_symbolicName))
+            end if
+            j_index = j_index + 1
+        end do
+        jresult => j_vector
+        return
+  end function
 
-procedure TInputAutomationNewBundleRunnable.run;
-var
-  timeHelper: TTimeDelayHelper;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.RUN);
-            Self.setRunning(True);
-            timeHelper := TTimeDelayHelper.Create(1000);
-            while Self.isRunning() do begin
-                timeHelper.setStartTimeTNT();
-                Self.logUtil.putF((TCommonLabels.getInstance().ELAPSED) + (timeHelper.getElapsedTNT()), TJava.Box(Self), Self.commonStrings.RUN);
-                Self.updateModules();
-                Break;
-            end;
-            Self.logUtil.putF(Self.commonStrings.END_, TJava.Box(Self), Self.commonStrings.RUN);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.RUN, TJava.Box(e));
-            end;
-        end;
-end;
+  recursive function InputAutomationNewBundleRunnable_jm_install_1(this, j_url) result(jresult)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(URL), target, optional :: j_url
+    class(Bundle), pointer :: jresult
+    class(BundleContext), pointer :: j_bundleContext
+    class(CommonLabels), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp5 => CommonLabels_jm_getInstance_0()
+        call this%f_logUtil%jm_putF_3((jtemp5%f_START // JR_toString(j_url)), this, 'install')
+        j_bundleContext => InputAutomationBundleActivator_jm_getBundleContext_0()
+        jresult => j_bundleContext%jm_installBundle_1(j_url%jm_toString_0())
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  TInputAutomationNewBundleRunnable.FILE_ := 'file:';
-  TInputAutomationNewBundleRunnable.JAR_DIR_PROP := 'org.knopflerfish.gosg.jars';
-  TInputAutomationNewBundleRunnable.INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH := 'ia/auto';
-  TInputAutomationNewBundleRunnable.MODULES_START_LEVEL := 8;
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationNewBundleRunnable_jm_run_0(this)
+    class(InputAutomationNewBundleRunnable), target :: this
+    class(TimeDelayHelper), pointer :: j_timeHelper
+    class(CommonLabels), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_RUN)
+            call this%jm_setRunning_1(.true.)
+            j_timeHelper => TimeDelayHelper_jnew_1(1000)
+            do while (this%jm_isRunning_0())
+                call j_timeHelper%jm_setStartTimeTNT_0()
+                jtemp6 => CommonLabels_jm_getInstance_0()
+                call this%f_logUtil%jm_putF_3((jtemp6%f_ELAPSED // JR_longString(j_timeHelper%jm_getElapsedTNT_0())), this, this%f_commonStrings%f_RUN)
+                call this%jm_updateModules_0()
+                exit
+            end do
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_END, this, this%f_commonStrings%f_RUN)
+  end subroutine
+end module InputAutomationNewBundleRunnable_m
 

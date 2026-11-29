@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.caption
 module CaptionAnimation_m
   use JR_m
+  use Graphics_m
   use Animation_m
   implicit none
 
@@ -85,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, (j_x + this%f_captionDx), (j_y + this%f_captionDy))
         call this%f_overlayAnimationInterface%jm_paintXY_3(j_graphics, ((j_x + this%f_captionDx) + this%f_dx), ((j_y + this%f_captionDy) + this%f_dy))
   end subroutine
@@ -102,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, (j_x + this%f_captionDx), (j_y + this%f_captionDy), j_z)
         call this%f_overlayAnimationInterface%jm_paintThreedXYZ_4(j_graphics, ((j_x + this%f_captionDx) + this%f_dx), ((j_y + this%f_captionDy) + this%f_dy), j_z)
   end subroutine

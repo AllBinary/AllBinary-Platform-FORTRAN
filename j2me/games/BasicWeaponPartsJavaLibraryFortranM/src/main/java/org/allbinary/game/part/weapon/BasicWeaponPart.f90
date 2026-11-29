@@ -14,6 +14,7 @@
 ! package org.allbinary.game.part.weapon
 module BasicWeaponPart_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use NullAnimationFactory_m
   use WeaponProperties_m
@@ -69,6 +70,8 @@ contains
     select type (object)
     class is (BasicWeaponPart)
       jresult => object
+    class is (BasicWeaponPart_jas_SalvoInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -134,6 +137,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicWeaponPart'
     jtemp2 => NullAnimationFactory_jm_getFactoryInstance_0()
@@ -166,6 +170,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setOwnerLayerInterface_1(j_sourceLayerInterface)
         call this%jm_setWeaponProperties_1(j_weaponProperties)
         this%f_scoreableInterface => j_scoreableInterface
@@ -184,6 +189,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_processScore_5(j_allbinaryLayerManager, j_angle, j_otherAngle, this%jm_getWeaponProperties_0(), this%f_scoreableInterface)
   end subroutine
 
@@ -239,6 +245,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => this%jm_getOwnerLayerInterface_0()
         j_viewPosition => jtemp4%jm_getViewPosition_0()
         j_viewX = j_viewPosition%jm_getX_0()

@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_imageFactory => j_imageFactory
         jtemp4 => StringUtil_jm_getInstance_0()
         jtemp3 => StringMaker_jnew_0()

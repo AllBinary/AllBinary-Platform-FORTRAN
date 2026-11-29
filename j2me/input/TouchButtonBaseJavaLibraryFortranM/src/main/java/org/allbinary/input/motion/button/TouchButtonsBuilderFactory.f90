@@ -23,7 +23,7 @@ module TouchButtonsBuilderFactory_m
     procedure :: jm_getInstance_0 => TouchButtonsBuilderFactory_jm_getInstance_0
   end type
 
-  class(TouchButtonsBuilderFactory), pointer, save :: TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY => null()
+  class(TouchButtonsBuilderFactory), pointer, save :: TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILD_d6a22bb6 => null()
   logical, save :: TouchButtonsBuilderFactory_jset_NO_TOUCH_BUTTON_BUILDER_FACTORY = .false.
 
 contains
@@ -39,22 +39,22 @@ contains
     end select
   end function
 
-  function TouchButtonsBuilderFactory_jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY() result(jresult)
+  function TouchButtonsBuilderFactory_jstatic_NO_TOUCH_BUTTON_BUI_030209c2() result(jresult)
     class(TouchButtonsBuilderFactory), pointer :: jresult
     if (.not. TouchButtonsBuilderFactory_jset_NO_TOUCH_BUTTON_BUILDER_FACTORY) then
       TouchButtonsBuilderFactory_jset_NO_TOUCH_BUTTON_BUILDER_FACTORY = .true.
-      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY => TouchButtonsBuilderFactory_jnew_0()
+      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILD_d6a22bb6 => TouchButtonsBuilderFactory_jnew_0()
     end if
-    jresult => TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY
+    jresult => TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILD_d6a22bb6
   end function
 
-  subroutine TouchButtonsBuilderFactory_jsetstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY(jvalue)
+  subroutine TouchButtonsBuilderFactory_jsetstatic_NO_TOUCH_BUTTON__d3d64fec(jvalue)
     class(TouchButtonsBuilderFactory), target, optional :: jvalue
     TouchButtonsBuilderFactory_jset_NO_TOUCH_BUTTON_BUILDER_FACTORY = .true.
     if (present(jvalue)) then
-      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY => jvalue
+      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILD_d6a22bb6 => jvalue
     else
-      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY => null()
+      TouchButtonsBuilderFactory_jcell_NO_TOUCH_BUTTON_BUILD_d6a22bb6 => null()
     end if
   end subroutine
 

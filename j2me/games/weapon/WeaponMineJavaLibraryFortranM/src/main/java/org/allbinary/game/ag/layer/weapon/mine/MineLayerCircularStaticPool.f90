@@ -23,8 +23,8 @@ module MineLayerCircularStaticPool_m
   type, extends(JObject) :: MineLayerCircularStaticPool
   end type
 
-  class(WeaponLayerCircularPool), pointer, save :: MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL => null()
-  logical, save :: MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_STATIC_POOL = .false.
+  class(WeaponLayerCircularPool), pointer, save :: MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULA_474ef1f3 => null()
+  logical, save :: MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_f171b78f = .false.
 
 contains
 
@@ -39,22 +39,22 @@ contains
     end select
   end function
 
-  function MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL() result(jresult)
+  function MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCU_9245d77f() result(jresult)
     class(WeaponLayerCircularPool), pointer :: jresult
-    if (.not. MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_STATIC_POOL) then
-      MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_STATIC_POOL = .true.
-      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL => WeaponLayerCircularPool_jnew_0()
+    if (.not. MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_f171b78f) then
+      MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_f171b78f = .true.
+      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULA_474ef1f3 => WeaponLayerCircularPool_jnew_0()
     end if
-    jresult => MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL
+    jresult => MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULA_474ef1f3
   end function
 
-  subroutine MineLayerCircularStaticPool_jsetstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL(jvalue)
+  subroutine MineLayerCircularStaticPool_jsetstatic_WEAPON_LAYER_CI_5bc61e7d(jvalue)
     class(WeaponLayerCircularPool), target, optional :: jvalue
-    MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_STATIC_POOL = .true.
+    MineLayerCircularStaticPool_jset_WEAPON_LAYER_CIRCULAR_f171b78f = .true.
     if (present(jvalue)) then
-      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL => jvalue
+      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULA_474ef1f3 => jvalue
     else
-      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL => null()
+      MineLayerCircularStaticPool_jcell_WEAPON_LAYER_CIRCULA_474ef1f3 => null()
     end if
   end subroutine
 
@@ -73,15 +73,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call MineCountedPickedUpLayerInterfaceFactory_jm_init_0()
-        associate (jstatic_N68409 => MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL())
-        call jstatic_N68409%jm_initAllBinaryLayerCircularPool_2(MineLayerFactory_jnew_1(j_viewPositionFactoryInterface), 20)
+        associate (jstatic_N68498 => MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCU_9245d77f())
+        call jstatic_N68498%jm_initAllBinaryLayerCircularPool_2(MineLayerFactory_jnew_1(j_viewPositionFactoryInterface), 20)
         end associate
   end subroutine
 
   recursive function MineLayerCircularStaticPool_jm_getInstance_0() result(jresult)
     class(WeaponLayerCircularPool), pointer :: jresult
-        jresult => MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL()
+        jresult => MineLayerCircularStaticPool_jstatic_WEAPON_LAYER_CIRCU_9245d77f()
         return
   end function
 end module MineLayerCircularStaticPool_m

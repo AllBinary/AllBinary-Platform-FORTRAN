@@ -14,6 +14,7 @@
 ! package org.allbinary.game.init
 module CommonGameInitialization_m
   use JR_m
+  use CommandListener_m
   use ResourceInitialization_m
   use ResourceLoadingLevelFactory_m
   use PointFactory_m
@@ -66,6 +67,7 @@ contains
     class(ProgressCanvas), pointer :: j_progressCanvas
     class(SmallIntegerSingletonFactory), pointer :: jtemp1
     class(PointFactory), pointer :: jtemp2
+    logical :: jsc_N71149
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -73,9 +75,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BaseGameInitialization%jm_init_3(j_abeClientInformation, j_commandListener, j_level)
         j_resourceLoadingLevelFactory => ResourceLoadingLevelFactory_jm_getInstance_0()
-        if (((.not. this%jm_isGameInitialized_0()) .and. (j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0()))) then
+        jsc_N71149 = (.not. this%jm_isGameInitialized_0())
+        if (jsc_N71149) then
+            jsc_N71149 = (j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0())
+        end if
+        if (jsc_N71149) then
             call this%jm_setGameInitialized_1(.true.)
             j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
             jtemp1 => SmallIntegerSingletonFactory_jm_getInstance_0()
@@ -84,7 +91,7 @@ contains
             jtemp2 => PointFactory_jm_getInstance_0()
             call jtemp2%jm_init_0()
             call j_progressCanvas%jm_addNormalPortion_2(50, 'Points')
-            call AngleFactory_jm_getInstance_0()
+            jdiscardRef => AngleFactory_jm_getInstance_0()
             call j_progressCanvas%jm_addNormalPortion_2(50, 'Angles')
             call this%jm_initGame_0()
             associate (jstaticref1 => ResourceInitialization_jcast(this%f_resourceInitializationArray((this%f_GAME_RESOURCES) + 1)%v))

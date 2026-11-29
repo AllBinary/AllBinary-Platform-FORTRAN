@@ -1,66 +1,53 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.inventory.item
+module ItemInfo_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.inventory.item
-unit ItemInfo;
+  type, extends(JObject) :: ItemInfo
+    type(JString), allocatable :: f_type(:)
+    type(JString), allocatable :: f_view(:)
+    type(JString), allocatable :: f_data(:)
+    type(JString), allocatable :: f_creationDate(:)
+    type(JString), allocatable :: f_lastModified(:)
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ItemInfo_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ItemInfo), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ItemInfo)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TItemInfo = class(TObject)
-  public
-    type_: TArray<string>;
-    view: TArray<string>;
-    data: TArray<string>;
-    creationDate: TArray<string>;
-    lastModified: TArray<string>;
-    procedure InitFields;
-        constructor Create;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TItemInfo.InitFields;
-begin
-  
-  
-  
-  
-  
-end;
+  recursive function ItemInfo_jnew_0() result(this)
+    class(ItemInfo), pointer :: this
+    allocate(this)
+    this%jclass = 'ItemInfo'
     
-
-constructor TItemInfo.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+    
+    
+    
+    
+        continue
+  end function
+end module ItemInfo_m
 

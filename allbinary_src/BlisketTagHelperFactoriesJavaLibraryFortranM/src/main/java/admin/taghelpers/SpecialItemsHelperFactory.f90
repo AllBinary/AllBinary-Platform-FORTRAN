@@ -1,78 +1,80 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module SpecialItemsHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LogUtil_m
+  use LicensingException_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TagHelperFactory_m
+  use SpecialItemsHelper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit SpecialItemsHelperFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, TagHelperFactory;
-
-type
-  {AB:TYPES}
-  TSpecialItemsHelperFactory = class(TTagHelperFactory)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
-
-implementation
-uses
-  SpecialItemsHelper, LicensingException;
+  type, extends(TagHelperFactory) :: SpecialItemsHelperFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_2 => SpecialItemsHelperFactory_jm_getInstance_2
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TSpecialItemsHelperFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function SpecialItemsHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SpecialItemsHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SpecialItemsHelperFactory)
+      jresult => object
+    end select
+  end function
 
-constructor TSpecialItemsHelperFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function SpecialItemsHelperFactory_jnew_0() result(this)
+    class(SpecialItemsHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'SpecialItemsHelperFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-// throws LicensingException
-function TSpecialItemsHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        try
-            Exit(TJava.Box(TSpecialItemsHelper.Create(hashMap_, pageContext_)));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function SpecialItemsHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(SpecialItemsHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => SpecialItemsHelper_jnew_2(j_hashMap, j_pageContext)
+            return
+  end function
+end module SpecialItemsHelperFactory_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function SpecialItemsHelperFactory_jnew_0_jext() result(this)
+  use SpecialItemsHelperFactory_m, only: JObject, SpecialItemsHelperFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => SpecialItemsHelperFactory_jnew_0()
+end function
 

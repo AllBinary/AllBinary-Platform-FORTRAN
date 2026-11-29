@@ -74,9 +74,9 @@ contains
     allocate(this)
     this%jclass = 'VirtualKeyboardEventHandler'
     jtemp1 => BooleanFactory_jm_getInstance_0()
-    this%f_SHOW_EVENT => VirtualKeyboardEvent_jnew_1(jtemp1%f_TRUE)
+    this%f_SHOW_EVENT => VirtualKeyboardEvent_jnew_1(JR_boxBoolean(jtemp1%f_TRUE))
     jtemp2 => BooleanFactory_jm_getInstance_0()
-    this%f_HIDE_EVENT => VirtualKeyboardEvent_jnew_1(jtemp2%f_FALSE)
+    this%f_HIDE_EVENT => VirtualKeyboardEvent_jnew_1(JR_boxBoolean(jtemp2%f_FALSE))
         continue
   end function
 
@@ -98,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_virtualKeyboardEventListenerInterface => VirtualKeyboardEventListenerInterface_jcast(j_eventListenerInterface)
         call j_virtualKeyboardEventListenerInterface%jm_onVirtualKeyboardEvent_1(VirtualKeyboardEvent_jcast(j_eventObject))
   end subroutine
@@ -111,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call Thread_jm_sleep_1(120)
             call this%jm_fireEvent_1(this%f_SHOW_EVENT)
@@ -125,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call Thread_jm_sleep_1(120)
             call this%jm_fireEvent_1(this%f_HIDE_EVENT)

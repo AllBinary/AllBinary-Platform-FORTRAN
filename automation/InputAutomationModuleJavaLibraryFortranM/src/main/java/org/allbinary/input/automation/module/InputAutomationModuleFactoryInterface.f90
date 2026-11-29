@@ -1,78 +1,77 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module
+module InputAutomationModuleFactoryInterface_m
+  use JR_m
+  use RunnableInterface_m
+  use JPanel_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module
-unit InputAutomationModuleFactoryInterface;
+  type, extends(JObject) :: InputAutomationModuleFactoryInterface
+  contains
+    procedure :: jm_getName_0 => InputAutomationModuleFactoryInterface_jm_getName_0
+    procedure :: jm_getConfigurationJPanel_0 => InputAutomationModuleFactoryInterface_jm_getConfigurat_c5ea0ba4
+    procedure :: jm_getHelpSet_0 => InputAutomationModuleFactoryInterface_jm_getHelpSet_0
+    procedure :: jm_getInstance_0 => InputAutomationModuleFactoryInterface_jm_getInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, RunnableInterface, JPanel;
+  function InputAutomationModuleFactoryInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationModuleFactoryInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationModuleFactoryInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IInputAutomationModuleFactoryInterface = class(TObject)
-  public
-    constructor Create;
-        function getName: string; virtual;
-        function getConfigurationJPanel: TJPanel; virtual;
-        function getHelpSet: THelpSet; virtual;
-        function getInstance: IRunnableInterface; virtual;
-  end;
+  function InputAutomationModuleFactoryInterface_jnew_0() result(this)
+    class(InputAutomationModuleFactoryInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationModuleFactoryInterface'
+  end function
 
-implementation
+  recursive function InputAutomationModuleFactoryInterface_jm_getName_0(this) result(jresult)
+    class(InputAutomationModuleFactoryInterface), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-{AB:CODE}
+  recursive function InputAutomationModuleFactoryInterface_jm_getConfigurat_c5ea0ba4(this) result(jresult)
+    class(InputAutomationModuleFactoryInterface), target :: this
+    class(JPanel), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-constructor IInputAutomationModuleFactoryInterface.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive function InputAutomationModuleFactoryInterface_jm_getHelpSet_0(this) result(jresult)
+    class(InputAutomationModuleFactoryInterface), target :: this
+    class(HelpSet), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function IInputAutomationModuleFactoryInterface.getName: string;
-begin
-        Exit(nil);
-end;
-    
-
-function IInputAutomationModuleFactoryInterface.getConfigurationJPanel: TJPanel;
-begin
-        Exit(nil);
-end;
-    
-
-function IInputAutomationModuleFactoryInterface.getHelpSet: THelpSet;
-begin
-        Exit(nil);
-end;
-    
-
-// throws Exception
-function IInputAutomationModuleFactoryInterface.getInstance: IRunnableInterface;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InputAutomationModuleFactoryInterface_jm_getInstance_0(this) result(jresult)
+    class(InputAutomationModuleFactoryInterface), target :: this
+    class(RunnableInterface), pointer :: jresult
+        jresult => null()
+        return
+  end function
+end module InputAutomationModuleFactoryInterface_m
 

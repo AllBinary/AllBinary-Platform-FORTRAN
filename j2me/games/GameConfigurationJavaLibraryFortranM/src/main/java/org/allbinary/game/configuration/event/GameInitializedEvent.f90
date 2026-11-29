@@ -50,7 +50,7 @@ contains
     allocate(this)
     this%jclass = 'GameInitializedEvent'
     jtemp1 => ResourceLoadingLevelFactory_jm_getInstance_0()
-    this%f_resourceLoadingLevel => jtemp1%f_LEVEL_u5
+    this%f_resourceLoadingLevel => jtemp1%f_LEVEL
     
         continue ! super()
   end function
@@ -61,7 +61,7 @@ contains
     class(ResourceLoadingLevelFactory), pointer :: jtemp2
         this%f_level = j_level
         jtemp2 => ResourceLoadingLevelFactory_jm_getInstance_0()
-        this%f_resourceLoadingLevel => jtemp2%f_LEVEL_u5
+        this%f_resourceLoadingLevel => jtemp2%f_LEVEL
   end subroutine
 
   recursive function GameInitializedEvent_jm_getLevel_0(this) result(jresult)

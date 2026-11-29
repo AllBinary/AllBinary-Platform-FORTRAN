@@ -21,6 +21,7 @@ module LurchRotationAI_m
   use GameInput_m
   use AllBinaryLayer_m
   use AngleIncrementInfo_m
+  use AngleInfo_m
   implicit none
 
   type, extends(LurchAI) :: LurchRotationAI
@@ -56,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LurchRotationAI'
     
@@ -74,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%LurchAI%jm_reverse_0()
         call this%jm_update_0()
   end subroutine
@@ -92,18 +95,19 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_currentRelativeAngle == 0)) then
             j_rotationAnimationInterface => RotationAnimationInterface_jcast(this%f_rotationAnimationInterface)
             jtemp2 => j_rotationAnimationInterface%jm_getAngleInfoP_0()
             j_angleIncrementInfo => jtemp2%jm_getAngleIncrementInfo_0()
             j_rotationAnimationInterfaceCompositeInterface => RotationAnimationInterfaceCompositeInterface_jcast(this%jm_getOwnerLayerInterface_0())
-            call j_rotationAnimationInterfaceCompositeInterface%jm_setFrame_1(j_angleIncrementInfo%f_RIGHT_FRAME%jm_intValue_0())
+            call j_rotationAnimationInterfaceCompositeInterface%jm_setFrame_1(int(j_angleIncrementInfo%f_RIGHT_FRAME, 4))
         else if ((this%f_currentRelativeAngle == 180)) then
             j_rotationAnimationInterface => RotationAnimationInterface_jcast(this%f_rotationAnimationInterface)
             jtemp1 => j_rotationAnimationInterface%jm_getAngleInfoP_0()
             j_angleIncrementInfo => jtemp1%jm_getAngleIncrementInfo_0()
             j_rotationAnimationInterfaceCompositeInterface => RotationAnimationInterfaceCompositeInterface_jcast(this%jm_getOwnerLayerInterface_0())
-            call j_rotationAnimationInterfaceCompositeInterface%jm_setFrame_1(j_angleIncrementInfo%f_LEFT_FRAME%jm_intValue_0())
+            call j_rotationAnimationInterfaceCompositeInterface%jm_setFrame_1(int(j_angleIncrementInfo%f_LEFT_FRAME, 4))
         end if
   end subroutine
 end module LurchRotationAI_m

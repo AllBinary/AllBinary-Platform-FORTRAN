@@ -1,55 +1,73 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.dhtml.html.input
+module HtmlTextInput_m
+  use JR_m
+  use Integer_m
+  use HtmlLengthInput_m
+  use HtmlInputData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.dhtml.html.input
-unit HtmlTextInput;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, HtmlLengthInput;
-
-type
-  {AB:TYPES}
-  THtmlTextInput = class(THtmlLengthInput)
-  public
-        constructor Create(before: string; name: string; value: string; after: string);
-  end;
-
-implementation
-uses
-  HtmlInputData;
+  type, extends(HtmlLengthInput) :: HtmlTextInput
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor THtmlTextInput.Create(before: string; name: string; value: string; after: string);
-begin
-        inherited Create(before, THtmlInputData.getInstance().TEXT, name, value, after);
-        Self.setSize(19);
-        Self.setMaxLength(60);
-end;
+  function HtmlTextInput_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(HtmlTextInput), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (HtmlTextInput)
+      jresult => object
+    end select
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function HtmlTextInput_jnew_4(j_before, j_name, j_value, j_after) result(this)
+    character(len=*), intent(in) :: j_before
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_value
+    character(len=*), intent(in) :: j_after
+    class(HtmlTextInput), pointer :: this
+    class(HtmlInputData), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'HtmlTextInput'
+        jtemp1 => HtmlInputData_jm_getInstance_0()
+        continue ! super()
+        call this%jm_setSize_1(19)
+        call this%jm_setMaxLength_1(60)
+  end function
+end module HtmlTextInput_m
 
-end.
+function HtmlTextInput_jnew_4_jext(p1, p2, p3, p4) result(this)
+  use HtmlTextInput_m, only: JObject, HtmlTextInput_jnew_4
+  implicit none
+      character(len=*), intent(in) :: p1
+      character(len=*), intent(in) :: p2
+      character(len=*), intent(in) :: p3
+      character(len=*), intent(in) :: p4
+  class(JObject), pointer :: this
+  this => HtmlTextInput_jnew_4(p1, p2, p3, p4)
+end function
 

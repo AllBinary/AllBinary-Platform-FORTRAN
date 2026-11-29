@@ -14,6 +14,10 @@
 ! package org.allbinary.graphics.displayable
 module MyCanvas_m
   use JR_m
+  use Canvas_m
+  use Command_m
+  use CommandListener_m
+  use Graphics_m
   use NullCommandListener_m
   use MyCommandInterface_m
   use MyCommandsFactory_m
@@ -103,6 +107,10 @@ contains
     select type (object)
     class is (MyCanvas)
       jresult => object
+    class is (MyCanvas_jas_DisplayableInterface)
+      jresult => object%jtarget
+    class is (MyCanvas_jas_MyCommandInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -175,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'MyCanvas'
     this%f_name = ''
@@ -211,9 +220,9 @@ contains
         return
   end function
 
-  recursive subroutine MyCanvas_jm_setFullScreenMode_1(this, j_mode)
+  recursive subroutine MyCanvas_jm_setFullScreenMode_1(this, j_fullScreenMode)
     class(MyCanvas), target :: this
-    logical, value :: j_mode
+    logical, value :: j_fullScreenMode
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -221,7 +230,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%Canvas%jm_setFullScreenMode_1(j_mode)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Canvas%jm_setFullScreenMode_1(j_fullScreenMode)
         call this%f_displayInfo%jm_update_2(this, this%f_canvasStrings%f_SET_FULL_SCREEN_MODE)
   end subroutine
 
@@ -236,6 +246,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_displayInfo%jm_update_2(this, this%f_canvasStrings%f_SIZE_CHANGED)
   end subroutine
 
@@ -254,9 +265,9 @@ contains
         return
   end function
 
-  recursive subroutine MyCanvas_jm_addCommand_1(this, j_command)
+  recursive subroutine MyCanvas_jm_addCommand_1(this, j_cmd)
     class(MyCanvas), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_cmd
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -264,15 +275,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((.not. this%f_commandStack%jm_contains_1(j_command))) then
-            jdiscardRef => this%f_commandStack%jm_push_1(j_command)
-            call this%Canvas%jm_addCommand_1(j_command)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. this%f_commandStack%jm_contains_1(j_cmd))) then
+            jdiscardRef => this%f_commandStack%jm_push_1(j_cmd)
+            call this%Canvas%jm_addCommand_1(j_cmd)
         end if
   end subroutine
 
-  recursive subroutine MyCanvas_jm_removeCommand_1(this, j_command)
+  recursive subroutine MyCanvas_jm_removeCommand_1(this, j_cmd)
     class(MyCanvas), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_cmd
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -280,8 +292,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jdiscardBoolean = this%f_commandStack%jm_removeElement_1(j_command)
-        call this%Canvas%jm_removeCommand_1(j_command)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_commandStack%jm_removeElement_1(j_cmd)
+        call this%Canvas%jm_removeCommand_1(j_cmd)
   end subroutine
 
   recursive subroutine MyCanvas_jm_removeAllCommands_0(this)
@@ -295,6 +308,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_commandStack%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
@@ -313,6 +327,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%Canvas%jm_setCommandListener_1(j_l)
         this%f_commandListener => j_l
   end subroutine
@@ -341,6 +356,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => MyCommandsFactory_jm_getInstance_0()
         call this%jm_removeCommand_1(jtemp2%f_PAUSE_COMMAND)
   end subroutine
@@ -355,6 +371,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_canvasStrings%f_PAUSE)
         call this%jm_removePauseCommand_0()
         jtemp3 => MyCommandsFactory_jm_getInstance_0()
@@ -373,6 +390,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_canvasStrings%f_UN_PAUSE)
         jtemp4 => MyCommandsFactory_jm_getInstance_0()
         call this%jm_removeCommand_1(jtemp4%f_RESUME_COMMAND)
@@ -390,12 +408,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_displayInfo%jm_process_0()
   end subroutine
 
-  recursive subroutine MyCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine MyCanvas_jm_paint_1(this, j_g)
     class(MyCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     continue
   end subroutine
 
@@ -422,6 +441,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3('Destroyed MyCanvas', this, 'destroy')
   end subroutine
 
@@ -463,6 +483,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_touchME%jm_pointerDragged_2(j_x, j_y)
   end subroutine
 
@@ -477,6 +498,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_touchME%jm_pointerPressed_2(j_x, j_y)
   end subroutine
 
@@ -491,6 +513,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_touchME%jm_pointerReleased_2(j_x, j_y)
   end subroutine
 

@@ -14,7 +14,9 @@
 ! package org.allbinary.media.image
 module ImageCreationUtil_m
   use JR_m
+  use Image_m
   use GameFeatureImageCacheFactory_m
+  use ImageCache_m
   implicit none
 
   type, extends(JObject) :: ImageCreationUtil
@@ -77,7 +79,7 @@ contains
     integer(4), value :: j_height
     class(Image), pointer :: jresult
     class(Image), pointer :: j_image
-    class(GameFeatureImageCacheFactory), pointer :: jtemp1
+    class(ImageCache), pointer :: jtemp1
     character(len=:), allocatable :: jtemp2
         jtemp2 = JR_className(this)
         jtemp1 => GameFeatureImageCacheFactory_jm_getInstance_0()
@@ -94,7 +96,7 @@ contains
     real(4), value :: j_maxScaleY
     class(Image), pointer :: jresult
     class(Image), pointer :: j_image
-    class(GameFeatureImageCacheFactory), pointer :: jtemp3
+    class(ImageCache), pointer :: jtemp3
     character(len=:), allocatable :: jtemp4
         jtemp4 = JR_className(this)
         jtemp3 => GameFeatureImageCacheFactory_jm_getInstance_0()

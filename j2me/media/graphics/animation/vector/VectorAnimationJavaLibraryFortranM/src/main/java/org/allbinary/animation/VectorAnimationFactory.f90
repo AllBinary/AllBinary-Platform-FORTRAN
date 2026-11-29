@@ -47,7 +47,7 @@ contains
 
   recursive function VectorAnimationFactory_jm_getInstance_2(this, j_points, j_basicColor) result(jresult)
     class(VectorAnimationFactory), target :: this
-    integer(4) :: j_points(:,:,:)
+    type(JIntArray2) :: j_points(:)
     class(BasicColor), target, optional :: j_basicColor
     class(VectorAnimation), pointer :: jresult
         jresult => VectorAnimation_jnew_3(j_points, j_basicColor, AnimationBehavior_jm_getInstance_0())

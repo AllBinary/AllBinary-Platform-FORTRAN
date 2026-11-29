@@ -38,18 +38,18 @@ module ReleaseControlledMotionGestureListener_m
     class(CompleteMotionGestureListenerInterface), pointer :: f_signed => null()
   contains
     procedure :: jm_onEvent_1 => ReleaseControlledMotionGestureListener_jm_onEvent_1
-    procedure :: jm_onUpMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onUpMotionGestureEvent_1
-    procedure :: jm_onDownMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDownMotionGestureEvent_1
-    procedure :: jm_onLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onLeftMotionGestureEvent_1
-    procedure :: jm_onRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalDownRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalDownLeftMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalUpRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalUpLeftMotionGestureEvent_1
-    procedure :: jm_onPressedMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onPressedMotionGestureEvent_1
-    procedure :: jm_onScrolledMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onScrolledMotionGestureEvent_1
+    procedure :: jm_onUpMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onUpMotionGe_058baf02
+    procedure :: jm_onDownMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDownMotion_31202809
+    procedure :: jm_onLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onLeftMotion_87f0feee
+    procedure :: jm_onRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onRightMotio_fc3468e7
+    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalDo_9440af30
+    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalDo_638e4b85
+    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalUp_d72d9297
+    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onDiagonalUp_d953df3e
+    procedure :: jm_onPressedMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onPressedMot_52ee176d
+    procedure :: jm_onScrolledMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onScrolledMo_ea074793
     procedure :: jm_released_1 => ReleaseControlledMotionGestureListener_jm_released_1
-    procedure :: jm_onMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onMotionGestureEvent_1
+    procedure :: jm_onMotionGestureEvent_1 => ReleaseControlledMotionGestureListener_jm_onMotionGest_d39dfb47
   end type
 
 
@@ -77,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ReleaseControlledMotionGestureListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -100,10 +101,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2(this%f_commonStrings%f_NOT_IMPLEMENTED, this)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onUpMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onUpMotionGe_058baf02(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -113,10 +115,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDownMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDownMotion_31202809(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -126,10 +129,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onLeftMotion_87f0feee(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -139,10 +143,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onRightMotio_fc3468e7(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -152,10 +157,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalDownRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalDo_9440af30(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -165,10 +171,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalDownLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalDo_638e4b85(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -178,10 +185,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalUpRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalUp_d72d9297(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -191,10 +199,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalUpLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onDiagonalUp_d953df3e(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -204,10 +213,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onPressedMotionGestureEvent_1(this, j_ev)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onPressedMot_52ee176d(this, j_ev)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(TouchMotionGestureFactory), pointer :: jtemp2
@@ -218,13 +228,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_isMouseGestureOccurring = .true.
         jtemp2 => TouchMotionGestureFactory_jm_getInstance_0()
         this%f_currentMotionGesture => jtemp2%f_NO_MOTION
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onScrolledMotionGestureEvent_1(this, j_motionGestureEvent)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onScrolledMo_ea074793(this, j_motionGestureEvent)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_motionGestureEvent
     continue
@@ -244,6 +255,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if ((this%f_isMouseGestureOccurring .eqv. .false.)) then
                 return
@@ -253,7 +265,7 @@ contains
             call this%f_motionGestureCollection%jm_clear_0()
   end subroutine
 
-  recursive subroutine ReleaseControlledMotionGestureListener_jm_onMotionGestureEvent_1(this, j_motionGestureEvent)
+  recursive subroutine ReleaseControlledMotionGestureListener_jm_onMotionGest_d39dfb47(this, j_motionGestureEvent)
     class(ReleaseControlledMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_motionGestureEvent
     class(MotionGestureInput), pointer :: j_motionGestureInput
@@ -266,6 +278,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_isMouseGestureOccurring .eqv. .false.)) then
             return
         end if
@@ -273,13 +286,16 @@ contains
         jtemp7 => TouchMotionGestureFactory_jm_getInstance_0()
         if (JR_same(j_motionGestureInput, jtemp7%f_PRESSED)) then
             call this%jm_onPressedMotionGestureEvent_1(j_motionGestureEvent)
-        else if (JR_same(j_motionGestureInput, jtemp8%f_RELEASED)) then
+        else
+            jtemp8 => TouchMotionGestureFactory_jm_getInstance_0()
+        if (JR_same(j_motionGestureInput, jtemp8%f_RELEASED)) then
             call this%jm_released_1(j_motionGestureEvent)
         else
             if ((.not. JR_same(this%f_currentMotionGesture, j_motionGestureInput))) then
                 this%f_currentMotionGesture => j_motionGestureInput
                 jdiscardBoolean = this%f_motionGestureCollection%jm_add_1(j_motionGestureEvent%jm_getMotionGesture_0())
             end if
+        end if
         end if
   end subroutine
 end module ReleaseControlledMotionGestureListener_m

@@ -51,7 +51,7 @@ contains
 
   recursive subroutine VectorInterface_jm_setPoints_1(this, j_currentPoints)
     class(VectorInterface), target :: this
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     error stop 'AbstractMethodError: VectorInterface.setPoints'
   end subroutine
 end module VectorInterface_m

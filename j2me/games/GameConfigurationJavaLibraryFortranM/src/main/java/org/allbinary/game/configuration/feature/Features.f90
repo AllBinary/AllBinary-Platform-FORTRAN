@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'Features'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -128,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_add_1(j_gameFeature)
         if ((.not. this%f_defaultList%jm_contains_1(j_gameFeature))) then
             jdiscardBoolean = this%f_defaultList%jm_add_1(j_gameFeature)
@@ -149,6 +151,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_list%jm_contains_1(j_gameFeature))) then
             jtemp6 => CommonLabels_jm_getInstance_0()
             jtemp5 => StringMaker_jnew_0()
@@ -175,6 +178,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp11 => CommonLabels_jm_getInstance_0()
         jtemp10 => StringMaker_jnew_0()
         jtemp9 => jtemp10%jm_append_1(jtemp11%f_START_LABEL)
@@ -195,6 +199,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_list%jm_contains_1(j_gameFeature)) then
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_REMOVE)
             jdiscardBoolean = this%f_list%jm_remove_1(j_gameFeature)
@@ -220,6 +225,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameFeatureFactory => GameFeatureFactory_jm_getInstance_0()
             j_inputFeatureFactory => InputFeatureFactory_jm_getInstance_0()
@@ -275,6 +281,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%jm_isFeature_1(j_gameFeature)) then
             call this%jm_remove_1(j_gameFeature)
         else

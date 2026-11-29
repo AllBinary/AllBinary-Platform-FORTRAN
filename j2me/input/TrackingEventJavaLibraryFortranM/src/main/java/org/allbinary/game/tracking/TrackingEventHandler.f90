@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_trackingEventListenerInterface => TrackingEventListenerInterface_jcast(j_eventListenerInterface)
         call j_trackingEventListenerInterface%jm_onMovement_1(TrackingEvent_jcast(j_eventObject))
   end subroutine

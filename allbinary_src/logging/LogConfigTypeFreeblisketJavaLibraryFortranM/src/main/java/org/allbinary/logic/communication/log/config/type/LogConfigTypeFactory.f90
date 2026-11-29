@@ -1,207 +1,222 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log.config.type
-unit LogConfigTypeFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log.config.type
+module LogConfigTypeFactory_m
+  use JR_m
+  use PreLogUtil_m
+  use CommonStrings_m
+  use LogConfigType_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: LogConfigTypeFactory
+    character(len=:), allocatable :: f_NO_DESCRIPTION
+    class(LogConfigType), pointer :: f_AUTHENTICATION => null()
+    class(LogConfigType), pointer :: f_AUTHENTICATIONERROR => null()
+    class(LogConfigType), pointer :: f_CATEGORY => null()
+    class(LogConfigType), pointer :: f_CATEGORYERROR => null()
+    class(LogConfigType), pointer :: f_CRYPT => null()
+    class(LogConfigType), pointer :: f_CRYPTERROR => null()
+    class(LogConfigType), pointer :: f_EMAILLOGGING => null()
+    class(LogConfigType), pointer :: f_EMAILLOGGINGERROR => null()
+    class(LogConfigType), pointer :: f_ENTITYFACTORYERROR => null()
+    class(LogConfigType), pointer :: f_NETBEANS_MODULE => null()
+    class(LogConfigType), pointer :: f_NETBEANS_MODULE_ERROR => null()
+    class(LogConfigType), pointer :: f_FACTORYERROR => null()
+    class(LogConfigType), pointer :: f_FILE => null()
+    class(LogConfigType), pointer :: f_FILEERROR => null()
+    class(LogConfigType), pointer :: f_HTTP => null()
+    class(LogConfigType), pointer :: f_HTTPERROR => null()
+    class(LogConfigType), pointer :: f_HTTPREQUEST => null()
+    class(LogConfigType), pointer :: f_HTTPREQUESTERROR => null()
+    class(LogConfigType), pointer :: f_IDLOGGING => null()
+    class(LogConfigType), pointer :: f_JSPEXTRAOUTPUT => null()
+    class(LogConfigType), pointer :: f_JSPTAGEXTRAOUTPUT => null()
+    class(LogConfigType), pointer :: f_JSPTAG => null()
+    class(LogConfigType), pointer :: f_JSPTAGERROR => null()
+    class(LogConfigType), pointer :: f_LICENSING => null()
+    class(LogConfigType), pointer :: f_LICENSINGERROR => null()
+    class(LogConfigType), pointer :: f_LOADER => null()
+    class(LogConfigType), pointer :: f_LOADERERROR => null()
+    class(LogConfigType), pointer :: f_OS => null()
+    class(LogConfigType), pointer :: f_OSERROR => null()
+    class(LogConfigType), pointer :: f_PAYMENT => null()
+    class(LogConfigType), pointer :: f_PAYMENTERROR => null()
+    class(LogConfigType), pointer :: f_PRELOADER => null()
+    class(LogConfigType), pointer :: f_PRELOADERERROR => null()
+    class(LogConfigType), pointer :: f_PRODUCTSEARCHLOGGING => null()
+    class(LogConfigType), pointer :: f_PRODUCTSEARCHLOGGINGERROR => null()
+    class(LogConfigType), pointer :: f_SERVLET => null()
+    class(LogConfigType), pointer :: f_SERVLETERROR => null()
+    class(LogConfigType), pointer :: f_SHIPPINGERROR => null()
+    class(LogConfigType), pointer :: f_SQLLOGGINGERROR => null()
+    class(LogConfigType), pointer :: f_SQLLOGGING => null()
+    class(LogConfigType), pointer :: f_SQLTAGS => null()
+    class(LogConfigType), pointer :: f_SQLTAGSERROR => null()
+    class(LogConfigType), pointer :: f_STYLE => null()
+    class(LogConfigType), pointer :: f_STYLEERROR => null()
+    class(LogConfigType), pointer :: f_TAGHELPER => null()
+    class(LogConfigType), pointer :: f_TAGHELPERERROR => null()
+    class(LogConfigType), pointer :: f_TAGHELPERFACTORY => null()
+    class(LogConfigType), pointer :: f_TAGHELPERFACTORYERROR => null()
+    class(LogConfigType), pointer :: f_TAX => null()
+    class(LogConfigType), pointer :: f_TAXERROR => null()
+    class(LogConfigType), pointer :: f_VALIDATION => null()
+    class(LogConfigType), pointer :: f_VALIDATIONERROR => null()
+    class(LogConfigType), pointer :: f_VIEW => null()
+    class(LogConfigType), pointer :: f_VIEWERROR => null()
+    class(LogConfigType), pointer :: f_VIEWFACTORYERROR => null()
+    class(LogConfigType), pointer :: f_WORKFLOW => null()
+    class(LogConfigType), pointer :: f_WORKFLOWERROR => null()
+    class(LogConfigType), pointer :: f_XMLLOGGING => null()
+    class(LogConfigType), pointer :: f_XMLLOGGINGERROR => null()
+    class(LogConfigType), pointer :: f_XSLLOGGING => null()
+    class(LogConfigType), pointer :: f_XSLLOGGINGERROR => null()
+    class(LogConfigType), pointer :: f_REPLACE => null()
+    class(LogConfigType), pointer :: f_REPLACE_INFO => null()
+    class(LogConfigType), pointer :: f_REPLACEERROR => null()
+    class(LogConfigType), pointer :: f_SQLLOGGINGPOOL => null()
+    class(LogConfigType), pointer :: f_SQLLOGGINGPOOLERROR => null()
+    class(LogConfigType), pointer :: f_STATICPAGEGENERATIONLOGGING => null()
+    class(LogConfigType), pointer :: f_STATICPAGEGENERATIONLOGGINGERROR => null()
+  end type
 
-interface
+  class(LogConfigTypeFactory), pointer, save :: LogConfigTypeFactory_jcell_instance => null()
+  logical, save :: LogConfigTypeFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogConfigType;
+contains
 
-type
-  {AB:TYPES}
-  TLogConfigTypeFactory = class(TObject)
-  public
-    NO_DESCRIPTION: string;
-    AUTHENTICATION: TLogConfigType;
-    AUTHENTICATIONERROR: TLogConfigType;
-    CATEGORY: TLogConfigType;
-    CATEGORYERROR: TLogConfigType;
-    CRYPT: TLogConfigType;
-    CRYPTERROR: TLogConfigType;
-    EMAILLOGGING: TLogConfigType;
-    EMAILLOGGINGERROR: TLogConfigType;
-    ENTITYFACTORYERROR: TLogConfigType;
-    NETBEANS_MODULE: TLogConfigType;
-    NETBEANS_MODULE_ERROR: TLogConfigType;
-    FACTORYERROR: TLogConfigType;
-    FILE_: TLogConfigType;
-    FILEERROR: TLogConfigType;
-    HTTP: TLogConfigType;
-    HTTPERROR: TLogConfigType;
-    HTTPREQUEST: TLogConfigType;
-    HTTPREQUESTERROR: TLogConfigType;
-    IDLOGGING: TLogConfigType;
-    JSPEXTRAOUTPUT: TLogConfigType;
-    JSPTAGEXTRAOUTPUT: TLogConfigType;
-    JSPTAG: TLogConfigType;
-    JSPTAGERROR: TLogConfigType;
-    LICENSING: TLogConfigType;
-    LICENSINGERROR: TLogConfigType;
-    LOADER: TLogConfigType;
-    LOADERERROR: TLogConfigType;
-    OS: TLogConfigType;
-    OSERROR: TLogConfigType;
-    PAYMENT: TLogConfigType;
-    PAYMENTERROR: TLogConfigType;
-    PRELOADER: TLogConfigType;
-    PRELOADERERROR: TLogConfigType;
-    PRODUCTSEARCHLOGGING: TLogConfigType;
-    PRODUCTSEARCHLOGGINGERROR: TLogConfigType;
-    SERVLET: TLogConfigType;
-    SERVLETERROR: TLogConfigType;
-    SHIPPINGERROR: TLogConfigType;
-    SQLLOGGINGERROR: TLogConfigType;
-    SQLLOGGING: TLogConfigType;
-    SQLTAGS: TLogConfigType;
-    SQLTAGSERROR: TLogConfigType;
-    STYLE: TLogConfigType;
-    STYLEERROR: TLogConfigType;
-    TAGHELPER: TLogConfigType;
-    TAGHELPERERROR: TLogConfigType;
-    TAGHELPERFACTORY: TLogConfigType;
-    TAGHELPERFACTORYERROR: TLogConfigType;
-    TAX: TLogConfigType;
-    TAXERROR: TLogConfigType;
-    VALIDATION: TLogConfigType;
-    VALIDATIONERROR: TLogConfigType;
-    VIEW: TLogConfigType;
-    VIEWERROR: TLogConfigType;
-    VIEWFACTORYERROR: TLogConfigType;
-    WORKFLOW: TLogConfigType;
-    WORKFLOWERROR: TLogConfigType;
-    XMLLOGGING: TLogConfigType;
-    XMLLOGGINGERROR: TLogConfigType;
-    XSLLOGGING: TLogConfigType;
-    XSLLOGGINGERROR: TLogConfigType;
-    REPLACE: TLogConfigType;
-    REPLACE_INFO: TLogConfigType;
-    REPLACEERROR: TLogConfigType;
-    SQLLOGGINGPOOL: TLogConfigType;
-    SQLLOGGINGPOOLERROR: TLogConfigType;
-    STATICPAGEGENERATIONLOGGING: TLogConfigType;
-    STATICPAGEGENERATIONLOGGINGERROR: TLogConfigType;
-    class var instance: TLogConfigTypeFactory;
-    procedure InitFields;
-        class function getInstance: TLogConfigTypeFactory; static;
-        constructor Create;
-  end;
+  function LogConfigTypeFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogConfigTypeFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogConfigTypeFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  PreLogUtil, CommonStrings;
+  function LogConfigTypeFactory_jstatic_instance() result(jresult)
+    class(LogConfigTypeFactory), pointer :: jresult
+    if (.not. LogConfigTypeFactory_jset_instance) then
+      LogConfigTypeFactory_jset_instance = .true.
+      LogConfigTypeFactory_jcell_instance => LogConfigTypeFactory_jnew_0()
+    end if
+    jresult => LogConfigTypeFactory_jcell_instance
+  end function
 
+  subroutine LogConfigTypeFactory_jsetstatic_instance(jvalue)
+    class(LogConfigTypeFactory), target, optional :: jvalue
+    LogConfigTypeFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      LogConfigTypeFactory_jcell_instance => jvalue
+    else
+      LogConfigTypeFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function LogConfigTypeFactory_jnew_0() result(this)
+    class(LogConfigTypeFactory), pointer :: this
+    class(CommonStrings), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'LogConfigTypeFactory'
+    this%f_NO_DESCRIPTION = ''
+    this%f_NO_DESCRIPTION = 'No Description'
+    this%f_AUTHENTICATION => LogConfigType_jnew_2('Authentication', this%f_NO_DESCRIPTION)
+    this%f_AUTHENTICATIONERROR => LogConfigType_jnew_2('Authentication Error', this%f_NO_DESCRIPTION)
+    this%f_CATEGORY => LogConfigType_jnew_2('Category', this%f_NO_DESCRIPTION)
+    this%f_CATEGORYERROR => LogConfigType_jnew_2('Category Error', this%f_NO_DESCRIPTION)
+    this%f_CRYPT => LogConfigType_jnew_2('Crypt', this%f_NO_DESCRIPTION)
+    this%f_CRYPTERROR => LogConfigType_jnew_2('Crypt Error', this%f_NO_DESCRIPTION)
+    this%f_EMAILLOGGING => LogConfigType_jnew_2('Email', this%f_NO_DESCRIPTION)
+    this%f_EMAILLOGGINGERROR => LogConfigType_jnew_2('Email Error', this%f_NO_DESCRIPTION)
+    this%f_ENTITYFACTORYERROR => LogConfigType_jnew_2('Entity Factory Error', this%f_NO_DESCRIPTION)
+    this%f_NETBEANS_MODULE => LogConfigType_jnew_2('NetBeans Module', this%f_NO_DESCRIPTION)
+    this%f_NETBEANS_MODULE_ERROR => LogConfigType_jnew_2('NetBeans Module Error', this%f_NO_DESCRIPTION)
+    this%f_FACTORYERROR => LogConfigType_jnew_2('General Factory Error', this%f_NO_DESCRIPTION)
+    this%f_FILE => LogConfigType_jnew_2('File', this%f_NO_DESCRIPTION)
+    this%f_FILEERROR => LogConfigType_jnew_2('File Error', this%f_NO_DESCRIPTION)
+    this%f_HTTP => LogConfigType_jnew_2('HTTP', this%f_NO_DESCRIPTION)
+    this%f_HTTPERROR => LogConfigType_jnew_2('HTTP Error', this%f_NO_DESCRIPTION)
+    this%f_HTTPREQUEST => LogConfigType_jnew_2('Http Request', this%f_NO_DESCRIPTION)
+    this%f_HTTPREQUESTERROR => LogConfigType_jnew_2('Http Request Error', this%f_NO_DESCRIPTION)
+    this%f_IDLOGGING => LogConfigType_jnew_2('ID Logging', this%f_NO_DESCRIPTION)
+    this%f_JSPEXTRAOUTPUT => LogConfigType_jnew_2('JSP Extra Output', this%f_NO_DESCRIPTION)
+    this%f_JSPTAGEXTRAOUTPUT => LogConfigType_jnew_2('JSP Tag Extra Output', this%f_NO_DESCRIPTION)
+    this%f_JSPTAG => LogConfigType_jnew_2('JSP Tag', this%f_NO_DESCRIPTION)
+    this%f_JSPTAGERROR => LogConfigType_jnew_2('JSP Tag Error', this%f_NO_DESCRIPTION)
+    this%f_LICENSING => LogConfigType_jnew_2('Licensing', this%f_NO_DESCRIPTION)
+    this%f_LICENSINGERROR => LogConfigType_jnew_2('Licensing Error', this%f_NO_DESCRIPTION)
+    this%f_LOADER => LogConfigType_jnew_2('Loader', this%f_NO_DESCRIPTION)
+    this%f_LOADERERROR => LogConfigType_jnew_2('Loader Error', this%f_NO_DESCRIPTION)
+    this%f_OS => LogConfigType_jnew_2('OS', this%f_NO_DESCRIPTION)
+    this%f_OSERROR => LogConfigType_jnew_2('OS Error', this%f_NO_DESCRIPTION)
+    this%f_PAYMENT => LogConfigType_jnew_2('Payment', this%f_NO_DESCRIPTION)
+    this%f_PAYMENTERROR => LogConfigType_jnew_2('Payment Error', this%f_NO_DESCRIPTION)
+    this%f_PRELOADER => LogConfigType_jnew_2('PreLoader', this%f_NO_DESCRIPTION)
+    this%f_PRELOADERERROR => LogConfigType_jnew_2('PreLoader Error', this%f_NO_DESCRIPTION)
+    this%f_PRODUCTSEARCHLOGGING => LogConfigType_jnew_2('Product Search Logging', this%f_NO_DESCRIPTION)
+    this%f_PRODUCTSEARCHLOGGINGERROR => LogConfigType_jnew_2('Product Search Logging Error', this%f_NO_DESCRIPTION)
+    this%f_SERVLET => LogConfigType_jnew_2('Servlet', this%f_NO_DESCRIPTION)
+    this%f_SERVLETERROR => LogConfigType_jnew_2('Servlet Error', this%f_NO_DESCRIPTION)
+    this%f_SHIPPINGERROR => LogConfigType_jnew_2('Shipping Error', this%f_NO_DESCRIPTION)
+    this%f_SQLLOGGINGERROR => LogConfigType_jnew_2('SQL Error', this%f_NO_DESCRIPTION)
+    this%f_SQLLOGGING => LogConfigType_jnew_2('SQL Logging', this%f_NO_DESCRIPTION)
+    this%f_SQLTAGS => LogConfigType_jnew_2('SQL Tag Logging', this%f_NO_DESCRIPTION)
+    this%f_SQLTAGSERROR => LogConfigType_jnew_2('SQL Tag Error', this%f_NO_DESCRIPTION)
+    this%f_STYLE => LogConfigType_jnew_2('Style', this%f_NO_DESCRIPTION)
+    this%f_STYLEERROR => LogConfigType_jnew_2('Style Error', this%f_NO_DESCRIPTION)
+    this%f_TAGHELPER => LogConfigType_jnew_2('Tag Helper', this%f_NO_DESCRIPTION)
+    this%f_TAGHELPERERROR => LogConfigType_jnew_2('Tag Helper Error', this%f_NO_DESCRIPTION)
+    this%f_TAGHELPERFACTORY => LogConfigType_jnew_2('Tag Helper Factory', this%f_NO_DESCRIPTION)
+    this%f_TAGHELPERFACTORYERROR => LogConfigType_jnew_2('Tag Helper Factory Error', this%f_NO_DESCRIPTION)
+    this%f_TAX => LogConfigType_jnew_2('Tax', this%f_NO_DESCRIPTION)
+    this%f_TAXERROR => LogConfigType_jnew_2('Tax Error', this%f_NO_DESCRIPTION)
+    this%f_VALIDATION => LogConfigType_jnew_2('Validation', this%f_NO_DESCRIPTION)
+    this%f_VALIDATIONERROR => LogConfigType_jnew_2('Validation Error', this%f_NO_DESCRIPTION)
+    this%f_VIEW => LogConfigType_jnew_2('View', this%f_NO_DESCRIPTION)
+    this%f_VIEWERROR => LogConfigType_jnew_2('View Error', this%f_NO_DESCRIPTION)
+    this%f_VIEWFACTORYERROR => LogConfigType_jnew_2('View Factory Error', this%f_NO_DESCRIPTION)
+    this%f_WORKFLOW => LogConfigType_jnew_2('Workflow', this%f_NO_DESCRIPTION)
+    this%f_WORKFLOWERROR => LogConfigType_jnew_2('Workflow Error', this%f_NO_DESCRIPTION)
+    this%f_XMLLOGGING => LogConfigType_jnew_2('XML Logging', this%f_NO_DESCRIPTION)
+    this%f_XMLLOGGINGERROR => LogConfigType_jnew_2('XML Logging Error', this%f_NO_DESCRIPTION)
+    this%f_XSLLOGGING => LogConfigType_jnew_2('XSL Logging', this%f_NO_DESCRIPTION)
+    this%f_XSLLOGGINGERROR => LogConfigType_jnew_2('XSL Logging Error', this%f_NO_DESCRIPTION)
+    this%f_REPLACE => LogConfigType_jnew_2('Replace', this%f_NO_DESCRIPTION)
+    this%f_REPLACE_INFO => LogConfigType_jnew_2('Replace Info', this%f_NO_DESCRIPTION)
+    this%f_REPLACEERROR => LogConfigType_jnew_2('Replace Error', this%f_NO_DESCRIPTION)
+    this%f_SQLLOGGINGPOOL => LogConfigType_jnew_2('SQL Pool', this%f_NO_DESCRIPTION)
+    this%f_SQLLOGGINGPOOLERROR => LogConfigType_jnew_2('SQL Pool Error', this%f_NO_DESCRIPTION)
+    this%f_STATICPAGEGENERATIONLOGGING => LogConfigType_jnew_2('Static Page Generation Logging', this%f_NO_DESCRIPTION)
+    this%f_STATICPAGEGENERATIONLOGGINGERROR => LogConfigType_jnew_2('Static Page Generation Logging Error', this%f_NO_DESCRIPTION)
+        jtemp1 => CommonStrings_jm_getInstance_0()
+        call PreLogUtil_jm_put_3('FreeBlisket', this, jtemp1%f_CONSTRUCTOR)
+  end function
 
-procedure TLogConfigTypeFactory.InitFields;
-begin
-  Self.NO_DESCRIPTION := 'No Description';
-  Self.AUTHENTICATION := TLogConfigType.Create('Authentication', Self.NO_DESCRIPTION);
-  Self.AUTHENTICATIONERROR := TLogConfigType.Create('Authentication Error', Self.NO_DESCRIPTION);
-  Self.CATEGORY := TLogConfigType.Create('Category', Self.NO_DESCRIPTION);
-  Self.CATEGORYERROR := TLogConfigType.Create('Category Error', Self.NO_DESCRIPTION);
-  Self.CRYPT := TLogConfigType.Create('Crypt', Self.NO_DESCRIPTION);
-  Self.CRYPTERROR := TLogConfigType.Create('Crypt Error', Self.NO_DESCRIPTION);
-  Self.EMAILLOGGING := TLogConfigType.Create('Email', Self.NO_DESCRIPTION);
-  Self.EMAILLOGGINGERROR := TLogConfigType.Create('Email Error', Self.NO_DESCRIPTION);
-  Self.ENTITYFACTORYERROR := TLogConfigType.Create('Entity Factory Error', Self.NO_DESCRIPTION);
-  Self.NETBEANS_MODULE := TLogConfigType.Create('NetBeans Module', Self.NO_DESCRIPTION);
-  Self.NETBEANS_MODULE_ERROR := TLogConfigType.Create('NetBeans Module Error', Self.NO_DESCRIPTION);
-  Self.FACTORYERROR := TLogConfigType.Create('General Factory Error', Self.NO_DESCRIPTION);
-  Self.FILE_ := TLogConfigType.Create('File', Self.NO_DESCRIPTION);
-  Self.FILEERROR := TLogConfigType.Create('File Error', Self.NO_DESCRIPTION);
-  Self.HTTP := TLogConfigType.Create('HTTP', Self.NO_DESCRIPTION);
-  Self.HTTPERROR := TLogConfigType.Create('HTTP Error', Self.NO_DESCRIPTION);
-  Self.HTTPREQUEST := TLogConfigType.Create('Http Request', Self.NO_DESCRIPTION);
-  Self.HTTPREQUESTERROR := TLogConfigType.Create('Http Request Error', Self.NO_DESCRIPTION);
-  Self.IDLOGGING := TLogConfigType.Create('ID Logging', Self.NO_DESCRIPTION);
-  Self.JSPEXTRAOUTPUT := TLogConfigType.Create('JSP Extra Output', Self.NO_DESCRIPTION);
-  Self.JSPTAGEXTRAOUTPUT := TLogConfigType.Create('JSP Tag Extra Output', Self.NO_DESCRIPTION);
-  Self.JSPTAG := TLogConfigType.Create('JSP Tag', Self.NO_DESCRIPTION);
-  Self.JSPTAGERROR := TLogConfigType.Create('JSP Tag Error', Self.NO_DESCRIPTION);
-  Self.LICENSING := TLogConfigType.Create('Licensing', Self.NO_DESCRIPTION);
-  Self.LICENSINGERROR := TLogConfigType.Create('Licensing Error', Self.NO_DESCRIPTION);
-  Self.LOADER := TLogConfigType.Create('Loader', Self.NO_DESCRIPTION);
-  Self.LOADERERROR := TLogConfigType.Create('Loader Error', Self.NO_DESCRIPTION);
-  Self.OS := TLogConfigType.Create('OS', Self.NO_DESCRIPTION);
-  Self.OSERROR := TLogConfigType.Create('OS Error', Self.NO_DESCRIPTION);
-  Self.PAYMENT := TLogConfigType.Create('Payment', Self.NO_DESCRIPTION);
-  Self.PAYMENTERROR := TLogConfigType.Create('Payment Error', Self.NO_DESCRIPTION);
-  Self.PRELOADER := TLogConfigType.Create('PreLoader', Self.NO_DESCRIPTION);
-  Self.PRELOADERERROR := TLogConfigType.Create('PreLoader Error', Self.NO_DESCRIPTION);
-  Self.PRODUCTSEARCHLOGGING := TLogConfigType.Create('Product Search Logging', Self.NO_DESCRIPTION);
-  Self.PRODUCTSEARCHLOGGINGERROR := TLogConfigType.Create('Product Search Logging Error', Self.NO_DESCRIPTION);
-  Self.SERVLET := TLogConfigType.Create('Servlet', Self.NO_DESCRIPTION);
-  Self.SERVLETERROR := TLogConfigType.Create('Servlet Error', Self.NO_DESCRIPTION);
-  Self.SHIPPINGERROR := TLogConfigType.Create('Shipping Error', Self.NO_DESCRIPTION);
-  Self.SQLLOGGINGERROR := TLogConfigType.Create('SQL Error', Self.NO_DESCRIPTION);
-  Self.SQLLOGGING := TLogConfigType.Create('SQL Logging', Self.NO_DESCRIPTION);
-  Self.SQLTAGS := TLogConfigType.Create('SQL Tag Logging', Self.NO_DESCRIPTION);
-  Self.SQLTAGSERROR := TLogConfigType.Create('SQL Tag Error', Self.NO_DESCRIPTION);
-  Self.STYLE := TLogConfigType.Create('Style', Self.NO_DESCRIPTION);
-  Self.STYLEERROR := TLogConfigType.Create('Style Error', Self.NO_DESCRIPTION);
-  Self.TAGHELPER := TLogConfigType.Create('Tag Helper', Self.NO_DESCRIPTION);
-  Self.TAGHELPERERROR := TLogConfigType.Create('Tag Helper Error', Self.NO_DESCRIPTION);
-  Self.TAGHELPERFACTORY := TLogConfigType.Create('Tag Helper Factory', Self.NO_DESCRIPTION);
-  Self.TAGHELPERFACTORYERROR := TLogConfigType.Create('Tag Helper Factory Error', Self.NO_DESCRIPTION);
-  Self.TAX := TLogConfigType.Create('Tax', Self.NO_DESCRIPTION);
-  Self.TAXERROR := TLogConfigType.Create('Tax Error', Self.NO_DESCRIPTION);
-  Self.VALIDATION := TLogConfigType.Create('Validation', Self.NO_DESCRIPTION);
-  Self.VALIDATIONERROR := TLogConfigType.Create('Validation Error', Self.NO_DESCRIPTION);
-  Self.VIEW := TLogConfigType.Create('View', Self.NO_DESCRIPTION);
-  Self.VIEWERROR := TLogConfigType.Create('View Error', Self.NO_DESCRIPTION);
-  Self.VIEWFACTORYERROR := TLogConfigType.Create('View Factory Error', Self.NO_DESCRIPTION);
-  Self.WORKFLOW := TLogConfigType.Create('Workflow', Self.NO_DESCRIPTION);
-  Self.WORKFLOWERROR := TLogConfigType.Create('Workflow Error', Self.NO_DESCRIPTION);
-  Self.XMLLOGGING := TLogConfigType.Create('XML Logging', Self.NO_DESCRIPTION);
-  Self.XMLLOGGINGERROR := TLogConfigType.Create('XML Logging Error', Self.NO_DESCRIPTION);
-  Self.XSLLOGGING := TLogConfigType.Create('XSL Logging', Self.NO_DESCRIPTION);
-  Self.XSLLOGGINGERROR := TLogConfigType.Create('XSL Logging Error', Self.NO_DESCRIPTION);
-  Self.REPLACE := TLogConfigType.Create('Replace', Self.NO_DESCRIPTION);
-  Self.REPLACE_INFO := TLogConfigType.Create('Replace Info', Self.NO_DESCRIPTION);
-  Self.REPLACEERROR := TLogConfigType.Create('Replace Error', Self.NO_DESCRIPTION);
-  Self.SQLLOGGINGPOOL := TLogConfigType.Create('SQL Pool', Self.NO_DESCRIPTION);
-  Self.SQLLOGGINGPOOLERROR := TLogConfigType.Create('SQL Pool Error', Self.NO_DESCRIPTION);
-  Self.STATICPAGEGENERATIONLOGGING := TLogConfigType.Create('Static Page Generation Logging', Self.NO_DESCRIPTION);
-  Self.STATICPAGEGENERATIONLOGGINGERROR := TLogConfigType.Create('Static Page Generation Logging Error', Self.NO_DESCRIPTION);
-end;
-    
-
-class function TLogConfigTypeFactory.getInstance: TLogConfigTypeFactory;
-begin
-        Exit(TLogConfigTypeFactory.instance);
-end;
-    
-
-constructor TLogConfigTypeFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-        TPreLogUtil.put('FreeBlisket', TJava.Box(Self), TCommonStrings.getInstance().CONSTRUCTOR_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogConfigTypeFactory.instance := TLogConfigTypeFactory.Create();
-  {AB:END}
-
-end.
+  recursive function LogConfigTypeFactory_jm_getInstance_0() result(jresult)
+    class(LogConfigTypeFactory), pointer :: jresult
+        jresult => LogConfigTypeFactory_jstatic_instance()
+        return
+  end function
+end module LogConfigTypeFactory_m
 

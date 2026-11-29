@@ -43,12 +43,14 @@ contains
         continue
   end function
 
-  recursive function FilePathUtil_jm_adjust_1(j_path) result(jresult)
-    character(len=*), intent(in) :: j_path
+  recursive function FilePathUtil_jm_adjust_1(j_path_jin) result(jresult)
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
     character(len=:), allocatable :: jresult
     class(AbPathData), pointer :: j_abPathData
     class(StringValidationUtil), pointer :: j_stringValidationUtil
     class(FilePathData), pointer :: j_filePathData
+        j_path = j_path_jin
         j_abPathData => AbPathData_jm_getInstance_0()
         j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
         j_filePathData => FilePathData_jm_getInstance_0()

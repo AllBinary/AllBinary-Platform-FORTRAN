@@ -1,91 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.money.payment.gateway
+module PaymentGatewayMapping_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use TableMappingInterface_m
+  use PaymentGatewayInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.money.payment.gateway
-unit PaymentGatewayMapping;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, TableMappingInterface, PaymentGatewayInterface;
-
-type
-  {AB:TYPES}
-  TPaymentGatewayMapping = class(TInterfacedObject, ITableMappingInterface)
-  public
-    paymentGatewayInterface: IPaymentGatewayInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(paymentGatewayInterface_: IPaymentGatewayInterface);
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function toVector: TBasicArrayList; virtual;
-        function getKey: TObject; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(TableMappingInterface) :: PaymentGatewayMapping
+    class(PaymentGatewayInterface), pointer :: f_paymentGatewayInterface => null()
+  contains
+    procedure :: jm_toHashMap_0 => PaymentGatewayMapping_jm_toHashMap_0
+    procedure :: jm_toVector_0 => PaymentGatewayMapping_jm_toVector_0
+    procedure :: jm_getKey_0 => PaymentGatewayMapping_jm_getKey_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPaymentGatewayMapping.InitFields;
-begin
-  
-end;
+  function PaymentGatewayMapping_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PaymentGatewayMapping), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PaymentGatewayMapping)
+      jresult => object
+    end select
+  end function
 
-function TPaymentGatewayMapping.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function PaymentGatewayMapping_jnew_1(j_paymentGatewayInterface) result(this)
+    class(PaymentGatewayInterface), target, optional :: j_paymentGatewayInterface
+    class(PaymentGatewayMapping), pointer :: this
+    allocate(this)
+    this%jclass = 'PaymentGatewayMapping'
     
+        this%f_paymentGatewayInterface => j_paymentGatewayInterface
+  end function
 
-constructor TPaymentGatewayMapping.Create(paymentGatewayInterface_: IPaymentGatewayInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.paymentGatewayInterface := paymentGatewayInterface_;
-end;
-    
+  recursive function PaymentGatewayMapping_jm_toHashMap_0(this) result(jresult)
+    class(PaymentGatewayMapping), target :: this
+    class(HashMap), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_toHashMap_1(.false.)
+        return
+  end function
 
-// throws Exception
-function TPaymentGatewayMapping.toHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        Exit(Self.paymentGatewayInterface.toHashMap(False));
-end;
-    
+  recursive function PaymentGatewayMapping_jm_toVector_0(this) result(jresult)
+    class(PaymentGatewayMapping), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_toVector_1(.false.)
+        return
+  end function
 
-function TPaymentGatewayMapping.toVector: TBasicArrayList;
-begin
-        Exit(Self.paymentGatewayInterface.toVector(False));
-end;
-    
-
-// throws Exception
-function TPaymentGatewayMapping.getKey: TObject;
-begin
-        Exit(TJava.Box(TJava.Box(Self.paymentGatewayInterface.getKey())));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PaymentGatewayMapping_jm_getKey_0(this) result(jresult)
+    class(PaymentGatewayMapping), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_getKey_0()
+        return
+  end function
+end module PaymentGatewayMapping_m
 

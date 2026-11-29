@@ -18,6 +18,7 @@ module RollRightOrientationInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use OrientationMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: RollRightOrientationInputToGameKeyEventAction
@@ -50,7 +51,7 @@ contains
     jresult => RollRightOrientationInputToGameKeyEventAction_jcell_instance
   end function
 
-  subroutine RollRightOrientationInputToGameKeyEventAction_jsetstatic_instance(jvalue)
+  subroutine RollRightOrientationInputToGameKeyEventAction_jsetstat_2d71bf66(jvalue)
     class(JObject), target, optional :: jvalue
     RollRightOrientationInputToGameKeyEventAction_jset_instance = .true.
     if (present(jvalue)) then
@@ -78,7 +79,7 @@ contains
     class(NullUtil), pointer :: jtemp2
         jtemp2 => NullUtil_jm_getInstance_0()
         if (JR_same(RollRightOrientationInputToGameKeyEventAction_jstatic_instance(), jtemp2%f_NULL_OBJECT)) then
-            call RollRightOrientationInputToGameKeyEventAction_jsetstatic_instance(RollRightOrientationInputToGameKeyEventAction_jnew_0())
+            call RollRightOrientationInputToGameKeyEventAction_jsetstat_2d71bf66(RollRightOrientationInputToGameKeyEventAction_jnew_0())
         end if
         jresult => GameKeyCompleteMotionGestureInputEvent_jcast(RollRightOrientationInputToGameKeyEventAction_jstatic_instance())
         return

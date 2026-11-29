@@ -1,161 +1,179 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map
+module SimpleGeographicMap_m
+  use JR_m
+  use AllBinaryTiledLayer_m
+  use BasicColor_m
+  use BasicColorFactory_m
+  use CommonStrings_m
+  use Integer_m
+  use GeographicMapCellTypeFactory_m
+  use GeographicMapCellType_m
+  use GeographicMapCellPosition_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-unit SimpleGeographicMap;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AllBinaryTiledLayer, BasicColor, CommonStrings, GeographicMapCellTypeFactory, GeographicMapCellType, GeographicMapCellPosition;
-
-type
-  {AB:TYPES}
-  TSimpleGeographicMap = class(TObject)
-  public
-    commonStrings: TCommonStrings;
-    id: Integer;
-    name: string;
-    cellTypeIdToGeographicMapCellType: TArray<Integer>;
-    tiledLayer: TAllBinaryTiledLayer;
-    foregroundBasicColor: TBasicColor;
-    backgroundBasicColor: TBasicColor;
-    geographicMapCellTypeFactory: TGeographicMapCellTypeFactory;
-    procedure InitFields;
-        constructor Create(id: Integer; name: string; cellTypeIdToGeographicMapCellType: TArray<Integer>; tiledLayer: TAllBinaryTiledLayer; foregroundBasicColor: TBasicColor; backgroundBasicColor: TBasicColor);
-        function getId: Integer; virtual;
-        function getName: string; virtual;
-        procedure reset; virtual;
-        function getAllBinaryTiledLayer: TAllBinaryTiledLayer; virtual;
-        function getCellTypeAt(cellPosition: TGeographicMapCellPosition): TGeographicMapCellType; virtual;
-        function getCellTypeFromMapCellTypeInt(cellTypeId: Integer): Integer; virtual;
-        function getForegroundBasicColor: TBasicColor; virtual;
-        procedure setForegroundBasicColor(foregroundBasicColor: TBasicColor);
-        function getBackgroundBasicColor: TBasicColor; virtual;
-        procedure setBackgroundBasicColor(backgroundBasicColor: TBasicColor);
-  end;
-
-implementation
-uses
-  BasicColorFactory;
+  type, extends(JObject) :: SimpleGeographicMap
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    integer(4) :: f_id = 0
+    character(len=:), allocatable :: f_name
+    integer(4), allocatable :: f_cellTypeIdToGeographicMapCellType(:)
+    class(AllBinaryTiledLayer), pointer :: f_tiledLayer => null()
+    class(BasicColor), pointer :: f_foregroundBasicColor => null()
+    class(BasicColor), pointer :: f_backgroundBasicColor => null()
+    class(GeographicMapCellTypeFactory), pointer :: f_geographicMapCellTypeFactory => null()
+  contains
+    procedure :: jm_getId_0 => SimpleGeographicMap_jm_getId_0
+    procedure :: jm_getName_0 => SimpleGeographicMap_jm_getName_0
+    procedure :: jm_reset_0 => SimpleGeographicMap_jm_reset_0
+    procedure :: jm_getAllBinaryTiledLayer_0 => SimpleGeographicMap_jm_getAllBinaryTiledLayer_0
+    procedure :: jm_getCellTypeAt_1 => SimpleGeographicMap_jm_getCellTypeAt_1
+    procedure :: jm_getCellTypeFromMapCellTypeInt_1 => SimpleGeographicMap_jm_getCellTypeFromMapCellTypeInt_1
+    procedure :: jm_getForegroundBasicColor_0 => SimpleGeographicMap_jm_getForegroundBasicColor_0
+    procedure :: jm_setForegroundBasicColor_1 => SimpleGeographicMap_jm_setForegroundBasicColor_1
+    procedure :: jm_getBackgroundBasicColor_0 => SimpleGeographicMap_jm_getBackgroundBasicColor_0
+    procedure :: jm_setBackgroundBasicColor_1 => SimpleGeographicMap_jm_setBackgroundBasicColor_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TSimpleGeographicMap.InitFields;
-begin
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  
-  
-  Self.foregroundBasicColor := TBasicColorFactory.getInstance().NULL_COLOR;
-  Self.backgroundBasicColor := TBasicColorFactory.getInstance().NULL_COLOR;
-  Self.geographicMapCellTypeFactory := TGeographicMapCellTypeFactory.getInstance();
-end;
+  function SimpleGeographicMap_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SimpleGeographicMap), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SimpleGeographicMap)
+      jresult => object
+    end select
+  end function
+
+  recursive function SimpleGeographicMap_jnew_6(j_id, j_name, j_cellTypeIdToGeographicMapCellType, j_tiledLayer, j_foregroundBasicColor, j_backgroundBasicColor) result(this)
+    integer(4), value :: j_id
+    character(len=*), intent(in) :: j_name
+    integer(4) :: j_cellTypeIdToGeographicMapCellType(:)
+    class(AllBinaryTiledLayer), target, optional :: j_tiledLayer
+    class(BasicColor), target, optional :: j_foregroundBasicColor
+    class(BasicColor), target, optional :: j_backgroundBasicColor
+    class(SimpleGeographicMap), pointer :: this
+    class(BasicColorFactory), pointer :: jtemp1
+    class(BasicColorFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'SimpleGeographicMap'
+    this%f_name = ''
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TSimpleGeographicMap.Create(id: Integer; name: string; cellTypeIdToGeographicMapCellType: TArray<Integer>; tiledLayer: TAllBinaryTiledLayer; foregroundBasicColor: TBasicColor; backgroundBasicColor: TBasicColor);
-begin
-    inherited Create;
-    InitFields;
-        Self.id := id;
-        Self.name := name;
-        Self.cellTypeIdToGeographicMapCellType := cellTypeIdToGeographicMapCellType;
-        Self.tiledLayer := tiledLayer;
-        Self.setBackgroundBasicColor(backgroundBasicColor);
-        Self.setForegroundBasicColor(foregroundBasicColor);
-end;
     
-
-function TSimpleGeographicMap.getId: Integer;
-begin
-        Exit(Self.id);
-end;
     
-
-function TSimpleGeographicMap.getName: string;
-begin
-        Exit(Self.name);
-end;
     
+    jtemp1 => BasicColorFactory_jm_getInstance_0()
+    this%f_foregroundBasicColor => jtemp1%f_NULL_COLOR
+    jtemp2 => BasicColorFactory_jm_getInstance_0()
+    this%f_backgroundBasicColor => jtemp2%f_NULL_COLOR
+    this%f_geographicMapCellTypeFactory => GeographicMapCellTypeFactory_jm_getInstance_0()
+        this%f_id = j_id
+        this%f_name = j_name
+        this%f_cellTypeIdToGeographicMapCellType = j_cellTypeIdToGeographicMapCellType
+        this%f_tiledLayer => j_tiledLayer
+        call this%jm_setBackgroundBasicColor_1(j_backgroundBasicColor)
+        call this%jm_setForegroundBasicColor_1(j_foregroundBasicColor)
+  end function
 
-procedure TSimpleGeographicMap.reset;
-begin
-end;
-    
+  recursive function SimpleGeographicMap_jm_getId_0(this) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    integer(4) :: jresult
+        jresult = this%f_id
+        return
+  end function
 
-function TSimpleGeographicMap.getAllBinaryTiledLayer: TAllBinaryTiledLayer;
-begin
-        Exit(Self.tiledLayer);
-end;
-    
+  recursive function SimpleGeographicMap_jm_getName_0(this) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-// throws Exception
-function TSimpleGeographicMap.getCellTypeAt(cellPosition: TGeographicMapCellPosition): TGeographicMapCellType;
-var
-  i_column: Integer;
-  i_row: Integer;
-  cellTypeId: Integer;
-begin
-        i_column := cellPosition.getColumn();
-        i_row := cellPosition.getRow();
-        cellTypeId := Self.tiledLayer.getCell(i_column, i_row);
-        if (cellTypeId) < (0) then begin
-            cellTypeId := Self.tiledLayer.getAnimatedTile(cellTypeId);
-        end;
-        Exit(Self.geographicMapCellTypeFactory.get(Self.cellTypeIdToGeographicMapCellType[cellTypeId]));
-end;
-    
+  recursive subroutine SimpleGeographicMap_jm_reset_0(this)
+    class(SimpleGeographicMap), target :: this
+    continue
+  end subroutine
 
-function TSimpleGeographicMap.getCellTypeFromMapCellTypeInt(cellTypeId: Integer): Integer;
-begin
-        Exit(Self.cellTypeIdToGeographicMapCellType[cellTypeId]);
-end;
-    
+  recursive function SimpleGeographicMap_jm_getAllBinaryTiledLayer_0(this) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    class(AllBinaryTiledLayer), pointer :: jresult
+        jresult => this%f_tiledLayer
+        return
+  end function
 
-function TSimpleGeographicMap.getForegroundBasicColor: TBasicColor;
-begin
-        Exit(Self.foregroundBasicColor);
-end;
-    
+  recursive function SimpleGeographicMap_jm_getCellTypeAt_1(this, j_cellPosition) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    class(GeographicMapCellPosition), target, optional :: j_cellPosition
+    class(GeographicMapCellType), pointer :: jresult
+    integer(4) :: j_i_column
+    integer(4) :: j_i_row
+    integer(4) :: j_cellTypeId
+        j_i_column = j_cellPosition%jm_getColumn_0()
+        j_i_row = j_cellPosition%jm_getRow_0()
+        j_cellTypeId = this%f_tiledLayer%jm_getCell_2(j_i_column, j_i_row)
+        if ((j_cellTypeId < 0)) then
+            j_cellTypeId = this%f_tiledLayer%jm_getAnimatedTile_1(j_cellTypeId)
+        end if
+        jresult => this%f_geographicMapCellTypeFactory%jm_get_1(this%f_cellTypeIdToGeographicMapCellType((j_cellTypeId) + 1))
+        return
+  end function
 
-procedure TSimpleGeographicMap.setForegroundBasicColor(foregroundBasicColor: TBasicColor);
-begin
-        Self.foregroundBasicColor := foregroundBasicColor;
-end;
-    
+  recursive function SimpleGeographicMap_jm_getCellTypeFromMapCellTypeInt_1(this, j_cellTypeId) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    integer(4), value :: j_cellTypeId
+    integer(4) :: jresult
+        jresult = this%f_cellTypeIdToGeographicMapCellType((j_cellTypeId) + 1)
+        return
+  end function
 
-function TSimpleGeographicMap.getBackgroundBasicColor: TBasicColor;
-begin
-        Exit(Self.backgroundBasicColor);
-end;
-    
+  recursive function SimpleGeographicMap_jm_getForegroundBasicColor_0(this) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    class(BasicColor), pointer :: jresult
+        jresult => this%f_foregroundBasicColor
+        return
+  end function
 
-procedure TSimpleGeographicMap.setBackgroundBasicColor(backgroundBasicColor: TBasicColor);
-begin
-        Self.backgroundBasicColor := backgroundBasicColor;
-end;
+  recursive subroutine SimpleGeographicMap_jm_setForegroundBasicColor_1(this, j_foregroundBasicColor)
+    class(SimpleGeographicMap), target :: this
+    class(BasicColor), target, optional :: j_foregroundBasicColor
+        this%f_foregroundBasicColor => j_foregroundBasicColor
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function SimpleGeographicMap_jm_getBackgroundBasicColor_0(this) result(jresult)
+    class(SimpleGeographicMap), target :: this
+    class(BasicColor), pointer :: jresult
+        jresult => this%f_backgroundBasicColor
+        return
+  end function
 
-end.
+  recursive subroutine SimpleGeographicMap_jm_setBackgroundBasicColor_1(this, j_backgroundBasicColor)
+    class(SimpleGeographicMap), target :: this
+    class(BasicColor), target, optional :: j_backgroundBasicColor
+        this%f_backgroundBasicColor => j_backgroundBasicColor
+  end subroutine
+end module SimpleGeographicMap_m
 

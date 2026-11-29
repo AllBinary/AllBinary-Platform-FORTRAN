@@ -1,131 +1,137 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info
+module TransformInfoObjectFactory_m
+  use JR_m
+  use LogUtil_m
+  use StringMaker_m
+  use AbeFactory_m
+  use AbeClientInformationInterface_m
+  use LicensingException_m
+  use TransformInterface_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TransformInfoInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info
-unit TransformInfoObjectFactory;
+  type, extends(JObject) :: TransformInfoObjectFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_2 => TransformInfoObjectFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(TransformInfoObjectFactory), pointer, save :: TransformInfoObjectFactory_jcell_instance => null()
+  logical, save :: TransformInfoObjectFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface, TransformInterface, TransformInfoInterface;
+  function TransformInfoObjectFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoObjectFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoObjectFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformInfoObjectFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TTransformInfoObjectFactory;
-    procedure InitFields;
-        class function getInstance: TTransformInfoObjectFactory; overload; static;
-        constructor Create;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface): ITransformInterface; overload; virtual;
-  end;
+  function TransformInfoObjectFactory_jstatic_instance() result(jresult)
+    class(TransformInfoObjectFactory), pointer :: jresult
+    if (.not. TransformInfoObjectFactory_jset_instance) then
+      TransformInfoObjectFactory_jset_instance = .true.
+      TransformInfoObjectFactory_jcell_instance => TransformInfoObjectFactory_jnew_0()
+    end if
+    jresult => TransformInfoObjectFactory_jcell_instance
+  end function
 
-implementation
-uses
-  StringMaker, AbeFactory, LicensingException, CommonStrings;
+  subroutine TransformInfoObjectFactory_jsetstatic_instance(jvalue)
+    class(TransformInfoObjectFactory), target, optional :: jvalue
+    TransformInfoObjectFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      TransformInfoObjectFactory_jcell_instance => jvalue
+    else
+      TransformInfoObjectFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function TransformInfoObjectFactory_jnew_0() result(this)
+    class(TransformInfoObjectFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoObjectFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function TransformInfoObjectFactory_jm_getInstance_0() result(jresult)
+    class(TransformInfoObjectFactory), pointer :: jresult
+        jresult => TransformInfoObjectFactory_jstatic_instance()
+        return
+  end function
 
-procedure TTransformInfoObjectFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TTransformInfoObjectFactory.getInstance: TTransformInfoObjectFactory;
-begin
-        Exit(TTransformInfoObjectFactory.instance);
-end;
-    
-
-constructor TTransformInfoObjectFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TTransformInfoObjectFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface): ITransformInterface;
-var
-  commonStrings_: TCommonStrings;
-  params: TArray<TObject>;
-  classes: TArray<TClass>;
-  anyType: ITransformInterface;
-  stringBuffer: TStringMaker;
-  error: string;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.putF('Creating View: ' + transformInfoInterface_.getName(), TJava.Box(Self), commonStrings_.GET_INSTANCE);
-            end;
-            params := TJava.NewArray<TObject>(1);
-            classes := TJava.NewArray<TClass>(1);
-            classes[0] := ITransformInfoInterface;
-            params[0] := TJava.Box(transformInfoInterface_);
-            anyType := (TJava.ToObject(TAbeFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_.getObjectFile(), classes, params)) as ITransformInterface);
-            if (anyType) = (nil) then begin
-                if (transformInfoInterface_) <> (nil) then begin
-                    stringBuffer := TStringMaker.Create();
-                    stringBuffer.append(''#10'No Such View Name: ');
-                    stringBuffer.append(transformInfoInterface_.getName());
-                    stringBuffer.append(''#10'No Such View Object: ');
-                    stringBuffer.append(transformInfoInterface_.getObjectFile());
-                    raise SysUtils.Exception.Create(stringBuffer.toString());
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Object since transformInfo is null');
-                end;
-            end;
-            Exit(anyType);
-        except
-            on e: TLicensingException do begin
-            error := 'Failed To Get Instance: ';
-            if (transformInfoInterface_) <> (nil) then begin
-                error := error + transformInfoInterface_.getName();
-            end;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(error, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            error := 'Failed To Get Instance: ';
-            if (transformInfoInterface_) <> (nil) then begin
-                error := error + transformInfoInterface_.getName();
-            end;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(error, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTransformInfoObjectFactory.instance := TTransformInfoObjectFactory.Create();
-  {AB:END}
-
-end.
+  recursive function TransformInfoObjectFactory_jm_getInstance_2(this, j_abeClientInformation, j_transformInfoInterface) result(jresult)
+    class(TransformInfoObjectFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(TransformInterface), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    type(JRef), allocatable :: j_params(:)
+    type(JRef), allocatable :: j_classes(:)
+    class(TransformInterface), pointer :: j_anyType
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(AbeFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N70184 => LogConfigTypes_jstatic_LOGGING())
+            jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N70184%jm_contains_1(jtemp1%f_TAGHELPERFACTORY)) then
+                j_commonStrings => CommonStrings_jm_getInstance_0()
+                call this%f_logUtil%jm_putF_3(('Creating View: ' // j_transformInfoInterface%jm_getName_0()), this, j_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            j_params = JR_newRefArray(1)
+            j_classes = JR_newStringArray(1)
+            j_classes((0) + 1)%v => 'TransformInfoInterface'
+            j_params((0) + 1)%v => j_transformInfoInterface
+            jtemp2 => AbeFactory_jm_getInstance_0()
+            j_anyType => TransformInterface_jcast(jtemp2%jm_getInstance_4(j_abeClientInformation, j_transformInfoInterface%jm_getObjectFile_0(), j_classes, j_params))
+            if ((.not. associated(j_anyType))) then
+                if (present(j_transformInfoInterface)) then
+                    j_stringBuffer => StringMaker_jnew_0()
+                    jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nNo Such View Name: '))
+                    jdiscardRef => j_stringBuffer%jm_append_1(j_transformInfoInterface%jm_getName_0())
+                    jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nNo Such View Object: '))
+                    jdiscardRef => j_stringBuffer%jm_append_1(j_transformInfoInterface%jm_getObjectFile_0())
+                    error stop JR_toString(JR_newJObject('Exception'))
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+            end if
+            jresult => j_anyType
+            return
+  end function
+end module TransformInfoObjectFactory_m
 

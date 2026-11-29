@@ -1,276 +1,324 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.java.vm.stats
+module JvmStatistics_m
+  use JR_m
+  use Long_m
+  use Thread_m
+  use Runtime_m
+  use Long_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.java.vm.stats
-unit JvmStatistics;
+  type, extends(JObject) :: JvmStatistics
+    class(Runtime), pointer :: f_runtime => null()
+  contains
+    procedure :: jm_getFreeMemoryBytes_0 => JvmStatistics_jm_getFreeMemoryBytes_0
+    procedure :: jm_getFreeMemoryKilobytes_0 => JvmStatistics_jm_getFreeMemoryKilobytes_0
+    procedure :: jm_getFreeMemoryMegabytes_0 => JvmStatistics_jm_getFreeMemoryMegabytes_0
+    procedure :: jm_getMaxMemoryBytes_0 => JvmStatistics_jm_getMaxMemoryBytes_0
+    procedure :: jm_getMaxMemoryKilobytes_0 => JvmStatistics_jm_getMaxMemoryKilobytes_0
+    procedure :: jm_getMaxMemoryMegabytes_0 => JvmStatistics_jm_getMaxMemoryMegabytes_0
+    procedure :: jm_getTotalMemoryBytes_0 => JvmStatistics_jm_getTotalMemoryBytes_0
+    procedure :: jm_getTotalMemoryKilobytes_0 => JvmStatistics_jm_getTotalMemoryKilobytes_0
+    procedure :: jm_getTotalMemoryMegabytes_0 => JvmStatistics_jm_getTotalMemoryMegabytes_0
+    procedure :: jm_getFreeMemoryBytesLong_0 => JvmStatistics_jm_getFreeMemoryBytesLong_0
+    procedure :: jm_getFreeMemoryKilobytesLong_0 => JvmStatistics_jm_getFreeMemoryKilobytesLong_0
+    procedure :: jm_getFreeMemoryMegabytesLong_0 => JvmStatistics_jm_getFreeMemoryMegabytesLong_0
+    procedure :: jm_getMaxMemoryBytesLong_0 => JvmStatistics_jm_getMaxMemoryBytesLong_0
+    procedure :: jm_getMaxMemoryKilobytesLong_0 => JvmStatistics_jm_getMaxMemoryKilobytesLong_0
+    procedure :: jm_getMaxMemoryMegabytesLong_0 => JvmStatistics_jm_getMaxMemoryMegabytesLong_0
+    procedure :: jm_getTotalMemoryBytesLong_0 => JvmStatistics_jm_getTotalMemoryBytesLong_0
+    procedure :: jm_getTotalMemoryKilobytesLong_0 => JvmStatistics_jm_getTotalMemoryKilobytesLong_0
+    procedure :: jm_getTotalMemoryMegabytesLong_0 => JvmStatistics_jm_getTotalMemoryMegabytesLong_0
+    procedure :: jm_getFreeMemoryBytesString_0 => JvmStatistics_jm_getFreeMemoryBytesString_0
+    procedure :: jm_getFreeMemoryKilobytesString_0 => JvmStatistics_jm_getFreeMemoryKilobytesString_0
+    procedure :: jm_getFreeMemoryMegabytesString_0 => JvmStatistics_jm_getFreeMemoryMegabytesString_0
+    procedure :: jm_getMaxMemoryBytesString_0 => JvmStatistics_jm_getMaxMemoryBytesString_0
+    procedure :: jm_getMaxMemoryKilobytesString_0 => JvmStatistics_jm_getMaxMemoryKilobytesString_0
+    procedure :: jm_getMaxMemoryMegabytesString_0 => JvmStatistics_jm_getMaxMemoryMegabytesString_0
+    procedure :: jm_getTotalMemoryBytesString_0 => JvmStatistics_jm_getTotalMemoryBytesString_0
+    procedure :: jm_getTotalMemoryKilobytesString_0 => JvmStatistics_jm_getTotalMemoryKilobytesString_0
+    procedure :: jm_getTotalMemoryMegabytesString_0 => JvmStatistics_jm_getTotalMemoryMegabytesString_0
+    procedure :: jm_getNumberOfThreads_0 => JvmStatistics_jm_getNumberOfThreads_0
+    procedure :: jm_getNumberOfThreadsLong_0 => JvmStatistics_jm_getNumberOfThreadsLong_0
+    procedure :: jm_getNumberOfThreadsString_0 => JvmStatistics_jm_getNumberOfThreadsString_0
+    procedure :: jm_collectGarbage_0 => JvmStatistics_jm_collectGarbage_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function JvmStatistics_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JvmStatistics), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JvmStatistics)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TJvmStatistics = class(TObject)
-  public
-    runtime: TRuntime;
-    procedure InitFields;
-        constructor Create;
-        function getFreeMemoryBytes: Int64; virtual;
-        function getFreeMemoryKilobytes: Int64; virtual;
-        function getFreeMemoryMegabytes: Int64; virtual;
-        function getMaxMemoryBytes: Int64; virtual;
-        function getMaxMemoryKilobytes: Int64; virtual;
-        function getMaxMemoryMegabytes: Int64; virtual;
-        function getTotalMemoryBytes: Int64; virtual;
-        function getTotalMemoryKilobytes: Int64; virtual;
-        function getTotalMemoryMegabytes: Int64; virtual;
-        function getFreeMemoryBytesLong: Int64; virtual;
-        function getFreeMemoryKilobytesLong: Int64; virtual;
-        function getFreeMemoryMegabytesLong: Int64; virtual;
-        function getMaxMemoryBytesLong: Int64; virtual;
-        function getMaxMemoryKilobytesLong: Int64; virtual;
-        function getMaxMemoryMegabytesLong: Int64; virtual;
-        function getTotalMemoryBytesLong: Int64; virtual;
-        function getTotalMemoryKilobytesLong: Int64; virtual;
-        function getTotalMemoryMegabytesLong: Int64; virtual;
-        function getFreeMemoryBytesString: string; virtual;
-        function getFreeMemoryKilobytesString: string; virtual;
-        function getFreeMemoryMegabytesString: string; virtual;
-        function getMaxMemoryBytesString: string; virtual;
-        function getMaxMemoryKilobytesString: string; virtual;
-        function getMaxMemoryMegabytesString: string; virtual;
-        function getTotalMemoryBytesString: string; virtual;
-        function getTotalMemoryKilobytesString: string; virtual;
-        function getTotalMemoryMegabytesString: string; virtual;
-        function getNumberOfThreads: Int64; virtual;
-        function getNumberOfThreadsLong: Int64; virtual;
-        function getNumberOfThreadsString: string; virtual;
-        procedure collectGarbage; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TJvmStatistics.InitFields;
-begin
-  
-end;
+  recursive function JvmStatistics_jnew_0() result(this)
+    class(JvmStatistics), pointer :: this
+    allocate(this)
+    this%jclass = 'JvmStatistics'
     
+        this%f_runtime => Runtime_jm_getRuntime_0()
+  end function
 
-constructor TJvmStatistics.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.runtime := TRuntime.getRuntime();
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryBytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%f_runtime%jm_freeMemory_0()
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryBytes: Int64;
-begin
-        Exit(Self.runtime.freeMemory());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryKilobytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getFreeMemoryBytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryKilobytes: Int64;
-begin
-        Exit((Self.getFreeMemoryBytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryMegabytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getFreeMemoryKilobytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryMegabytes: Int64;
-begin
-        Exit((Self.getFreeMemoryKilobytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryBytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%f_runtime%jm_maxMemory_0()
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryBytes: Int64;
-begin
-        Exit(Self.runtime.maxMemory());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryKilobytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getMaxMemoryBytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryKilobytes: Int64;
-begin
-        Exit((Self.getMaxMemoryBytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryMegabytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getMaxMemoryKilobytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryMegabytes: Int64;
-begin
-        Exit((Self.getMaxMemoryKilobytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryBytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%f_runtime%jm_totalMemory_0()
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryBytes: Int64;
-begin
-        Exit(Self.runtime.totalMemory());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryKilobytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getTotalMemoryBytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryKilobytes: Int64;
-begin
-        Exit((Self.getTotalMemoryBytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryMegabytes_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = (this%jm_getTotalMemoryKilobytes_0() / 1024_8)
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryMegabytes: Int64;
-begin
-        Exit((Self.getTotalMemoryKilobytes()) div (1024));
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryBytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getFreeMemoryBytes_0()
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryBytesLong: Int64;
-begin
-        Exit(Self.getFreeMemoryBytes());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryKilobytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getFreeMemoryKilobytes_0()
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryKilobytesLong: Int64;
-begin
-        Exit(Self.getFreeMemoryKilobytes());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryMegabytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getFreeMemoryMegabytes_0()
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryMegabytesLong: Int64;
-begin
-        Exit(Self.getFreeMemoryMegabytes());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryBytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getMaxMemoryBytes_0()
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryBytesLong: Int64;
-begin
-        Exit(Self.getMaxMemoryBytes());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryKilobytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getMaxMemoryKilobytes_0()
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryKilobytesLong: Int64;
-begin
-        Exit(Self.getMaxMemoryKilobytes());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryMegabytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getMaxMemoryMegabytes_0()
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryMegabytesLong: Int64;
-begin
-        Exit(Self.getMaxMemoryMegabytes());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryBytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getTotalMemoryBytes_0()
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryBytesLong: Int64;
-begin
-        Exit(Self.getTotalMemoryBytes());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryKilobytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getTotalMemoryKilobytes_0()
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryKilobytesLong: Int64;
-begin
-        Exit(Self.getTotalMemoryKilobytes());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryMegabytesLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getTotalMemoryMegabytes_0()
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryMegabytesLong: Int64;
-begin
-        Exit(Self.getTotalMemoryMegabytes());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryBytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp1
+        jtemp1 = this%jm_getFreeMemoryBytesLong_0()
+        jresult = JR_toString(jtemp1)
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryBytesString: string;
-begin
-        Exit(Self.getFreeMemoryBytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryKilobytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp2
+        jtemp2 = this%jm_getFreeMemoryKilobytesLong_0()
+        jresult = JR_toString(jtemp2)
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryKilobytesString: string;
-begin
-        Exit(Self.getFreeMemoryKilobytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getFreeMemoryMegabytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp3
+        jtemp3 = this%jm_getFreeMemoryMegabytesLong_0()
+        jresult = JR_toString(jtemp3)
+        return
+  end function
 
-function TJvmStatistics.getFreeMemoryMegabytesString: string;
-begin
-        Exit(Self.getFreeMemoryMegabytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryBytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp4
+        jtemp4 = this%jm_getMaxMemoryBytesLong_0()
+        jresult = JR_toString(jtemp4)
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryBytesString: string;
-begin
-        Exit(Self.getMaxMemoryBytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryKilobytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp5
+        jtemp5 = this%jm_getMaxMemoryKilobytesLong_0()
+        jresult = JR_toString(jtemp5)
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryKilobytesString: string;
-begin
-        Exit(Self.getMaxMemoryKilobytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getMaxMemoryMegabytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp6
+        jtemp6 = this%jm_getMaxMemoryMegabytesLong_0()
+        jresult = JR_toString(jtemp6)
+        return
+  end function
 
-function TJvmStatistics.getMaxMemoryMegabytesString: string;
-begin
-        Exit(Self.getMaxMemoryMegabytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryBytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp7
+        jtemp7 = this%jm_getTotalMemoryBytesLong_0()
+        jresult = JR_toString(jtemp7)
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryBytesString: string;
-begin
-        Exit(Self.getTotalMemoryBytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryKilobytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp8
+        jtemp8 = this%jm_getTotalMemoryKilobytesLong_0()
+        jresult = JR_toString(jtemp8)
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryKilobytesString: string;
-begin
-        Exit(Self.getTotalMemoryKilobytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getTotalMemoryMegabytesString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp9
+        jtemp9 = this%jm_getTotalMemoryMegabytesLong_0()
+        jresult = JR_toString(jtemp9)
+        return
+  end function
 
-function TJvmStatistics.getTotalMemoryMegabytesString: string;
-begin
-        Exit(Self.getTotalMemoryMegabytesLong().toString());
-end;
-    
+  recursive function JvmStatistics_jm_getNumberOfThreads_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = int(Thread_jm_activeCount_0(), 8)
+        return
+  end function
 
-function TJvmStatistics.getNumberOfThreads: Int64;
-begin
-        Exit(TThread.activeCount());
-end;
-    
+  recursive function JvmStatistics_jm_getNumberOfThreadsLong_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    integer(8) :: jresult
+        jresult = this%jm_getNumberOfThreads_0()
+        return
+  end function
 
-function TJvmStatistics.getNumberOfThreadsLong: Int64;
-begin
-        Exit(Self.getNumberOfThreads());
-end;
-    
+  recursive function JvmStatistics_jm_getNumberOfThreadsString_0(this) result(jresult)
+    class(JvmStatistics), target :: this
+    character(len=:), allocatable :: jresult
+    integer(8) :: jtemp10
+        jtemp10 = this%jm_getNumberOfThreadsLong_0()
+        jresult = JR_toString(jtemp10)
+        return
+  end function
 
-function TJvmStatistics.getNumberOfThreadsString: string;
-begin
-        Exit(Self.getNumberOfThreadsLong().toString());
-end;
-    
-
-procedure TJvmStatistics.collectGarbage;
-begin
-        Self.runtime.gc();
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine JvmStatistics_jm_collectGarbage_0(this)
+    class(JvmStatistics), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_runtime%jm_gc_0()
+  end subroutine
+end module JvmStatistics_m
 

@@ -15,6 +15,8 @@
 module KeySpecFactory_m
   use JR_m
   use KeySpec_m
+  use DESKeySpec_m
+  use DESedeKeySpec_m
   use TsUtil_m
   use PreLogUtil_m
   use CommonStrings_m
@@ -96,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_tsUtil => TsUtil_jm_getInstance_0()
             if ((j_tsUtil%jm_compareTo_2(j_algorithm, this%f_DES) == 0)) then

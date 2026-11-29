@@ -87,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_displayChangeEventListener)
         jtemp1 => DisplayChangeEventHandler_jm_getInstance_0()
         call jtemp1%jm_addListenerInterface_1(j_displayChangeEventListener)
@@ -105,12 +106,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_displayChangeEventHandler => DisplayChangeEventHandler_jm_getInstance_0()
         continue
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = this%f_list%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_displayChangeEventListener => DisplayChangeEventListener_jcast(this%f_list%f_objectArray((j_index) + 1)%v)
             call j_displayChangeEventHandler%jm_removeListener_1(j_displayChangeEventListener)
         end do

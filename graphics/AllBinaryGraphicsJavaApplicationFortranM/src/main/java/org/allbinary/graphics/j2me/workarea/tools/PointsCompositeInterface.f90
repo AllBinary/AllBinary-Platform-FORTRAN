@@ -1,44 +1,51 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.j2me.workarea.tools
+module PointsCompositeInterface_m
+  use JR_m
+  use PointsInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.j2me.workarea.tools
-unit PointsCompositeInterface;
+  type, extends(JObject) :: PointsCompositeInterface
+  contains
+    procedure :: jm_getPointsInterface_0 => PointsCompositeInterface_jm_getPointsInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PointsInterface;
+  function PointsCompositeInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PointsCompositeInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PointsCompositeInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IPointsCompositeInterface = interface(IJavaObject) ['IPointsCompositeInterface']
-        function getPointsInterface: IPointsInterface;
-  end;
-  TPointsCompositeInterface = IPointsCompositeInterface;
+  function PointsCompositeInterface_jnew_0() result(this)
+    class(PointsCompositeInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'PointsCompositeInterface'
+  end function
 
-implementation
-
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PointsCompositeInterface_jm_getPointsInterface_0(this) result(jresult)
+    class(PointsCompositeInterface), target :: this
+    class(PointsInterface), pointer :: jresult
+    error stop 'AbstractMethodError: PointsCompositeInterface.getPointsInterface'
+  end function
+end module PointsCompositeInterface_m
 

@@ -1,129 +1,211 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package bundle.input.automation
+module InputAutomationBundleActivator_m
+  use JR_m
+  use BundleActivator_m
+  use BundleContext_m
+  use InputAutomationConfigurationModuleChangeListener_m
+  use InputAutomationRobotChangeListener_m
+  use InputAutomationJFrame_m
+  use InputAutomationModuleServiceConsumer_m
+  use InputAutomationNewBundleRunnable_m
+  use InputAutomationServiceFactory_m
+  use InputAutomationRobotServiceConsumer_m
+  use LogUtil_m
+  use OSGIActivatorUtil_m
+  use CommonStrings_m
+  use Thread_m
+  use InputAutomationBundleActivatorListenerInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package bundle.input.automation
-unit InputAutomationBundleActivator;
+  type, extends(BundleActivator) :: InputAutomationBundleActivator
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_start_1 => InputAutomationBundleActivator_jm_start_1
+    procedure :: jm_registerAsService_0 => InputAutomationBundleActivator_jm_registerAsService_0
+    procedure :: jm_useServices_0 => InputAutomationBundleActivator_jm_useServices_0
+    procedure :: jm_stop_1 => InputAutomationBundleActivator_jm_stop_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! InputAutomationBundleActivator used as a InputAutomationBundleActivatorListenerInterface
+  type, extends(InputAutomationBundleActivatorListenerInterface) :: InputAutomationBundleActivator_jas_InputAutomationBund_4f2f8123
+    class(InputAutomationBundleActivator), pointer :: jtarget => null()
+  contains
+    procedure :: jm_registerAsService_0 => InputAutomationBundleActivator_jas_InputAutomationBund_2781cc11
+    procedure :: jm_useServices_0 => InputAutomationBundleActivator_jas_InputAutomationBund_25abfb16
+  end type
 
-interface
+  class(Thread), pointer, save :: InputAutomationBundleActivator_jcell_moduleManagementThread => null()
+  logical, save :: InputAutomationBundleActivator_jset_moduleManagementThread = .false.
+  class(BundleContext), pointer, save :: InputAutomationBundleActivator_jcell_bundleContext => null()
+  logical, save :: InputAutomationBundleActivator_jset_bundleContext = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BundleActivator, BundleContext, LogUtil, CommonStrings, InputAutomationBundleActivatorListenerInterface;
+contains
 
-type
-  {AB:TYPES}
-  TInputAutomationBundleActivator = class(TInterfacedObject, IBundleActivator, IInputAutomationBundleActivatorListenerInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    class var moduleManagementThread: TThread;
-    class var bundleContext: TBundleContext;
-    procedure InitFields;
-    function JavaObject: TObject;
-    constructor Create;
-        class function getBundleContext: TBundleContext; static;
-        procedure start(bundleContext_: TBundleContext); virtual;
-        procedure registerAsService; virtual;
-        procedure useServices; virtual;
-        procedure stop(context: TBundleContext); virtual;
-  end;
+  function InputAutomationBundleActivator_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationBundleActivator), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationBundleActivator)
+      jresult => object
+    class is (InputAutomationBundleActivator_jas_InputAutomationBund_4f2f8123)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
-uses
-  InputAutomationConfigurationModuleChangeListener, InputAutomationRobotChangeListener, InputAutomationJFrame, InputAutomationModuleServiceConsumer, InputAutomationNewBundleRunnable, InputAutomationServiceFactory, InputAutomationRobotServiceConsumer, OSGIActivatorUtil;
+  function InputAutomationBundleActivator_jas_InputAutomationBund_387f4e92(object) result(jresult)
+    class(InputAutomationBundleActivator), target :: object
+    class(InputAutomationBundleActivator_jas_InputAutomationBund_4f2f8123), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'InputAutomationBundleActivator'
+    jresult%jtarget => object
+  end function
 
+  recursive subroutine InputAutomationBundleActivator_jas_InputAutomationBund_2781cc11(this)
+    class(InputAutomationBundleActivator_jas_InputAutomationBund_4f2f8123), target :: this
+    call this%jtarget%jm_registerAsService_0()
+  end subroutine
 
-{AB:CODE}
+  recursive subroutine InputAutomationBundleActivator_jas_InputAutomationBund_25abfb16(this)
+    class(InputAutomationBundleActivator_jas_InputAutomationBund_4f2f8123), target :: this
+    call this%jtarget%jm_useServices_0()
+  end subroutine
 
-procedure TInputAutomationBundleActivator.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
+  function InputAutomationBundleActivator_jstatic_moduleManagementThread() result(jresult)
+    class(Thread), pointer :: jresult
+    if (.not. InputAutomationBundleActivator_jset_moduleManagementThread) then
+      InputAutomationBundleActivator_jset_moduleManagementThread = .true.
+    end if
+    jresult => InputAutomationBundleActivator_jcell_moduleManagementThread
+  end function
 
-function TInputAutomationBundleActivator.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  subroutine InputAutomationBundleActivator_jsetstatic_moduleManage_69a27805(jvalue)
+    class(Thread), target, optional :: jvalue
+    InputAutomationBundleActivator_jset_moduleManagementThread = .true.
+    if (present(jvalue)) then
+      InputAutomationBundleActivator_jcell_moduleManagementThread => jvalue
+    else
+      InputAutomationBundleActivator_jcell_moduleManagementThread => null()
+    end if
+  end subroutine
 
-constructor TInputAutomationBundleActivator.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  function InputAutomationBundleActivator_jstatic_bundleContext() result(jresult)
+    class(BundleContext), pointer :: jresult
+    if (.not. InputAutomationBundleActivator_jset_bundleContext) then
+      InputAutomationBundleActivator_jset_bundleContext = .true.
+    end if
+    jresult => InputAutomationBundleActivator_jcell_bundleContext
+  end function
 
-class function TInputAutomationBundleActivator.getBundleContext: TBundleContext;
-begin
-        Exit(TInputAutomationBundleActivator.bundleContext);
-end;
-    
+  subroutine InputAutomationBundleActivator_jsetstatic_bundleContext(jvalue)
+    class(BundleContext), target, optional :: jvalue
+    InputAutomationBundleActivator_jset_bundleContext = .true.
+    if (present(jvalue)) then
+      InputAutomationBundleActivator_jcell_bundleContext => jvalue
+    else
+      InputAutomationBundleActivator_jcell_bundleContext => null()
+    end if
+  end subroutine
 
-// throws Exception
-procedure TInputAutomationBundleActivator.start(bundleContext_: TBundleContext);
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.START);
-            Self.bundleContext := bundleContext_;
-            TInputAutomationBundleActivator.moduleManagementThread := TThread.Create(True);
-            TInputAutomationBundleActivator.moduleManagementThread.start();
-            TInputAutomationJFrame.create_(Self);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.START, TJava.Box(e));
-            raise e;
-            end;
-        end;
-end;
-    
+  function InputAutomationBundleActivator_jnew_0() result(this)
+    class(InputAutomationBundleActivator), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationBundleActivator'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+  end function
 
-// throws Exception
-procedure TInputAutomationBundleActivator.registerAsService;
-begin
-        TOSGIActivatorUtil.registerAsService(Self.getBundleContext(), TInputAutomationServiceFactory.getInstance(), TInputAutomationConfigurationModuleChangeListener.getName());
-        TOSGIActivatorUtil.registerAsService(Self.getBundleContext(), TInputAutomationServiceFactory.getInstance(), TInputAutomationRobotChangeListener.getName());
-end;
-    
+  recursive function InputAutomationBundleActivator_jm_getBundleContext_0() result(jresult)
+    class(BundleContext), pointer :: jresult
+        jresult => InputAutomationBundleActivator_jstatic_bundleContext()
+        return
+  end function
 
-// throws Exception
-procedure TInputAutomationBundleActivator.useServices;
-begin
-        TInputAutomationRobotServiceConsumer.Create(Self.getBundleContext()).process();
-        TInputAutomationModuleServiceConsumer.Create(Self.getBundleContext()).process();
-end;
-    
+  recursive subroutine InputAutomationBundleActivator_jm_start_1(this, j_bundleContext)
+    class(InputAutomationBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_bundleContext
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_START)
+            call InputAutomationBundleActivator_jsetstatic_bundleContext(j_bundleContext)
+            call InputAutomationBundleActivator_jsetstatic_moduleManage_69a27805(Thread_jnew_1(InputAutomationNewBundleRunnable_jnew_1(this)))
+            associate (jstaticref1 => InputAutomationBundleActivator_jstatic_moduleManagementThread())
+            call jstaticref1%jm_start_0()
+            end associate
+            call InputAutomationJFrame_jm_create_1(InputAutomationBundleActivator_jas_InputAutomationBund_387f4e92(this))
+  end subroutine
 
-// throws Exception
-procedure TInputAutomationBundleActivator.stop(context: TBundleContext);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'stop');
-        if not TJava.IsNull(TInputAutomationJFrame.getInstance()) then begin
-            TInputAutomationJFrame.destroy();
-        end else begin
-            Self.logUtil.putF('Nothing to stop', TJava.Box(Self), 'stop');
-        end;
-end;
+  recursive subroutine InputAutomationBundleActivator_jm_registerAsService_0(this)
+    class(InputAutomationBundleActivator), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call OSGIActivatorUtil_jm_registerAsService_3(this%jm_getBundleContext_0(), InputAutomationServiceFactory_jm_getInstance_0(), 'InputAutomationConfigurationModuleChangeListener'%jm_getName_0())
+        call OSGIActivatorUtil_jm_registerAsService_3(this%jm_getBundleContext_0(), InputAutomationServiceFactory_jm_getInstance_0(), 'InputAutomationRobotChangeListener'%jm_getName_0())
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  
-  
-  {AB:END}
+  recursive subroutine InputAutomationBundleActivator_jm_useServices_0(this)
+    class(InputAutomationBundleActivator), target :: this
+    class(InputAutomationRobotServiceConsumer), pointer :: jtemp1
+    class(InputAutomationModuleServiceConsumer), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => InputAutomationRobotServiceConsumer_jnew_1(this%jm_getBundleContext_0())
+        call jtemp1%jm_process_0()
+        jtemp2 => InputAutomationModuleServiceConsumer_jnew_1(this%jm_getBundleContext_0())
+        call jtemp2%jm_process_0()
+  end subroutine
 
-end.
+  recursive subroutine InputAutomationBundleActivator_jm_stop_1(this, j_context)
+    class(InputAutomationBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'stop')
+        if (associated(InputAutomationJFrame_jm_getInstance_0())) then
+            call InputAutomationJFrame_jm_destroy_0()
+        else
+            call this%f_logUtil%jm_putF_3('Nothing to stop', this, 'stop')
+        end if
+  end subroutine
+end module InputAutomationBundleActivator_m
 

@@ -1,104 +1,106 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log
+module XmlRpcRemoteLogClient_m
+  use JR_m
+  use StringUtil_m
+  use IOException_m
+  use XmlRpcClient_m
+  use XmlRpcException_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use XmlRpcAbeClient_m
+  use NoCrypt_m
+  use AbeClientInformationInterface_m
+  use CommonLabels_m
+  use CommonSeps_m
+  use ABHashtable_m
+  use System_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log
-unit XmlRpcRemoteLogClient;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, XmlRpcAbeClient, NoCrypt, AbeClientInformationInterface;
-
-type
-  {AB:TYPES}
-  TXmlRpcRemoteLogClient = class(TXmlRpcAbeClient)
-  public
-    noCrypt: TNoCrypt;
-    procedure InitFields;
-        constructor Create(clientInfo: IAbeClientInformationInterface);
-        function get(anyType: TObject): TObject; virtual;
-  end;
-
-implementation
-uses
-  StringUtil, XmlRpcClient, XmlRpcException, BasicArrayList, BasicArrayListD, CommonLabels, CommonSeps, ABHashtable;
+  type, extends(XmlRpcAbeClient) :: XmlRpcRemoteLogClient
+    class(NoCrypt), pointer :: f_noCrypt => null()
+  contains
+    procedure :: jm_get_1 => XmlRpcRemoteLogClient_jm_get_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TXmlRpcRemoteLogClient.InitFields;
-begin
-  Self.noCrypt := TNoCrypt.Create();
-end;
-    
+  function XmlRpcRemoteLogClient_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(XmlRpcRemoteLogClient), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (XmlRpcRemoteLogClient)
+      jresult => object
+    end select
+  end function
 
-constructor TXmlRpcRemoteLogClient.Create(clientInfo: IAbeClientInformationInterface);
-begin
-        inherited Create(clientInfo, 'SSLLogServ.logUtil');
-        InitFields;
-end;
-    
+  recursive function XmlRpcRemoteLogClient_jnew_1(j_clientInfo) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_clientInfo
+    class(XmlRpcRemoteLogClient), pointer :: this
+    allocate(this)
+    this%jclass = 'XmlRpcRemoteLogClient'
+    this%f_noCrypt => NoCrypt_jnew_0()
+        continue ! super()
+  end function
 
-// throws Exception
-function TXmlRpcRemoteLogClient.get(anyType: TObject): TObject;
-var
-  param: TBasicArrayList;
-  serverUrl: string;
-  index: Integer;
-  xmlRpcClient_: TXmlRpcClient;
-  hashtable: TABHashtable<TObject, TObject>;
-  result_: TObject;
-begin
-        try
-            param := TBasicArrayListD.Create();
-            serverUrl := Self.getClientInfo().getLicenseServer(Self.getServer());
-            index := (RPos(TJava.ToString('/'), serverUrl) - 1);
-            serverUrl := Copy(serverUrl, (0) + 1, ((index) + (1)) - (0)) + 'logservssl.php';
-            xmlRpcClient_ := TXmlRpcClient.Create(serverUrl);
-            Self.setClient(xmlRpcClient_);
-            xmlRpcClient_.setBasicAuthentication(TStringUtil.getInstance().EMPTY_STRING, TStringUtil.getInstance().EMPTY_STRING);
-            hashtable := TABHashtable<TObject, TObject>(TJava.ToObject(anyType));
-            param.add(TJava.Box(hashtable));
-            result_ := TJava.Box(xmlRpcClient_.executeWithCrypt(Self.getRemoteMethod(), param, Self.noCrypt));
-            WriteLn(TJava.ToString((TCommonLabels.getInstance().RESULT_) + (TCommonSeps.getInstance().NEW_LINE)) + result_.toString());
-            Exit(TJava.Box(result_));
-        except
-            on e: TIOException do begin
-            WriteLn('IOException Trying Other Servers');
-            if not (e.Message.startsWith(HOST_NOT_RESOLVED)) then begin
-                Exit(TJava.Box(Self.tryAnother(anyType)));
-            end else begin
-                raise SysUtils.Exception.Create(HOST_NOT_RESOLVED_MSG);
-            end;
-            end;
-            on e: TXmlRpcException do begin
-            Exit(TJava.Box(Self.tryAnother(anyType)));
-            end;
-            on e: SysUtils.Exception do begin
-            Exit(TJava.Box(Self.tryAnother(anyType)));
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function XmlRpcRemoteLogClient_jm_get_1(this, j_anyType) result(jresult)
+    class(XmlRpcRemoteLogClient), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+    class(BasicArrayList), pointer :: j_param
+    character(len=:), allocatable :: j_serverUrl
+    integer(4) :: j_index
+    class(XmlRpcClient), pointer :: j_xmlRpcClient
+    class(ABHashtable), pointer :: j_hashtable
+    class(JObject), pointer :: j_result
+    class(AbeClientInformationInterface), pointer :: jtemp1
+    class(StringUtil), pointer :: jtemp2
+    class(StringUtil), pointer :: jtemp3
+    class(CommonLabels), pointer :: jtemp4
+    class(CommonSeps), pointer :: jtemp5
+    class(JObject), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_param => BasicArrayListD_jnew_0()
+            jtemp1 => this%jm_getClientInfo_0()
+            j_serverUrl = jtemp1%jm_getLicenseServer_1(this%jm_getServer_0())
+            j_index = JR_lastIndexOf(j_serverUrl, '/')
+            j_serverUrl = (JR_substring(j_serverUrl, 0, (j_index + 1)) // 'logservssl.php')
+            j_xmlRpcClient => XmlRpcClient_jnew_1(j_serverUrl)
+            call this%jm_setClient_1(j_xmlRpcClient)
+            jtemp2 => StringUtil_jm_getInstance_0()
+            jtemp3 => StringUtil_jm_getInstance_0()
+            call j_xmlRpcClient%jm_setBasicAuthentication_2(jtemp2%f_EMPTY_STRING, jtemp3%f_EMPTY_STRING)
+            j_hashtable => ABHashtable_jcast(j_anyType)
+            jdiscardBoolean = j_param%jm_add_1(j_hashtable)
+            j_result => j_xmlRpcClient%jm_executeWithCrypt_3(this%jm_getRemoteMethod_0(), j_param, this%f_noCrypt)
+            jtemp4 => CommonLabels_jm_getInstance_0()
+            jtemp5 => CommonSeps_jm_getInstance_0()
+            call JR_println(((jtemp4%f_RESULT_ // jtemp5%f_NEW_LINE) // JR_toString(j_result)))
+            jresult => j_result
+            return
+  end function
+end module XmlRpcRemoteLogClient_m
 

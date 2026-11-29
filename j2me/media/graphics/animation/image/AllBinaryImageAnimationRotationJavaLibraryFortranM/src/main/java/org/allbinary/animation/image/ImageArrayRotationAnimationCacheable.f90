@@ -32,7 +32,7 @@ module ImageArrayRotationAnimationCacheable_m
   type, extends(CacheableInterface) :: ImageArrayRotationAnimationCacheable_jas_CacheableInterface
     class(ImageArrayRotationAnimationCacheable), pointer :: jtarget => null()
   contains
-    procedure :: jm_getKey_0 => ImageArrayRotationAnimationCacheable_jas_CacheableInterface_jm_getKey_0
+    procedure :: jm_getKey_0 => ImageArrayRotationAnimationCacheable_jas_CacheableInte_6f0be902
   end type
 
 
@@ -46,10 +46,12 @@ contains
     select type (object)
     class is (ImageArrayRotationAnimationCacheable)
       jresult => object
+    class is (ImageArrayRotationAnimationCacheable_jas_CacheableInterface)
+      jresult => object%jtarget
     end select
   end function
 
-  function ImageArrayRotationAnimationCacheable_jas_CacheableInterface_jnew(object) result(jresult)
+  function ImageArrayRotationAnimationCacheable_jas_CacheableInte_7949f58a(object) result(jresult)
     class(ImageArrayRotationAnimationCacheable), target :: object
     class(ImageArrayRotationAnimationCacheable_jas_CacheableInterface), pointer :: jresult
     allocate(jresult)
@@ -57,7 +59,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function ImageArrayRotationAnimationCacheable_jas_CacheableInterface_jm_getKey_0(this) result(jresult)
+  recursive function ImageArrayRotationAnimationCacheable_jas_CacheableInte_6f0be902(this) result(jresult)
     class(ImageArrayRotationAnimationCacheable_jas_CacheableInterface), target :: this
     class(JObject), pointer :: jresult
     jresult => this%jtarget%jm_getKey_0()
@@ -69,7 +71,9 @@ contains
     class(ImageArrayRotationAnimationCacheable), pointer :: this
     allocate(this)
     this%jclass = 'ImageArrayRotationAnimationCacheable'
+        associate (jstatic_N67717 => ImageArrayRotationAnimationInfo_jcast(j_anyType), jstatic_N67749 => ImageArrayRotationAnimationInfo_jcast(j_anyType), jstatic_N67781 => ImageArrayRotationAnimationInfo_jcast(j_anyType), jstatic_N67813 => ImageArrayRotationAnimationInfo_jcast(j_anyType), jstatic_N67845 => ImageArrayRotationAnimationInfo_jcast(j_anyType))
         continue ! super()
+        end associate
   end function
 
   recursive function ImageArrayRotationAnimationCacheable_jm_getKey_0(this) result(jresult)

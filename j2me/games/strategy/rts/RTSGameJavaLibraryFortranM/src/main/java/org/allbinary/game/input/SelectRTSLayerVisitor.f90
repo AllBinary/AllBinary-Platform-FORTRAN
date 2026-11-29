@@ -1,50 +1,51 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit SelectRTSLayerVisitor;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module SelectRTSLayerVisitor_m
+  use JR_m
+  use Visitor_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(Visitor) :: SelectRTSLayerVisitor
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Visitor;
+contains
 
-type
-  {AB:TYPES}
-  TSelectRTSLayerVisitor = class(TVisitor)
-  public
-        constructor Create;
-  end;
+  function SelectRTSLayerVisitor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectRTSLayerVisitor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectRTSLayerVisitor)
+      jresult => object
+    end select
+  end function
 
-implementation
+  recursive function SelectRTSLayerVisitor_jnew_0() result(this)
+    class(SelectRTSLayerVisitor), pointer :: this
+    allocate(this)
+    this%jclass = 'SelectRTSLayerVisitor'
+        continue
+  end function
+end module SelectRTSLayerVisitor_m
 
-{AB:CODE}
-    
-
-constructor TSelectRTSLayerVisitor.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function SelectRTSLayerVisitor_jnew_0_jext() result(this)
+  use SelectRTSLayerVisitor_m, only: JObject, SelectRTSLayerVisitor_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => SelectRTSLayerVisitor_jnew_0()
+end function
 

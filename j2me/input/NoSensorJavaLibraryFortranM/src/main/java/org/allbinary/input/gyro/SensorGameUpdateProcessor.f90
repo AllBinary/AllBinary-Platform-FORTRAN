@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setInputSensor_1(NoAllBinarySensor_jm_getInstance_0())
   end subroutine
 end module SensorGameUpdateProcessor_m

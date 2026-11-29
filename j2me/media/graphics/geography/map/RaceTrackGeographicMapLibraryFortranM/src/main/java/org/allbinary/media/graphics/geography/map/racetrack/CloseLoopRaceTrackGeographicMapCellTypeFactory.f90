@@ -1,65 +1,83 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map.racetrack
+module CloseLoopRaceTrackGeographicMapCellTypeFactory_m
+  use JR_m
+  use RaceTrackGeographicMapCellTypeFactory_m
+  use EmptyRaceRaceTrackGeographicMapCellTypeFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-unit CloseLoopRaceTrackGeographicMapCellTypeFactory;
+  type, extends(RaceTrackGeographicMapCellTypeFactory) :: CloseLoopRaceTrackGeographicMapCellTypeFactory
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(CloseLoopRaceTrackGeographicMapCellTypeFactory), pointer, save :: CloseLoopRaceTrackGeographicMapCellTypeFactory_jcell_instanceC => null()
+  logical, save :: CloseLoopRaceTrackGeographicMapCellTypeFactory_jset_instanceC = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, RaceTrackGeographicMapCellTypeFactory;
+  function CloseLoopRaceTrackGeographicMapCellTypeFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CloseLoopRaceTrackGeographicMapCellTypeFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CloseLoopRaceTrackGeographicMapCellTypeFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCloseLoopRaceTrackGeographicMapCellTypeFactory = class(TRaceTrackGeographicMapCellTypeFactory)
-  public
-    class var instanceC: TCloseLoopRaceTrackGeographicMapCellTypeFactory;
-        class function getInstance: TCloseLoopRaceTrackGeographicMapCellTypeFactory; static;
-        constructor Create;
-  end;
+  function CloseLoopRaceTrackGeographicMapCellTypeFactory_jstatic_4348724f() result(jresult)
+    class(CloseLoopRaceTrackGeographicMapCellTypeFactory), pointer :: jresult
+    if (.not. CloseLoopRaceTrackGeographicMapCellTypeFactory_jset_instanceC) then
+      CloseLoopRaceTrackGeographicMapCellTypeFactory_jset_instanceC = .true.
+      CloseLoopRaceTrackGeographicMapCellTypeFactory_jcell_instanceC => CloseLoopRaceTrackGeographicMapCellTypeFactory_jnew_0()
+    end if
+    jresult => CloseLoopRaceTrackGeographicMapCellTypeFactory_jcell_instanceC
+  end function
 
-implementation
-uses
-  EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+  subroutine CloseLoopRaceTrackGeographicMapCellTypeFactory_jsetsta_9ce9504d(jvalue)
+    class(CloseLoopRaceTrackGeographicMapCellTypeFactory), target, optional :: jvalue
+    CloseLoopRaceTrackGeographicMapCellTypeFactory_jset_instanceC = .true.
+    if (present(jvalue)) then
+      CloseLoopRaceTrackGeographicMapCellTypeFactory_jcell_instanceC => jvalue
+    else
+      CloseLoopRaceTrackGeographicMapCellTypeFactory_jcell_instanceC => null()
+    end if
+  end subroutine
 
+  recursive function CloseLoopRaceTrackGeographicMapCellTypeFactory_jnew_0() result(this)
+    class(CloseLoopRaceTrackGeographicMapCellTypeFactory), pointer :: this
+    class(EmptyRaceRaceTrackGeographicMapCellTypeFactory), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'CloseLoopRaceTrackGeographicMapCellTypeFactory'
+        jtemp1 => EmptyRaceRaceTrackGeographicMapCellTypeFactory_jm_getInstance_0()
+        this%f_EMPTY_CELL_TYPE => jtemp1%f_EMPTY_CELL_TYPE
+        this%f_EASY_CELL_TYPE => this%f_EMPTY_CELL_TYPE
+        this%f_FINISH_LINE_ROAD_CELL_TYPE => this%f_START_LINE_ROAD_CELL_TYPE
+  end function
 
-{AB:CODE}
-    
+  recursive function CloseLoopRaceTrackGeographicMapCellTypeFactory_jm_getInstance_0() result(jresult)
+    class(CloseLoopRaceTrackGeographicMapCellTypeFactory), pointer :: jresult
+        jresult => CloseLoopRaceTrackGeographicMapCellTypeFactory_jstatic_4348724f()
+        return
+  end function
+end module CloseLoopRaceTrackGeographicMapCellTypeFactory_m
 
-class function TCloseLoopRaceTrackGeographicMapCellTypeFactory.getInstance: TCloseLoopRaceTrackGeographicMapCellTypeFactory;
-begin
-        Exit(TCloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC);
-end;
-    
-
-constructor TCloseLoopRaceTrackGeographicMapCellTypeFactory.Create;
-begin
-    inherited Create;
-        Self.EMPTY_CELL_TYPE := TEmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE;
-        Self.EASY_CELL_TYPE := Self.EMPTY_CELL_TYPE;
-        Self.FINISH_LINE_ROAD_CELL_TYPE := Self.START_LINE_ROAD_CELL_TYPE;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TCloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC := TCloseLoopRaceTrackGeographicMapCellTypeFactory.Create();
-  {AB:END}
-
-end.
+function CloseLoopRaceTrackGeographicMapCellTypeFactory_jnew_0_jext() result(this)
+  use CloseLoopRaceTrackGeographicMapCellTypeFactory_m, only: JObject, CloseLoopRaceTrackGeographicMapCellTypeFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => CloseLoopRaceTrackGeographicMapCellTypeFactory_jnew_0()
+end function
 

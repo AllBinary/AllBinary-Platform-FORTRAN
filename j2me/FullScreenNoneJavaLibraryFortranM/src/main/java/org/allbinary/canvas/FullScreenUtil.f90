@@ -14,6 +14,8 @@
 ! package org.allbinary.canvas
 module FullScreenUtil_m
   use JR_m
+  use Canvas_m
+  use CommandListener_m
   use Features_m
   use MainFeatureFactory_m
   implicit none
@@ -84,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (present(j_commandListener)) then
             call this%jm_init_1(j_fullScreenInterface)
         end if

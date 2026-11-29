@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module NoPlayer_m
   use JR_m
+  use Control_m
   use StringUtil_m
   use BasicPlayer_m
   use NullControl_m

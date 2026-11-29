@@ -158,6 +158,7 @@ contains
     class(StringMaker), pointer :: jtemp1
     class(StringMaker), pointer :: jtemp2
     class(StringMaker), pointer :: jtemp3
+    logical :: jsc_N66993
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -165,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'WeaponProperties'
     
@@ -172,7 +174,11 @@ contains
     this%f_speed => BasicDecimal_jstatic_ZERO_BIGDECIMAL()
     this%f_MAX = 10240_8
     this%f_ZERO = 0
-        if ((((j_speed < this%f_MAX) .and. (j_speed /= 0_8)) .and. (.not. WeaponProperties_jstatic_messageSent()))) then
+        jsc_N66993 = ((j_speed < this%f_MAX) .and. (j_speed /= 0_8))
+        if (jsc_N66993) then
+            jsc_N66993 = (.not. WeaponProperties_jstatic_messageSent())
+        end if
+        if (jsc_N66993) then
             j_MESSAGE = 'Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: '
             j_commonStrings => CommonStrings_jm_getInstance_0()
             jtemp3 => StringMaker_jnew_0()
@@ -263,6 +269,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         j_stringArray = JR_newStringArray(3)
         j_stringBuffer => StringMaker_jnew_0()
@@ -303,6 +310,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jtemp13 => j_stringBuffer%jm_append_1(WeaponProperties_jstatic_DAMAGE())
         jdiscardRef => jtemp13%jm_appendint_1(this%jm_getDamage_0())

@@ -1,59 +1,52 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.audio.music
-unit MusicManagerFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.audio.music
+module MusicManagerFactory_m
+  use JR_m
+  use BasicArrayList_m
+  use MusicManager_m
+  use MusicService_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, MusicManager;
-
-type
-  {AB:TYPES}
-  TMusicManagerFactory = class(TObject)
-  public
-    constructor Create;
-        class function createMusicManager(soundList: TBasicArrayList): TMusicManager; static;
-  end;
-
-implementation
-uses
-  MusicService;
+  type, extends(JObject) :: MusicManagerFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TMusicManagerFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function MusicManagerFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MusicManagerFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MusicManagerFactory)
+      jresult => object
+    end select
+  end function
 
-class function TMusicManagerFactory.createMusicManager(soundList: TBasicArrayList): TMusicManager;
-begin
-        Exit(TMusicManager.Create(TMusicService, soundList));
-end;
+  function MusicManagerFactory_jnew_0() result(this)
+    class(MusicManagerFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'MusicManagerFactory'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function MusicManagerFactory_jm_createMusicManager_1(j_soundList) result(jresult)
+    class(BasicArrayList), target, optional :: j_soundList
+    class(MusicManager), pointer :: jresult
+        jresult => MusicManager_jnew_2('MusicService', j_soundList)
+        return
+  end function
+end module MusicManagerFactory_m
 

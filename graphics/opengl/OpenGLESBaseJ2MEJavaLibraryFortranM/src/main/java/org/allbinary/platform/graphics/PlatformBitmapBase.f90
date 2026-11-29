@@ -14,6 +14,7 @@
 ! package org.allbinary.platform.graphics
 module PlatformBitmapBase_m
   use JR_m
+  use Image_m
   use NullImage_m
   implicit none
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.combat.damage
 module PtsDamageFloaters_m
   use JR_m
+  use Graphics_m
   use MyRandomFactory_m
   use BasicColor_m
   use BasicColorArrayIndexer_m
@@ -122,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_circularIndexUtil%jm_getIndex_0()
         this%f_lastDamage((j_index) + 1) = j_damage
         this%f_lastDamageString((j_index) + 1, :) = this%f_primitiveLongUtil%jm_getCharArray_1(this%f_lastDamage((j_index) + 1))
@@ -144,6 +146,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%f_layerInterface%jm_getViewPosition_0()
         j_x = j_viewPosition%jm_getX_0()
         j_y = j_viewPosition%jm_getY_0()

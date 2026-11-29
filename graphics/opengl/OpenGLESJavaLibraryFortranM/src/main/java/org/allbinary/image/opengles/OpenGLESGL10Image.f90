@@ -1,218 +1,176 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.image.opengles
+module OpenGLESGL10Image_m
+  use JR_m
+  use ByteBuffer_m
+  use ByteOrder_m
+  use FloatBuffer_m
+  use GL_m
+  use GL10_m
+  use Image_m
+  use DisplayInfoSingleton_m
+  use OpenGLLogUtil_m
+  use GLUtil_m
+  use PlatformBitmapBaseFactory_m
+  use PlatformTextureBaseFactory_m
+  use OpenGLESImage_m
+  use OpenGLESImageDraw_m
+  use OpenGLESImageProperties_m
+  use OpenGLESImageProcessor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-unit OpenGLESGL10Image;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL, GL10, Image, PlatformBitmapBaseFactory, PlatformTextureBaseFactory, OpenGLESImageDraw, OpenGLESImage;
-
-type
-  {AB:TYPES}
-  TOpenGLESGL10Image = class(TOpenGLESImage)
-  public
-    textureVertexFloatBuffer: TFloatBuffer;
-    realOpenGLESImageDraw: TOpenGLESImageDraw;
-    openGLESImageDraw: TOpenGLESImageDraw;
-    procedure InitFields;
-        constructor Create(image_: TImage; bitmapFactory: TPlatformBitmapBaseFactory; textureFactory: TPlatformTextureBaseFactory);
-        procedure initVertices; virtual;
-        procedure set_(gl_: IGL); override;
-        procedure drawRegion(gl_: IGL10; viewHeight: Integer; x_src: Single; y_src: Single; width: Single; height: Single; x: Integer; y: Integer; z: Integer); override;
-        procedure draw(gl_: IGL10; x: Integer; y: Integer; z: Integer); override;
-  end;
-
-implementation
-uses
-  OpenGLESImageProperties, OpenGLESImageProcessor, DisplayInfoSingleton, OpenGLLogUtil, GLUtil;
+  type, extends(OpenGLESImage) :: OpenGLESGL10Image
+    class(FloatBuffer), pointer :: f_textureVertexFloatBuffer => null()
+    class(OpenGLESImageDraw), pointer :: f_realOpenGLESImageDraw => null()
+    class(OpenGLESImageDraw), pointer :: f_openGLESImageDraw => null()
+  contains
+    procedure :: jm_initVertices_0 => OpenGLESGL10Image_jm_initVertices_0
+    procedure :: jm_set_1 => OpenGLESGL10Image_jm_set_1
+    procedure :: jm_drawRegion_9 => OpenGLESGL10Image_jm_drawRegion_9
+    procedure :: jm_draw_4 => OpenGLESGL10Image_jm_draw_4
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TOpenGLESGL10Image.InitFields;
-begin
-  Self.textureVertexFloatBuffer := TByteBuffer.allocateDirect(((4) * (4)) * (2)).order(TByteOrder.nativeOrder()).asFloatBuffer();
-  Self.realOpenGLESImageDraw := TOpenGLESImageDraw.Create() (* Java anonymous class body: implement it as a named class
-        Self.glUtil := TGLUtil.getInstance();
-        Self.displayInfoSingleton := TDisplayInfoSingleton.getInstance();
-        Self.textureVertexFloatBuffer := Self.textureVertexFloatBuffer;
-        Self.regionTextureRectangleFloatArray := TJava.NewArray<Single>(8);
-        Self.regionTextureVertexFloatBuffer := TByteBuffer.allocateDirect(((4) * (4)) * (2)).order(TByteOrder.nativeOrder()).asFloatBuffer();
-        Self.regionRectangleFloatArray := TArray<Single>.Create(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-        Self.regionRectangleVertexFloatBuffer := TByteBuffer.allocateDirect(((4) * (4)) * (3)).order(TByteOrder.nativeOrder()).asFloatBuffer();
-        Self.openGLESImageProperties := Self.openGLESImageProperties;
-        
+  function OpenGLESGL10Image_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLESGL10Image), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLESGL10Image)
+      jresult => object
+    end select
+  end function
 
-    procedure T.drawRegion(gl: IGL10; viewHeight: Integer; x_src: Single; y_src: Single; width: Single; height: Single; x: Integer; y: Integer; z: Integer);
-var
-  imageWidth: Integer;
-  imageHeight: Integer;
-  u_center: Single;
-  v_center: Single;
-  imageProcessor: TOpenGLESImageProcessor;
-begin
-            imageWidth := Self.getWidth();
-            imageHeight := Self.getHeight();
-            Self.regionRectangleFloatArray[7] := (1.0 * (viewHeight));
-            Self.regionRectangleFloatArray[1] := (Self.regionRectangleFloatArray[7]) - (height);
-            Self.regionRectangleFloatArray[3] := width;
-            Self.regionRectangleFloatArray[4] := Self.regionRectangleFloatArray[1];
-            Self.regionRectangleFloatArray[9] := Self.regionRectangleFloatArray[3];
-            Self.regionRectangleFloatArray[10] := Self.regionRectangleFloatArray[7];
-            Self.regionTextureRectangleFloatArray[0] := TJava.Divide(x_src, imageWidth);
-            Self.regionTextureRectangleFloatArray[1] := TJava.Divide(((y_src) + (height)), imageHeight);
-            Self.regionTextureRectangleFloatArray[2] := TJava.Divide(((x_src) + (width)), imageWidth);
-            Self.regionTextureRectangleFloatArray[3] := Self.regionTextureRectangleFloatArray[1];
-            Self.regionTextureRectangleFloatArray[4] := Self.regionTextureRectangleFloatArray[0];
-            Self.regionTextureRectangleFloatArray[5] := TJava.Divide(y_src, imageHeight);
-            Self.regionTextureRectangleFloatArray[6] := Self.regionTextureRectangleFloatArray[2];
-            Self.regionTextureRectangleFloatArray[7] := Self.regionTextureRectangleFloatArray[5];
-            u_center := (((Self.regionTextureRectangleFloatArray[0]) + (Self.regionTextureRectangleFloatArray[2]))) / (2.0);
-            v_center := (((Self.regionTextureRectangleFloatArray[5]) + (Self.regionTextureRectangleFloatArray[1]))) / (2.0);
-            Self.glUtil.rotateUVs(Self.regionTextureRectangleFloatArray, (1.0 * (-Self.openGLESImageProperties.angle)), u_center, v_center);
-            gl.glPushMatrix();
-            imageProcessor := Self.imageProcessor;
-            Self.openGLESImageTranslate.translate(gl, Self, (1.0 * (x)), (1.0 * (-y)));
-            imageProcessor.scale(gl, Self.openGLESImageProperties.scaleX, Self.openGLESImageProperties.scaleY);
-            imageProcessor.colorMask(gl, Self.openGLESImageProperties.redf, Self.openGLESImageProperties.greenf, Self.openGLESImageProperties.bluef, Self.openGLESImageProperties.alphaf);
-            Self.openGLESImageTranslate.translate2(gl, Self);
-            Self.regionRectangleVertexFloatBuffer.put(Self.regionRectangleFloatArray);
-            Self.glUtil.position(Self.regionRectangleVertexFloatBuffer, 0);
-            gl.glVertexPointer(3, GL10.GL_FLOAT, 0, Self.regionRectangleVertexFloatBuffer);
-            gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-            gl.glEnable(GL10.GL_TEXTURE_2D);
-            gl.glBindTexture(GL10.GL_TEXTURE_2D, Self.openGLESImageProperties.textureID);
-            gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-            Self.regionTextureVertexFloatBuffer.put(Self.regionTextureRectangleFloatArray);
-            Self.glUtil.position(Self.regionTextureVertexFloatBuffer, 0);
-            gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, Self.regionTextureVertexFloatBuffer);
-            gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4);
-            gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
-            gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-            gl.glDisable(GL10.GL_TEXTURE_2D);
-            gl.glPopMatrix();
-end;
-        
+  recursive function OpenGLESGL10Image_jnew_3(j_image, j_bitmapFactory, j_textureFactory) result(this)
+    class(Image), target, optional :: j_image
+    class(PlatformBitmapBaseFactory), target, optional :: j_bitmapFactory
+    class(PlatformTextureBaseFactory), target, optional :: j_textureFactory
+    class(OpenGLESGL10Image), pointer :: this
+    class(JObject), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jtemp3
+    class(JObject), pointer :: jtemp4
+    class(JObject), pointer :: jtemp5
+    class(JObject), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'OpenGLESGL10Image'
+    jtemp2 => ByteBuffer_jm_allocateDirect_1(((4 * 4) * 2))
+    jtemp1 => jtemp2%jm_order_1(ByteOrder_jm_nativeOrder_0())
+    this%f_textureVertexFloatBuffer => jtemp1%jm_asFloatBuffer_0()
+    jtemp4 => ByteBuffer_jm_allocateDirect_1(((4 * 4) * 2))
+        jtemp6 => ByteBuffer_jm_allocateDirect_1(((4 * 4) * 3))
+        jtemp3 => jtemp4%jm_order_1(ByteOrder_jm_nativeOrder_0())
+        jtemp5 => jtemp6%jm_order_1(ByteOrder_jm_nativeOrder_0())
+        this%f_realOpenGLESImageDraw => OpenGLESImageDraw_jnew_0()
+    this%f_openGLESImageDraw => OpenGLESImageDraw_jm_getInstance_0()
+        continue ! super()
+        call this%jm_initVertices_0()
+  end function
 
-    procedure T.draw(gl: IGL10; x: Integer; y: Integer; z: Integer);
-var
-  width: Integer;
-  height: Integer;
-  imageProcessor: TOpenGLESImageProcessor;
-begin
-            width := Self.getWidth();
-            height := Self.getHeight();
-            Self.regionRectangleFloatArray[7] := (1.0 * (Self.displayInfoSingleton.getLastHeight()));
-            Self.regionRectangleFloatArray[1] := (Self.regionRectangleFloatArray[7]) - (height);
-            Self.regionRectangleFloatArray[3] := width;
-            Self.regionRectangleFloatArray[4] := Self.regionRectangleFloatArray[1];
-            Self.regionRectangleFloatArray[9] := Self.regionRectangleFloatArray[3];
-            Self.regionRectangleFloatArray[10] := Self.regionRectangleFloatArray[7];
-            Self.regionTextureRectangleFloatArray[0] := 0.0;
-            Self.regionTextureRectangleFloatArray[1] := 1.0;
-            Self.regionTextureRectangleFloatArray[2] := 1.0;
-            Self.regionTextureRectangleFloatArray[3] := 1.0;
-            Self.regionTextureRectangleFloatArray[4] := 0.0;
-            Self.regionTextureRectangleFloatArray[5] := 0.0;
-            Self.regionTextureRectangleFloatArray[6] := 1.0;
-            Self.regionTextureRectangleFloatArray[7] := 0.0;
-            gl.glPushMatrix();
-            Self.openGLESImageTranslate.translate(gl, Self, (1.0 * (x)), (1.0 * (-y)));
-            imageProcessor := Self.imageProcessor;
-            imageProcessor.scale(gl, Self.openGLESImageProperties.scaleX, Self.openGLESImageProperties.scaleY);
-            imageProcessor.colorMask(gl, Self.openGLESImageProperties.redf, Self.openGLESImageProperties.greenf, Self.openGLESImageProperties.bluef, Self.openGLESImageProperties.alphaf);
-            Self.openGLESImageTranslate.translate2(gl, Self);
-            Self.regionRectangleVertexFloatBuffer.put(Self.regionRectangleFloatArray);
-            Self.glUtil.position(Self.regionRectangleVertexFloatBuffer, 0);
-            gl.glVertexPointer(3, GL10.GL_FLOAT, 0, Self.regionRectangleVertexFloatBuffer);
-            gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-            gl.glEnable(GL10.GL_TEXTURE_2D);
-            gl.glBindTexture(GL10.GL_TEXTURE_2D, Self.openGLESImageProperties.textureID);
-            gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-            Self.glUtil.rotateUVs(Self.regionTextureRectangleFloatArray, (1.0 * (-Self.openGLESImageProperties.angle)), 0.5, 0.5);
-            Self.glUtil.position(Self.textureVertexFloatBuffer, 0);
-            Self.textureVertexFloatBuffer.put(Self.regionTextureRectangleFloatArray);
-            Self.glUtil.position(Self.textureVertexFloatBuffer, 0);
-            gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, Self.textureVertexFloatBuffer);
-            gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4);
-            gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
-            gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-            gl.glDisable(GL10.GL_TEXTURE_2D);
-            gl.glPopMatrix();
-end;
-*);
-  Self.openGLESImageDraw := TOpenGLESImageDraw.getInstance();
-end;
-    
+  recursive subroutine OpenGLESGL10Image_jm_initVertices_0(this)
+    class(OpenGLESGL10Image), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(0.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(1.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(1.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(1.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(0.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(0.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(1.0)
+        jdiscardRef => this%f_textureVertexFloatBuffer%jm_put_1(0.0)
+        call this%f_textureVertexFloatBuffer%jm_rewind_0()
+  end subroutine
 
-constructor TOpenGLESGL10Image.Create(image_: TImage; bitmapFactory: TPlatformBitmapBaseFactory; textureFactory: TPlatformTextureBaseFactory);
-begin
-        inherited Create(image_, bitmapFactory, textureFactory);
-        InitFields;
-        Self.initVertices();
-end;
-    
+  recursive subroutine OpenGLESGL10Image_jm_set_1(this, j_gl)
+    class(OpenGLESGL10Image), target :: this
+    class(GL), target, optional :: j_gl
+    class(GL10), pointer :: j_gl10
+    class(OpenGLLogUtil), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_gl10 => GL10_jcast(j_gl)
+        if (this%OpenGLESImage%jm_initTexture_1(j_gl10)) then
+            call this%f_textureFactory%jm_load_6(j_gl10, GL10_jstatic_GL_TEXTURE_2D(), 0, this, 0, .true.)
+            call j_gl10%jm_glDisable_1(GL10_jstatic_GL_TEXTURE_2D())
+            this%f_openGLESImageDraw => this%f_realOpenGLESImageDraw
+            jtemp7 => OpenGLLogUtil_jm_getInstance_0()
+            call jtemp7%jm_logError_2(j_gl10, this)
+        end if
+  end subroutine
 
-procedure TOpenGLESGL10Image.initVertices;
-begin
-        Self.textureVertexFloatBuffer.put(0.0);
-        Self.textureVertexFloatBuffer.put(1.0);
-        Self.textureVertexFloatBuffer.put(1.0);
-        Self.textureVertexFloatBuffer.put(1.0);
-        Self.textureVertexFloatBuffer.put(0.0);
-        Self.textureVertexFloatBuffer.put(0.0);
-        Self.textureVertexFloatBuffer.put(1.0);
-        Self.textureVertexFloatBuffer.put(0.0);
-        Self.textureVertexFloatBuffer.rewind();
-end;
-    
+  recursive subroutine OpenGLESGL10Image_jm_drawRegion_9(this, j_gl, j_viewHeight, j_x_src, j_y_src, j_width, j_height, j_x, j_y, j_z)
+    class(OpenGLESGL10Image), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_viewHeight
+    real(4), value :: j_x_src
+    real(4), value :: j_y_src
+    real(4), value :: j_width
+    real(4), value :: j_height
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_openGLESImageDraw%jm_drawRegion_9(j_gl, j_viewHeight, j_x_src, j_y_src, j_width, j_height, j_x, j_y, j_z)
+  end subroutine
 
-procedure TOpenGLESGL10Image.set_(gl_: IGL);
-var
-  gl10_: IGL10;
-begin
-        gl10_ := (TJava.ToObject(gl_) as IGL10);
-        if inherited initTexture(gl10_) then begin
-            Self.textureFactory.load(gl10_, GL10.GL_TEXTURE_2D, 0, Self, 0, True);
-            gl10_.glDisable(GL10.GL_TEXTURE_2D);
-            Self.openGLESImageDraw := Self.realOpenGLESImageDraw;
-            TOpenGLLogUtil.getInstance().logError(gl10_, Self);
-        end;
-end;
-    
-
-procedure TOpenGLESGL10Image.drawRegion(gl_: IGL10; viewHeight: Integer; x_src: Single; y_src: Single; width: Single; height: Single; x: Integer; y: Integer; z: Integer);
-begin
-        Self.openGLESImageDraw.drawRegion(gl_, viewHeight, x_src, y_src, width, height, x, y, z);
-end;
-    
-
-procedure TOpenGLESGL10Image.draw(gl_: IGL10; x: Integer; y: Integer; z: Integer);
-begin
-        Self.openGLESImageDraw.draw(gl_, x, y, z);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLESGL10Image_jm_draw_4(this, j_gl, j_x, j_y, j_z)
+    class(OpenGLESGL10Image), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_openGLESImageDraw%jm_draw_4(j_gl, j_x, j_y, j_z)
+  end subroutine
+end module OpenGLESGL10Image_m
 

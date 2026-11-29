@@ -55,6 +55,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ProgressMidlet'
     
@@ -81,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => MidletExitProcessorFactory_jm_getInstance_0()
         j_processor => jtemp1%jm_getExitInstance_1(this)
         continue ! try

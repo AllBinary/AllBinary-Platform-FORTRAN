@@ -20,6 +20,7 @@ module DemoGameRunnable_m
   use GameTickTimeDelayHelperFactory_m
   use GameRunnable_m
   use DemoCanvas_m
+  use TimeDelayHelper_m
   implicit none
 
   type, extends(GameRunnable) :: DemoGameRunnable
@@ -67,6 +68,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp1 => this%f_demoCanvas%jm_getLoopTimeHelperP_0()
             call jtemp1%jm_setStartTime_1(this%f_gameTickTimeDelayHelper%jm_setStartTime_0())
@@ -82,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_demoCanvas%jm_processLoopSleep_0()
   end subroutine
 end module DemoGameRunnable_m

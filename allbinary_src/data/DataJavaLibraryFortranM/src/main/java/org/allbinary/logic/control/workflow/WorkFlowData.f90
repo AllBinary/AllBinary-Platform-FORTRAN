@@ -1,73 +1,82 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.workflow
+module WorkFlowData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.workflow
-unit WorkFlowData;
+  type, extends(JObject) :: WorkFlowData
+    character(len=:), allocatable :: f_WORKFLOWS
+    character(len=:), allocatable :: f_WORKFLOW
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_DATA
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(WorkFlowData), pointer, save :: WorkFlowData_jcell_instance => null()
+  logical, save :: WorkFlowData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function WorkFlowData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WorkFlowData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WorkFlowData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TWorkFlowData = class(TObject)
-  public
-    WORKFLOWS: string;
-    WORKFLOW: string;
-    NAME: string;
-    DATA: string;
-    class var instance: TWorkFlowData;
-    procedure InitFields;
-        class function getInstance: TWorkFlowData; static;
-        constructor Create;
-  end;
+  function WorkFlowData_jstatic_instance() result(jresult)
+    class(WorkFlowData), pointer :: jresult
+    if (.not. WorkFlowData_jset_instance) then
+      WorkFlowData_jset_instance = .true.
+      WorkFlowData_jcell_instance => WorkFlowData_jnew_0()
+    end if
+    jresult => WorkFlowData_jcell_instance
+  end function
 
-implementation
+  subroutine WorkFlowData_jsetstatic_instance(jvalue)
+    class(WorkFlowData), target, optional :: jvalue
+    WorkFlowData_jset_instance = .true.
+    if (present(jvalue)) then
+      WorkFlowData_jcell_instance => jvalue
+    else
+      WorkFlowData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function WorkFlowData_jnew_0() result(this)
+    class(WorkFlowData), pointer :: this
+    allocate(this)
+    this%jclass = 'WorkFlowData'
+    this%f_WORKFLOWS = ''
+    this%f_WORKFLOW = ''
+    this%f_NAME = ''
+    this%f_DATA = ''
+    this%f_WORKFLOWS = 'WORKFLOWS'
+    this%f_WORKFLOW = 'WORKFLOW'
+    this%f_NAME = 'WORKFLOW_NAME'
+    this%f_DATA = 'WORKFLOW_DATA'
+        continue
+  end function
 
-procedure TWorkFlowData.InitFields;
-begin
-  Self.WORKFLOWS := 'WORKFLOWS';
-  Self.WORKFLOW := 'WORKFLOW';
-  Self.NAME := 'WORKFLOW_NAME';
-  Self.DATA := 'WORKFLOW_DATA';
-end;
-    
-
-class function TWorkFlowData.getInstance: TWorkFlowData;
-begin
-        Exit(TWorkFlowData.instance);
-end;
-    
-
-constructor TWorkFlowData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TWorkFlowData.instance := TWorkFlowData.Create();
-  {AB:END}
-
-end.
+  recursive function WorkFlowData_jm_getInstance_0() result(jresult)
+    class(WorkFlowData), pointer :: jresult
+        jresult => WorkFlowData_jstatic_instance()
+        return
+  end function
+end module WorkFlowData_m
 

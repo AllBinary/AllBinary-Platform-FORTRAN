@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module VectorAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use NullUtil_m
   use PrimitiveIntUtil_m
@@ -24,7 +25,7 @@ module VectorAnimation_m
   implicit none
 
   type, extends(IndexedAnimation) :: VectorAnimation
-    integer(4), allocatable :: f_currentPoints(:,:,:)
+    type(JIntArray2), allocatable :: f_currentPoints(:)
     class(CircularIndexUtil), pointer :: f_circularIndexUtil => null()
   contains
     procedure :: jm_setBasicColorP_1 => VectorAnimation_jm_setBasicColorP_1
@@ -66,6 +67,8 @@ contains
     select type (object)
     class is (VectorAnimation)
       jresult => object
+    class is (VectorAnimation_jas_VectorAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -85,7 +88,7 @@ contains
   end function
 
   recursive function VectorAnimation_jnew_3(j_currentPoints, j_basicColor, j_animationBehavior) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(VectorAnimation), pointer :: this
@@ -97,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorAnimation'
     jtemp1 => NullUtil_jm_getInstance_0()
@@ -112,15 +116,15 @@ contains
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(VectorAnimation), pointer :: jresult
-    integer(4), allocatable :: j_currentPoints(:,:,:)
+    type(JIntArray2), allocatable :: j_currentPoints(:)
     integer(4) :: j_size
     integer(4) :: j_index
         j_currentPoints = JR_newIntArray3(1, size(j_currentPoints2, 1), 2)
         j_size = size(j_currentPoints2, 1)
         j_index = 0
         do while ((j_index < j_size))
-            j_currentPoints((0) + 1, (j_index) + 1)((0) + 1) = j_currentPoints2((j_index) + 1, (0) + 1)
-            j_currentPoints((0) + 1, (j_index) + 1)((1) + 1) = j_currentPoints2((j_index) + 1, (1) + 1)
+            j_currentPoints((0) + 1)%v((j_index) + 1, (0) + 1) = j_currentPoints2((j_index) + 1, (0) + 1)
+            j_currentPoints((0) + 1)%v((j_index) + 1, (1) + 1) = j_currentPoints2((j_index) + 1, (1) + 1)
             j_index = j_index + 1
         end do
         jresult => VectorAnimation_jnew_3(j_currentPoints, j_basicColor, j_animationBehavior)
@@ -132,6 +136,7 @@ contains
     class(BasicColor), target, optional :: j_basicColor
     logical :: j_changed
     class(BasicColor), pointer :: jtemp2
+    logical :: jsc_N68572
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -139,9 +144,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
-        jtemp2 => this%jm_getBasicColorP_0()
-        if (((.not. associated(this%jm_getBasicColorP_0())) .or. (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0()))) then
+        jsc_N68572 = (.not. associated(this%jm_getBasicColorP_0()))
+        if (.not. jsc_N68572) then
+            jtemp2 => this%jm_getBasicColorP_0()
+            jsc_N68572 = (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N68572) then
             j_changed = .true.
         end if
         call this%IndexedAnimation%jm_setBasicColorP_1(j_basicColor)
@@ -155,6 +165,7 @@ contains
     class(BasicColor), target, optional :: j_basicColor
     logical :: j_changed
     class(BasicColor), pointer :: jtemp3
+    logical :: jsc_N68822
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -162,9 +173,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
-        jtemp3 => this%jm_getChangeBasicColor_0()
-        if (((.not. associated(this%jm_getChangeBasicColor_0())) .or. (jtemp3%jm_intValue_0() /= j_basicColor%jm_intValue_0()))) then
+        jsc_N68822 = (.not. associated(this%jm_getChangeBasicColor_0()))
+        if (.not. jsc_N68822) then
+            jtemp3 => this%jm_getChangeBasicColor_0()
+            jsc_N68822 = (jtemp3%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N68822) then
             j_changed = .true.
         end if
         call this%IndexedAnimation%jm_changeBasicColor_1(j_basicColor)
@@ -184,6 +200,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
         if ((this%f_alphaP /= j_alpha)) then
             j_changed = .true.
@@ -249,6 +266,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
   end subroutine
 
@@ -261,6 +279,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
   end subroutine
 
@@ -284,17 +303,19 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_nextPointX = 0
             j_nextPointY = 0
             continue
             continue
-            j_currentPointsFrame = this%f_currentPoints((this%f_circularIndexUtil%jm_getIndex_0()) + 1, :)
+            j_currentPointsFrame = this%f_currentPoints((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v
             j_size = size(j_currentPointsFrame, 1)
             j_index = (j_size - 2)
-            j_index = j_index - 1
+            do
+                j_index = j_index - 1
             jtemp4 = j_index
-            do while ((jtemp4 >= 0))
+                if (.not. ((jtemp4 >= 0))) exit
                 j_nextPoint = j_currentPointsFrame((j_index) + 1, :)
                 j_point = j_currentPointsFrame(((j_index + 1)) + 1, :)
                 j_nextPointX = j_nextPoint((0) + 1)
@@ -319,6 +340,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%f_basicColor)
         call this%jm_paintVectors_3(j_graphics, j_x, j_y)
   end subroutine
@@ -340,6 +362,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
   end subroutine
 
@@ -347,13 +370,13 @@ contains
     class(VectorAnimation), target :: this
     integer(4), value :: j_frame
     integer(4), allocatable :: jresult(:,:)
-        jresult = this%f_currentPoints((j_frame) + 1, :)
+        jresult = this%f_currentPoints((j_frame) + 1)%v
         return
   end function
 
   recursive subroutine VectorAnimation_jm_setPoints_1(this, j_currentPoints)
     class(VectorAnimation), target :: this
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
         this%f_currentPoints = j_currentPoints
         this%f_circularIndexUtil => CircularIndexUtil_jm_createInstance_1(size(j_currentPoints, 1))
   end subroutine

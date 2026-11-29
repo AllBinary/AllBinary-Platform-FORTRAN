@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration
 module GameConfigurationUtil_m
   use JR_m
+  use Item_m
   use LogUtil_m
   use SmallIntegerSingletonFactory_m
   use StringMaker_m
@@ -111,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_update_1(j_gauge)
         j_gameConfigurationSingleton => GameConfigurationSingleton_jm_getInstance_0()
         j_gameConfiguration => j_gameConfigurationSingleton%jm_getInstanceByName_1(j_gauge%jm_getLabel_0())
@@ -125,8 +127,8 @@ contains
     class(SmallIntegerSingletonFactory), pointer :: j_smallIntegerSingletonFactory
     integer(4) :: j_value
     class(StringMaker), pointer :: j_stringBuffer
-    class(Integer), pointer :: jtemp1
-    class(Integer), pointer :: jtemp2
+    integer(4) :: jtemp1
+    integer(4) :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -134,17 +136,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameConfigurationSingleton => GameConfigurationSingleton_jm_getInstance_0()
         j_gameConfiguration => j_gameConfigurationSingleton%jm_getInstanceByName_1(j_gauge%jm_getLabel_0())
         j_smallIntegerSingletonFactory => SmallIntegerSingletonFactory_jm_getInstance_0()
-        jtemp1 => j_gameConfiguration%jm_getMinValue_0()
-        j_value = j_smallIntegerSingletonFactory%jm_getAt_1((j_gauge%jm_getValue_0() + jtemp1%jm_intValue_0()))
+        jtemp1 = j_gameConfiguration%jm_getMinValue_0()
+        j_value = j_smallIntegerSingletonFactory%jm_getAt_1((j_gauge%jm_getValue_0() + int(jtemp1, 4)))
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_GAUGE_UPDATE)
         jdiscardRef => j_stringBuffer%jm_append_1(j_gameConfiguration%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_FROM)
-        jtemp2 => j_gameConfiguration%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp2%jm_intValue_0())
+        jtemp2 = j_gameConfiguration%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp2, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_TO)
         jdiscardRef => j_stringBuffer%jm_appendint_1(int(j_value, 4))
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
@@ -157,9 +160,9 @@ contains
     class(GameConfigurationSingleton), pointer :: j_gameConfigurationSingleton
     class(GameConfiguration), pointer :: j_gameConfiguration
     class(StringMaker), pointer :: j_stringBuffer
-    class(Integer), pointer :: jtemp3
-    class(Integer), pointer :: jtemp4
-    class(Integer), pointer :: jtemp5
+    integer(4) :: jtemp3
+    integer(4) :: jtemp4
+    integer(4) :: jtemp5
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -167,18 +170,19 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameConfigurationSingleton => GameConfigurationSingleton_jm_getInstance_0()
         j_gameConfiguration => j_gameConfigurationSingleton%jm_getInstanceByName_1(j_gauge%jm_getLabel_0())
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Gauge Default: ')
         jdiscardRef => j_stringBuffer%jm_append_1(j_gameConfiguration%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_TO)
-        jtemp3 => j_gameConfiguration%jm_getDefaultValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp3%jm_intValue_0())
+        jtemp3 = j_gameConfiguration%jm_getDefaultValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp3, 4))
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'setDefault')
-        jtemp4 => j_gameConfiguration%jm_getDefaultValue_0()
-        jtemp5 => j_gameConfiguration%jm_getMinValue_0()
-        call j_gauge%jm_setValue_1((jtemp4%jm_intValue_0() - jtemp5%jm_intValue_0()))
+        jtemp4 = j_gameConfiguration%jm_getDefaultValue_0()
+        jtemp5 = j_gameConfiguration%jm_getMinValue_0()
+        call j_gauge%jm_setValue_1((int(jtemp4, 4) - int(jtemp5, 4)))
         call j_gameConfiguration%jm_setValue_1(j_gameConfiguration%jm_getDefaultValue_0())
   end subroutine
 
@@ -194,14 +198,14 @@ contains
     character(len=:), allocatable :: j_name
     class(GameConfiguration), pointer :: j_nextGameConfiguration
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp6
-    class(Integer), pointer :: jtemp7
-    class(JObject), pointer :: jtemp8
-    class(Integer), pointer :: jtemp9
-    class(JObject), pointer :: jtemp10
-    class(Integer), pointer :: jtemp11
-    class(JObject), pointer :: jtemp12
-    class(Integer), pointer :: jtemp13
+    integer(4) :: jtemp6
+    integer(4) :: jtemp7
+    integer(4) :: jtemp8
+    integer(4) :: jtemp9
+    integer(4) :: jtemp10
+    integer(4) :: jtemp11
+    integer(4) :: jtemp12
+    integer(4) :: jtemp13
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -209,6 +213,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameConfigurationSingleton => GameConfigurationSingleton_jm_getInstance_0()
         j_gameConfigurationCentral => GameConfigurationCentral_jm_getInstance_0()
         if (JR_same(j_gameConfiguration, j_gameConfigurationCentral%f_CHALLENGE_LEVEL)) then
@@ -226,21 +231,21 @@ contains
                     j_name = j_item%jm_getLabel_0()
                     j_nextGameConfiguration => j_gameConfigurationSingleton%jm_getInstanceByName_1(j_name)
                     if (JR_same(j_nextGameConfiguration, j_gameConfigurationCentral%f_COLLIDE_DAMAGE)) then
-                        jtemp12 => j_gameConfigurationCentral%f_COLLIDE_DAMAGE%jm_getValue_0()
-                        jtemp13 => j_gameConfiguration%jm_getMinValue_0()
-                        call j_gauge%jm_setValue_1((jtemp12%jm_intValue_0() - jtemp13%jm_intValue_0()))
+                        jtemp12 = j_gameConfigurationCentral%f_COLLIDE_DAMAGE%jm_getValue_0()
+                        jtemp13 = j_gameConfiguration%jm_getMinValue_0()
+                        call j_gauge%jm_setValue_1((int(jtemp12, 4) - int(jtemp13, 4)))
                     else if (JR_same(j_nextGameConfiguration, j_gameConfigurationCentral%f_DURABILITY_CHALLENGE_LEVEL)) then
-                        jtemp10 => j_gameConfigurationCentral%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
-                        jtemp11 => j_gameConfiguration%jm_getMinValue_0()
-                        call j_gauge%jm_setValue_1((jtemp10%jm_intValue_0() - jtemp11%jm_intValue_0()))
+                        jtemp10 = j_gameConfigurationCentral%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
+                        jtemp11 = j_gameConfiguration%jm_getMinValue_0()
+                        call j_gauge%jm_setValue_1((int(jtemp10, 4) - int(jtemp11, 4)))
                     else if (JR_same(j_nextGameConfiguration, j_gameConfigurationCentral%f_ATTACK_CHALLENGE_LEVEL)) then
-                        jtemp8 => j_gameConfigurationCentral%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
-                        jtemp9 => j_gameConfiguration%jm_getMinValue_0()
-                        call j_gauge%jm_setValue_1((jtemp8%jm_intValue_0() - jtemp9%jm_intValue_0()))
+                        jtemp8 = j_gameConfigurationCentral%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
+                        jtemp9 = j_gameConfiguration%jm_getMinValue_0()
+                        call j_gauge%jm_setValue_1((int(jtemp8, 4) - int(jtemp9, 4)))
                     else if (JR_same(j_nextGameConfiguration, j_gameConfigurationCentral%f_SPEED_CHALLENGE_LEVEL)) then
-                        jtemp6 => j_gameConfigurationCentral%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
-                        jtemp7 => j_gameConfiguration%jm_getMinValue_0()
-                        call j_gauge%jm_setValue_1((jtemp6%jm_intValue_0() - jtemp7%jm_intValue_0()))
+                        jtemp6 = j_gameConfigurationCentral%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
+                        jtemp7 = j_gameConfiguration%jm_getMinValue_0()
+                        call j_gauge%jm_setValue_1((int(jtemp6, 4) - int(jtemp7, 4)))
                     end if
                 end if
                 j_index = j_index + 1
@@ -251,10 +256,10 @@ contains
   recursive subroutine GameConfigurationUtil_jm_updateCompetitionValue_0(this)
     class(GameConfigurationUtil), target :: this
     class(GameConfigurationCentral), pointer :: j_gameConfigurationCentral
-    class(JObject), pointer :: jtemp14
-    class(JObject), pointer :: jtemp15
-    class(JObject), pointer :: jtemp16
-    class(JObject), pointer :: jtemp17
+    integer(4) :: jtemp14
+    integer(4) :: jtemp15
+    integer(4) :: jtemp16
+    integer(4) :: jtemp17
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -262,13 +267,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'updateCompetitionValue')
         j_gameConfigurationCentral => GameConfigurationCentral_jm_getInstance_0()
-        jtemp14 => j_gameConfigurationCentral%f_COLLIDE_DAMAGE%jm_getValue_0()
-        jtemp15 => j_gameConfigurationCentral%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
-        jtemp16 => j_gameConfigurationCentral%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
-        jtemp17 => j_gameConfigurationCentral%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
-        this%f_COMPETITION_VALUE = (((jtemp14%jm_intValue_0() + jtemp15%jm_intValue_0()) + jtemp16%jm_intValue_0()) + jtemp17%jm_intValue_0())
+        jtemp14 = j_gameConfigurationCentral%f_COLLIDE_DAMAGE%jm_getValue_0()
+        jtemp15 = j_gameConfigurationCentral%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
+        jtemp16 = j_gameConfigurationCentral%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
+        jtemp17 = j_gameConfigurationCentral%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
+        this%f_COMPETITION_VALUE = (((int(jtemp14, 4) + int(jtemp15, 4)) + int(jtemp16, 4)) + int(jtemp17, 4))
         this%f_COMPETITION_VALUE = (shifta(this%f_COMPETITION_VALUE, iand(2, 31)))
   end subroutine
 

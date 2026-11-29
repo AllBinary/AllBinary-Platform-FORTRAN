@@ -88,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_updateMenuFromEvent_1(j_displayChangeEvent)
   end subroutine
 
@@ -101,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_setNonBotPaintableP_1(GameCanvasNonBotPaintable_jnew_1(j_allBinaryGameCanvas))
   end subroutine
 
@@ -114,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_initMenu2_0()
   end subroutine
 
@@ -127,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_initMenu2_0()
   end subroutine
 
@@ -140,6 +144,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_popupMenu2_0()
   end subroutine
 
@@ -153,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_closeMenu2_0()
   end subroutine
 end module InGameMenuBehavior_m

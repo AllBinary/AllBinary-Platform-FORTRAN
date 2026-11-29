@@ -14,6 +14,7 @@
 ! package org.allbinary.game.input.mapping
 module InputToGameKeyMapping_m
   use JR_m
+  use Canvas_m
   use GameKey_m
   use GameKeyFactory_m
   use Input_m
@@ -98,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'InputToGameKeyMapping'
     this%f_gameKeyFactory => GameKeyFactory_jm_getInstance_0()
@@ -139,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%InputMapping%jm_removeAll_0()
         call this%jm_clear_0()
   end subroutine
@@ -155,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = (j_inputToGameKeyMapping%jm_getMaxMappable_0() - 1)
         do while ((j_index >= 0))
             j_input => j_inputToGameKeyMapping%jm_getInstance_1(j_index)
@@ -178,6 +182,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = (j_list%jm_size_0() - 1)
         do while ((j_index >= 0))
             j_mappedToInput => Input_jcast(j_list%f_objectArray((j_index) + 1)%v)
@@ -197,6 +202,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%InputMapping%jm_add_2(j_input, j_mappedToInput)
         call this%jm_set_2(j_input, j_mappedToInput)
   end subroutine
@@ -220,6 +226,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp9 => CommonLabels_jm_getInstance_0()
         jtemp10 => StringUtil_jm_getInstance_0()
         jtemp8 => StringMaker_jnew_0()
@@ -238,8 +245,13 @@ contains
     class(Input), target, optional :: j_input
     class(Input), target, optional :: j_mappedToInput
     integer(4) :: j_id
+    logical :: jsc_N70540
         j_id = j_mappedToInput%jm_getId_0()
-        if (((j_id >= 0) .and. (j_id < size(this%f_platformToGameKeyMapping, 1)))) then
+        jsc_N70540 = (j_id >= 0)
+        if (jsc_N70540) then
+            jsc_N70540 = (j_id < size(this%f_platformToGameKeyMapping, 1))
+        end if
+        if (jsc_N70540) then
             this%f_platformToGameKeyMapping((j_id) + 1)%v => GameKey_jcast(j_input)
         end if
   end subroutine
@@ -266,6 +278,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => BasicArrayListD_jnew_0()
         j_inputFactory => InputFactory_jm_getInstance_0()
         j_index = 0
@@ -294,6 +307,7 @@ contains
     class(StringMaker), pointer :: jtemp14
     class(StringMaker), pointer :: jtemp15
     class(CommonSeps), pointer :: jtemp16
+    logical :: jsc_N71233
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -301,8 +315,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_key = j_canvas%jm_getKeyCode_1(j_gameKey%jm_getId_0())
-        if (((j_key < 0) .and. ((-j_key) < size(this%f_negativePlatformToGameKeyMapping, 1)))) then
+        jsc_N71233 = (j_key < 0)
+        if (jsc_N71233) then
+            jsc_N71233 = ((-j_key) < size(this%f_negativePlatformToGameKeyMapping, 1))
+        end if
+        if (jsc_N71233) then
             this%f_negativePlatformToGameKeyMapping(((-j_key)) + 1)%v => j_gameKey
         else if ((j_key > 0)) then
             if (JR_same(GameKey_jcast(this%f_platformToGameKeyMapping((j_key) + 1)%v), this%f_gameKeyFactory%f_NONE)) then
@@ -328,10 +347,11 @@ contains
     integer(4) :: jtemp17
         j_nextKey = 0
         j_smallestKey = 0
-        j_index = j_index - 1
-        jtemp17 = j_index
         j_index = size(this%f_mappedGameKeys, 1)
-        do while ((jtemp17 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp17 = j_index
+            if (.not. ((jtemp17 >= 0))) exit
             associate (jstaticref2 => GameKey_jcast(this%f_mappedGameKeys((j_index) + 1)%v))
             j_nextKey = j_canvas%jm_getKeyCode_1(jstaticref2%jm_getId_0())
             end associate
@@ -358,6 +378,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_negativePlatformToGameKeyMapping = JR_newRefArray(0)
             j_smallestKey = this%jm_getSmallestCanvasGameKeyCode_1(j_canvas)
@@ -367,18 +388,20 @@ contains
                     j_smallestKey = (-256)
                 end if
                 j_negativePlatformToGameKeyMapping = JR_newRefArray((-j_smallestKey))
-                j_index = j_index - 1
-                jtemp18 = j_index
                 j_index = size(j_negativePlatformToGameKeyMapping, 1)
-                do while ((jtemp18 >= 0))
+                do
+                    j_index = j_index - 1
+                jtemp18 = j_index
+                    if (.not. ((jtemp18 >= 0))) exit
                     j_negativePlatformToGameKeyMapping((j_index) + 1)%v => this%f_gameKeyFactory%f_NONE
                 end do
                 this%f_negativePlatformToGameKeyMapping = j_negativePlatformToGameKeyMapping
             end if
-            j_index = j_index - 1
-            jtemp19 = j_index
             j_index = size(this%f_mappedGameKeys, 1)
-            do while ((jtemp19 >= 0))
+            do
+                j_index = j_index - 1
+            jtemp19 = j_index
+                if (.not. ((jtemp19 >= 0))) exit
                 call this%jm_initGameKey_2(j_canvas, GameKey_jcast(this%f_mappedGameKeys((j_index) + 1)%v))
             end do
   end subroutine
@@ -388,15 +411,27 @@ contains
     class(Canvas), target, optional :: j_canvas
     integer(4), value :: j_id
     class(GameKey), pointer :: jresult
-        if (((j_id >= 0) .and. (j_id < size(this%f_platformToGameKeyMapping, 1)))) then
+    logical :: jsc_N72726
+    logical :: jsc_N72783
+        jsc_N72726 = (j_id >= 0)
+        if (jsc_N72726) then
+            jsc_N72726 = (j_id < size(this%f_platformToGameKeyMapping, 1))
+        end if
+        if (jsc_N72726) then
             jresult => GameKey_jcast(this%f_platformToGameKeyMapping((j_id) + 1)%v)
             return
-        else if (((j_id < 0) .and. ((-j_id) < size(this%f_negativePlatformToGameKeyMapping, 1)))) then
+        else
+            jsc_N72783 = (j_id < 0)
+        if (jsc_N72783) then
+            jsc_N72783 = ((-j_id) < size(this%f_negativePlatformToGameKeyMapping, 1))
+        end if
+        if (jsc_N72783) then
             jresult => GameKey_jcast(this%f_negativePlatformToGameKeyMapping(((-j_id)) + 1)%v)
             return
         else
             jresult => this%f_gameKeyFactory%f_NONE
             return
+        end if
         end if
   end function
 
@@ -404,15 +439,27 @@ contains
     class(InputToGameKeyMapping), target :: this
     integer(4), value :: j_id
     class(GameKey), pointer :: jresult
-        if (((j_id >= 0) .and. (j_id < size(this%f_platformToGameKeyMapping, 1)))) then
+    logical :: jsc_N73017
+    logical :: jsc_N73074
+        jsc_N73017 = (j_id >= 0)
+        if (jsc_N73017) then
+            jsc_N73017 = (j_id < size(this%f_platformToGameKeyMapping, 1))
+        end if
+        if (jsc_N73017) then
             jresult => GameKey_jcast(this%f_platformToGameKeyMapping((j_id) + 1)%v)
             return
-        else if (((j_id < 0) .and. ((-j_id) < size(this%f_negativePlatformToGameKeyMapping, 1)))) then
+        else
+            jsc_N73074 = (j_id < 0)
+        if (jsc_N73074) then
+            jsc_N73074 = ((-j_id) < size(this%f_negativePlatformToGameKeyMapping, 1))
+        end if
+        if (jsc_N73074) then
             jresult => GameKey_jcast(this%f_negativePlatformToGameKeyMapping(((-j_id)) + 1)%v)
             return
         else
             jresult => this%f_gameKeyFactory%f_NONE
             return
+        end if
         end if
   end function
 end module InputToGameKeyMapping_m

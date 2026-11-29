@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable.command
 module MyCommandsFactory_m
   use JR_m
+  use Command_m
   use StringUtil_m
   implicit none
 

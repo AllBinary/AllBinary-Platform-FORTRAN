@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.paint
 module SimpleTextPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use BasicColor_m
   use DisplayInfoSingleton_m
@@ -45,7 +47,7 @@ module SimpleTextPaintable_m
   type, extends(UpdateMyFontInterface) :: SimpleTextPaintable_jas_UpdateMyFontInterface
     class(SimpleTextPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => SimpleTextPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => SimpleTextPaintable_jas_UpdateMyFontInterface_jm_updat_305eeadc
   end type
 
 
@@ -59,6 +61,8 @@ contains
     select type (object)
     class is (SimpleTextPaintable)
       jresult => object
+    class is (SimpleTextPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -70,7 +74,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine SimpleTextPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine SimpleTextPaintable_jas_UpdateMyFontInterface_jm_updat_305eeadc(this, j_graphics)
     class(SimpleTextPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -84,7 +88,7 @@ contains
     this%jclass = 'SimpleTextPaintable'
     this%f_text = ''
     this%f_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(SimpleTextPaintable_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     
     
@@ -117,8 +121,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
-        j_width = this%f_displayInfoSingleton%jm_getLast_0()((this%f_displayInfoSingleton%f_WIDTH) + 1)
+        associate (jstaticref1 => this%f_displayInfoSingleton%jm_getLast_0())
+        j_width = jstaticref1((this%f_displayInfoSingleton%f_WIDTH) + 1)
+        end associate
         jtemp1 => this%jm_getBasicColorP_0()
         call j_graphics%jm_setColor_1(jtemp1%jm_intValue_0())
         call j_graphics%jm_drawString_4(this%f_text, ((shifta(j_width, iand(1, 31))) - this%f_topScoresWidth), this%f_fontHeight, this%f_anchor)

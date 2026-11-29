@@ -1,84 +1,91 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2006 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-unit PrimaryWaypointHelper;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2006 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.input.form
+module PrimaryWaypointHelper_m
+  use JR_m
+  use NullPathFindingLayer_m
+  use PathFindingLayerInterface_m
+  use WaypointLayer_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: PrimaryWaypointHelper
+    class(PathFindingLayerInterface), pointer :: f_waypointLayer => null()
+  contains
+    procedure :: jm_getWaypointLayer_0 => PrimaryWaypointHelper_jm_getWaypointLayer_0
+    procedure :: jm_setWaypointLayer_1 => PrimaryWaypointHelper_jm_setWaypointLayer_1
+  end type
 
-interface
+  class(PrimaryWaypointHelper), pointer, save :: PrimaryWaypointHelper_jcell_instance => null()
+  logical, save :: PrimaryWaypointHelper_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PathFindingLayerInterface, WaypointLayer;
+contains
 
-type
-  {AB:TYPES}
-  TPrimaryWaypointHelper = class(TObject)
-  public
-    waypointLayer: IPathFindingLayerInterface;
-    class var instance: TPrimaryWaypointHelper;
-    procedure InitFields;
-        class function getInstance: TPrimaryWaypointHelper; static;
-        constructor Create;
-        function getWaypointLayer: IPathFindingLayerInterface; virtual;
-        procedure setWaypointLayer(waypointLayer_: TWaypointLayer); virtual;
-  end;
+  function PrimaryWaypointHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PrimaryWaypointHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PrimaryWaypointHelper)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  NullPathFindingLayer;
+  function PrimaryWaypointHelper_jstatic_instance() result(jresult)
+    class(PrimaryWaypointHelper), pointer :: jresult
+    if (.not. PrimaryWaypointHelper_jset_instance) then
+      PrimaryWaypointHelper_jset_instance = .true.
+      PrimaryWaypointHelper_jcell_instance => PrimaryWaypointHelper_jnew_0()
+    end if
+    jresult => PrimaryWaypointHelper_jcell_instance
+  end function
 
+  subroutine PrimaryWaypointHelper_jsetstatic_instance(jvalue)
+    class(PrimaryWaypointHelper), target, optional :: jvalue
+    PrimaryWaypointHelper_jset_instance = .true.
+    if (present(jvalue)) then
+      PrimaryWaypointHelper_jcell_instance => jvalue
+    else
+      PrimaryWaypointHelper_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function PrimaryWaypointHelper_jnew_0() result(this)
+    class(PrimaryWaypointHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'PrimaryWaypointHelper'
+    this%f_waypointLayer => NullPathFindingLayer_jstatic_NULL_PATH_FINDING_LAYER()
+        continue
+  end function
 
-procedure TPrimaryWaypointHelper.InitFields;
-begin
-  Self.waypointLayer := TNullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-end;
-    
+  recursive function PrimaryWaypointHelper_jm_getInstance_0() result(jresult)
+    class(PrimaryWaypointHelper), pointer :: jresult
+        jresult => PrimaryWaypointHelper_jstatic_instance()
+        return
+  end function
 
-class function TPrimaryWaypointHelper.getInstance: TPrimaryWaypointHelper;
-begin
-        Exit(TPrimaryWaypointHelper.instance);
-end;
-    
+  recursive function PrimaryWaypointHelper_jm_getWaypointLayer_0(this) result(jresult)
+    class(PrimaryWaypointHelper), target :: this
+    class(PathFindingLayerInterface), pointer :: jresult
+        jresult => this%f_waypointLayer
+        return
+  end function
 
-constructor TPrimaryWaypointHelper.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TPrimaryWaypointHelper.getWaypointLayer: IPathFindingLayerInterface;
-begin
-        Exit(Self.waypointLayer);
-end;
-    
-
-procedure TPrimaryWaypointHelper.setWaypointLayer(waypointLayer_: TWaypointLayer);
-begin
-        Self.waypointLayer := waypointLayer_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TPrimaryWaypointHelper.instance := TPrimaryWaypointHelper.Create();
-  {AB:END}
-
-end.
+  recursive subroutine PrimaryWaypointHelper_jm_setWaypointLayer_1(this, j_waypointLayer)
+    class(PrimaryWaypointHelper), target :: this
+    class(WaypointLayer), target, optional :: j_waypointLayer
+        this%f_waypointLayer => j_waypointLayer
+  end subroutine
+end module PrimaryWaypointHelper_m
 

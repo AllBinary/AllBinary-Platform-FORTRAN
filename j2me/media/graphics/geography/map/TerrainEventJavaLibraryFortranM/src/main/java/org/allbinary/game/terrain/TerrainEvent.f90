@@ -52,6 +52,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TerrainEvent'
     this%f_basicTerrainInfo => BasicTerrainInfo_jstatic_NULL_BASIC_TERRAIN_INFO()
@@ -70,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('TerrainEvent: \n'))
         jdiscardRef => j_stringBuffer%jm_append_1('LayerInterface: ')

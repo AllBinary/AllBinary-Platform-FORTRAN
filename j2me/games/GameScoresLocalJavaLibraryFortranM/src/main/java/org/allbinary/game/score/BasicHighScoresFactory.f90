@@ -74,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3('Getting Local HighScores', this, this%f_FETCH)
         call this%jm_fetchHighScoresPreload_3(j_gameInfo, j_highScoresResultsListener, .true.)
   end subroutine
@@ -90,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             this%f_highScoresArray((0) + 1)%v => RecordStoreHighScores_jm_getInstance_6(this%f_abeClientInformation, j_gameInfo, this%f_TOP, this%f_PERSONAL_HIGH_SCORES, this%f_SCORES, ScoreComparator_jnew_1(.true.))
             call j_highScoresResultsListener%jm_setHighScoresArray_1(this%f_highScoresArray)

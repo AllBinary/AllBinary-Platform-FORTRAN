@@ -1,71 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module LogHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LicensingException_m
+  use TagHelperFactoryInterface_m
+  use HelperFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit LogHelperFactory;
+  type, extends(TagHelperFactoryInterface) :: LogHelperFactory
+  contains
+    procedure :: jm_getInstance_2 => LogHelperFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: LogHelperFactory_jcell_CLASSNAME
+  logical, save :: LogHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: LogHelperFactory_jcell_FACTORYNAME
+  logical, save :: LogHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactoryInterface;
+  function LogHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TLogHelperFactory = class(TInterfacedObject, ITagHelperFactoryInterface)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
+  function LogHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. LogHelperFactory_jset_CLASSNAME) then
+      LogHelperFactory_jset_CLASSNAME = .true.
+      LogHelperFactory_jcell_CLASSNAME = 'admin.taghelpers.LogHelper'
+    end if
+    jresult = LogHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  HelperFactory, LicensingException;
+  subroutine LogHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    LogHelperFactory_jset_CLASSNAME = .true.
+    LogHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function LogHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. LogHelperFactory_jset_FACTORYNAME) then
+      LogHelperFactory_jset_FACTORYNAME = .true.
+      LogHelperFactory_jcell_FACTORYNAME = 'LogelperFactory'
+    end if
+    jresult = LogHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
+  subroutine LogHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    LogHelperFactory_jset_FACTORYNAME = .true.
+    LogHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-function TLogHelperFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function LogHelperFactory_jnew_0() result(this)
+    class(LogHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'LogHelperFactory'
+        continue
+  end function
 
-constructor TLogHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws LicensingException
-function TLogHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TLogHelperFactory.FACTORYNAME, TLogHelperFactory.CLASSNAME, hashMap_, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogHelperFactory.CLASSNAME := 'admin.taghelpers.LogHelper';
-  TLogHelperFactory.FACTORYNAME := 'LogelperFactory';
-  {AB:END}
-
-end.
+  recursive function LogHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(LogHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(LogHelperFactory_jstatic_FACTORYNAME(), LogHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module LogHelperFactory_m
 

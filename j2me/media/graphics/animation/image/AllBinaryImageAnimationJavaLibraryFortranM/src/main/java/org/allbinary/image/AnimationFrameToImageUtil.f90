@@ -14,8 +14,11 @@
 ! package org.allbinary.image
 module AnimationFrameToImageUtil_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use Animation_m
   use GameFeatureImageCacheFactory_m
+  use ImageCache_m
   implicit none
 
   type, extends(JObject) :: AnimationFrameToImageUtil
@@ -81,7 +84,7 @@ contains
     class(Graphics), pointer :: j_graphics
     integer(4) :: j_tranlateX
     integer(4) :: j_tranlateY
-    class(GameFeatureImageCacheFactory), pointer :: jtemp1
+    class(ImageCache), pointer :: jtemp1
     character(len=:), allocatable :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -90,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 = JR_className(AnimationFrameToImageUtil_jstatic_instance())
         jtemp1 => GameFeatureImageCacheFactory_jm_getInstance_0()
         j_image => jtemp1%jm_get_3(jtemp2, (shifta(((j_width * 3)), iand(1, 31))), (shifta(((j_height * 3)), iand(1, 31))))
@@ -111,7 +115,7 @@ contains
     class(Image), pointer :: jresult
     class(Image), pointer :: j_image
     class(Graphics), pointer :: j_graphics
-    class(GameFeatureImageCacheFactory), pointer :: jtemp3
+    class(ImageCache), pointer :: jtemp3
     character(len=:), allocatable :: jtemp4
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -120,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 = JR_className(AnimationFrameToImageUtil_jstatic_instance())
         jtemp3 => GameFeatureImageCacheFactory_jm_getInstance_0()
         j_image => jtemp3%jm_get_3(jtemp4, j_width, j_height)

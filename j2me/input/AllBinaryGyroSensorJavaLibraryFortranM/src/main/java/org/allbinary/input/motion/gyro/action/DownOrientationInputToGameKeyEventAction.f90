@@ -18,6 +18,7 @@ module DownOrientationInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use OrientationMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: DownOrientationInputToGameKeyEventAction

@@ -5,6 +5,7 @@ module GL10_m
   use Buffer_m
   use FloatBuffer_m
   use IntBuffer_m
+  use GL_m
   implicit none
 
   type, extends(GL) :: GL10

@@ -1,74 +1,76 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.number
+module LongUtil_m
+  use JR_m
+  use StringMaker_m
+  use CommonPhoneStrings_m
+  use LongData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.number
-unit LongUtil;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TLongUtil = class(TObject)
-  public
-        constructor Create;
-        class function fillIn(end_: string): string; static;
-  end;
-
-implementation
-uses
-  LongData, StringMaker, CommonPhoneStrings;
+  type, extends(JObject) :: LongUtil
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TLongUtil.Create;
-begin
-    inherited Create;
-end;
-    
+  function LongUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LongUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LongUtil)
+      jresult => object
+    end select
+  end function
 
-class function TLongUtil.fillIn(end_: string): string;
-var
-  frameStringBuffer: TStringMaker;
-  commonPhoneStrings_: TCommonPhoneStrings;
-  size: Integer;
-  index: Integer;
-begin
-        frameStringBuffer := TStringMaker.Create();
-        if (frameStringBuffer.length()) < (TLongData.MAX_LONG_LENGTH) then begin
-            commonPhoneStrings_ := TCommonPhoneStrings.getInstance();
-            size := (TLongData.MAX_LONG_LENGTH) - (frameStringBuffer.length());
-            for index := 0 to size - 1 do begin
-                frameStringBuffer.append(commonPhoneStrings_.ZERO);
-            end;
-        end;
-        frameStringBuffer.append(end_);
-        Exit(frameStringBuffer.toString());
-end;
+  recursive function LongUtil_jnew_0() result(this)
+    class(LongUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'LongUtil'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function LongUtil_jm_fillIn_1(j_end) result(jresult)
+    character(len=*), intent(in) :: j_end
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_frameStringBuffer
+    class(CommonPhoneStrings), pointer :: j_commonPhoneStrings
+    integer(4) :: j_size
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_frameStringBuffer => StringMaker_jnew_0()
+        if ((j_frameStringBuffer%jm_length_0() < LongData_jstatic_MAX_LONG_LENGTH())) then
+            j_commonPhoneStrings => CommonPhoneStrings_jm_getInstance_0()
+            j_size = (LongData_jstatic_MAX_LONG_LENGTH() - j_frameStringBuffer%jm_length_0())
+            j_index = 0
+            do while ((j_index < j_size))
+                jdiscardRef => j_frameStringBuffer%jm_append_1(j_commonPhoneStrings%f_ZERO)
+                j_index = j_index + 1
+            end do
+        end if
+        jdiscardRef => j_frameStringBuffer%jm_append_1(j_end)
+        jresult = j_frameStringBuffer%jm_toString_0()
+        return
+  end function
+end module LongUtil_m
 

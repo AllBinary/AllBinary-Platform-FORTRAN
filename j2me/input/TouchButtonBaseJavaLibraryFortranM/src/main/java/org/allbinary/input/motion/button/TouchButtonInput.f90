@@ -40,7 +40,7 @@ module TouchButtonInput_m
   type, extends(GameKeyEventSourceInterface) :: TouchButtonInput_jas_GameKeyEventSourceInterface
     class(TouchButtonInput), pointer :: jtarget => null()
   contains
-    procedure :: jm_getSourceId_0 => TouchButtonInput_jas_GameKeyEventSourceInterface_jm_getSourceId_0
+    procedure :: jm_getSourceId_0 => TouchButtonInput_jas_GameKeyEventSourceInterface_jm_ge_071a3cf8
   end type
 
 
@@ -54,6 +54,8 @@ contains
     select type (object)
     class is (TouchButtonInput)
       jresult => object
+    class is (TouchButtonInput_jas_GameKeyEventSourceInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -65,7 +67,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function TouchButtonInput_jas_GameKeyEventSourceInterface_jm_getSourceId_0(this) result(jresult)
+  recursive function TouchButtonInput_jas_GameKeyEventSourceInterface_jm_ge_071a3cf8(this) result(jresult)
     class(TouchButtonInput_jas_GameKeyEventSourceInterface), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getSourceId_0()
@@ -83,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchButtonInput'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -106,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKey => j_inputToGameKeyMapping%jm_getInstance_1(this%jm_getId_0())
             this%f_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(TouchButtonInput_jas_GameKeyEventSourceInterface_jnew(this), j_gameKey)

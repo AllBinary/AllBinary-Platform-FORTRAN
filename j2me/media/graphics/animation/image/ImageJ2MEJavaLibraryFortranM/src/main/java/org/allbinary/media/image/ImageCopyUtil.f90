@@ -14,6 +14,8 @@
 ! package org.allbinary.media.image
 module ImageCopyUtil_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use Features_m
   use GameFeatureFactory_m
   use Anchor_m
@@ -105,7 +107,7 @@ contains
     class(Image), target, optional :: j_originalImage
     class(Image), pointer :: jresult
     class(Image), pointer :: j_image
-    class(JObject), pointer :: jtemp1
+    class(Graphics), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -113,6 +115,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_features%jm_isFeature_1(this%f_gameFeatureFactory%f_POST_IMAGE_LOADING_MODIFICATION))) then
             call this%f_logUtil%jm_put_4(this%f_NO_COPY, this, this%f_commonStrings%f_CONSTRUCTOR, JR_newJObject('Exception'))
             jresult => j_originalImage
@@ -148,13 +151,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_features%jm_isFeature_1(this%f_gameFeatureFactory%f_POST_IMAGE_LOADING_MODIFICATION))) then
             call this%f_logUtil%jm_put_4(this%f_NO_COPY, this, this%f_commonStrings%f_CONSTRUCTOR, JR_newJObject('Exception'))
             jresult => j_originalImage
             return
         end if
-        j_newWidth = ((j_originalImage%jm_getWidth_0() * j_canvasScale))
-        j_newHeight = ((j_originalImage%jm_getHeight_0() * j_canvasScale))
+        j_newWidth = JR_d2i(real(((real(j_originalImage%jm_getWidth_0(), 4) * j_canvasScale)), 8))
+        j_newHeight = JR_d2i(real(((real(j_originalImage%jm_getHeight_0(), 4) * j_canvasScale)), 8))
         if (j_resize) then
             if ((j_newWidth < j_newHeight)) then
                 j_newWidth = j_newHeight

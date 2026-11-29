@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module NullAnimationFactory_m
   use JR_m
+  use Graphics_m
   use ScaleProperties_m
   use AnimationInterfaceFactoryInterface_m
   use ProceduralAnimationInterfaceFactoryInterface_m
@@ -30,10 +31,10 @@ module NullAnimationFactory_m
   end type
 
   ! NullAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullAnimationFactory_jas_ProceduralAnimationInterfaceF_5f678a96
     class(NullAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => NullAnimationFactory_jas_ProceduralAnimationInterfaceF_88fc513e
   end type
 
   class(NullAnimationFactory), pointer, save :: NullAnimationFactory_jcell_NULL_NOT_FOR_USE_ANIMATION_FACTORY => null()
@@ -51,19 +52,21 @@ contains
     select type (object)
     class is (NullAnimationFactory)
       jresult => object
+    class is (NullAnimationFactory_jas_ProceduralAnimationInterfaceF_5f678a96)
+      jresult => object%jtarget
     end select
   end function
 
-  function NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function NullAnimationFactory_jas_ProceduralAnimationInterfaceF_ab2234ff(object) result(jresult)
     class(NullAnimationFactory), target :: object
-    class(NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(NullAnimationFactory_jas_ProceduralAnimationInterfaceF_5f678a96), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'NullAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(NullAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function NullAnimationFactory_jas_ProceduralAnimationInterfaceF_88fc513e(this, j_animationInterface) result(jresult)
+    class(NullAnimationFactory_jas_ProceduralAnimationInterfaceF_5f678a96), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
@@ -78,7 +81,7 @@ contains
     jresult => NullAnimationFactory_jcell_NULL_NOT_FOR_USE_ANIMATION_FACTORY
   end function
 
-  subroutine NullAnimationFactory_jsetstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY(jvalue)
+  subroutine NullAnimationFactory_jsetstatic_NULL_NOT_FOR_USE_ANIMA_9e81d284(jvalue)
     class(NullAnimationFactory), target, optional :: jvalue
     NullAnimationFactory_jset_NULL_NOT_FOR_USE_ANIMATION_FACTORY = .true.
     if (present(jvalue)) then

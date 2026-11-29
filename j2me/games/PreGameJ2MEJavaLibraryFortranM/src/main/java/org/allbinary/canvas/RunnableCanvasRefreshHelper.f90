@@ -56,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_runnableCanvas%jm_repaint_0()
   end subroutine
 end module RunnableCanvasRefreshHelper_m

@@ -20,7 +20,7 @@ module RotationAnimationInterfaceCompositeInterface_m
 
   type, extends(IndexedAnimationInterfaceCompositeInterface) :: RotationAnimationInterfaceCompositeInterface
   contains
-    procedure :: jm_getRotationAnimationInterface_0 => RotationAnimationInterfaceCompositeInterface_jm_getRotationAnimationInterface_0
+    procedure :: jm_getRotationAnimationInterface_0 => RotationAnimationInterfaceCompositeInterface_jm_getRot_fd5ca8f8
     procedure :: jm_setFrame_1 => RotationAnimationInterfaceCompositeInterface_jm_setFrame_1
   end type
 
@@ -44,7 +44,7 @@ contains
     this%jclass = 'RotationAnimationInterfaceCompositeInterface'
   end function
 
-  recursive function RotationAnimationInterfaceCompositeInterface_jm_getRotationAnimationInterface_0(this) result(jresult)
+  recursive function RotationAnimationInterfaceCompositeInterface_jm_getRot_fd5ca8f8(this) result(jresult)
     class(RotationAnimationInterfaceCompositeInterface), target :: this
     class(RotationAnimation), pointer :: jresult
     error stop 'AbstractMethodError: RotationAnimationInterfaceCompositeInterface.getRotationAnimationInterface'

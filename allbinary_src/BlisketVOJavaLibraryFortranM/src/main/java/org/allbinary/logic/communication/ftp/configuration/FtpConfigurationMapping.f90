@@ -1,105 +1,108 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.ftp.configuration
+module FtpConfigurationMapping_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use TableMappingInterface_m
+  use StdUtil_m
+  use FtpConfigurationInterface_m
+  use FtpConfigurationData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.ftp.configuration
-unit FtpConfigurationMapping;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, TableMappingInterface, FtpConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TFtpConfigurationMapping = class(TInterfacedObject, ITableMappingInterface)
-  public
-    ftpConfigurationInterface: IFtpConfigurationInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(ftpConfigurationInterface_: IFtpConfigurationInterface);
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function getKey: TObject; virtual;
-        function toVector: TBasicArrayList; virtual;
-  end;
-
-implementation
-uses
-  FtpConfigurationData, BasicArrayListD, StdUtil;
+  type, extends(TableMappingInterface) :: FtpConfigurationMapping
+    class(FtpConfigurationInterface), pointer :: f_ftpConfigurationInterface => null()
+  contains
+    procedure :: jm_toHashMap_0 => FtpConfigurationMapping_jm_toHashMap_0
+    procedure :: jm_getKey_0 => FtpConfigurationMapping_jm_getKey_0
+    procedure :: jm_toVector_0 => FtpConfigurationMapping_jm_toVector_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TFtpConfigurationMapping.InitFields;
-begin
-  
-end;
+  function FtpConfigurationMapping_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FtpConfigurationMapping), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FtpConfigurationMapping)
+      jresult => object
+    end select
+  end function
 
-function TFtpConfigurationMapping.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function FtpConfigurationMapping_jnew_1(j_ftpConfigurationInterface) result(this)
+    class(FtpConfigurationInterface), target, optional :: j_ftpConfigurationInterface
+    class(FtpConfigurationMapping), pointer :: this
+    allocate(this)
+    this%jclass = 'FtpConfigurationMapping'
     
+        this%f_ftpConfigurationInterface => j_ftpConfigurationInterface
+  end function
 
-constructor TFtpConfigurationMapping.Create(ftpConfigurationInterface_: IFtpConfigurationInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.ftpConfigurationInterface := ftpConfigurationInterface_;
-end;
-    
+  recursive function FtpConfigurationMapping_jm_toHashMap_0(this) result(jresult)
+    class(FtpConfigurationMapping), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(StdUtil), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => StdUtil_jm_getInstance_0()
+        j_hashMap => jtemp1%jm_createHashMap_0()
+        jdiscardRef => j_hashMap%jm_put_2(FtpConfigurationData_jstatic_SERVER(), this%f_ftpConfigurationInterface%jm_getServer_0())
+        jdiscardRef => j_hashMap%jm_put_2(FtpConfigurationData_jstatic_USERNAME(), this%f_ftpConfigurationInterface%jm_getUserName_0())
+        jdiscardRef => j_hashMap%jm_put_2(FtpConfigurationData_jstatic_PASSWORD(), this%f_ftpConfigurationInterface%jm_getPassword_0())
+        jdiscardRef => j_hashMap%jm_put_2(FtpConfigurationData_jstatic_PATH(), this%f_ftpConfigurationInterface%jm_getPath_0())
+        jresult => j_hashMap
+        return
+  end function
 
-function TFtpConfigurationMapping.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-begin
-        hashMap_ := TStdUtil.getInstance().createHashMap();
-        hashMap_.put(TJava.Box(TFtpConfigurationData.SERVER), TJava.Box(Self.ftpConfigurationInterface.getServer()));
-        hashMap_.put(TJava.Box(TFtpConfigurationData.USERNAME), TJava.Box(Self.ftpConfigurationInterface.getUserName()));
-        hashMap_.put(TJava.Box(TFtpConfigurationData.PASSWORD), TJava.Box(Self.ftpConfigurationInterface.getPassword()));
-        hashMap_.put(TJava.Box(TFtpConfigurationData.PATH), TJava.Box(Self.ftpConfigurationInterface.getPath()));
-        Exit(hashMap_);
-end;
-    
+  recursive function FtpConfigurationMapping_jm_getKey_0(this) result(jresult)
+    class(FtpConfigurationMapping), target :: this
+    class(JObject), pointer :: jresult
+        jresult => JR_boxString(FtpConfigurationData_jstatic_NAME())
+        return
+  end function
 
-// throws Exception
-function TFtpConfigurationMapping.getKey: TObject;
-begin
-        Exit(TJava.Box(TFtpConfigurationData.NAME));
-end;
-    
-
-// throws Exception
-function TFtpConfigurationMapping.toVector: TBasicArrayList;
-var
-  vector: TBasicArrayList;
-begin
-        vector := TBasicArrayListD.Create();
-        vector.add(TJava.Box(Self.ftpConfigurationInterface.getServer()));
-        vector.add(TJava.Box(Self.ftpConfigurationInterface.getUserName()));
-        vector.add(TJava.Box(Self.ftpConfigurationInterface.getPassword()));
-        vector.add(TJava.Box(Self.ftpConfigurationInterface.getPath()));
-        Exit(vector);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function FtpConfigurationMapping_jm_toVector_0(this) result(jresult)
+    class(FtpConfigurationMapping), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_vector => BasicArrayListD_jnew_0()
+        jdiscardBoolean = j_vector%jm_add_1(JR_boxString(this%f_ftpConfigurationInterface%jm_getServer_0()))
+        jdiscardBoolean = j_vector%jm_add_1(JR_boxString(this%f_ftpConfigurationInterface%jm_getUserName_0()))
+        jdiscardBoolean = j_vector%jm_add_1(JR_boxString(this%f_ftpConfigurationInterface%jm_getPassword_0()))
+        jdiscardBoolean = j_vector%jm_add_1(JR_boxString(this%f_ftpConfigurationInterface%jm_getPath_0()))
+        jresult => j_vector
+        return
+  end function
+end module FtpConfigurationMapping_m
 

@@ -110,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_abFile => AbFile_jm_createAbFile_1(j_path)
         if (j_abFile%jm_exists_0()) then
             call this%f_logUtil%jm_putF_3((this%f_REMOVING_OLD // j_path), this, this%f_commonStrings%f_CREATE)
@@ -157,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_abFile%jm_exists_0()) then
             call this%f_logUtil%jm_putF_3((this%f_REMOVING_OLD // j_abFile%jm_getPath_0()), this, this%f_commonStrings%f_CREATE)
             jdiscardBoolean = j_abFile%jm_delete_0()
@@ -194,6 +196,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_fileOut => BufferedWriter_jnew_1(FileWriter_jnew_1(AbFileNativeUtil_jm_get_1(j_abFile)))
         call j_fileOut%jm_write_3(j_data, 0, len(j_data))
         call j_fileOut%jm_newLine_0()

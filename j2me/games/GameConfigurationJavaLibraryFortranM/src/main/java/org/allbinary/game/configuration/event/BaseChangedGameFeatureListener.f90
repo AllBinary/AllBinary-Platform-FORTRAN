@@ -79,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => CommonStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_NOT_IMPLEMENTED, this)
   end subroutine
@@ -96,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => StringMaker_jnew_0()
         jtemp3 => jtemp4%jm_append_1(this%f_gameFeatureUtil%f_GAME_FEATURE_CHANGED)
         jtemp2 => jtemp3%jm_append_1(j_gameFeatureEvent%jm_getWhatChanged_0())
@@ -114,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_gameFeature)
   end subroutine
 
@@ -127,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_remove_1(j_gameFeature)
   end subroutine
 
@@ -140,6 +144,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_changed = j_initialized
         if ((.not. this%jm_isChanged_0())) then
             call this%f_list%jm_clear_0()
@@ -161,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_isChanged = this%f_list%jm_contains_1(j_gameFeature)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('GameFeature: ')

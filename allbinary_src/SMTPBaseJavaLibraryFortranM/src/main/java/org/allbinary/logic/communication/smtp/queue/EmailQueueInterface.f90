@@ -1,45 +1,59 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.smtp.queue
+module EmailQueueInterface_m
+  use JR_m
+  use EmailInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.smtp.queue
-unit EmailQueueInterface;
+  type, extends(JObject) :: EmailQueueInterface
+  contains
+    procedure :: jm_offer_1 => EmailQueueInterface_jm_offer_1
+    procedure :: jm_remove_0 => EmailQueueInterface_jm_remove_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, EmailInterface;
+  function EmailQueueInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(EmailQueueInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (EmailQueueInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IEmailQueueInterface = interface(IJavaObject) ['IEmailQueueInterface']
-        function offer(emailInterface_: IEmailInterface): Boolean;
-        function remove: IEmailInterface;
-  end;
-  TEmailQueueInterface = IEmailQueueInterface;
+  function EmailQueueInterface_jnew_0() result(this)
+    class(EmailQueueInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'EmailQueueInterface'
+  end function
 
-implementation
+  recursive function EmailQueueInterface_jm_offer_1(this, j_emailInterface) result(jresult)
+    class(EmailQueueInterface), target :: this
+    class(EmailInterface), target, optional :: j_emailInterface
+    logical :: jresult
+    error stop 'AbstractMethodError: EmailQueueInterface.offer'
+  end function
 
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function EmailQueueInterface_jm_remove_0(this) result(jresult)
+    class(EmailQueueInterface), target :: this
+    class(EmailInterface), pointer :: jresult
+    error stop 'AbstractMethodError: EmailQueueInterface.remove'
+  end function
+end module EmailQueueInterface_m
 

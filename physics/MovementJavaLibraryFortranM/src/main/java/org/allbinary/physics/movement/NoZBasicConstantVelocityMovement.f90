@@ -41,10 +41,10 @@ module NoZBasicConstantVelocityMovement_m
   end type
 
   ! NoZBasicConstantVelocityMovement used as a VelocityInterfaceCompositeInterface
-  type, extends(VelocityInterfaceCompositeInterface) :: NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface
+  type, extends(VelocityInterfaceCompositeInterface) :: NoZBasicConstantVelocityMovement_jas_VelocityInterface_c7a1b411
     class(NoZBasicConstantVelocityMovement), pointer :: jtarget => null()
   contains
-    procedure :: jm_getVelocityProperties_0 => NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jm_getVelocityProperties_0
+    procedure :: jm_getVelocityProperties_0 => NoZBasicConstantVelocityMovement_jas_VelocityInterface_c714bc09
   end type
 
 
@@ -58,19 +58,21 @@ contains
     select type (object)
     class is (NoZBasicConstantVelocityMovement)
       jresult => object
+    class is (NoZBasicConstantVelocityMovement_jas_VelocityInterface_c7a1b411)
+      jresult => object%jtarget
     end select
   end function
 
-  function NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jnew(object) result(jresult)
+  function NoZBasicConstantVelocityMovement_jas_VelocityInterface_1fbdc064(object) result(jresult)
     class(NoZBasicConstantVelocityMovement), target :: object
-    class(NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface), pointer :: jresult
+    class(NoZBasicConstantVelocityMovement_jas_VelocityInterface_c7a1b411), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'NoZBasicConstantVelocityMovement'
     jresult%jtarget => object
   end function
 
-  recursive function NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jm_getVelocityProperties_0(this) result(jresult)
-    class(NoZBasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface), target :: this
+  recursive function NoZBasicConstantVelocityMovement_jas_VelocityInterface_c714bc09(this) result(jresult)
+    class(NoZBasicConstantVelocityMovement_jas_VelocityInterface_c7a1b411), target :: this
     class(BasicVelocityProperties), pointer :: jresult
     jresult => this%jtarget%jm_getVelocityProperties_0()
   end function
@@ -86,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'NoZBasicConstantVelocityMovement'
     
@@ -108,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_speedBasicDecimal => j_speedBasicDecimal
         j_angleFactory => AngleFactory_jm_getInstance_0()
         call this%f_velocityProperties%jm_setVelocityWithBigDecimal_3(j_speedBasicDecimal, j_angleFactory%jm_getAt_1(j_angle), j_angleFactory%jm_getAt_1(j_otherAngle))
@@ -129,6 +133,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scaleFactorValue = this%f_speedBasicDecimal%jm_getScaledFactorValue_0()
         j_xVector = JR_l2i(((this%f_axisMathVectorUtil%jm_calculateX_2(j_radius, j_angle) / int(j_scaleFactorValue, 8))))
         j_yVector = JR_l2i(((this%f_axisMathVectorUtil%jm_calculateY_2(j_radius, j_angle) / int(j_scaleFactorValue, 8))))
@@ -147,6 +152,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%f_velocityProperties%jm_getVelocityXBasicDecimalP_0()
         jtemp2 => this%f_velocityProperties%jm_getVelocityYBasicDecimalP_0()
         call j_layer%jm_moveDXYZ_3(jtemp1%jm_getScaled_0(), jtemp2%jm_getScaled_0(), 0)
@@ -168,6 +174,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_velocityProperties%jm_zero_0()
   end subroutine
 

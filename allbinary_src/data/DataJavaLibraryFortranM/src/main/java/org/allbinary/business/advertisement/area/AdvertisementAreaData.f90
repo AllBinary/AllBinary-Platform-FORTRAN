@@ -1,71 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.area
+module AdvertisementAreaData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.area
-unit AdvertisementAreaData;
+  type, extends(JObject) :: AdvertisementAreaData
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_DESCRIPTION
+    character(len=:), allocatable :: f_CONSTRAINTS
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AdvertisementAreaData), pointer, save :: AdvertisementAreaData_jcell_instance => null()
+  logical, save :: AdvertisementAreaData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function AdvertisementAreaData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementAreaData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementAreaData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisementAreaData = class(TObject)
-  public
-    NAME: string;
-    DESCRIPTION: string;
-    CONSTRAINTS: string;
-    class var instance: TAdvertisementAreaData;
-    procedure InitFields;
-        class function getInstance: TAdvertisementAreaData; static;
-        constructor Create;
-  end;
+  function AdvertisementAreaData_jstatic_instance() result(jresult)
+    class(AdvertisementAreaData), pointer :: jresult
+    if (.not. AdvertisementAreaData_jset_instance) then
+      AdvertisementAreaData_jset_instance = .true.
+      AdvertisementAreaData_jcell_instance => AdvertisementAreaData_jnew_0()
+    end if
+    jresult => AdvertisementAreaData_jcell_instance
+  end function
 
-implementation
+  subroutine AdvertisementAreaData_jsetstatic_instance(jvalue)
+    class(AdvertisementAreaData), target, optional :: jvalue
+    AdvertisementAreaData_jset_instance = .true.
+    if (present(jvalue)) then
+      AdvertisementAreaData_jcell_instance => jvalue
+    else
+      AdvertisementAreaData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function AdvertisementAreaData_jnew_0() result(this)
+    class(AdvertisementAreaData), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementAreaData'
+    this%f_NAME = ''
+    this%f_DESCRIPTION = ''
+    this%f_CONSTRAINTS = ''
+    this%f_NAME = 'ADVERTISEMENT_NAME'
+    this%f_DESCRIPTION = 'ADVERTISEMENT_DESCRIPTION'
+    this%f_CONSTRAINTS = 'ADVERTISEMENT_CONSTRAINTS'
+        continue
+  end function
 
-procedure TAdvertisementAreaData.InitFields;
-begin
-  Self.NAME := 'ADVERTISEMENT_NAME';
-  Self.DESCRIPTION := 'ADVERTISEMENT_DESCRIPTION';
-  Self.CONSTRAINTS := 'ADVERTISEMENT_CONSTRAINTS';
-end;
-    
-
-class function TAdvertisementAreaData.getInstance: TAdvertisementAreaData;
-begin
-        Exit(TAdvertisementAreaData.instance);
-end;
-    
-
-constructor TAdvertisementAreaData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAdvertisementAreaData.instance := TAdvertisementAreaData.Create();
-  {AB:END}
-
-end.
+  recursive function AdvertisementAreaData_jm_getInstance_0() result(jresult)
+    class(AdvertisementAreaData), pointer :: jresult
+        jresult => AdvertisementAreaData_jstatic_instance()
+        return
+  end function
+end module AdvertisementAreaData_m
 

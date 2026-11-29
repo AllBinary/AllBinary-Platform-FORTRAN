@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module HorizontalScreenPatrolAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use AllBinaryGameLayerManager_m
@@ -28,6 +29,7 @@ module HorizontalScreenPatrolAI_m
   use TimeDelayHelper_m
   use ABHashtable_m
   use Integer_m
+  use GameInfo_m
   implicit none
 
   type, extends(BasicAI) :: HorizontalScreenPatrolAI
@@ -110,6 +112,7 @@ contains
     class(MyRandomFactory), pointer :: jtemp2
     class(MyRandomFactory), pointer :: jtemp3
     class(GameInfo), pointer :: jtemp4
+    logical :: jsc_N72414
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -117,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicAI%jm_processKeyAI_1(this%f_keyDirection)
         if (this%f_timeDelayHelper%jm_isTimeTNT_0()) then
             j_layerInterface => this%jm_getOwnerLayerInterface_0()
@@ -130,7 +134,11 @@ contains
                 this%f_firingX = (this%f_displayInfoSingleton%jm_getLastHalfWidth_0() + jtemp3%jm_getNextInt_1(this%f_displayInfoSingleton%jm_getLastHalfWidth_0()))
                 call this%f_secondaryPlayerQueue%jm_add_1(this%f_sound_u0)
             end if
-            if (((j_currentOwnerLayerX < this%f_firingX) .and. (j_currentOwnerLayerX > (-j_layerInterface%jm_getWidth_0())))) then
+            jsc_N72414 = (j_currentOwnerLayerX < this%f_firingX)
+            if (jsc_N72414) then
+                jsc_N72414 = (j_currentOwnerLayerX > (-j_layerInterface%jm_getWidth_0()))
+            end if
+            if (jsc_N72414) then
                 call this%BasicAI%jm_processKeyAI_1(Canvas_jstatic_KEY_NUM1())
                 j_gameLayerManager => AllBinaryGameLayerManager_jcast(j_layerManager)
                 jtemp4 => j_gameLayerManager%jm_getGameInfo_0()

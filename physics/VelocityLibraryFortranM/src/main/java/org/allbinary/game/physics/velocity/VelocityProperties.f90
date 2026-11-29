@@ -49,14 +49,14 @@ module VelocityProperties_m
   type, extends(VelocityInterface) :: VelocityProperties_jas_VelocityInterface
     class(VelocityProperties), pointer :: jtarget => null()
   contains
-    procedure :: jm_getMaxForwardVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_getMaxForwardVelocity_0
-    procedure :: jm_setMaxForwardVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_setMaxForwardVelocity_1
-    procedure :: jm_getMaxReverseVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_getMaxReverseVelocity_0
-    procedure :: jm_setMaxReverseVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_setMaxReverseVelocity_1
-    procedure :: jm_limitMaxXYForwardVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXYForwardVelocity_0
-    procedure :: jm_limitMaxXYReverseVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXYReverseVelocity_0
-    procedure :: jm_limitXYToForwardAndReverseMaxVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitXYToForwardAndReverseMaxVelocity_0
-    procedure :: jm_limitMaxXYVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXYVelocity_1
+    procedure :: jm_getMaxForwardVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_getMaxForw_d879d75e
+    procedure :: jm_setMaxForwardVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_setMaxForw_52cd066b
+    procedure :: jm_getMaxReverseVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_getMaxReve_c9dcd73b
+    procedure :: jm_setMaxReverseVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_setMaxReve_44300648
+    procedure :: jm_limitMaxXYForwardVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_4df50022
+    procedure :: jm_limitMaxXYReverseVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_3f57ffff
+    procedure :: jm_limitXYToForwardAndReverseMaxVelocity_0 => VelocityProperties_jas_VelocityInterface_jm_limitXYToF_d1013b72
+    procedure :: jm_limitMaxXYVelocity_1 => VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_a8db8e00
   end type
 
   class(VelocityProperties), pointer, save :: VelocityProperties_jcell_NULL_VELOCITY_PROPERTIES => null()
@@ -72,6 +72,8 @@ contains
     select type (object)
     class is (VelocityProperties)
       jresult => object
+    class is (VelocityProperties_jas_VelocityInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -83,46 +85,46 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function VelocityProperties_jas_VelocityInterface_jm_getMaxForwardVelocity_0(this) result(jresult)
+  recursive function VelocityProperties_jas_VelocityInterface_jm_getMaxForw_d879d75e(this) result(jresult)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getMaxForwardVelocity_0()
   end function
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_setMaxForwardVelocity_1(this, j_maxForwardVelocity)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_setMaxForw_52cd066b(this, j_maxForwardVelocity)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     integer(4), value :: j_maxForwardVelocity
     call this%jtarget%jm_setMaxForwardVelocity_1(j_maxForwardVelocity)
   end subroutine
 
-  recursive function VelocityProperties_jas_VelocityInterface_jm_getMaxReverseVelocity_0(this) result(jresult)
+  recursive function VelocityProperties_jas_VelocityInterface_jm_getMaxReve_c9dcd73b(this) result(jresult)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getMaxReverseVelocity_0()
   end function
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_setMaxReverseVelocity_1(this, j_maxReverseVelocity)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_setMaxReve_44300648(this, j_maxReverseVelocity)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     integer(4), value :: j_maxReverseVelocity
     call this%jtarget%jm_setMaxReverseVelocity_1(j_maxReverseVelocity)
   end subroutine
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXYForwardVelocity_0(this)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_4df50022(this)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     call this%jtarget%jm_limitMaxXYForwardVelocity_0()
   end subroutine
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXYReverseVelocity_0(this)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_3f57ffff(this)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     call this%jtarget%jm_limitMaxXYReverseVelocity_0()
   end subroutine
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitXYToForwardAndReverseMaxVelocity_0(this)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitXYToF_d1013b72(this)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     call this%jtarget%jm_limitXYToForwardAndReverseMaxVelocity_0()
   end subroutine
 
-  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXYVelocity_1(this, j_maxVelocity)
+  recursive subroutine VelocityProperties_jas_VelocityInterface_jm_limitMaxXY_a8db8e00(this, j_maxVelocity)
     class(VelocityProperties_jas_VelocityInterface), target :: this
     integer(4), value :: j_maxVelocity
     call this%jtarget%jm_limitMaxXYVelocity_1(j_maxVelocity)
@@ -158,6 +160,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VelocityProperties'
     
@@ -201,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXYVelocity_1(this%jm_getMaxForwardVelocity_0())
   end subroutine
 
@@ -213,6 +217,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXYVelocity_1(this%jm_getMaxReverseVelocity_0())
   end subroutine
 
@@ -225,6 +230,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxYVelocity_1(this%jm_getMaxForwardVelocity_0())
   end subroutine
 
@@ -237,6 +243,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxYVelocity_1(this%jm_getMaxReverseVelocity_0())
   end subroutine
 
@@ -249,6 +256,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXVelocity_1(this%jm_getMaxForwardVelocity_0())
   end subroutine
 
@@ -261,6 +269,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXVelocity_1(this%jm_getMaxReverseVelocity_0())
   end subroutine
 
@@ -287,6 +296,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXYForwardVelocity_0()
         call this%jm_limitMaxXYReverseVelocity_0()
   end subroutine
@@ -301,6 +311,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxXVelocity_1(j_maxVelocity)
         call this%jm_limitMaxYVelocity_1(j_maxVelocity)
   end subroutine
@@ -315,6 +326,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_velocityYBasicDecimal%jm_getUnscaled_0() > int(j_maxVelocity, 8))) then
             call this%f_velocityYBasicDecimal%jm_setint_1(j_maxVelocity)
         end if
@@ -330,6 +342,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_velocityYBasicDecimal%jm_getUnscaled_0() < int((-j_maxVelocity), 8))) then
             call this%f_velocityYBasicDecimal%jm_setint_1((-j_maxVelocity))
         end if
@@ -345,6 +358,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_limitMaxPositiveYVelocity_1(j_maxVelocity)
         call this%jm_limitMaxNegativeYVelocity_1(j_maxVelocity)
   end subroutine
@@ -359,6 +373,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_velocityXBasicDecimal%jm_getUnscaled_0() > int(j_maxVelocity, 8))) then
             call this%f_velocityXBasicDecimal%jm_setint_1(j_maxVelocity)
         end if
@@ -403,6 +418,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicVelocityProperties%jm_setVelocityi_3(j_magnitude, j_angle, j_otherAngle)
         call this%jm_limitXYToForwardAndReverseMaxVelocity_0()
   end subroutine
@@ -419,6 +435,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicVelocityProperties%jm_addVelocityi_3(j_magnitude, j_angle, j_otherAngle)
         call this%jm_limitXYToForwardAndReverseMaxVelocity_0()
   end subroutine

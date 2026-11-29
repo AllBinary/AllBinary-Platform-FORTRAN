@@ -56,9 +56,9 @@ contains
     
     
     
-        this%f_INNERACTIVE = j_advertIdArray((0) + 1)%v
-        this%f_ADMOB = j_advertIdArray((1) + 1)%v
-        this%f_LEADBOLT = j_advertIdArray((2) + 1)%v
+        this%f_INNERACTIVE = JR_toString(j_advertIdArray((0) + 1)%v)
+        this%f_ADMOB = JR_toString(j_advertIdArray((1) + 1)%v)
+        this%f_LEADBOLT = JR_toString(j_advertIdArray((2) + 1)%v)
   end function
 
   recursive function AdConfiguration_jm_getValidAdSpots_0(this) result(jresult)

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form.item
 module LimitCommandsVisitor_m
   use JR_m
+  use Command_m
   use GameCommandsFactory_m
   use DisplayInfoSingleton_m
   use ScreenInfo_m
@@ -46,13 +47,28 @@ contains
     class(DisplayInfoSingleton), pointer :: j_displayInfo
     class(ScreenInfo), pointer :: jtemp1
     class(ScreenInfo), pointer :: jtemp2
+    logical :: jsc_N68067
+    logical :: jsc_N68074
+    logical :: jsc_N68144
     allocate(this)
     this%jclass = 'LimitCommandsVisitor'
     
         j_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
-        jtemp1 => ScreenInfo_jm_getInstance_0()
-        jtemp2 => ScreenInfo_jm_getInstance_0()
-        this%f_isNotSmallDisplay = (((j_displayInfo%jm_isPortrait_0() .and. (j_displayInfo%jm_getLastHeight_0() > jtemp1%f_SMALL_WIDTH))) .or. (((.not. j_displayInfo%jm_isPortrait_0()) .and. (j_displayInfo%jm_getLastHeight_0() > jtemp2%f_SMALL_HEIGHT))))
+        jsc_N68074 = j_displayInfo%jm_isPortrait_0()
+        if (jsc_N68074) then
+            jtemp1 => ScreenInfo_jm_getInstance_0()
+            jsc_N68074 = (j_displayInfo%jm_getLastHeight_0() > jtemp1%f_SMALL_WIDTH)
+        end if
+        jsc_N68067 = (jsc_N68074)
+        if (.not. jsc_N68067) then
+            jsc_N68144 = (.not. j_displayInfo%jm_isPortrait_0())
+            if (jsc_N68144) then
+                jtemp2 => ScreenInfo_jm_getInstance_0()
+                jsc_N68144 = (j_displayInfo%jm_getLastHeight_0() > jtemp2%f_SMALL_HEIGHT)
+            end if
+            jsc_N68067 = (jsc_N68144)
+        end if
+        this%f_isNotSmallDisplay = jsc_N68067
   end function
 
   recursive function LimitCommandsVisitor_jm_visit_1(this, j_anyType) result(jresult)
@@ -63,15 +79,30 @@ contains
     class(BooleanFactory), pointer :: j_booleanFactory
     class(GameCommandsFactory), pointer :: jtemp3
     class(GameCommandsFactory), pointer :: jtemp4
+    logical :: jsc_N68334
+    logical :: jsc_N68338
+    logical :: jsc_N68342
         j_command => Command_jcast(j_anyType)
         j_booleanFactory => BooleanFactory_jm_getInstance_0()
-        jtemp3 => GameCommandsFactory_jm_getInstance_0()
-        jtemp4 => GameCommandsFactory_jm_getInstance_0()
-        if ((((this%f_isNotSmallDisplay .or. (j_command%jm_getPriority_0() == 1)) .or. JR_same(j_command, jtemp3%f_EXIT_COMMAND)) .or. JR_same(j_command, jtemp4%f_EXIT_WITHOUT_PROGRESS_COMMAND))) then
-            jresult => j_booleanFactory%f_TRUE
+        jsc_N68342 = this%f_isNotSmallDisplay
+        if (.not. jsc_N68342) then
+            jsc_N68342 = (j_command%jm_getPriority_0() == 1)
+        end if
+        jsc_N68338 = jsc_N68342
+        if (.not. jsc_N68338) then
+            jtemp3 => GameCommandsFactory_jm_getInstance_0()
+            jsc_N68338 = JR_same(j_command, jtemp3%f_EXIT_COMMAND)
+        end if
+        jsc_N68334 = jsc_N68338
+        if (.not. jsc_N68334) then
+            jtemp4 => GameCommandsFactory_jm_getInstance_0()
+            jsc_N68334 = JR_same(j_command, jtemp4%f_EXIT_WITHOUT_PROGRESS_COMMAND)
+        end if
+        if (jsc_N68334) then
+            jresult => JR_boxBoolean(j_booleanFactory%f_TRUE)
             return
         else
-            jresult => j_booleanFactory%f_FALSE
+            jresult => JR_boxBoolean(j_booleanFactory%f_FALSE)
             return
         end if
   end function

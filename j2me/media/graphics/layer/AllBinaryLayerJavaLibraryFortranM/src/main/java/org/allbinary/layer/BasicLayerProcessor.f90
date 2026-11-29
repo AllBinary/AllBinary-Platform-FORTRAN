@@ -85,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_list%jm_contains_1(j_layerInterface))) then
             jdiscardBoolean = this%f_list%jm_add_1(j_layerInterface)
         end if

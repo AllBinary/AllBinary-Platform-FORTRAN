@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module CommandRunnable_m
   use JR_m
+  use Command_m
+  use CommandListener_m
   use MyCanvas_m
   use LogUtil_m
   use CommonStrings_m
@@ -68,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START_RUNNABLE, this, this%f_commonStrings%f_RUN)
             j_canvas => this%f_commandFormInputProcessor%jm_getCanvas_0()

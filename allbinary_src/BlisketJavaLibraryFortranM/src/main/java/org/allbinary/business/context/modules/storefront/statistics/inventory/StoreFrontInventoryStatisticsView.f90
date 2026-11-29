@@ -1,81 +1,69 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront.statistics.inventory
+module StoreFrontInventoryStatisticsView_m
+  use JR_m
+  use HashMap_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use Document_m
+  use Node_m
+  use StoreFrontInventoryStatisticsInterface_m
+  use StoreFrontInventoryStatisticsData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront.statistics.inventory
-unit StoreFrontInventoryStatisticsView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, StoreFrontInventoryStatisticsInterface;
-
-type
-  {AB:TYPES}
-  TStoreFrontInventoryStatisticsView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    storeFrontInventoryStatisticsInterface: IStoreFrontInventoryStatisticsInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(storeFrontInventoryStatisticsInterface_: IStoreFrontInventoryStatisticsInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  StoreFrontInventoryStatisticsData, ModDomHelper;
+  type, extends(DomNodeInterface) :: StoreFrontInventoryStatisticsView
+    class(StoreFrontInventoryStatisticsInterface), pointer :: f_storeFrontInventoryStatisticsInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => StoreFrontInventoryStatisticsView_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreFrontInventoryStatisticsView.InitFields;
-begin
-  
-end;
+  function StoreFrontInventoryStatisticsView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontInventoryStatisticsView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontInventoryStatisticsView)
+      jresult => object
+    end select
+  end function
 
-function TStoreFrontInventoryStatisticsView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function StoreFrontInventoryStatisticsView_jnew_1(j_storeFrontInventoryStatisticsInterface) result(this)
+    class(StoreFrontInventoryStatisticsInterface), target, optional :: j_storeFrontInventoryStatisticsInterface
+    class(StoreFrontInventoryStatisticsView), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontInventoryStatisticsView'
     
+        this%f_storeFrontInventoryStatisticsInterface => j_storeFrontInventoryStatisticsInterface
+  end function
 
-constructor TStoreFrontInventoryStatisticsView.Create(storeFrontInventoryStatisticsInterface_: IStoreFrontInventoryStatisticsInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.storeFrontInventoryStatisticsInterface := storeFrontInventoryStatisticsInterface_;
-end;
-    
-
-// throws Exception
-function TStoreFrontInventoryStatisticsView.toXmlNode(document_: TDocument): TNode;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  node_: TNode;
-begin
-        hashMap_ := Self.storeFrontInventoryStatisticsInterface.toHashMap();
-        node_ := TModDomHelper.createNameValueNodes(document_, TStoreFrontInventoryStatisticsData.getInstance().NAME, hashMap_);
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreFrontInventoryStatisticsView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(StoreFrontInventoryStatisticsView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(Node), pointer :: j_node
+    class(StoreFrontInventoryStatisticsData), pointer :: jtemp1
+        j_hashMap => this%f_storeFrontInventoryStatisticsInterface%jm_toHashMap_0()
+        jtemp1 => StoreFrontInventoryStatisticsData_jm_getInstance_0()
+        j_node => ModDomHelper_jm_createNameValueNodes_3(j_document, jtemp1%f_NAME, j_hashMap)
+        jresult => j_node
+        return
+  end function
+end module StoreFrontInventoryStatisticsView_m
 

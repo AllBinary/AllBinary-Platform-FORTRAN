@@ -43,8 +43,8 @@ module AllBinaryGameLayerManager_m
     procedure :: jm_getGameInfo_0 => AllBinaryGameLayerManager_jm_getGameInfo_0
     procedure :: jm_setGameInfo_1 => AllBinaryGameLayerManager_jm_setGameInfo_1
     procedure :: jm_setLayerProcessorList_1 => AllBinaryGameLayerManager_jm_setLayerProcessorList_1
-    procedure :: jm_setPlayerGameInputCompositeInterface_1 => AllBinaryGameLayerManager_jm_setPlayerGameInputCompositeInterface_1
-    procedure :: jm_getPlayerGameInputCompositeInterface_0 => AllBinaryGameLayerManager_jm_getPlayerGameInputCompositeInterface_0
+    procedure :: jm_setPlayerGameInputCompositeInterface_1 => AllBinaryGameLayerManager_jm_setPlayerGameInputComposi_378829c6
+    procedure :: jm_getPlayerGameInputCompositeInterface_0 => AllBinaryGameLayerManager_jm_getPlayerGameInputComposi_a7a8d251
   end type
 
   class(JObject), pointer, save :: AllBinaryGameLayerManager_jcell_NULL_ALLBINARY_LAYER_MANAGER => null()
@@ -76,7 +76,7 @@ contains
     jresult => AllBinaryGameLayerManager_jcell_NULL_ALLBINARY_LAYER_MANAGER
   end function
 
-  subroutine AllBinaryGameLayerManager_jsetstatic_NULL_ALLBINARY_LAYER_MANAGER(jvalue)
+  subroutine AllBinaryGameLayerManager_jsetstatic_NULL_ALLBINARY_LA_a66fd274(jvalue)
     class(JObject), target, optional :: jvalue
     AllBinaryGameLayerManager_jset_NULL_ALLBINARY_LAYER_MANAGER = .true.
     if (present(jvalue)) then
@@ -114,7 +114,7 @@ contains
     
     
     
-    this%f_playerGameInputCompositeInterface => NullPlayerGameInputComposite_jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE()
+    this%f_playerGameInputCompositeInterface => NullPlayerGameInputComposite_jstatic_NULL_PLAYER_GAME__a187e0fa()
         this%f_backgroundBasicColor => j_backgroundBasicColor
         this%f_foregroundBasicColor => j_foregroundBasicColor
         j_itemColorFactory => ItemColorFactory_jm_getInstance_0()
@@ -132,7 +132,7 @@ contains
         if (JR_same(AllBinaryGameLayerManager_jstatic_NULL_ALLBINARY_LAYER_MANAGER(), jtemp2%f_NULL_OBJECT)) then
             jtemp3 => BasicColorFactory_jm_getInstance_0()
             jtemp4 => BasicColorFactory_jm_getInstance_0()
-            call AllBinaryGameLayerManager_jsetstatic_NULL_ALLBINARY_LAYER_MANAGER(AllBinaryGameLayerManager_jnew_3(jtemp3%f_BLACK, jtemp4%f_WHITE, GameInfo_jstatic_NONE()))
+            call AllBinaryGameLayerManager_jsetstatic_NULL_ALLBINARY_LA_a66fd274(AllBinaryGameLayerManager_jnew_3(jtemp3%f_BLACK, jtemp4%f_WHITE, GameInfo_jstatic_NONE()))
         end if
         jresult => AllBinaryGameLayerManager_jcast(AllBinaryGameLayerManager_jstatic_NULL_ALLBINARY_LAYER_MANAGER())
         return
@@ -208,6 +208,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerProcessorInterfaceArray = JR_newRefArray(j_list%jm_size_0())
         j_size = size(j_layerProcessorInterfaceArray, 1)
         j_index = 0
@@ -218,13 +219,13 @@ contains
         call this%jm_setLayerProcessorArray_1(j_layerProcessorInterfaceArray)
   end subroutine
 
-  recursive subroutine AllBinaryGameLayerManager_jm_setPlayerGameInputCompositeInterface_1(this, j_playerGameInputCompositeInterface)
+  recursive subroutine AllBinaryGameLayerManager_jm_setPlayerGameInputComposi_378829c6(this, j_playerGameInputCompositeInterface)
     class(AllBinaryGameLayerManager), target :: this
     class(PlayerGameInputCompositeInterface), target, optional :: j_playerGameInputCompositeInterface
         this%f_playerGameInputCompositeInterface => j_playerGameInputCompositeInterface
   end subroutine
 
-  recursive function AllBinaryGameLayerManager_jm_getPlayerGameInputCompositeInterface_0(this) result(jresult)
+  recursive function AllBinaryGameLayerManager_jm_getPlayerGameInputComposi_a7a8d251(this) result(jresult)
     class(AllBinaryGameLayerManager), target :: this
     class(PlayerGameInputCompositeInterface), pointer :: jresult
         jresult => this%f_playerGameInputCompositeInterface

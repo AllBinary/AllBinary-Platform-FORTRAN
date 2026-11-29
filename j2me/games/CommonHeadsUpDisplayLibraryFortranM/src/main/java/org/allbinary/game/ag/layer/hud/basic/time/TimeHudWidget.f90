@@ -14,6 +14,8 @@
 ! package org.allbinary.game.ag.layer.hud.basic.time
 module TimeHudWidget_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use BasicHud_m
   use BasicColor_m
   use MyFontProcessor_m
@@ -65,6 +67,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TimeHudWidget'
     this%f_TIME_STRING = ''
@@ -102,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         this%f_updateMaxWidth = (j_font%jm_getSize_0() * 5)
         this%f_offset = (j_font%jm_stringWidth_1(this%f_TIME_STRING) + MyFontProcessor_jm_defaultStringWidth_2(j_font, 3))
@@ -117,6 +121,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_timer%jm_update_0()
         call this%jm_set_0()
   end subroutine
@@ -144,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_paintDX_8(j_graphics, this%f_TIME_CHAR_ARRAY, 0, size(this%f_TIME_CHAR_ARRAY, 1), this%f_string, 0, this%f_totalDigits, this%f_offset)
   end subroutine
 end module TimeHudWidget_m

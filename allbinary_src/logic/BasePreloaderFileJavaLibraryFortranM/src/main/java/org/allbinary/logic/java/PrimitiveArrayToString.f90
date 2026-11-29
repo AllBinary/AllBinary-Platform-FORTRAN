@@ -52,6 +52,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_index = 0
         do while ((j_index < size(j_floats, 1)))

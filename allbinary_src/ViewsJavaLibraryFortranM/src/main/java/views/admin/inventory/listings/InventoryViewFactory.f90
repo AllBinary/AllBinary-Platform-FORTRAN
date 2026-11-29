@@ -1,75 +1,71 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.inventory.listings
+module InventoryViewFactory_m
+  use JR_m
+  use LogUtil_m
+  use SearchRequest_m
+  use LicensingException_m
+  use CommonStrings_m
+  use InventorySearch_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use InventoryViewSearchInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.inventory.listings
-unit InventoryViewFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, SearchRequest, InventoryViewSearchInterface;
-
-type
-  {AB:TYPES}
-  TInventoryViewFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(searchRequest_: TSearchRequest): IInventoryViewSearchInterface; static;
-  end;
-
-implementation
-uses
-  LogUtil, LicensingException, CommonStrings, InventorySearch;
+  type, extends(JObject) :: InventoryViewFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TInventoryViewFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function InventoryViewFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InventoryViewFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InventoryViewFactory)
+      jresult => object
+    end select
+  end function
 
-// throws LicensingException
-class function TInventoryViewFactory.getInstance(searchRequest_: TSearchRequest): IInventoryViewSearchInterface;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            Exit(TInventorySearch.Create(searchRequest_));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('InventoryViewFactory'), 'getInstance(SearchRequest)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function InventoryViewFactory_jnew_0() result(this)
+    class(InventoryViewFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'InventoryViewFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InventoryViewFactory_jm_getInstance_1(j_searchRequest) result(jresult)
+    class(SearchRequest), target, optional :: j_searchRequest
+    class(InventoryViewSearchInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jresult => InventorySearch_jnew_1(j_searchRequest)
+            return
+  end function
+end module InventoryViewFactory_m
 

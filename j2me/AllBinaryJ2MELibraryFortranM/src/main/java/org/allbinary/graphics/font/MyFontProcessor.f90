@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.font
 module MyFontProcessor_m
   use JR_m
+  use Font_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: MyFontProcessor

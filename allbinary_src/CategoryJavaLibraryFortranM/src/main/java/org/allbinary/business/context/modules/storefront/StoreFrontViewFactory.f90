@@ -1,84 +1,77 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront
+module StoreFrontViewFactory_m
+  use JR_m
+  use StoreFrontsEntity_m
+  use StoreFrontsEntityFactory_m
+  use DomNodeInterface_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use StoreFrontView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront
-unit StoreFrontViewFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil;
-
-type
-  {AB:TYPES}
-  TStoreFrontViewFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create;
-        class function getInstance(storeName: string): IDomNodeInterface; static;
-  end;
-
-implementation
-uses
-  StoreFrontView, StoreFrontsEntity, StoreFrontsEntityFactory, CommonStrings;
+  type, extends(JObject) :: StoreFrontViewFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreFrontViewFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function StoreFrontViewFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontViewFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontViewFactory)
+      jresult => object
+    end select
+  end function
 
-constructor TStoreFrontViewFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function StoreFrontViewFactory_jnew_0() result(this)
+    class(StoreFrontViewFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontViewFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-class function TStoreFrontViewFactory.getInstance(storeName: string): IDomNodeInterface;
-var
-  logUtil_: TLogUtil;
-  storeFronts: TStoreFrontsEntity;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            storeFronts := TStoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance();
-            Exit((TJava.ToObject(TStoreFrontView.Create(storeFronts.getStoreFrontInterface(storeName))) as IDomNodeInterface));
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().FACTORYERROR) then begin
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('StoreFrontFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreFrontViewFactory_jm_getInstance_1(j_storeName) result(jresult)
+    character(len=*), intent(in) :: j_storeName
+    class(DomNodeInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(StoreFrontsEntity), pointer :: j_storeFronts
+    class(CommonStrings), pointer :: j_commonStrings
+    class(StoreFrontsEntityFactory), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jtemp1 => StoreFrontsEntityFactory_jm_getInstance_0()
+            j_storeFronts => jtemp1%jm_getStoreFrontsEntityInstance_0()
+            jresult => DomNodeInterface_jcast(StoreFrontView_jnew_1(j_storeFronts%jm_getStoreFrontInterface_1(j_storeName)))
+            return
+  end function
+end module StoreFrontViewFactory_m
 

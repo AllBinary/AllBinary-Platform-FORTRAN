@@ -1,81 +1,96 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log.config.type
+module LogConfigTypeFactory_m
+  use JR_m
+  use LogConfigTypes_m
+  use LogConfigTypeFactory_m
+  use LogConfigType_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log.config.type
-unit LogConfigTypeFactory;
+  type, extends(JObject) :: LogConfigTypeFactory
+    character(len=:), allocatable :: f_NO_DESCRIPTION
+    class(LogConfigType), pointer :: f_INIT_SERVER => null()
+    class(LogConfigType), pointer :: f_LOBBY_SERVER => null()
+    class(LogConfigType), pointer :: f_GAME_SERVER => null()
+    class(LogConfigType), pointer :: f_GAME_SIMULATOR => null()
+    class(LogConfigType), pointer :: f_CUSTOM_TYPES => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(LogConfigTypeFactory), pointer, save :: LogConfigTypeFactory_jcell_instance => null()
+  logical, save :: LogConfigTypeFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogConfigTypeFactory, LogConfigType;
+  function LogConfigTypeFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogConfigTypeFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogConfigTypeFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TLogConfigTypeFactory = class(TObject)
-  public
-    NO_DESCRIPTION: string;
-    INIT_SERVER: TLogConfigType;
-    LOBBY_SERVER: TLogConfigType;
-    GAME_SERVER: TLogConfigType;
-    GAME_SIMULATOR: TLogConfigType;
-    CUSTOM_TYPES: TLogConfigType;
-    class var instance: TLogConfigTypeFactory;
-    procedure InitFields;
-        class function getInstance: TLogConfigTypeFactory; static;
-        constructor Create;
-  end;
+  function LogConfigTypeFactory_jstatic_instance() result(jresult)
+    class(LogConfigTypeFactory), pointer :: jresult
+    if (.not. LogConfigTypeFactory_jset_instance) then
+      LogConfigTypeFactory_jset_instance = .true.
+      LogConfigTypeFactory_jcell_instance => LogConfigTypeFactory_jnew_0()
+    end if
+    jresult => LogConfigTypeFactory_jcell_instance
+  end function
 
-implementation
-uses
-  LogConfigTypes;
+  subroutine LogConfigTypeFactory_jsetstatic_instance(jvalue)
+    class(LogConfigTypeFactory), target, optional :: jvalue
+    LogConfigTypeFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      LogConfigTypeFactory_jcell_instance => jvalue
+    else
+      LogConfigTypeFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function LogConfigTypeFactory_jnew_0() result(this)
+    class(LogConfigTypeFactory), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'LogConfigTypeFactory'
+    this%f_NO_DESCRIPTION = ''
+    this%f_NO_DESCRIPTION = 'No Description'
+    this%f_INIT_SERVER => LogConfigType_jnew_2('Init Server', this%f_NO_DESCRIPTION)
+    this%f_LOBBY_SERVER => LogConfigType_jnew_2('Lobby Server', this%f_NO_DESCRIPTION)
+    this%f_GAME_SERVER => LogConfigType_jnew_2('Game Server', this%f_NO_DESCRIPTION)
+    this%f_GAME_SIMULATOR => LogConfigType_jnew_2('Game Simulator', this%f_NO_DESCRIPTION)
+    this%f_CUSTOM_TYPES => LogConfigType_jnew_2('Custom Types', this%f_NO_DESCRIPTION)
+        associate (jstatic_N67346 => LogConfigTypes_jstatic_LOGGING())
+        jdiscardBoolean = jstatic_N67346%jm_add_1(this%f_INIT_SERVER)
+        end associate
+  end function
 
-{AB:CODE}
-
-procedure TLogConfigTypeFactory.InitFields;
-begin
-  Self.NO_DESCRIPTION := 'No Description';
-  Self.INIT_SERVER := TLogConfigType.Create('Init Server', Self.NO_DESCRIPTION);
-  Self.LOBBY_SERVER := TLogConfigType.Create('Lobby Server', Self.NO_DESCRIPTION);
-  Self.GAME_SERVER := TLogConfigType.Create('Game Server', Self.NO_DESCRIPTION);
-  Self.GAME_SIMULATOR := TLogConfigType.Create('Game Simulator', Self.NO_DESCRIPTION);
-  Self.CUSTOM_TYPES := TLogConfigType.Create('Custom Types', Self.NO_DESCRIPTION);
-end;
-    
-
-class function TLogConfigTypeFactory.getInstance: TLogConfigTypeFactory;
-begin
-        Exit(TLogConfigTypeFactory.instance);
-end;
-    
-
-constructor TLogConfigTypeFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-        TLogConfigTypes.LOGGING.add(Self.INIT_SERVER);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogConfigTypeFactory.instance := TLogConfigTypeFactory.Create();
-  {AB:END}
-
-end.
+  recursive function LogConfigTypeFactory_jm_getInstance_0() result(jresult)
+    class(LogConfigTypeFactory), pointer :: jresult
+        jresult => LogConfigTypeFactory_jstatic_instance()
+        return
+  end function
+end module LogConfigTypeFactory_m
 

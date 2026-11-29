@@ -105,10 +105,10 @@ contains
     integer(4) :: j_month
     integer(4) :: j_day
     integer(4) :: j_hour
-    class(Integer), pointer :: jtemp1
-    class(Integer), pointer :: jtemp2
-    class(Integer), pointer :: jtemp3
-    class(Integer), pointer :: jtemp4
+    integer(4) :: jtemp1
+    integer(4) :: jtemp2
+    integer(4) :: jtemp3
+    integer(4) :: jtemp4
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -116,14 +116,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jtemp1 => j_yearString
-        j_year = jtemp1%jm_intValue_0()
-        jtemp2 => j_monthString
-        j_month = jtemp2%jm_intValue_0()
-        jtemp3 => j_dayString
-        j_day = jtemp3%jm_intValue_0()
-        jtemp4 => j_hourString
-        j_hour = jtemp4%jm_intValue_0()
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 = Integer_jm_parseInt_1(j_yearString)
+        j_year = int(jtemp1, 4)
+        jtemp2 = Integer_jm_parseInt_1(j_monthString)
+        j_month = int(jtemp2, 4)
+        jtemp3 = Integer_jm_parseInt_1(j_dayString)
+        j_day = int(jtemp3, 4)
+        jtemp4 = Integer_jm_parseInt_1(j_hourString)
+        j_hour = int(jtemp4, 4)
         call j_calendar%jm_set_5(j_year, j_month, j_day, j_hour, 0)
   end subroutine
 
@@ -142,12 +143,12 @@ contains
     integer(4) :: j_hour
     integer(4) :: j_minute
     integer(4) :: j_second
-    class(Integer), pointer :: jtemp5
-    class(Integer), pointer :: jtemp6
-    class(Integer), pointer :: jtemp7
-    class(Integer), pointer :: jtemp8
-    class(Integer), pointer :: jtemp9
-    class(Integer), pointer :: jtemp10
+    integer(4) :: jtemp5
+    integer(4) :: jtemp6
+    integer(4) :: jtemp7
+    integer(4) :: jtemp8
+    integer(4) :: jtemp9
+    integer(4) :: jtemp10
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -155,18 +156,19 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jtemp5 => j_yearString
-        j_year = jtemp5%jm_intValue_0()
-        jtemp6 => j_monthString
-        j_month = jtemp6%jm_intValue_0()
-        jtemp7 => j_dayString
-        j_day = jtemp7%jm_intValue_0()
-        jtemp8 => j_hourString
-        j_hour = jtemp8%jm_intValue_0()
-        jtemp9 => j_minuteString
-        j_minute = jtemp9%jm_intValue_0()
-        jtemp10 => j_secondString
-        j_second = jtemp10%jm_intValue_0()
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp5 = Integer_jm_parseInt_1(j_yearString)
+        j_year = int(jtemp5, 4)
+        jtemp6 = Integer_jm_parseInt_1(j_monthString)
+        j_month = int(jtemp6, 4)
+        jtemp7 = Integer_jm_parseInt_1(j_dayString)
+        j_day = int(jtemp7, 4)
+        jtemp8 = Integer_jm_parseInt_1(j_hourString)
+        j_hour = int(jtemp8, 4)
+        jtemp9 = Integer_jm_parseInt_1(j_minuteString)
+        j_minute = int(jtemp9, 4)
+        jtemp10 = Integer_jm_parseInt_1(j_secondString)
+        j_second = int(jtemp10, 4)
         call j_calendar%jm_set_6(j_year, j_month, j_day, j_hour, j_minute, j_second)
   end subroutine
 
@@ -185,12 +187,12 @@ contains
     integer(4) :: j_hour
     integer(4) :: j_minute
     integer(4) :: j_second
-    class(Integer), pointer :: jtemp11
-    class(Integer), pointer :: jtemp12
-    class(Integer), pointer :: jtemp13
-    class(Integer), pointer :: jtemp14
-    class(Integer), pointer :: jtemp15
-    class(Integer), pointer :: jtemp16
+    integer(4) :: jtemp11
+    integer(4) :: jtemp12
+    integer(4) :: jtemp13
+    integer(4) :: jtemp14
+    integer(4) :: jtemp15
+    integer(4) :: jtemp16
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -198,18 +200,19 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jtemp11 => j_yearsString
-        j_year = (j_calendar%jm_get_1(Calendar_jstatic_YEAR()) + jtemp11%jm_intValue_0())
-        jtemp12 => j_monthsString
-        j_month = (j_calendar%jm_get_1(Calendar_jstatic_MONTH()) + jtemp12%jm_intValue_0())
-        jtemp13 => j_daysString
-        j_day = (j_calendar%jm_get_1(Calendar_jstatic_DAY_OF_MONTH()) + jtemp13%jm_intValue_0())
-        jtemp14 => j_hoursString
-        j_hour = (j_calendar%jm_get_1(Calendar_jstatic_HOUR()) + jtemp14%jm_intValue_0())
-        jtemp15 => j_minutesString
-        j_minute = (j_calendar%jm_get_1(Calendar_jstatic_MINUTE()) + jtemp15%jm_intValue_0())
-        jtemp16 => j_secondsString
-        j_second = (j_calendar%jm_get_1(Calendar_jstatic_SECOND()) + jtemp16%jm_intValue_0())
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp11 = Integer_jm_parseInt_1(j_yearsString)
+        j_year = (j_calendar%jm_get_1(Calendar_jstatic_YEAR()) + int(jtemp11, 4))
+        jtemp12 = Integer_jm_parseInt_1(j_monthsString)
+        j_month = (j_calendar%jm_get_1(Calendar_jstatic_MONTH()) + int(jtemp12, 4))
+        jtemp13 = Integer_jm_parseInt_1(j_daysString)
+        j_day = (j_calendar%jm_get_1(Calendar_jstatic_DAY_OF_MONTH()) + int(jtemp13, 4))
+        jtemp14 = Integer_jm_parseInt_1(j_hoursString)
+        j_hour = (j_calendar%jm_get_1(Calendar_jstatic_HOUR()) + int(jtemp14, 4))
+        jtemp15 = Integer_jm_parseInt_1(j_minutesString)
+        j_minute = (j_calendar%jm_get_1(Calendar_jstatic_MINUTE()) + int(jtemp15, 4))
+        jtemp16 = Integer_jm_parseInt_1(j_secondsString)
+        j_second = (j_calendar%jm_get_1(Calendar_jstatic_SECOND()) + int(jtemp16, 4))
         call j_calendar%jm_set_6(j_year, j_month, j_day, j_hour, j_minute, j_second)
   end subroutine
 
@@ -231,6 +234,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => TimeUtil_jstatic_calendar())
         j_time = jstaticref1%jm_getTimeInMillis_0()
         end associate

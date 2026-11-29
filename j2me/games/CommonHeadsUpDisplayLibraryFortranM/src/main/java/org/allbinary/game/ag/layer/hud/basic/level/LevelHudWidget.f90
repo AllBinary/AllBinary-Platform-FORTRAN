@@ -14,6 +14,8 @@
 ! package org.allbinary.game.ag.layer.hud.basic.level
 module LevelHudWidget_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use BasicHud_m
   use BasicColorFactory_m
   use PaintableInterface_m
@@ -59,6 +61,8 @@ contains
     select type (object)
     class is (LevelHudWidget)
       jresult => object
+    class is (LevelHudWidget_jas_PaintableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -97,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LevelHudWidget'
     
@@ -111,7 +116,7 @@ contains
         continue ! super()
         this%f_primitiveLongUtil => PrimitiveLongUtil_jm_createPowerOfTen_1(1000)
         j_LEVEL = 'Lv '
-        this%f_levelString = JR_toCharArray(j_LEVEL)
+        this%f_levelString = iachar(transfer(j_LEVEL, ['a']))
         this%f_maxlevel = j_maxlevel
         this%f_level = j_maxlevel
         call this%jm_update_0()
@@ -138,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         this%f_updateMaxWidth = (j_font%jm_getSize_0() * 4)
         this%f_offset = (j_font%jm_charsWidth_3(this%f_levelString, 0, size(this%f_levelString, 1)) + j_font%jm_getSize_0())
@@ -160,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_level = j_level
         call this%jm_update_0()
   end subroutine
@@ -173,6 +180,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_level = this%f_level + 1
         call this%jm_update_0()
   end subroutine
@@ -186,6 +194,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_level = this%f_level - 1
         if ((this%f_level < 0)) then
             this%f_level = 0
@@ -215,6 +224,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_paintDX_8(j_graphics, this%f_levelString, 0, size(this%f_levelString, 1), this%f_levelNumberCharArray, 0, this%f_levelNumberTotalDigits, this%f_offset)
   end subroutine
 

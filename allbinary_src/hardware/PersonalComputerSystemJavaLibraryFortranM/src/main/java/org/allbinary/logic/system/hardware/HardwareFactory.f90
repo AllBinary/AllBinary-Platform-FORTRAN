@@ -84,9 +84,12 @@ contains
             if ((JR_compareTo(jtemp1, j_operatingSystems%f_LINUX) == 0)) then
                 jresult => HardwareInterface_jcast(LinuxHardware_jnew_0())
                 return
-            else if ((JR_indexOf(jtemp2, j_operatingSystems%f_WINDOWS) >= 0)) then
+            else
+                jtemp2 = j_os%jm_getName_0()
+            if ((JR_indexOf(jtemp2, j_operatingSystems%f_WINDOWS) >= 0)) then
                 jresult => HardwareInterface_jcast(WindowsHardware_jnew_0())
                 return
+            end if
             end if
             error stop JR_toString(JR_newJObject('Exception'))
   end function

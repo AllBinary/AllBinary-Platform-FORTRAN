@@ -14,6 +14,8 @@
 ! package org.allbinary.game.paint
 module AboutPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use CanvasStrings_m
   use DisplayInfoSingleton_m
@@ -59,6 +61,8 @@ contains
     select type (object)
     class is (AboutPaintable)
       jresult => object
+    class is (AboutPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -90,7 +94,7 @@ contains
     
     
     this%f_paintableArray = [JRef :: JRef(this)]
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(AboutPaintable_jas_UpdateMyFontInterface_jnew(this))
     
     
     
@@ -156,6 +160,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_halfWidth = this%f_displayInfoSingleton%jm_getLastHalfWidth_0()
         call j_graphics%jm_drawString_4(this%f_ABOUT, (j_halfWidth - this%f_aboutBeginWidth), (2 * this%f_charHeight), this%f_anchor)

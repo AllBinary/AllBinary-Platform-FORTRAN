@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mainFeatureFactory => MainFeatureFactory_jm_getInstance_0()
         jtemp1 => ChangedGameFeatureListener_jm_getInstance_0()
         if (jtemp1%jm_isChangedFeature_1(j_mainFeatureFactory%f_STATIC)) then
@@ -131,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => MainFeatureFactory_jm_getInstance_0()
         jtemp3 => ChangedGameFeatureListener_jm_getInstance_0()
         if (jtemp3%jm_isChangedFeature_1(jtemp4%f_STATIC)) then

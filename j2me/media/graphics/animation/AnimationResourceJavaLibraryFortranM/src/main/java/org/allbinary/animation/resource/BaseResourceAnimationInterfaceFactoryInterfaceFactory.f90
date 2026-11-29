@@ -37,23 +37,23 @@ module BaseResourceAnimationInterfaceFactoryInterfaceFactory_m
     character(len=:), allocatable :: f_name
     logical :: f_initialized = .false.
   contains
-    procedure :: jm_getName_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getName_0
+    procedure :: jm_getName_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__73796e2e
     procedure :: jm_init_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_init_1
-    procedure :: jm_initImageCache_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_initImageCache_2
+    procedure :: jm_initImageCache_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__8a4a9ece
     procedure :: jm_add_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_add_2
-    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInstance_1
-    procedure :: jm_getRectangle_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangle_1
-    procedure :: jm_addRectangle_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_addRectangle_2
-    procedure :: jm_getRectangleArrayOfArrays_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleArrayOfArrays_1
-    procedure :: jm_addRectangleArrayOfArrays_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_addRectangleArrayOfArrays_2
-    procedure :: jm_isFeature_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0
-    procedure :: jm_isLoadingLevel_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isLoadingLevel_1
-    procedure :: jm_toString_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_toString_0
-    procedure :: jm_getHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getHashtable_0
-    procedure :: jm_getRectangleHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleHashtable_0
-    procedure :: jm_getRectangleArrayOfArraysHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleArrayOfArraysHashtable_0
-    procedure :: jm_setInitialized_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_setInitialized_1
-    procedure :: jm_isInitialized_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isInitialized_0
+    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__43630540
+    procedure :: jm_getRectangle_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__1d6f19ef
+    procedure :: jm_addRectangle_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__689f03c5
+    procedure :: jm_getRectangleArrayOfArrays_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__74c4915f
+    procedure :: jm_addRectangleArrayOfArrays_2 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__d80009ab
+    procedure :: jm_isFeature_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__be701fd9
+    procedure :: jm_isLoadingLevel_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__ed64d1e8
+    procedure :: jm_toString_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__c10faee1
+    procedure :: jm_getHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__b7b41fbf
+    procedure :: jm_getRectangleHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__aaef6d74
+    procedure :: jm_getRectangleArrayOfArraysHashtable_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__c6f15404
+    procedure :: jm_setInitialized_1 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__d126c908
+    procedure :: jm_isInitialized_0 => BaseResourceAnimationInterfaceFactoryInterfaceFactory__2d9d2337
   end type
 
 
@@ -92,7 +92,7 @@ contains
         this%f_name = j_name
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getName_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__73796e2e(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=:), allocatable :: jresult
         jresult = this%f_name
@@ -113,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         jtemp3 => StringMaker_jnew_0()
         jtemp2 => jtemp3%jm_append_1('Available List of Animations: ')
@@ -121,7 +122,7 @@ contains
         call this%jm_setInitialized_1(.true.)
   end subroutine
 
-  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_initImageCache_2(this, j_imageCache, j_level)
+  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory__8a4a9ece(this, j_imageCache, j_level)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     class(ImageCache), target, optional :: j_imageCache
     integer(4), value :: j_level
@@ -142,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_hashtable%jm_containsKey_1(j_resource)) then
             jtemp6 => StringMaker_jnew_0()
             jtemp5 => jtemp6%jm_append_1('Resource Already Created: ')
@@ -151,7 +153,7 @@ contains
         jdiscardRef => this%f_hashtable%jm_put_2(j_resource, j_animationInterfaceFactoryInterface)
   end subroutine
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInstance_1(this, j_resource) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__43630540(this, j_resource) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(BasicAnimationInterfaceFactoryInterface), pointer :: jresult
@@ -165,7 +167,7 @@ contains
         return
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangle_1(this, j_resource) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__1d6f19ef(this, j_resource) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(Rectangle), pointer :: jresult
@@ -179,7 +181,7 @@ contains
         return
   end function
 
-  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_addRectangle_2(this, j_resource, j_rectangle)
+  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory__689f03c5(this, j_resource, j_rectangle)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(Rectangle), target, optional :: j_rectangle
@@ -190,10 +192,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_rectangleHashtable%jm_put_2(j_resource, j_rectangle)
   end subroutine
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleArrayOfArrays_1(this, j_resource) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__74c4915f(this, j_resource) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     type(JRef), allocatable :: jresult(:,:)
@@ -201,7 +204,7 @@ contains
     type(JRef), allocatable :: j_rectangleArrayOfArrays(:,:)
         j_valueCanBeNull => this%f_rectangleArrayOfArraysHashtable%jm_get_1(j_resource)
         if (associated(j_valueCanBeNull)) then
-            j_rectangleArrayOfArrays = j_valueCanBeNull
+            j_rectangleArrayOfArrays = JR_unboxRefArray2(j_valueCanBeNull)
             jresult = j_rectangleArrayOfArrays
             return
         else
@@ -210,7 +213,7 @@ contains
         end if
   end function
 
-  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_addRectangleArrayOfArrays_2(this, j_resource, j_rectangleArrayOfArrays)
+  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory__d80009ab(this, j_resource, j_rectangleArrayOfArrays)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     type(JRef) :: j_rectangleArrayOfArrays(:,:)
@@ -221,17 +224,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jdiscardRef => this%f_rectangleArrayOfArraysHashtable%jm_put_2(j_resource, j_rectangleArrayOfArrays)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardRef => this%f_rectangleArrayOfArraysHashtable%jm_put_2(j_resource, JR_boxRefArray(j_rectangleArrayOfArrays))
   end subroutine
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__be701fd9(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     logical :: jresult
         jresult = .false.
         return
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isLoadingLevel_1(this, j_level) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__ed64d1e8(this, j_level) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     integer(4), value :: j_level
     logical :: jresult
@@ -246,7 +250,7 @@ contains
         end if
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_toString_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__c10faee1(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=:), allocatable :: jresult
     class(StringMaker), pointer :: jtemp7
@@ -269,34 +273,34 @@ contains
         return
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getHashtable_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__b7b41fbf(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     class(ABHashtable), pointer :: jresult
         jresult => this%f_hashtable
         return
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleHashtable_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__aaef6d74(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     class(ABHashtable), pointer :: jresult
         jresult => this%f_rectangleHashtable
         return
   end function
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleArrayOfArraysHashtable_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__c6f15404(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     class(ABHashtable), pointer :: jresult
         jresult => this%f_rectangleArrayOfArraysHashtable
         return
   end function
 
-  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_setInitialized_1(this, j_initialized)
+  recursive subroutine BaseResourceAnimationInterfaceFactoryInterfaceFactory__d126c908(this, j_initialized)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     logical, value :: j_initialized
         this%f_initialized = j_initialized
   end subroutine
 
-  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory_jm_isInitialized_0(this) result(jresult)
+  recursive function BaseResourceAnimationInterfaceFactoryInterfaceFactory__2d9d2337(this) result(jresult)
     class(BaseResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     logical :: jresult
         jresult = this%f_initialized

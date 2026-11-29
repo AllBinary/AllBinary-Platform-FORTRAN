@@ -53,6 +53,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         if (AppletUtil_jm_isAppletLoader_1(j_canvas)) then
             continue

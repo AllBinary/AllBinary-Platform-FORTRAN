@@ -1,71 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module AdminConfigurationRequestHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LicensingException_m
+  use TagHelperFactoryInterface_m
+  use HelperFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit AdminConfigurationRequestHelperFactory;
+  type, extends(TagHelperFactoryInterface) :: AdminConfigurationRequestHelperFactory
+  contains
+    procedure :: jm_getInstance_2 => AdminConfigurationRequestHelperFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: AdminConfigurationRequestHelperFactory_jcell_CLASSNAME
+  logical, save :: AdminConfigurationRequestHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: AdminConfigurationRequestHelperFactory_jcell_FACTORYNAME
+  logical, save :: AdminConfigurationRequestHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactoryInterface;
+  function AdminConfigurationRequestHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdminConfigurationRequestHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdminConfigurationRequestHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdminConfigurationRequestHelperFactory = class(TInterfacedObject, ITagHelperFactoryInterface)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
+  function AdminConfigurationRequestHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. AdminConfigurationRequestHelperFactory_jset_CLASSNAME) then
+      AdminConfigurationRequestHelperFactory_jset_CLASSNAME = .true.
+      AdminConfigurationRequestHelperFactory_jcell_CLASSNAME = 'admin.taghelpers.AdminConfigurationRequestHelper'
+    end if
+    jresult = AdminConfigurationRequestHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  HelperFactory, LicensingException;
+  subroutine AdminConfigurationRequestHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    AdminConfigurationRequestHelperFactory_jset_CLASSNAME = .true.
+    AdminConfigurationRequestHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function AdminConfigurationRequestHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. AdminConfigurationRequestHelperFactory_jset_FACTORYNAME) then
+      AdminConfigurationRequestHelperFactory_jset_FACTORYNAME = .true.
+      AdminConfigurationRequestHelperFactory_jcell_FACTORYNAME = 'AdminConfigurationRequestHelperFactory'
+    end if
+    jresult = AdminConfigurationRequestHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
+  subroutine AdminConfigurationRequestHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    AdminConfigurationRequestHelperFactory_jset_FACTORYNAME = .true.
+    AdminConfigurationRequestHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-function TAdminConfigurationRequestHelperFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function AdminConfigurationRequestHelperFactory_jnew_0() result(this)
+    class(AdminConfigurationRequestHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'AdminConfigurationRequestHelperFactory'
+        continue
+  end function
 
-constructor TAdminConfigurationRequestHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws LicensingException
-function TAdminConfigurationRequestHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TAdminConfigurationRequestHelperFactory.FACTORYNAME, TAdminConfigurationRequestHelperFactory.CLASSNAME, hashMap_, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAdminConfigurationRequestHelperFactory.CLASSNAME := 'admin.taghelpers.AdminConfigurationRequestHelper';
-  TAdminConfigurationRequestHelperFactory.FACTORYNAME := 'AdminConfigurationRequestHelperFactory';
-  {AB:END}
-
-end.
+  recursive function AdminConfigurationRequestHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(AdminConfigurationRequestHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(AdminConfigurationRequestHelperFactory_jstatic_FACTORYNAME(), AdminConfigurationRequestHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module AdminConfigurationRequestHelperFactory_m
 

@@ -1,68 +1,59 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.store.theme
+module ThemeComparator_m
+  use JR_m
+  use Comparator_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.store.theme
-unit ThemeComparator;
+  type, extends(JObject) :: ThemeComparator
+  contains
+    procedure :: jm_compare_2 => ThemeComparator_jm_compare_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ThemeComparator_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ThemeComparator), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ThemeComparator)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TThemeComparator = class(TInterfacedObject, IComparator)
-  public
-    function JavaObject: TObject;
-        constructor Create;
-        function compare(anyType: TObject; object2: TObject): Integer; virtual;
-  end;
+  recursive function ThemeComparator_jnew_0() result(this)
+    class(ThemeComparator), pointer :: this
+    allocate(this)
+    this%jclass = 'ThemeComparator'
+        continue
+  end function
 
-implementation
-
-{AB:CODE}
-
-function TThemeComparator.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TThemeComparator.Create;
-begin
-    inherited Create;
-end;
-    
-
-function TThemeComparator.compare(anyType: TObject; object2: TObject): Integer;
-var
-  string_: string;
-  string2: string;
-begin
-        string_ := TJava.UnboxString(TJava.ToObject(anyType));
-        string2 := TJava.UnboxString(TJava.ToObject(object2));
-        Exit(CompareStr(string_, string2));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ThemeComparator_jm_compare_2(this, j_anyType, j_object2) result(jresult)
+    class(ThemeComparator), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), target, optional :: j_object2
+    integer(4) :: jresult
+    character(len=:), allocatable :: j_string
+    character(len=:), allocatable :: j_string2
+        j_string = j_anyType
+        j_string2 = j_object2
+        jresult = JR_compareTo(j_string, j_string2)
+        return
+  end function
+end module ThemeComparator_m
 

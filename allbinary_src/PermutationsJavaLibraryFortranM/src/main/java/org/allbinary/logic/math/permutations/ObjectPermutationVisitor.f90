@@ -55,6 +55,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
         call this%jm_print_2(this%f_data, this%f_stringBuilder)
         jtemp1 => NullUtil_jm_getInstance_0()
@@ -73,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuilder => StringMaker_jnew_0()
         call this%jm_print_2(j_data, j_stringBuilder)
   end subroutine
@@ -92,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_tsUtil => TsUtil_jm_getInstance_0()
         j_size = size(j_data, 1)
         j_i = 0

@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameKeyMappingFactory'
     jtemp3 => InputFactory_jm_getInstance_0()

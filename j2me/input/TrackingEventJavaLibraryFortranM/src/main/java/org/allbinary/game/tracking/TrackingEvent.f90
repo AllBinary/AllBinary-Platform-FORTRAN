@@ -54,6 +54,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TrackingEvent'
     this%f_layerInterface => AllBinaryLayer_jstatic_NULL_ALLBINARY_LAYER()
@@ -73,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setSource_1(j_anyType)
   end subroutine
 
@@ -106,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('TrackingEvent: \n'))
         jdiscardRef => j_stringBuffer%jm_append_1('LayerInterface: ')

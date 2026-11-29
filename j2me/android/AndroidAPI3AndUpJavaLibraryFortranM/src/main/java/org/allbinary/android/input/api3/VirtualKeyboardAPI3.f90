@@ -1,138 +1,235 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.api3
+module VirtualKeyboardAPI3_m
+  use JR_m
+  use Activity_m
+  use VirtualKeyboard_m
+  use VirtualKeyboardEvent_m
+  use VirtualKeyboardEventHandler_m
+  use VirtualKeyboardEventListenerInterface_m
+  use ForcedLogUtil_m
+  use AllBinaryEventObject_m
+  use EventStrings_m
+  use Integer_m
+  use Boolean_m
+  use ShowVirtualKeyboardRunnable_m
+  use HideVirtualKeyboardRunnable_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.api3
-unit VirtualKeyboardAPI3;
+  type, extends(VirtualKeyboard) :: VirtualKeyboardAPI3
+    logical :: f_virtualKeyboard = .false.
+    class(Activity), pointer :: f_activity => null()
+    class(JObject), pointer :: f_showVirtualKeyboardRunnable => null()
+    class(JObject), pointer :: f_hideVirtualKeyboardRunnable => null()
+  contains
+    procedure :: jm_onEvent_1 => VirtualKeyboardAPI3_jm_onEvent_1
+    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardAPI3_jm_onVirtualKeyboardEvent_1
+    procedure :: jm_forceHide_0 => VirtualKeyboardAPI3_jm_forceHide_0
+    procedure :: jm_hide_0 => VirtualKeyboardAPI3_jm_hide_0
+    procedure :: jm_showVirtualKeyboard_0 => VirtualKeyboardAPI3_jm_showVirtualKeyboard_0
+    procedure :: jm_hideVirtualKeyboard_0 => VirtualKeyboardAPI3_jm_hideVirtualKeyboard_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! VirtualKeyboardAPI3 used as a VirtualKeyboardEventListenerInterface
+  type, extends(VirtualKeyboardEventListenerInterface) :: VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerInterface
+    class(VirtualKeyboardAPI3), pointer :: jtarget => null()
+  contains
+    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerIn_5f86b21c
+  end type
 
-interface
+  integer(4), save :: VirtualKeyboardAPI3_jcell_MAX_API
+  logical, save :: VirtualKeyboardAPI3_jset_MAX_API = .false.
+  integer(4), save :: VirtualKeyboardAPI3_jcell_MIN_API
+  logical, save :: VirtualKeyboardAPI3_jset_MIN_API = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Activity, VirtualKeyboard, VirtualKeyboardEvent, VirtualKeyboardEventListenerInterface, AllBinaryEventObject, EventListenerInterface;
+contains
 
-type
-  {AB:TYPES}
-  TVirtualKeyboardAPI3 = class(TVirtualKeyboard, IVirtualKeyboardEventListenerInterface, IEventListenerInterface)
-  public
-    virtualKeyboard: Boolean;
-    activity: TActivity;
-    showVirtualKeyboardRunnable: IRunnable;
-    hideVirtualKeyboardRunnable: IRunnable;
-    class var MAX_API: Integer;
-    class var MIN_API: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(activity_: TActivity);
-        procedure onEvent(eventObject: TAllBinaryEventObject); virtual;
-        procedure onVirtualKeyboardEvent(virtualKeyboardEvent_: TVirtualKeyboardEvent); virtual;
-        procedure forceHide; virtual;
-        procedure hide; virtual;
-        procedure showVirtualKeyboard;
-        procedure hideVirtualKeyboard;
-  end;
+  function VirtualKeyboardAPI3_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(VirtualKeyboardAPI3), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (VirtualKeyboardAPI3)
+      jresult => object
+    class is (VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
-uses
-  ShowVirtualKeyboardRunnable, HideVirtualKeyboardRunnable, VirtualKeyboardEventHandler, ForcedLogUtil, EventStrings;
+  function VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerIn_382f564f(object) result(jresult)
+    class(VirtualKeyboardAPI3), target :: object
+    class(VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'VirtualKeyboardAPI3'
+    jresult%jtarget => object
+  end function
 
+  recursive subroutine VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerIn_5f86b21c(this, j_virtualKeyboardEvent)
+    class(VirtualKeyboardAPI3_jas_VirtualKeyboardEventListenerInterface), target :: this
+    class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
+    call this%jtarget%jm_onVirtualKeyboardEvent_1(j_virtualKeyboardEvent)
+  end subroutine
 
-{AB:CODE}
+  function VirtualKeyboardAPI3_jstatic_MAX_API() result(jresult)
+    integer(4) :: jresult
+    if (.not. VirtualKeyboardAPI3_jset_MAX_API) then
+      VirtualKeyboardAPI3_jset_MAX_API = .true.
+      VirtualKeyboardAPI3_jcell_MAX_API = Integer_jstatic_MAX_VALUE()
+    end if
+    jresult = VirtualKeyboardAPI3_jcell_MAX_API
+  end function
 
-procedure TVirtualKeyboardAPI3.InitFields;
-begin
-  
-  
-  
-  
-end;
+  subroutine VirtualKeyboardAPI3_jsetstatic_MAX_API(jvalue)
+    integer(4), value :: jvalue
+    VirtualKeyboardAPI3_jset_MAX_API = .true.
+    VirtualKeyboardAPI3_jcell_MAX_API = jvalue
+  end subroutine
 
-function TVirtualKeyboardAPI3.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function VirtualKeyboardAPI3_jstatic_MIN_API() result(jresult)
+    integer(4) :: jresult
+    if (.not. VirtualKeyboardAPI3_jset_MIN_API) then
+      VirtualKeyboardAPI3_jset_MIN_API = .true.
+      VirtualKeyboardAPI3_jcell_MIN_API = 3
+    end if
+    jresult = VirtualKeyboardAPI3_jcell_MIN_API
+  end function
+
+  subroutine VirtualKeyboardAPI3_jsetstatic_MIN_API(jvalue)
+    integer(4), value :: jvalue
+    VirtualKeyboardAPI3_jset_MIN_API = .true.
+    VirtualKeyboardAPI3_jcell_MIN_API = jvalue
+  end subroutine
+
+  recursive function VirtualKeyboardAPI3_jnew_1(j_activity) result(this)
+    class(Activity), target, optional :: j_activity
+    class(VirtualKeyboardAPI3), pointer :: this
+    class(VirtualKeyboardEventHandler), pointer :: j_virtualKeyboardEventHandler
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'VirtualKeyboardAPI3'
     
-
-constructor TVirtualKeyboardAPI3.Create(activity_: TActivity);
-var
-  virtualKeyboardEventHandler_: TVirtualKeyboardEventHandler;
-begin
-        inherited Create();
-        InitFields;
-        Self.activity := activity_;
-        Self.showVirtualKeyboardRunnable := TShowVirtualKeyboardRunnable.Create(Self.activity);
-        Self.hideVirtualKeyboardRunnable := THideVirtualKeyboardRunnable.Create(Self.activity);
-        virtualKeyboardEventHandler_ := TVirtualKeyboardEventHandler.getInstance();
-        virtualKeyboardEventHandler_.removeAllListeners();
-        virtualKeyboardEventHandler_.addListenerInterface(Self);
-end;
     
-
-procedure TVirtualKeyboardAPI3.onEvent(eventObject: TAllBinaryEventObject);
-begin
-        TForcedLogUtil.log(TEventStrings.getInstance().PERFORMANCE_MESSAGE, TJava.Box(Self));
-end;
     
-
-procedure TVirtualKeyboardAPI3.onVirtualKeyboardEvent(virtualKeyboardEvent_: TVirtualKeyboardEvent);
-var
-  isShow: Boolean;
-begin
-        isShow := Boolean(virtualKeyboardEvent_.getSource());
-        if (isShow) then begin
-            Self.showVirtualKeyboard();
-        end else begin
-            Self.hideVirtualKeyboard();
-        end;
-end;
     
+        continue ! super()
+        this%f_activity => j_activity
+        this%f_showVirtualKeyboardRunnable => ShowVirtualKeyboardRunnable_jnew_1(this%f_activity)
+        this%f_hideVirtualKeyboardRunnable => HideVirtualKeyboardRunnable_jnew_1(this%f_activity)
+        j_virtualKeyboardEventHandler => VirtualKeyboardEventHandler_jm_getInstance_0()
+        call j_virtualKeyboardEventHandler%jm_removeAllListeners_0()
+        call j_virtualKeyboardEventHandler%jm_addListenerInterface_1(this)
+  end function
 
-procedure TVirtualKeyboardAPI3.forceHide;
-begin
-        Self.hideVirtualKeyboard();
-end;
-    
+  recursive subroutine VirtualKeyboardAPI3_jm_onEvent_1(this, j_eventObject)
+    class(VirtualKeyboardAPI3), target :: this
+    class(AllBinaryEventObject), target, optional :: j_eventObject
+    class(EventStrings), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => EventStrings_jm_getInstance_0()
+        call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
+  end subroutine
 
-procedure TVirtualKeyboardAPI3.hide;
-begin
-        if Self.virtualKeyboard then begin
-            Self.forceHide();
-        end;
-end;
-    
+  recursive subroutine VirtualKeyboardAPI3_jm_onVirtualKeyboardEvent_1(this, j_virtualKeyboardEvent)
+    class(VirtualKeyboardAPI3), target :: this
+    class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
+    logical :: j_isShow
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_isShow = JR_unboxBoolean(j_virtualKeyboardEvent%jm_getSource_0())
+        if (j_isShow) then
+            call this%jm_showVirtualKeyboard_0()
+        else
+            call this%jm_hideVirtualKeyboard_0()
+        end if
+  end subroutine
 
-procedure TVirtualKeyboardAPI3.showVirtualKeyboard;
-begin
-        Self.activity.runOnUiThread(Self.showVirtualKeyboardRunnable);
-        Self.virtualKeyboard := True;
-end;
-    
+  recursive subroutine VirtualKeyboardAPI3_jm_forceHide_0(this)
+    class(VirtualKeyboardAPI3), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_hideVirtualKeyboard_0()
+  end subroutine
 
-procedure TVirtualKeyboardAPI3.hideVirtualKeyboard;
-begin
-        Self.activity.runOnUiThread(Self.hideVirtualKeyboardRunnable);
-        Self.virtualKeyboard := False;
-end;
+  recursive subroutine VirtualKeyboardAPI3_jm_hide_0(this)
+    class(VirtualKeyboardAPI3), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (this%f_virtualKeyboard) then
+            call this%jm_forceHide_0()
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  TVirtualKeyboardAPI3.MAX_API := High(Integer);
-  TVirtualKeyboardAPI3.MIN_API := 3;
-  {AB:END}
+  recursive subroutine VirtualKeyboardAPI3_jm_showVirtualKeyboard_0(this)
+    class(VirtualKeyboardAPI3), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_activity%jm_runOnUiThread_1(this%f_showVirtualKeyboardRunnable)
+        this%f_virtualKeyboard = .true.
+  end subroutine
 
-end.
+  recursive subroutine VirtualKeyboardAPI3_jm_hideVirtualKeyboard_0(this)
+    class(VirtualKeyboardAPI3), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_activity%jm_runOnUiThread_1(this%f_hideVirtualKeyboardRunnable)
+        this%f_virtualKeyboard = .false.
+  end subroutine
+end module VirtualKeyboardAPI3_m
 

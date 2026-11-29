@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_artificialIntelligenceInterfaceArray = this%jm_getArtificialIntelligenceInterface_0()
         j_size = size(j_artificialIntelligenceInterfaceArray, 1)
         j_index = 0

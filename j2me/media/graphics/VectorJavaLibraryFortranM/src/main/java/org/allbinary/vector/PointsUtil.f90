@@ -72,12 +72,12 @@ contains
 
   recursive function PointsUtil_jm_adjustXY_3(this, j_points, j_x, j_y) result(jresult)
     class(PointsUtil), target :: this
-    integer(4) :: j_points(:,:,:)
+    type(JIntArray2) :: j_points(:)
     integer(4), value :: j_x
     integer(4), value :: j_y
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     integer(4) :: j_size
-    integer(4), allocatable :: j_newPoints(:,:,:)
+    type(JIntArray2), allocatable :: j_newPoints(:)
     integer(4) :: j_size2
     integer(4) :: j_index2
     integer(4) :: j_index
@@ -85,16 +85,16 @@ contains
         j_newPoints = JR_newIntArray3(j_size, 0, 0)
         j_index = 0
         do while ((j_index < j_size))
-            j_size2 = size(j_points((j_index) + 1, :), 1)
-            j_newPoints((j_index) + 1, :) = JR_newIntArray2(j_size2, 2)
+            j_size2 = size(j_points((j_index) + 1)%v, 1)
+            j_newPoints((j_index) + 1)%v = JR_newIntArray2(j_size2, 2)
             j_index2 = 0
             do while ((j_index2 < j_size2))
-                if ((j_points((j_index) + 1, (j_index2) + 1)((0) + 1) /= 1000)) then
-                    j_newPoints((j_index) + 1, (j_index2) + 1)((0) + 1) = (j_points((j_index) + 1, (j_index2) + 1)((0) + 1) + j_x)
-                    j_newPoints((j_index) + 1, (j_index2) + 1)((1) + 1) = (j_points((j_index) + 1, (j_index2) + 1)((1) + 1) + j_y)
+                if ((j_points((j_index) + 1)%v((j_index2) + 1, (0) + 1) /= 1000)) then
+                    j_newPoints((j_index) + 1)%v((j_index2) + 1, (0) + 1) = (j_points((j_index) + 1)%v((j_index2) + 1, (0) + 1) + j_x)
+                    j_newPoints((j_index) + 1)%v((j_index2) + 1, (1) + 1) = (j_points((j_index) + 1)%v((j_index2) + 1, (1) + 1) + j_y)
                 else
-                    j_newPoints((j_index) + 1, (j_index2) + 1)((0) + 1) = 1000
-                    j_newPoints((j_index) + 1, (j_index2) + 1)((1) + 1) = 1000
+                    j_newPoints((j_index) + 1)%v((j_index2) + 1, (0) + 1) = 1000
+                    j_newPoints((j_index) + 1)%v((j_index2) + 1, (1) + 1) = 1000
                 end if
                 j_index2 = j_index2 + 1
             end do

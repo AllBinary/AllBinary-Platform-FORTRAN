@@ -22,6 +22,8 @@ module CollidableCharacterNoDamageBehavior_m
   use ForcedLogUtil_m
   use CollidableDestroyableDamageableBehavior_m
   use CollidableDestroyableDamageableLayer_m
+  use CollidableBaseBehavior_m
+  use PickupBehavior_m
   implicit none
 
   type, extends(CollidableDestroyableDamageableBehavior) :: CollidableCharacterNoDamageBehavior
@@ -68,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collisionTypeFactory => CollisionTypeFactory_jm_getInstance_0()
         jtemp1 => j_collidableInterfaceCompositeInterface%jm_getCollidableInferface_0()
         j_collisionType => jtemp1%jm_getCollisionTypeWith_1(j_ownerLayer)
@@ -91,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2(this%f_commonStrings%f_NOT_IMPLEMENTED, this)
   end subroutine
 end module CollidableCharacterNoDamageBehavior_m

@@ -1,83 +1,82 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.payment.gateways
+module SelectExistingView_m
+  use JR_m
+  use BasicArrayList_m
+  use PaymentGatewayEntityFactory_m
+  use PaymentGatewayEntityInterface_m
+  use LogUtil_m
+  use TransformInfoInterface_m
+  use PaymentGatewayViewAbstract_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use PaymentGatewaysView_m
+  use PaymentGatewayPrimaryKey_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.payment.gateways
-unit SelectExistingView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, TransformInfoInterface, PaymentGatewayViewAbstract;
-
-type
-  {AB:TYPES}
-  TSelectExistingView = class(TPaymentGatewayViewAbstract)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  PaymentGatewaysView, BasicArrayList, BasicArrayListD, PaymentGatewayEntityFactory, PaymentGatewayEntityInterface;
+  type, extends(PaymentGatewayViewAbstract) :: SelectExistingView
+  contains
+    procedure :: jm_view_0 => SelectExistingView_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TSelectExistingView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function SelectExistingView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectExistingView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectExistingView)
+      jresult => object
+    end select
+  end function
 
-constructor TSelectExistingView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-end;
-    
+  recursive function SelectExistingView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(SelectExistingView), pointer :: this
+    allocate(this)
+    this%jclass = 'SelectExistingView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+  end function
 
-// throws Exception
-function TSelectExistingView.view: string;
-var
-  paymentGatewayEntityInterface_: IPaymentGatewayEntityInterface;
-  existingGateways: TBasicArrayList;
-begin
-        try
-            paymentGatewayEntityInterface_ := TPaymentGatewayEntityFactory.getInstance();
-            existingGateways := paymentGatewayEntityInterface_.findPaymentTypeVectorByStore(Self.getPaymentGatewayPrimaryKey().getStoreName());
-            Exit(TPaymentGatewaysView.Create(Self.getTransformInfoInterface(), existingGateways).view());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function SelectExistingView_jm_view_0(this) result(jresult)
+    class(SelectExistingView), target :: this
+    character(len=:), allocatable :: jresult
+    class(PaymentGatewayEntityInterface), pointer :: j_paymentGatewayEntityInterface
+    class(BasicArrayList), pointer :: j_existingGateways
+    class(PaymentGatewayPrimaryKey), pointer :: jtemp1
+    class(PaymentGatewaysView), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_paymentGatewayEntityInterface => PaymentGatewayEntityFactory_jm_getInstance_0()
+            jtemp1 => this%jm_getPaymentGatewayPrimaryKey_0()
+            j_existingGateways => j_paymentGatewayEntityInterface%jm_findPaymentTypeVectorByStore_1(jtemp1%jm_getStoreName_0())
+            jtemp2 => PaymentGatewaysView_jnew_2(this%jm_getTransformInfoInterface_0(), j_existingGateways)
+            jresult = jtemp2%jm_view_0()
+            return
+  end function
+end module SelectExistingView_m
 

@@ -19,8 +19,8 @@ module IntermissionCompositeInterface_m
 
   type, extends(JObject) :: IntermissionCompositeInterface
   contains
-    procedure :: jm_getStartIntermissionInterface_0 => IntermissionCompositeInterface_jm_getStartIntermissionInterface_0
-    procedure :: jm_getEndLevelIntermissionInterface_0 => IntermissionCompositeInterface_jm_getEndLevelIntermissionInterface_0
+    procedure :: jm_getStartIntermissionInterface_0 => IntermissionCompositeInterface_jm_getStartIntermission_2f7d0d8f
+    procedure :: jm_getEndLevelIntermissionInterface_0 => IntermissionCompositeInterface_jm_getEndLevelIntermiss_6894755a
   end type
 
 
@@ -43,13 +43,13 @@ contains
     this%jclass = 'IntermissionCompositeInterface'
   end function
 
-  recursive function IntermissionCompositeInterface_jm_getStartIntermissionInterface_0(this) result(jresult)
+  recursive function IntermissionCompositeInterface_jm_getStartIntermission_2f7d0d8f(this) result(jresult)
     class(IntermissionCompositeInterface), target :: this
     class(IntermissionInterface), pointer :: jresult
     error stop 'AbstractMethodError: IntermissionCompositeInterface.getStartIntermissionInterface'
   end function
 
-  recursive function IntermissionCompositeInterface_jm_getEndLevelIntermissionInterface_0(this) result(jresult)
+  recursive function IntermissionCompositeInterface_jm_getEndLevelIntermiss_6894755a(this) result(jresult)
     class(IntermissionCompositeInterface), target :: this
     class(IntermissionInterface), pointer :: jresult
     error stop 'AbstractMethodError: IntermissionCompositeInterface.getEndLevelIntermissionInterface'

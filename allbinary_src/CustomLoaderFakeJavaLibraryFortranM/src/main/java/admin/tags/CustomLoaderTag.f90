@@ -1,126 +1,130 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.tags
+module CustomLoaderTag_m
+  use JR_m
+  use AppUrlGlobals_m
+  use GLOBALS2_m
+  use URLGLOBALS_m
+  use AbResponseHandler_m
+  use LogUtil_m
+  use LicensingException_m
+  use CustomTagSupport_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.tags
-unit CustomLoaderTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, CustomTagSupport;
-
-type
-  {AB:TYPES}
-  TCustomLoaderTag = class(TCustomTagSupport)
-  public
-    logUtil: TLogUtil;
-    command: string;
-    webappPath: string;
-    procedure InitFields;
-        constructor Create;
-        procedure setCommand(command: string); virtual;
-        procedure setWebappPath(value: string); virtual;
-        procedure setCustomLoaderWebappPath;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  AppUrlGlobals, GLOBALS2, URLGLOBALS, AbResponseHandler, LicensingException;
+  type, extends(CustomTagSupport) :: CustomLoaderTag
+    class(LogUtil), pointer :: f_logUtil => null()
+    character(len=:), allocatable :: f_command
+    character(len=:), allocatable :: f_webappPath
+  contains
+    procedure :: jm_setCommand_1 => CustomLoaderTag_jm_setCommand_1
+    procedure :: jm_setWebappPath_1 => CustomLoaderTag_jm_setWebappPath_1
+    procedure :: jm_setCustomLoaderWebappPath_0 => CustomLoaderTag_jm_setCustomLoaderWebappPath_0
+    procedure :: jm_doStartTag_0 => CustomLoaderTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TCustomLoaderTag.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-end;
+  function CustomLoaderTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CustomLoaderTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CustomLoaderTag)
+      jresult => object
+    end select
+  end function
+
+  recursive function CustomLoaderTag_jnew_0() result(this)
+    class(CustomLoaderTag), pointer :: this
+    allocate(this)
+    this%jclass = 'CustomLoaderTag'
+    this%f_command = ''
+    this%f_webappPath = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TCustomLoaderTag.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
     
+        continue
+  end function
 
-procedure TCustomLoaderTag.setCommand(command: string);
-begin
-        Self.command := command;
-end;
-    
+  recursive subroutine CustomLoaderTag_jm_setCommand_1(this, j_command)
+    class(CustomLoaderTag), target :: this
+    character(len=*), intent(in) :: j_command
+        this%f_command = j_command
+  end subroutine
 
-procedure TCustomLoaderTag.setWebappPath(value: string);
-begin
-        Self.webappPath := value;
-end;
-    
+  recursive subroutine CustomLoaderTag_jm_setWebappPath_1(this, j_value)
+    class(CustomLoaderTag), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_webappPath = j_value
+  end subroutine
 
-// throws LicensingException
-procedure TCustomLoaderTag.setCustomLoaderWebappPath;
-var
-  urlGlobals_: TAppUrlGlobals;
-begin
-        try
-            urlGlobals_ := TAppUrlGlobals.Create();
-            urlGlobals_.setWebappPath(Self.webappPath);
-            TURLGLOBALS.init(urlGlobals_);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAGERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'setCustomLoaderWebappPath()', TJava.Box(e));
-            end;
-            end;
-        end;
-end;
-    
+  recursive subroutine CustomLoaderTag_jm_setCustomLoaderWebappPath_0(this)
+    class(CustomLoaderTag), target :: this
+    class(AppUrlGlobals), pointer :: j_urlGlobals
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_urlGlobals => AppUrlGlobals_jnew_0()
+            call j_urlGlobals%jm_setWebappPath_1(this%f_webappPath)
+            call URLGLOBALS_jm_init_1(j_urlGlobals)
+  end subroutine
 
-// throws JspTagException
-function TCustomLoaderTag.doStartTag: Integer;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().JSPTAG) then begin
-                Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.tagStrings.DO_START_TAG);
-            end;
-            if (Self.command) <> ('') then begin
-                if (CompareStr(Self.command, GLOBALS2.SET_)) = (0) then begin
-                    Self.setCustomLoaderWebappPath();
-                end;
-            end;
-            Exit(SKIP_BODY);
-        except
-            on e: TLicensingException do begin
-            TAbResponseHandler.sendJspTagLicensingRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
+  recursive function CustomLoaderTag_jm_doStartTag_0(this) result(jresult)
+    class(CustomLoaderTag), target :: this
+    integer(4) :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N69464 => LogConfigTypes_jstatic_LOGGING())
+            jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69464%jm_contains_1(jtemp2%f_JSPTAG)) then
+                call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_tagStrings%f_DO_START_TAG)
+            end if
+            end associate
+            if (.true.) then
+                if ((JR_compareTo(this%f_command, GLOBALS2_jstatic_SET()) == 0)) then
+                    call this%jm_setCustomLoaderWebappPath_0()
+                end if
+            end if
+            jresult = CustomTagSupport_jstatic_SKIP_BODY()
+            return
+  end function
+end module CustomLoaderTag_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function CustomLoaderTag_jnew_0_jext() result(this)
+  use CustomLoaderTag_m, only: JObject, CustomLoaderTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => CustomLoaderTag_jnew_0()
+end function
 

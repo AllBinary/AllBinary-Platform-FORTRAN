@@ -25,6 +25,13 @@ module NoMagneticFieldSensor_m
     procedure :: jm_onSensorChange_0 => NoMagneticFieldSensor_jm_onSensorChange_0
   end type
 
+  ! NoMagneticFieldSensor used as a AllBinarySensorListener
+  type, extends(AllBinarySensorListener) :: NoMagneticFieldSensor_jas_AllBinarySensorListener
+    class(NoMagneticFieldSensor), pointer :: jtarget => null()
+  contains
+    procedure :: jm_onSensorChange_0 => NoMagneticFieldSensor_jas_AllBinarySensorListener_jm_o_1ec5acf4
+  end type
+
 
 contains
 
@@ -36,8 +43,23 @@ contains
     select type (object)
     class is (NoMagneticFieldSensor)
       jresult => object
+    class is (NoMagneticFieldSensor_jas_AllBinarySensorListener)
+      jresult => object%jtarget
     end select
   end function
+
+  function NoMagneticFieldSensor_jas_AllBinarySensorListener_jnew(object) result(jresult)
+    class(NoMagneticFieldSensor), target :: object
+    class(NoMagneticFieldSensor_jas_AllBinarySensorListener), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'NoMagneticFieldSensor'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine NoMagneticFieldSensor_jas_AllBinarySensorListener_jm_o_1ec5acf4(this)
+    class(NoMagneticFieldSensor_jas_AllBinarySensorListener), target :: this
+    call this%jtarget%jm_onSensorChange_0()
+  end subroutine
 
   function NoMagneticFieldSensor_jnew_0() result(this)
     class(NoMagneticFieldSensor), pointer :: this

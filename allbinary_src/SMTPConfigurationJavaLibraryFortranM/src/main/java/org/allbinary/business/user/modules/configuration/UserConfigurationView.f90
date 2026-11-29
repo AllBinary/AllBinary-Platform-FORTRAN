@@ -1,124 +1,137 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.configuration
+module UserConfigurationView_m
+  use JR_m
+  use EntryData_m
+  use TimeCreatedView_m
+  use TimeLastModifiedView_m
+  use DomNodeInterface_m
+  use DomSearchHelper_m
+  use UserEmailConfigurationData_m
+  use UserEmailConfigurationInterface_m
+  use UserEmailConfigurationView_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use UserConfigurationInterface_m
+  use UserConfiguration_m
+  use UserConfigurationData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.configuration
-unit UserConfigurationView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, UserConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TUserConfigurationView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    userConfigurationInterface: IUserConfigurationInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(node_: TNode); overload;
-        constructor Create(userConfigurationInterface_: IUserConfigurationInterface); overload;
-        function getUserConfigurationInterface: IUserConfigurationInterface; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  UserConfiguration, UserConfigurationData, EntryData, TimeCreatedView, TimeLastModifiedView, DomSearchHelper, UserEmailConfigurationData, UserEmailConfigurationInterface, UserEmailConfigurationView, NodeList;
+  type, extends(DomNodeInterface) :: UserConfigurationView
+    class(UserConfigurationInterface), pointer :: f_userConfigurationInterface => null()
+  contains
+    procedure :: jm_getUserConfigurationInterface_0 => UserConfigurationView_jm_getUserConfigurationInterface_0
+    procedure :: jm_toXmlNode_1 => UserConfigurationView_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserConfigurationView.InitFields;
-begin
-  
-end;
+  function UserConfigurationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserConfigurationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserConfigurationView)
+      jresult => object
+    end select
+  end function
 
-function TUserConfigurationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserConfigurationView_jnew_1(j_node) result(this)
+    class(Node), target, optional :: j_node
+    class(UserConfigurationView), pointer :: this
+    class(NodeList), pointer :: j_childNodeList
+    class(Node), pointer :: j_emailConfigurationNode
+    class(UserEmailConfigurationView), pointer :: j_userEmailConfigurationView
+    class(UserEmailConfigurationInterface), pointer :: j_userEmailConfigurationInterface
+    class(Node), pointer :: j_timeCreatedNode
+    class(TimeCreatedView), pointer :: j_timeCreatedView
+    class(Node), pointer :: j_timeLastModifiedNode
+    class(TimeLastModifiedView), pointer :: j_timeLastModifiedView
+    class(EntryData), pointer :: jtemp1
+    class(EntryData), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'UserConfigurationView'
     
+        this%f_userConfigurationInterface => UserConfigurationInterface_jcast(UserConfiguration_jnew_0())
+        j_childNodeList => j_node%jm_getChildNodes_0()
+        j_emailConfigurationNode => DomSearchHelper_jm_getNode_2(UserEmailConfigurationData_jstatic_NAME(), j_childNodeList)
+        j_userEmailConfigurationView => UserEmailConfigurationView_jnew_1(j_emailConfigurationNode)
+        j_userEmailConfigurationInterface => UserEmailConfigurationInterface_jcast(j_userEmailConfigurationView%jm_getEmailConfigurationInterface_0())
+        call this%f_userConfigurationInterface%jm_setUserEmailConfigurationInterface_1(j_userEmailConfigurationInterface)
+        jtemp1 => EntryData_jm_getInstance_0()
+        j_timeCreatedNode => DomSearchHelper_jm_getNode_2(jtemp1%f_TIMECREATED, j_childNodeList)
+        j_timeCreatedView => TimeCreatedView_jnew_1(j_timeCreatedNode)
+        call this%f_userConfigurationInterface%jm_setTimeCreated_1(j_timeCreatedView%jm_getTimeCreated_0())
+        jtemp2 => EntryData_jm_getInstance_0()
+        j_timeLastModifiedNode => DomSearchHelper_jm_getNode_2(jtemp2%f_LASTMODIFIED, j_childNodeList)
+        j_timeLastModifiedView => TimeLastModifiedView_jnew_1(j_timeLastModifiedNode)
+        call this%f_userConfigurationInterface%jm_setTimeLastModified_1(j_timeLastModifiedView%jm_getTimeLastModified_0())
+  end function
 
-constructor TUserConfigurationView.Create(node_: TNode);
-var
-  childNodeList: TNodeList;
-  emailConfigurationNode: TNode;
-  userEmailConfigurationView_: TUserEmailConfigurationView;
-  userEmailConfigurationInterface_: IUserEmailConfigurationInterface;
-  timeCreatedNode: TNode;
-  timeCreatedView_: TTimeCreatedView;
-  timeLastModifiedNode: TNode;
-  timeLastModifiedView_: TTimeLastModifiedView;
-begin
-    inherited Create;
-    InitFields;
-        Self.userConfigurationInterface := (TJava.ToObject(TUserConfiguration.Create()) as IUserConfigurationInterface);
-        childNodeList := node_.getChildNodes();
-        emailConfigurationNode := TDomSearchHelper.getNode(TUserEmailConfigurationData.NAME, childNodeList);
-        userEmailConfigurationView_ := TUserEmailConfigurationView.Create(emailConfigurationNode);
-        userEmailConfigurationInterface_ := (TJava.ToObject(userEmailConfigurationView_.getEmailConfigurationInterface()) as IUserEmailConfigurationInterface);
-        Self.userConfigurationInterface.setUserEmailConfigurationInterface(userEmailConfigurationInterface_);
-        timeCreatedNode := TDomSearchHelper.getNode(TEntryData.getInstance().TIMECREATED, childNodeList);
-        timeCreatedView_ := TTimeCreatedView.Create(timeCreatedNode);
-        Self.userConfigurationInterface.setTimeCreated(timeCreatedView_.getTimeCreated());
-        timeLastModifiedNode := TDomSearchHelper.getNode(TEntryData.getInstance().LASTMODIFIED, childNodeList);
-        timeLastModifiedView_ := TTimeLastModifiedView.Create(timeLastModifiedNode);
-        Self.userConfigurationInterface.setTimeLastModified(timeLastModifiedView_.getTimeLastModified());
-end;
+  recursive function UserConfigurationView_jnew_1b(j_userConfigurationInterface) result(this)
+    class(UserConfigurationInterface), target, optional :: j_userConfigurationInterface
+    class(UserConfigurationView), pointer :: this
+    allocate(this)
+    this%jclass = 'UserConfigurationView'
     
+        this%f_userConfigurationInterface => j_userConfigurationInterface
+  end function
 
-constructor TUserConfigurationView.Create(userConfigurationInterface_: IUserConfigurationInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.userConfigurationInterface := userConfigurationInterface_;
-end;
-    
+  recursive function UserConfigurationView_jm_getUserConfigurationInterface_0(this) result(jresult)
+    class(UserConfigurationView), target :: this
+    class(UserConfigurationInterface), pointer :: jresult
+        jresult => this%f_userConfigurationInterface
+        return
+  end function
 
-function TUserConfigurationView.getUserConfigurationInterface: IUserConfigurationInterface;
-begin
-        Exit(Self.userConfigurationInterface);
-end;
-    
-
-// throws Exception
-function TUserConfigurationView.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  userEmailConfigurationView_: TUserEmailConfigurationView;
-  timeCreatedView_: TTimeCreatedView;
-  timeLastModifiedView_: TTimeLastModifiedView;
-begin
-        node_ := document_.createElement(TUserConfigurationData.NAME);
-        userEmailConfigurationView_ := TUserEmailConfigurationView.Create(Self.userConfigurationInterface.getUserEmailConfigurationInterface());
-        node_.appendChild(userEmailConfigurationView_.toXmlNode(document_));
-        timeCreatedView_ := TTimeCreatedView.Create(Self.userConfigurationInterface.getTimeCreated());
-        node_.appendChild(timeCreatedView_.toXmlNode(document_));
-        timeLastModifiedView_ := TTimeLastModifiedView.Create(Self.userConfigurationInterface.getTimeLastModified());
-        node_.appendChild(timeLastModifiedView_.toXmlNode(document_));
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserConfigurationView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(UserConfigurationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(UserEmailConfigurationView), pointer :: j_userEmailConfigurationView
+    class(TimeCreatedView), pointer :: j_timeCreatedView
+    class(TimeLastModifiedView), pointer :: j_timeLastModifiedView
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_node => j_document%jm_createElement_1(UserConfigurationData_jstatic_NAME())
+        j_userEmailConfigurationView => UserEmailConfigurationView_jnew_1(this%f_userConfigurationInterface%jm_getUserEmailConfigurationInterface_0())
+        call j_node%jm_appendChild_1(j_userEmailConfigurationView%jm_toXmlNode_1(j_document))
+        j_timeCreatedView => TimeCreatedView_jnew_1(this%f_userConfigurationInterface%jm_getTimeCreated_0())
+        call j_node%jm_appendChild_1(j_timeCreatedView%jm_toXmlNode_1(j_document))
+        j_timeLastModifiedView => TimeLastModifiedView_jnew_1(this%f_userConfigurationInterface%jm_getTimeLastModified_0())
+        call j_node%jm_appendChild_1(j_timeLastModifiedView%jm_toXmlNode_1(j_document))
+        jresult => j_node
+        return
+  end function
+end module UserConfigurationView_m
 

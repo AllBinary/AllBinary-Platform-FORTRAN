@@ -1,87 +1,88 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2002 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot  
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit RTSLayerEvent;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2002 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot  
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module RTSLayerEvent_m
+  use JR_m
+  use StringMaker_m
+  use AllBinaryEventObject_m
+  use NullPathFindingLayer_m
+  use PathFindingLayerInterface_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AllBinaryEventObject, PathFindingLayerInterface;
-
-type
-  {AB:TYPES}
-  TRTSLayerEvent = class(TAllBinaryEventObject)
-  public
-    rtsLayer: IPathFindingLayerInterface;
-    procedure InitFields;
-        constructor Create(rtsLayer: IPathFindingLayerInterface);
-        function toString: string; override;
-        function getRtsLayer: IPathFindingLayerInterface; virtual;
-        procedure setRtsLayer(rtsLayer: IPathFindingLayerInterface); virtual;
-  end;
-
-implementation
-uses
-  NullPathFindingLayer, StringMaker;
+  type, extends(AllBinaryEventObject) :: RTSLayerEvent
+    class(PathFindingLayerInterface), pointer :: f_rtsLayer => null()
+  contains
+    procedure :: jm_toString_0 => RTSLayerEvent_jm_toString_0
+    procedure :: jm_getRtsLayer_0 => RTSLayerEvent_jm_getRtsLayer_0
+    procedure :: jm_setRtsLayer_1 => RTSLayerEvent_jm_setRtsLayer_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TRTSLayerEvent.InitFields;
-begin
-  Self.rtsLayer := TNullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-end;
-    
+  function RTSLayerEvent_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RTSLayerEvent), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RTSLayerEvent)
+      jresult => object
+    end select
+  end function
 
-constructor TRTSLayerEvent.Create(rtsLayer: IPathFindingLayerInterface);
-begin
-        inherited Create(rtsLayer);
-        InitFields;
-end;
-    
+  recursive function RTSLayerEvent_jnew_1(j_rtsLayer) result(this)
+    class(PathFindingLayerInterface), target, optional :: j_rtsLayer
+    class(RTSLayerEvent), pointer :: this
+    allocate(this)
+    this%jclass = 'RTSLayerEvent'
+    this%f_rtsLayer => NullPathFindingLayer_jstatic_NULL_PATH_FINDING_LAYER()
+        continue ! super()
+  end function
 
-function TRTSLayerEvent.toString: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append('RTSLayerEvent: '#10'');
-        stringBuffer.append('RTSLayer: ');
-        stringBuffer.append(Self.getRtsLayer().toString());
-        Exit(stringBuffer.toString());
-end;
-    
+  recursive function RTSLayerEvent_jm_toString_0(this) result(jresult)
+    class(RTSLayerEvent), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(PathFindingLayerInterface), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('RTSLayerEvent: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1('RTSLayer: ')
+        jtemp1 => this%jm_getRtsLayer_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(jtemp1%jm_toString_0())
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
 
-function TRTSLayerEvent.getRtsLayer: IPathFindingLayerInterface;
-begin
-        Exit(Self.rtsLayer);
-end;
-    
+  recursive function RTSLayerEvent_jm_getRtsLayer_0(this) result(jresult)
+    class(RTSLayerEvent), target :: this
+    class(PathFindingLayerInterface), pointer :: jresult
+        jresult => this%f_rtsLayer
+        return
+  end function
 
-procedure TRTSLayerEvent.setRtsLayer(rtsLayer: IPathFindingLayerInterface);
-begin
-        Self.rtsLayer := rtsLayer;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine RTSLayerEvent_jm_setRtsLayer_1(this, j_rtsLayer)
+    class(RTSLayerEvent), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_rtsLayer
+        this%f_rtsLayer => j_rtsLayer
+  end subroutine
+end module RTSLayerEvent_m
 

@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module ImageArrayBaseRotationAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use NullImage_m
   use DisposalUtil_m
   use AnimationBehavior_m
@@ -23,6 +25,7 @@ module ImageArrayBaseRotationAnimation_m
   use AngleInfo_m
   use ImageModifierUtil_m
   use CircularIndexUtil_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(RotationAnimation) :: ImageArrayBaseRotationAnimation
@@ -73,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ImageArrayBaseRotationAnimation'
     this%f_imageModifierUtil => ImageModifierUtil_jm_getInstanceOrCreate_0()
@@ -106,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_alphaP /= j_alpha)) then
             call this%RotationAnimation%jm_setAlpha_1(j_alpha)
             call this%f_imageModifierUtil%jm_reset_0()
@@ -124,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RotationAnimation%jm_nextRotation_0()
         j_index = this%f_circularIndexUtil%jm_getIndex_0()
         call this%f_imageModifierUtil%jm_setAlpha_4(Image_jcast(this%f_originalImageArray((j_index) + 1)%v), Image_jcast(this%f_imageArray((j_index) + 1)%v), j_index, this%f_alphaP)
@@ -140,6 +146,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RotationAnimation%jm_previousRotation_0()
         j_index = this%f_circularIndexUtil%jm_getIndex_0()
         call this%f_imageModifierUtil%jm_setAlpha_4(Image_jcast(this%f_originalImageArray((j_index) + 1)%v), Image_jcast(this%f_imageArray((j_index) + 1)%v), j_index, this%f_alphaP)
@@ -149,7 +156,7 @@ contains
   recursive subroutine ImageArrayBaseRotationAnimation_jm_setFrame_1(this, j_index)
     class(ImageArrayBaseRotationAnimation), target :: this
     integer(4), value :: j_index
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -157,10 +164,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RotationAnimation%jm_setFrame_1(j_index)
-        j_index = this%f_circularIndexUtil%jm_getIndex_0()
-        call this%f_imageModifierUtil%jm_setAlpha_4(Image_jcast(this%f_originalImageArray((j_index) + 1)%v), Image_jcast(this%f_imageArray((j_index) + 1)%v), j_index, this%f_alphaP)
-        this%f_currentImage => Image_jcast(this%f_imageArray((j_index) + 1)%v)
+        j_index_jv = this%f_circularIndexUtil%jm_getIndex_0()
+        call this%f_imageModifierUtil%jm_setAlpha_4(Image_jcast(this%f_originalImageArray((j_index_jv) + 1)%v), Image_jcast(this%f_imageArray((j_index_jv) + 1)%v), j_index_jv, this%f_alphaP)
+        this%f_currentImage => Image_jcast(this%f_imageArray((j_index_jv) + 1)%v)
   end subroutine
 
   recursive subroutine ImageArrayBaseRotationAnimation_jm_setSequence_1(this, j_sequence)
@@ -196,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_drawImage_4(this%f_currentImage, j_x, j_y, this%f_anchor)
   end subroutine
 
@@ -212,6 +221,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_disposalUtil => DisposalUtil_jm_getInstance_0()
         j_size2 = size(this%f_imageArray, 1)
         j_index = 0
@@ -241,6 +251,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_disposalUtil => DisposalUtil_jm_getInstance_0()
         j_size2 = size(this%f_imageArray, 1)
         j_index = 0

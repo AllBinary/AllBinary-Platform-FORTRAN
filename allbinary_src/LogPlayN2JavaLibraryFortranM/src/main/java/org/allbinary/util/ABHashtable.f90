@@ -1,137 +1,160 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2026 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.util
-unit ABHashtable;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2026 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.util
+module ABHashtable_m
+  use JR_m
+  use Enumeration_m
+  use Hashtable_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TABHashtable<K, V> = class(TJavaHashtable<K, V>)
-  public
-        constructor Create;
-        function size: Integer; override;
-        function isEmpty: Boolean; override;
-        function elements: TObject; override;
-        function contains(value: TObject): Boolean; override;
-        function containsValue(value: TObject): Boolean; override;
-        function containsKey(key: TObject): Boolean; override;
-        function get(key: TObject): V; override;
-        procedure clear; override;
-        function clone: TObject; override;
-        function toString: string; override;
-        function equals(obj: TObject): Boolean; override;
-        function hashCode: Integer; override;
-  end;
-
-implementation
-uses
-  JsType;
+  type, extends(Hashtable) :: ABHashtable
+  contains
+    procedure :: jm_size_0 => ABHashtable_jm_size_0
+    procedure :: jm_isEmpty_0 => ABHashtable_jm_isEmpty_0
+    procedure :: jm_elements_0 => ABHashtable_jm_elements_0
+    procedure :: jm_contains_1 => ABHashtable_jm_contains_1
+    procedure :: jm_containsValue_1 => ABHashtable_jm_containsValue_1
+    procedure :: jm_containsKey_1 => ABHashtable_jm_containsKey_1
+    procedure :: jm_get_1 => ABHashtable_jm_get_1
+    procedure :: jm_clear_0 => ABHashtable_jm_clear_0
+    procedure :: jm_clone_0 => ABHashtable_jm_clone_0
+    procedure :: jm_toString_0 => ABHashtable_jm_toString_0
+    procedure :: jm_equals_1 => ABHashtable_jm_equals_1
+    procedure :: jm_hashCode_0 => ABHashtable_jm_hashCode_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TABHashtable<K, V>.Create;
-begin
-        inherited Create();
-end;
-    
+  function ABHashtable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ABHashtable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ABHashtable)
+      jresult => object
+    end select
+  end function
 
-function TABHashtable<K, V>.size: Integer;
-begin
-        Exit(inherited size());
-end;
-    
+  recursive function ABHashtable_jnew_0() result(this)
+    class(ABHashtable), pointer :: this
+    allocate(this)
+    this%jclass = 'ABHashtable'
+        continue ! super()
+  end function
 
-function TABHashtable<K, V>.isEmpty: Boolean;
-begin
-        Exit(inherited isEmpty());
-end;
-    
+  recursive function ABHashtable_jm_size_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    integer(4) :: jresult
+        jresult = this%Hashtable%jm_size_0()
+        return
+  end function
 
-function TABHashtable<K, V>.elements: TObject;
-begin
-        Exit(inherited elements());
-end;
-    
+  recursive function ABHashtable_jm_isEmpty_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    logical :: jresult
+        jresult = this%Hashtable%jm_isEmpty_0()
+        return
+  end function
 
-function TABHashtable<K, V>.contains(value: TObject): Boolean;
-begin
-        Exit(inherited contains(value));
-end;
-    
+  recursive function ABHashtable_jm_elements_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    class(Enumeration), pointer :: jresult
+        jresult => this%Hashtable%jm_elements_0()
+        return
+  end function
 
-function TABHashtable<K, V>.containsValue(value: TObject): Boolean;
-begin
-        Exit(inherited containsValue(value));
-end;
-    
+  recursive function ABHashtable_jm_contains_1(this, j_value) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), target, optional :: j_value
+    logical :: jresult
+        jresult = this%Hashtable%jm_contains_1(j_value)
+        return
+  end function
 
-function TABHashtable<K, V>.containsKey(key: TObject): Boolean;
-begin
-        Exit(inherited containsKey(key));
-end;
-    
+  recursive function ABHashtable_jm_containsValue_1(this, j_value) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), target, optional :: j_value
+    logical :: jresult
+        jresult = this%Hashtable%jm_containsValue_1(j_value)
+        return
+  end function
 
-function TABHashtable<K, V>.get(key: TObject): V;
-begin
-        Exit(inherited get(key));
-end;
-    
+  recursive function ABHashtable_jm_containsKey_1(this, j_key) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), target, optional :: j_key
+    logical :: jresult
+        jresult = this%Hashtable%jm_containsKey_1(j_key)
+        return
+  end function
 
-procedure TABHashtable<K, V>.clear;
-begin
-        inherited clear();
-end;
-    
+  recursive function ABHashtable_jm_get_1(this, j_key) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), target, optional :: j_key
+    class(JObject), pointer :: jresult
+        jresult => this%Hashtable%jm_get_1(j_key)
+        return
+  end function
 
-function TABHashtable<K, V>.clone: TObject;
-begin
-        Exit(TJava.Box(inherited clone()));
-end;
-    
+  recursive subroutine ABHashtable_jm_clear_0(this)
+    class(ABHashtable), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Hashtable%jm_clear_0()
+  end subroutine
 
-function TABHashtable<K, V>.toString: string;
-begin
-        Exit(inherited toString());
-end;
-    
+  recursive function ABHashtable_jm_clone_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Hashtable%jm_clone_0()
+        return
+  end function
 
-function TABHashtable<K, V>.equals(obj: TObject): Boolean;
-begin
-        Exit(inherited equals(obj));
-end;
-    
+  recursive function ABHashtable_jm_toString_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%Hashtable%jm_toString_0()
+        return
+  end function
 
-function TABHashtable<K, V>.hashCode: Integer;
-begin
-        Exit(TJava.HashCode(inherited));
-end;
+  recursive function ABHashtable_jm_equals_1(this, j_obj) result(jresult)
+    class(ABHashtable), target :: this
+    class(JObject), target, optional :: j_obj
+    logical :: jresult
+        jresult = this%Hashtable%jm_equals_1(j_obj)
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function ABHashtable_jm_hashCode_0(this) result(jresult)
+    class(ABHashtable), target :: this
+    integer(4) :: jresult
+        jresult = this%Hashtable%jm_hashCode_0()
+        return
+  end function
+end module ABHashtable_m
 
-end.
+function ABHashtable_jnew_0_jext() result(this)
+  use ABHashtable_m, only: JObject, ABHashtable_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ABHashtable_jnew_0()
+end function
 

@@ -22,6 +22,7 @@ module ResourceUtil_m
   use CommonStrings_m
   use Integer_m
   use Thread_m
+  use ClassLoader_m
   implicit none
 
   type, extends(JObject) :: ResourceUtil
@@ -118,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => CommonStrings_jm_getInstance_0()
         call this%f_logUtil%jm_putF_3(jtemp2%f_NOT_IMPLEMENTED, this, 'setLoadingPaths')
   end subroutine
@@ -136,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 = JR_className(j_classLoader)
         jtemp5 => StringMaker_jnew_0()
         jtemp4 => jtemp5%jm_append_1('Resource Loader: ')
@@ -177,13 +180,13 @@ contains
     class(InputStream), pointer :: j_inputStream
     class(ClassLoader), pointer :: j_classLoader
     character(len=:), allocatable :: jtemp10
-    class(JObject), pointer :: jtemp11
+    class(ClassLoader), pointer :: jtemp11
     class(Thread), pointer :: jtemp12
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_index = JR_indexOf(j_resource, j_commonSeps%f_COLON)
         j_resourcePath = JR_substring(j_resource, (j_index + j_startIndex))
         jtemp10 = JR_className(j_resource)
-        j_inputStream => jtemp10%jm_getResourceAsStream_1(j_resourcePath)
+        j_inputStream => InputStream_jr_resource(j_resourcePath)
         if (associated(j_inputStream)) then
             jresult => j_inputStream
             return

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module GameCanvasInputProcessor_m
   use JR_m
+  use Canvas_m
   use GameKey_m
   use GameKeyEventSourceInterface_m
   use GameKeyFactory_m
@@ -30,6 +31,10 @@ module GameCanvasInputProcessor_m
   use StringMaker_m
   use Integer_m
   use AllBinaryGameCanvas_m
+  use PersistentInputMapping_m
+  use DownGameKeyEventHandlerBase_m
+  use DownKeyEventHandlerBase_m
+  use UpGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(InputProcessor) :: GameCanvasInputProcessor
@@ -75,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameCanvasInputProcessor'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -112,10 +118,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKey => this%f_inputToGameKeyMapping%jm_getInstanceForCanvas_2(this%f_allBinaryGameCanvas, j_keyCode)
             if ((.not. JR_same(j_gameKey, this%f_NONE))) then
-                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(this%f_allBinaryGameCanvas, j_gameKey)
+                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(AllBinaryGameCanvas_jas_MenuListener_jnew(this%f_allBinaryGameCanvas), j_gameKey)
                 call this%f_downGameKeyEventHandler%jm_fireEvent_1(j_gameKeyEvent)
                 jtemp7 => this%f_downGameKeyEventHandler%jm_getInstanceForDevice_1(j_deviceId)
                 call jtemp7%jm_fireEvent_1(j_gameKeyEvent)
@@ -143,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeGameKeyEvent_4(j_canvas, j_keyCode, j_deviceId, .false.)
   end subroutine
 
@@ -166,6 +174,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKey => this%f_inputToGameKeyMapping%jm_getInstanceForCanvas_2(j_canvas, j_keyCode)
             if ((.not. JR_same(j_gameKey, this%f_NONE))) then

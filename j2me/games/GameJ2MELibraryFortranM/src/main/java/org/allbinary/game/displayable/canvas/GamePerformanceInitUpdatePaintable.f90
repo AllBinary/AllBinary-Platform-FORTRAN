@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module GamePerformanceInitUpdatePaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use GameStatisticsFactory_m
   use BasicColorFactory_m
   use DisplayInfoSingleton_m
@@ -41,7 +43,7 @@ module GamePerformanceInitUpdatePaintable_m
   type, extends(UpdateMyFontInterface) :: GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface
     class(GamePerformanceInitUpdatePaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInt_8394f414
   end type
 
 
@@ -55,10 +57,12 @@ contains
     select type (object)
     class is (GamePerformanceInitUpdatePaintable)
       jresult => object
+    class is (GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
-  function GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface_jnew(object) result(jresult)
+  function GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInt_64bab8a1(object) result(jresult)
     class(GamePerformanceInitUpdatePaintable), target :: object
     class(GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface), pointer :: jresult
     allocate(jresult)
@@ -66,7 +70,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInt_8394f414(this, j_graphics)
     class(GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -81,7 +85,7 @@ contains
     jtemp1 => DisplayInfoSingleton_jm_getInstance_0()
     this%f_halfHeight = jtemp1%jm_getLastHalfHeight_0()
     this%f_yArray = [integer(4) :: (this%f_halfHeight + 30), (this%f_halfHeight + 30), ((this%f_halfHeight + 30) + 15), ((this%f_halfHeight + 30) + 15), ((this%f_halfHeight + 30) + 30), ((this%f_halfHeight + 30) + 30), ((this%f_halfHeight + 30) + 45), ((this%f_halfHeight + 30) + 45)]
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(GamePerformanceInitUpdatePaintable_jas_UpdateMyFontInt_64bab8a1(this))
     this%f_baseRefreshHelperCharArray = JR_newIntArray2(0, 0)
     
     jtemp3 => BasicColorFactory_jm_getInstance_0()
@@ -125,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call j_graphics%jm_setColor_1(this%f_RED)
         continue

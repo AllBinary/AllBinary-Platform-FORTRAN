@@ -4,6 +4,8 @@ module OpenGLESGraphics_m
   use JR_m
   use GL_m
   use GL10_m
+  use Font_m
+  use Graphics_m
   use FontDebugBase_m
   use OpenGLSurfaceChangedInterface_m
   use CommonStrings_m
@@ -50,6 +52,10 @@ contains
     select type (object)
     class is (OpenGLESGraphics)
       jresult => object
+    class is (OpenGLESGraphics_jas_OpenGLSurfaceChangedInterface)
+      jresult => object%jtarget
+    class is (OpenGLESGraphics_jas_GraphicsInterface)
+      jresult => object%jtarget
     end select
   end function
 

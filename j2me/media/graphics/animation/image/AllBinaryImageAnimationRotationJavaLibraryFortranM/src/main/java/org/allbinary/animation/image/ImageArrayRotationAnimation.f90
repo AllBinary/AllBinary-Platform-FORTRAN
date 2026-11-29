@@ -14,10 +14,12 @@
 ! package org.allbinary.animation.image
 module ImageArrayRotationAnimation_m
   use JR_m
+  use Image_m
   use AnimationBehavior_m
   use AngleInfo_m
   use ImageArrayBaseRotationAnimation_m
   use ImageArrayRotationAnimationInfo_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(ImageArrayBaseRotationAnimation) :: ImageArrayRotationAnimation
@@ -54,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ImageArrayRotationAnimation'
     
@@ -84,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%f_angleInfo%jm_getAngleIncrementInfo_0()
         this%f_expectedTotalFrames = (j_totalAngle / jtemp1%jm_getAngleIncrement_0())
         call this%f_angleInfo%jm_adjustAngle_1(0)
@@ -102,6 +106,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageArrayBaseRotationAnimation%jm_setImageArray_1(j_imageArray)
         call this%f_angleInfo%jm_adjustAngle_1(0)
   end subroutine

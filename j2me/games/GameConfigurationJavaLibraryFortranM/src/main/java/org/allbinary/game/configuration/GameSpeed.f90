@@ -70,13 +70,13 @@ contains
     integer(4) :: jresult
     class(GameConfiguration), pointer :: j_speedGameConfiguration
     class(GameConfigurationCentral), pointer :: jtemp1
-    class(Integer), pointer :: jtemp2
-    class(Integer), pointer :: jtemp3
+    integer(4) :: jtemp2
+    integer(4) :: jtemp3
         jtemp1 => GameConfigurationCentral_jm_getInstance_0()
         j_speedGameConfiguration => jtemp1%f_SPEED
-        jtemp2 => j_speedGameConfiguration%jm_getMaxValue_0()
-        jtemp3 => j_speedGameConfiguration%jm_getValue_0()
-        jresult = (((jtemp2%jm_intValue_0() - jtemp3%jm_intValue_0()) + 1))
+        jtemp2 = j_speedGameConfiguration%jm_getMaxValue_0()
+        jtemp3 = j_speedGameConfiguration%jm_getValue_0()
+        jresult = (((int(jtemp2, 4) - int(jtemp3, 4)) + 1))
         return
   end function
 
@@ -85,13 +85,13 @@ contains
     integer(4) :: jresult
     class(GameConfiguration), pointer :: j_speedGameConfiguration
     class(GameConfigurationCentral), pointer :: jtemp4
-    class(Integer), pointer :: jtemp5
-    class(Integer), pointer :: jtemp6
+    integer(4) :: jtemp5
+    integer(4) :: jtemp6
         jtemp4 => GameConfigurationCentral_jm_getInstance_0()
         j_speedGameConfiguration => jtemp4%f_SPEED
-        jtemp5 => j_speedGameConfiguration%jm_getMaxValue_0()
-        jtemp6 => j_speedGameConfiguration%jm_getValue_0()
-        jresult = (19 * ((jtemp5%jm_intValue_0() - jtemp6%jm_intValue_0())))
+        jtemp5 = j_speedGameConfiguration%jm_getMaxValue_0()
+        jtemp6 = j_speedGameConfiguration%jm_getValue_0()
+        jresult = (19 * ((int(jtemp5, 4) - int(jtemp6, 4))))
         return
   end function
 

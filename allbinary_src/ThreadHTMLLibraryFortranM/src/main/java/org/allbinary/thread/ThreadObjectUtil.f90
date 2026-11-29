@@ -1,82 +1,99 @@
-// Generated Code Do Not Modify
-// package org.allbinary.thread
-unit ThreadObjectUtil;
+! Generated Code Do Not Modify
+! package org.allbinary.thread
+module ThreadObjectUtil_m
+  use JR_m
+  use NullPriorityRunnable_m
+  use PriorityRunnable_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ThreadObjectUtil
+    class(PriorityRunnable), pointer :: f_NULL_PRIORITY_RUNNABLE => null()
+  contains
+    procedure :: jm_notifyObject_1 => ThreadObjectUtil_jm_notifyObject_1
+    procedure :: jm_waitObject_1 => ThreadObjectUtil_jm_waitObject_1
+    procedure :: jm_waitObjectFor_2 => ThreadObjectUtil_jm_waitObjectFor_2
+    procedure :: jm_processThread_1 => ThreadObjectUtil_jm_processThread_1
+  end type
 
-interface
+  class(ThreadObjectUtil), pointer, save :: ThreadObjectUtil_jcell_instance => null()
+  logical, save :: ThreadObjectUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PriorityRunnable;
+contains
 
-type
-  {AB:TYPES}
-  TThreadObjectUtil = class(TObject)
-  public
-    NULL_PRIORITY_RUNNABLE: IPriorityRunnable;
-    class var instance: TThreadObjectUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TThreadObjectUtil; static;
-        procedure notifyObject(anyType: TObject); virtual;
-        procedure waitObject(anyType: TObject); virtual;
-        procedure waitObjectFor(anyType: TObject; delay: Int64); virtual;
-        procedure processThread(runnable: IRunnable); virtual;
-  end;
+  function ThreadObjectUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ThreadObjectUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ThreadObjectUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  NullPriorityRunnable;
+  function ThreadObjectUtil_jstatic_instance() result(jresult)
+    class(ThreadObjectUtil), pointer :: jresult
+    if (.not. ThreadObjectUtil_jset_instance) then
+      ThreadObjectUtil_jset_instance = .true.
+      ThreadObjectUtil_jcell_instance => ThreadObjectUtil_jnew_0()
+    end if
+    jresult => ThreadObjectUtil_jcell_instance
+  end function
 
+  subroutine ThreadObjectUtil_jsetstatic_instance(jvalue)
+    class(ThreadObjectUtil), target, optional :: jvalue
+    ThreadObjectUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ThreadObjectUtil_jcell_instance => jvalue
+    else
+      ThreadObjectUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function ThreadObjectUtil_jnew_0() result(this)
+    class(ThreadObjectUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ThreadObjectUtil'
+    this%f_NULL_PRIORITY_RUNNABLE => NullPriorityRunnable_jnew_0()
+  end function
 
-procedure TThreadObjectUtil.InitFields;
-begin
-  Self.NULL_PRIORITY_RUNNABLE := TNullPriorityRunnable.Create();
-end;
+  recursive function ThreadObjectUtil_jm_getInstance_0() result(jresult)
+    class(ThreadObjectUtil), pointer :: jresult
+        jresult => ThreadObjectUtil_jstatic_instance()
+        return
+  end function
 
-constructor TThreadObjectUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive subroutine ThreadObjectUtil_jm_notifyObject_1(this, j_anyType)
+    class(ThreadObjectUtil), target :: this
+    class(JObject), target, optional :: j_anyType
+    continue
+  end subroutine
 
-class function TThreadObjectUtil.getInstance: TThreadObjectUtil;
-begin
-        Exit(TThreadObjectUtil.instance);
-end;
-    
+  recursive subroutine ThreadObjectUtil_jm_waitObject_1(this, j_anyType)
+    class(ThreadObjectUtil), target :: this
+    class(JObject), target, optional :: j_anyType
+    continue
+  end subroutine
 
-procedure TThreadObjectUtil.notifyObject(anyType: TObject);
-begin
-end;
-    
+  recursive subroutine ThreadObjectUtil_jm_waitObjectFor_2(this, j_anyType, j_delay)
+    class(ThreadObjectUtil), target :: this
+    class(JObject), target, optional :: j_anyType
+    integer(8), value :: j_delay
+    continue
+  end subroutine
 
-// throws Exception
-procedure TThreadObjectUtil.waitObject(anyType: TObject);
-begin
-end;
-    
-
-// throws Exception
-procedure TThreadObjectUtil.waitObjectFor(anyType: TObject; delay: Int64);
-begin
-end;
-    
-
-procedure TThreadObjectUtil.processThread(runnable: IRunnable);
-begin
-        runnable.run();
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TThreadObjectUtil.instance := TThreadObjectUtil.Create();
-  {AB:END}
-
-end.
+  recursive subroutine ThreadObjectUtil_jm_processThread_1(this, j_runnable)
+    class(ThreadObjectUtil), target :: this
+    class(JObject), target, optional :: j_runnable
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_runnable%jm_run_0()
+  end subroutine
+end module ThreadObjectUtil_m
 

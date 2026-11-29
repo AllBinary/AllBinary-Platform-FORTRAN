@@ -64,6 +64,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%jm_getIndex_0() == 0)) then
             if ((j_layerManager%jm_getSize_0() < this%f_numberOfLayersLeft)) then
                 call this%jm_setIndex_1(1)

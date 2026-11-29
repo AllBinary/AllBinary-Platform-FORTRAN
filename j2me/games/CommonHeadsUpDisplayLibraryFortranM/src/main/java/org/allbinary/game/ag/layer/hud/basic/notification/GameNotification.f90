@@ -99,9 +99,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_stringList%jm_contains_1(JR_boxString(j_string)))) then
             jdiscardBoolean = this%f_stringList%jm_add_1(JR_boxString(j_string))
-            jdiscardBoolean = this%f_timeList%jm_add_1(j_seconds)
+            jdiscardBoolean = this%f_timeList%jm_add_1(JR_boxInt(j_seconds))
             jdiscardBoolean = this%f_colorList%jm_add_1(j_basicColor)
         end if
   end subroutine
@@ -115,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_stringList%jm_clear_0()
         call this%f_timeList%jm_clear_0()
         call this%f_colorList%jm_clear_0()

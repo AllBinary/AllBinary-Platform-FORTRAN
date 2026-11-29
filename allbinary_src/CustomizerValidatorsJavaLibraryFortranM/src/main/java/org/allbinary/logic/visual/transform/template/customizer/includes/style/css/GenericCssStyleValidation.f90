@@ -1,163 +1,214 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.template.customizer.includes.style.css
+module GenericCssStyleValidation_m
+  use JR_m
+  use HashMap_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use LogUtil_m
+  use Validation_m
+  use StringMaker_m
+  use StringUtil_m
+  use StylesData_m
+  use BodyData_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.template.customizer.includes.style.css
-unit GenericCssStyleValidation;
+  type, extends(Validation) :: GenericCssStyleValidation
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getFormData_1 => GenericCssStyleValidation_jm_getFormData_1
+    procedure :: jm_isValid_0 => GenericCssStyleValidation_jm_isValid_0
+    procedure :: jm_validationInfo_0 => GenericCssStyleValidation_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => GenericCssStyleValidation_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => GenericCssStyleValidation_jm_toValidationInfoNode_1
+    procedure :: jm_toXmlNode_1 => GenericCssStyleValidation_jm_toXmlNode_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil, Validation, Document, Node;
-
-type
-  {AB:TYPES}
-  TGenericCssStyleValidation = class(TValidation, IDomNodeInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(document_: TDocument); overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        procedure getFormData(hashMap_: TJavaHashMap<TObject, TObject>); virtual;
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  ModDomHelper, StringMaker, StringUtil, StylesData, BodyData, NodeList;
+  ! GenericCssStyleValidation used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: GenericCssStyleValidation_jas_DomNodeInterface
+    class(GenericCssStyleValidation), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => GenericCssStyleValidation_jas_DomNodeInterface_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TGenericCssStyleValidation.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function GenericCssStyleValidation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GenericCssStyleValidation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GenericCssStyleValidation)
+      jresult => object
+    class is (GenericCssStyleValidation_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TGenericCssStyleValidation.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function GenericCssStyleValidation_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(GenericCssStyleValidation), target :: object
+    class(GenericCssStyleValidation_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'GenericCssStyleValidation'
+    jresult%jtarget => object
+  end function
 
-constructor TGenericCssStyleValidation.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function GenericCssStyleValidation_jas_DomNodeInterface_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(GenericCssStyleValidation_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
 
-constructor TGenericCssStyleValidation.Create(document_: TDocument);
-var
-  nodeList_: TNodeList;
-begin
-    inherited Create;
-    InitFields;
-        nodeList_ := document_.getElementsByTagName(TStylesData.getInstance().NAME);
-end;
-    
+  recursive function GenericCssStyleValidation_jnew_0() result(this)
+    class(GenericCssStyleValidation), pointer :: this
+    allocate(this)
+    this%jclass = 'GenericCssStyleValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-constructor TGenericCssStyleValidation.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.getFormData(hashMap_);
-end;
-    
+  recursive function GenericCssStyleValidation_jnew_1(j_document) result(this)
+    class(Document), target, optional :: j_document
+    class(GenericCssStyleValidation), pointer :: this
+    class(NodeList), pointer :: j_nodeList
+    class(StylesData), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'GenericCssStyleValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        jtemp1 => StylesData_jm_getInstance_0()
+        j_nodeList => j_document%jm_getElementsByTagName_1(jtemp1%f_NAME)
+  end function
 
-// throws Exception
-procedure TGenericCssStyleValidation.getFormData(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-end;
-    
+  recursive function GenericCssStyleValidation_jnew_1b(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(GenericCssStyleValidation), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'GenericCssStyleValidation'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        call this%jm_getFormData_1(j_hashMap)
+  end function
 
-function TGenericCssStyleValidation.isValid: Boolean;
-var
-  isValid: Boolean;
-begin
-        try
-            isValid := True;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('End: ' + BoolToStr(isValid, True), TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            Exit(isValid);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put('Failed to validate form', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive subroutine GenericCssStyleValidation_jm_getFormData_1(this, j_hashMap)
+    class(GenericCssStyleValidation), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    continue
+  end subroutine
 
-function TGenericCssStyleValidation.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('Error Validating Form');
-            end;
-        end;
-end;
-    
+  recursive function GenericCssStyleValidation_jm_isValid_0(this) result(jresult)
+    class(GenericCssStyleValidation), target :: this
+    logical :: jresult
+    logical :: j_isValid
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_isValid = .true.
+            associate (jstatic_N69926 => LogConfigTypes_jstatic_LOGGING())
+            jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69926%jm_contains_1(jtemp2%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            associate (jstatic_N70055 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N70055%jm_contains_1(jtemp3%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('End: ' // JR_toString(j_isValid)), this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            jresult = j_isValid
+            return
+  end function
 
-function TGenericCssStyleValidation.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function GenericCssStyleValidation_jm_validationInfo_0(this) result(jresult)
+    class(GenericCssStyleValidation), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TGenericCssStyleValidation.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function GenericCssStyleValidation_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(GenericCssStyleValidation), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TGenericCssStyleValidation.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-begin
-        node_ := TModDomHelper.createNameValueNodes(document_, TBodyData.getInstance().NAME, TStringUtil.getInstance().EMPTY_STRING);
-        Exit(node_);
-end;
+  recursive function GenericCssStyleValidation_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(GenericCssStyleValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function GenericCssStyleValidation_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(GenericCssStyleValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(BodyData), pointer :: jtemp6
+    class(StringUtil), pointer :: jtemp7
+        jtemp6 => BodyData_jm_getInstance_0()
+        jtemp7 => StringUtil_jm_getInstance_0()
+        j_node => ModDomHelper_jm_createNameValueNodes_3(j_document, jtemp6%f_NAME, jtemp7%f_EMPTY_STRING)
+        jresult => j_node
+        return
+  end function
+end module GenericCssStyleValidation_m
 
-end.
+function GenericCssStyleValidation_jnew_0_jext() result(this)
+  use GenericCssStyleValidation_m, only: JObject, GenericCssStyleValidation_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => GenericCssStyleValidation_jnew_0()
+end function
 

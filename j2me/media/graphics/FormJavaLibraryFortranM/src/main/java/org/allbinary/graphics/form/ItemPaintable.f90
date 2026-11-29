@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module ItemPaintable_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: ItemPaintable

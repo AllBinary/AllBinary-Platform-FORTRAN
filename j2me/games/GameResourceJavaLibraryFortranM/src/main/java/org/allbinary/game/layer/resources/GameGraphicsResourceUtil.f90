@@ -85,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameGraphicsResourceUtil'
     this%f_SPRITE = ''
@@ -141,6 +142,7 @@ contains
     class(Features), pointer :: j_features
     class(OpenGLFeatureUtil), pointer :: jtemp4
     class(CanvasStrings), pointer :: jtemp5
+    logical :: jsc_N68743
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -148,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_graphicsFeatureFactory => GraphicsFeatureFactory_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
@@ -155,7 +158,11 @@ contains
         if (j_features%jm_isFeature_1(j_graphicsFeatureFactory%f_VECTOR_GRAPHICS)) then
             continue
         else if (j_features%jm_isFeature_1(j_graphicsFeatureFactory%f_IMAGE_GRAPHICS)) then
-            if ((JR_same(j_graphicsFeature, j_graphicsFeatureFactory%f_IMAGE_TO_ARRAY_GRAPHICS) .or. JR_same(j_graphicsFeature, j_graphicsFeatureFactory%f_IMAGE_ROTATION_ON_THE_FLY))) then
+            jsc_N68743 = JR_same(j_graphicsFeature, j_graphicsFeatureFactory%f_IMAGE_TO_ARRAY_GRAPHICS)
+            if (.not. jsc_N68743) then
+                jsc_N68743 = JR_same(j_graphicsFeature, j_graphicsFeatureFactory%f_IMAGE_ROTATION_ON_THE_FLY)
+            end if
+            if (jsc_N68743) then
                 continue
             else if (JR_same(j_graphicsFeature, j_graphicsFeatureFactory%f_SPRITE_FULL_GRAPHICS)) then
                 jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPRITE)
@@ -165,11 +172,14 @@ contains
             else
                 error stop JR_toString(JR_newJObject('Exception'))
             end if
-        else if (jtemp4%jm_isAnyThreed_0()) then
+        else
+            jtemp4 => OpenGLFeatureUtil_jm_getInstance_0()
+        if (jtemp4%jm_isAnyThreed_0()) then
             jtemp5 => CanvasStrings_jm_getInstance_0()
             jdiscardRef => j_stringBuffer%jm_append_1(jtemp5%f_OBJ_MODEL)
         else
             error stop JR_toString(JR_newJObject('Exception'))
+        end if
         end if
         jresult = j_stringBuffer%jm_toString_0()
         return

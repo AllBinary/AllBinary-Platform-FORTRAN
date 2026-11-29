@@ -1,87 +1,116 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.help
+module JavaHelpSetNotifier_m
+  use JR_m
+  use URL_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.help
-unit JavaHelpSetNotifier;
+  type, extends(JObject) :: JavaHelpSetNotifier
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(BasicArrayList), pointer, save :: JavaHelpSetNotifier_jcell_vector => null()
+  logical, save :: JavaHelpSetNotifier_jset_vector = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
+  function JavaHelpSetNotifier_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JavaHelpSetNotifier), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JavaHelpSetNotifier)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TJavaHelpSetNotifier = class(TObject)
-  public
-    class var vector: TBasicArrayList;
-        constructor Create;
-        class function get: TBasicArrayList; static;
-        class function isNotified(helpSet_: THelpSet): Boolean; static;
-  end;
+  function JavaHelpSetNotifier_jstatic_vector() result(jresult)
+    class(BasicArrayList), pointer :: jresult
+    if (.not. JavaHelpSetNotifier_jset_vector) then
+      JavaHelpSetNotifier_jset_vector = .true.
+      JavaHelpSetNotifier_jcell_vector => BasicArrayListD_jnew_0()
+    end if
+    jresult => JavaHelpSetNotifier_jcell_vector
+  end function
 
-implementation
-uses
-  BasicArrayListD;
+  subroutine JavaHelpSetNotifier_jsetstatic_vector(jvalue)
+    class(BasicArrayList), target, optional :: jvalue
+    JavaHelpSetNotifier_jset_vector = .true.
+    if (present(jvalue)) then
+      JavaHelpSetNotifier_jcell_vector => jvalue
+    else
+      JavaHelpSetNotifier_jcell_vector => null()
+    end if
+  end subroutine
 
+  recursive function JavaHelpSetNotifier_jnew_0() result(this)
+    class(JavaHelpSetNotifier), pointer :: this
+    allocate(this)
+    this%jclass = 'JavaHelpSetNotifier'
+        continue
+  end function
 
-{AB:CODE}
-    
+  recursive function JavaHelpSetNotifier_jm_get_0() result(jresult)
+    class(BasicArrayList), pointer :: jresult
+        jresult => JavaHelpSetNotifier_jstatic_vector()
+        return
+  end function
 
-constructor TJavaHelpSetNotifier.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TJavaHelpSetNotifier.get: TBasicArrayList;
-begin
-        Exit(TJavaHelpSetNotifier.vector);
-end;
-    
-
-class function TJavaHelpSetNotifier.isNotified(helpSet_: THelpSet): Boolean;
-var
-  isNotified: Boolean;
-  url_: TURL;
-  size: Integer;
-  urlArray: TArray<TObject>;
-  nextURL: TURL;
-  i: Integer;
-begin
-        isNotified := False;
-        url_ := helpSet_.getHelpSetURL();
-        size := TJavaHelpSetNotifier.vector.size();
-        urlArray := TJavaHelpSetNotifier.vector.toArray();
-        for i := 0 to size - 1 do begin
-            nextURL := TURL(TJava.ToObject(urlArray[i]));
-            if (CompareStr(url_.toString(), nextURL.toString())) = (0) then begin
-                isNotified := True;
-            end;
-        end;
-        TJavaHelpSetNotifier.vector.add(TJava.Box(url_));
-        Exit(isNotified);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TJavaHelpSetNotifier.vector := TBasicArrayListD.Create();
-  {AB:END}
-
-end.
+  recursive function JavaHelpSetNotifier_jm_isNotified_1(j_helpSet) result(jresult)
+    class(HelpSet), target, optional :: j_helpSet
+    logical :: jresult
+    logical :: j_isNotified
+    class(URL), pointer :: j_url
+    integer(4) :: j_size
+    type(JRef), allocatable :: j_urlArray(:)
+    class(URL), pointer :: j_nextURL
+    integer(4) :: j_i
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_isNotified = .false.
+        j_url => j_helpSet%jm_getHelpSetURL_0()
+        associate (jstaticref1 => JavaHelpSetNotifier_jstatic_vector())
+        j_size = jstaticref1%jm_size_0()
+        end associate
+        associate (jstaticref2 => JavaHelpSetNotifier_jstatic_vector())
+        j_urlArray = jstaticref2%jm_toArray_0()
+        end associate
+        j_i = 0
+        do while ((j_i < j_size))
+            j_nextURL => URL_jcast(j_urlArray((j_i) + 1)%v)
+            jtemp1 = j_url%jm_toString_0()
+            if ((JR_compareTo(jtemp1, j_nextURL%jm_toString_0()) == 0)) then
+                j_isNotified = .true.
+            end if
+            j_i = j_i + 1
+        end do
+        associate (jstaticref3 => JavaHelpSetNotifier_jstatic_vector())
+        jdiscardBoolean = jstaticref3%jm_add_1(j_url)
+        end associate
+        jresult = j_isNotified
+        return
+  end function
+end module JavaHelpSetNotifier_m
 

@@ -1,103 +1,120 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-unit OpenGLESImageExclusionUtil;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.image.opengles
+module OpenGLESImageExclusionUtil_m
+  use JR_m
+  use Image_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLESImageExclusionUtil
+    character(len=:), allocatable :: f_EXCLUSION
+    class(BasicArrayList), pointer :: f_list => null()
+  contains
+    procedure :: jm_isCustomScaling_1 => OpenGLESImageExclusionUtil_jm_isCustomScaling_1
+  end type
 
-interface
+  class(OpenGLESImageExclusionUtil), pointer, save :: OpenGLESImageExclusionUtil_jcell_instance => null()
+  logical, save :: OpenGLESImageExclusionUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, BasicArrayList;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLESImageExclusionUtil = class(TObject)
-  public
-    EXCLUSION: string;
-    list: TBasicArrayList;
-    class var instance: TOpenGLESImageExclusionUtil;
-    procedure InitFields;
-        class function getInstance: TOpenGLESImageExclusionUtil; static;
-        constructor Create;
-        function isCustomScaling(image_: TImage): Boolean; virtual;
-  end;
+  function OpenGLESImageExclusionUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLESImageExclusionUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLESImageExclusionUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  BasicArrayListD;
+  function OpenGLESImageExclusionUtil_jstatic_instance() result(jresult)
+    class(OpenGLESImageExclusionUtil), pointer :: jresult
+    if (.not. OpenGLESImageExclusionUtil_jset_instance) then
+      OpenGLESImageExclusionUtil_jset_instance = .true.
+      OpenGLESImageExclusionUtil_jcell_instance => OpenGLESImageExclusionUtil_jnew_0()
+    end if
+    jresult => OpenGLESImageExclusionUtil_jcell_instance
+  end function
 
+  subroutine OpenGLESImageExclusionUtil_jsetstatic_instance(jvalue)
+    class(OpenGLESImageExclusionUtil), target, optional :: jvalue
+    OpenGLESImageExclusionUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLESImageExclusionUtil_jcell_instance => jvalue
+    else
+      OpenGLESImageExclusionUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function OpenGLESImageExclusionUtil_jnew_0() result(this)
+    class(OpenGLESImageExclusionUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLESImageExclusionUtil'
+    this%f_EXCLUSION = ''
+    this%f_EXCLUSION = 'font'
+    this%f_list => BasicArrayListD_jnew_0()
+        continue
+  end function
 
-procedure TOpenGLESImageExclusionUtil.InitFields;
-begin
-  Self.EXCLUSION := 'font';
-  Self.list := TBasicArrayListD.Create();
-end;
-    
+  recursive function OpenGLESImageExclusionUtil_jm_getInstance_0() result(jresult)
+    class(OpenGLESImageExclusionUtil), pointer :: jresult
+        jresult => OpenGLESImageExclusionUtil_jstatic_instance()
+        return
+  end function
 
-class function TOpenGLESImageExclusionUtil.getInstance: TOpenGLESImageExclusionUtil;
-begin
-        Exit(TOpenGLESImageExclusionUtil.instance);
-end;
-    
-
-constructor TOpenGLESImageExclusionUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TOpenGLESImageExclusionUtil.isCustomScaling(image_: TImage): Boolean;
-var
-  imageName: string;
-  isNormalScaling: Boolean;
-  size: Integer;
-  name: string;
-  index: Integer;
-begin
-        imageName := image_.getName();
-        isNormalScaling := ((Self.list.size()) = (0)) or (imageName.StartsWith(Self.EXCLUSION));
-        if isNormalScaling then begin
-            Exit(False);
-        end else begin
-            size := Self.list.size();
-            
-            for index := 0 to size - 1 do begin
-                name := TJava.UnboxString(TJava.ToObject(Self.list.get(index)));
-                if imageName.StartsWith(name) then begin
-                    isNormalScaling := True;
-                end;
-            end;
-        end;
-        if isNormalScaling then begin
-            Exit(False);
-        end else begin
-            Exit(True);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLESImageExclusionUtil.instance := TOpenGLESImageExclusionUtil.Create();
-  {AB:END}
-
-end.
+  recursive function OpenGLESImageExclusionUtil_jm_isCustomScaling_1(this, j_image) result(jresult)
+    class(OpenGLESImageExclusionUtil), target :: this
+    class(Image), target, optional :: j_image
+    logical :: jresult
+    character(len=:), allocatable :: j_imageName
+    logical :: j_isNormalScaling
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_name
+    integer(4) :: j_index
+    logical :: jsc_N70589
+        j_imageName = j_image%jm_getName_0()
+        jsc_N70589 = (this%f_list%jm_size_0() == 0)
+        if (.not. jsc_N70589) then
+            jsc_N70589 = JR_startsWith(j_imageName, this%f_EXCLUSION)
+        end if
+        j_isNormalScaling = jsc_N70589
+        if (j_isNormalScaling) then
+            jresult = .false.
+            return
+        else
+            j_size = this%f_list%jm_size_0()
+            continue
+            j_index = 0
+            do while ((j_index < j_size))
+                j_name = JR_toString(this%f_list%jm_get_1(j_index))
+                if (JR_startsWith(j_imageName, j_name)) then
+                    j_isNormalScaling = .true.
+                end if
+                j_index = j_index + 1
+            end do
+        end if
+        if (j_isNormalScaling) then
+            jresult = .false.
+            return
+        else
+            jresult = .true.
+            return
+        end if
+  end function
+end module OpenGLESImageExclusionUtil_m
 

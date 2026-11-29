@@ -29,7 +29,7 @@ module FeaturedResourceRelativeRelationshipFactory_m
   type, extends(FeaturedResourceFactory) :: FeaturedResourceRelativeRelationshipFactory
     class(BasicArrayListUtil), pointer :: f_basicArrayListUtil => null()
   contains
-    procedure :: jm_getRelativeRelationshipList_2 => FeaturedResourceRelativeRelationshipFactory_jm_getRelativeRelationshipList_2
+    procedure :: jm_getRelativeRelationshipList_2 => FeaturedResourceRelativeRelationshipFactory_jm_getRela_e2164784
     procedure :: jm_duplicate_2 => FeaturedResourceRelativeRelationshipFactory_jm_duplicate_2
   end type
 
@@ -82,7 +82,7 @@ contains
         return
   end function
 
-  recursive function FeaturedResourceRelativeRelationshipFactory_jm_getRelativeRelationshipList_2(this, j_resource, j_layer) result(jresult)
+  recursive function FeaturedResourceRelativeRelationshipFactory_jm_getRela_e2164784(this, j_resource, j_layer) result(jresult)
     class(FeaturedResourceRelativeRelationshipFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(AllBinaryLayer), target, optional :: j_layer
@@ -135,6 +135,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_pointFactory => PointFactory_jm_getInstance_0()
         j_newList => BasicArrayListD_jnew_0()
         j_size = j_list%jm_size_0()

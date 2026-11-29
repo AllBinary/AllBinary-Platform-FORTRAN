@@ -1,21 +1,7 @@
-// Generated Code Do Not Modify
-// package java.lang
-unit Override;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-
-
-implementation
-
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+! Generated Code Do Not Modify
+! package java.lang
+module Override_m
+  implicit none
+  ! Java annotation Override: annotations have no Fortran form
+end module Override_m
 

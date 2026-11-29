@@ -1,91 +1,96 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.user.commerce.inventory.item.permissions
+module PermissionItemsEntityFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use PermissionItemsEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.user.commerce.inventory.item.permissions
-unit PermissionItemsEntityFactory;
+  type, extends(JObject) :: PermissionItemsEntityFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(PermissionItemsEntityFactory), pointer, save :: PermissionItemsEntityFactory_jcell_instance => null()
+  logical, save :: PermissionItemsEntityFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, PermissionItemsEntity;
+  function PermissionItemsEntityFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PermissionItemsEntityFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PermissionItemsEntityFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TPermissionItemsEntityFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TPermissionItemsEntityFactory;
-    procedure InitFields;
-        class function getInstance: TPermissionItemsEntityFactory; static;
-        constructor Create;
-        class function getPermissionItemsEntityInstance: TPermissionItemsEntity; static;
-  end;
+  function PermissionItemsEntityFactory_jstatic_instance() result(jresult)
+    class(PermissionItemsEntityFactory), pointer :: jresult
+    if (.not. PermissionItemsEntityFactory_jset_instance) then
+      PermissionItemsEntityFactory_jset_instance = .true.
+      PermissionItemsEntityFactory_jcell_instance => PermissionItemsEntityFactory_jnew_0()
+    end if
+    jresult => PermissionItemsEntityFactory_jcell_instance
+  end function
 
-implementation
-uses
-  CommonStrings;
+  subroutine PermissionItemsEntityFactory_jsetstatic_instance(jvalue)
+    class(PermissionItemsEntityFactory), target, optional :: jvalue
+    PermissionItemsEntityFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      PermissionItemsEntityFactory_jcell_instance => jvalue
+    else
+      PermissionItemsEntityFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function PermissionItemsEntityFactory_jnew_0() result(this)
+    class(PermissionItemsEntityFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'PermissionItemsEntityFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function PermissionItemsEntityFactory_jm_getInstance_0() result(jresult)
+    class(PermissionItemsEntityFactory), pointer :: jresult
+        jresult => PermissionItemsEntityFactory_jstatic_instance()
+        return
+  end function
 
-procedure TPermissionItemsEntityFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TPermissionItemsEntityFactory.getInstance: TPermissionItemsEntityFactory;
-begin
-        Exit(TPermissionItemsEntityFactory.instance);
-end;
-    
-
-constructor TPermissionItemsEntityFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-class function TPermissionItemsEntityFactory.getPermissionItemsEntityInstance: TPermissionItemsEntity;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            Exit(TPermissionItemsEntity.Create());
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('PermissionItemsEntityFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TPermissionItemsEntityFactory.instance := TPermissionItemsEntityFactory.Create();
-  {AB:END}
-
-end.
+  recursive function PermissionItemsEntityFactory_jm_getPermissionItemsEnti_0fcf3577() result(jresult)
+    class(PermissionItemsEntity), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jresult => PermissionItemsEntity_jnew_0()
+            return
+  end function
+end module PermissionItemsEntityFactory_m
 

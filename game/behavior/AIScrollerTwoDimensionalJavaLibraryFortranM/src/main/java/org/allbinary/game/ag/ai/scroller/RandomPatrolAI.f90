@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module RandomPatrolAI_m
   use JR_m
+  use Canvas_m
   use GameInput_m
   use MyRandomFactory_m
   use AllBinaryLayer_m
@@ -56,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'RandomPatrolAI'
     this%f_changedDirection = .true.
@@ -67,7 +69,7 @@ contains
     class(RandomPatrolAI), target :: this
     class(MyRandomFactory), pointer :: jtemp1
         jtemp1 => MyRandomFactory_jm_getInstance_0()
-        this%f_currentDistance = jtemp1%jm_getAbsoluteNextInt_1(this%f_maxDistance%jm_intValue_0())
+        this%f_currentDistance = jtemp1%jm_getAbsoluteNextInt_1(int(this%f_maxDistance, 4))
   end subroutine
 
   recursive subroutine RandomPatrolAI_jm_processAI_1(this, j_layerManager)
@@ -80,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasePatrolAI%jm_update_0()
         call this%BasePatrolAI%jm_processKeyAI_1(this%f_keyDirection)
         if (this%f_changedDirection) then
@@ -98,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasePatrolAI%jm_nextDirection_0()
         this%f_changedDirection = .true.
   end subroutine

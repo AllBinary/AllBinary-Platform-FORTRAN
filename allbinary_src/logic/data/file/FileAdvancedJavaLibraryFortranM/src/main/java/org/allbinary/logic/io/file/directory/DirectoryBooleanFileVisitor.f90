@@ -1,73 +1,69 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file.directory
+module DirectoryBooleanFileVisitor_m
+  use JR_m
+  use AbFile_m
+  use VisitorInterface_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file.directory
-unit DirectoryBooleanFileVisitor;
+  type, extends(VisitorInterface) :: DirectoryBooleanFileVisitor
+  contains
+    procedure :: jm_visit_1 => DirectoryBooleanFileVisitor_jm_visit_1
+    procedure :: jm_visit_1b => DirectoryBooleanFileVisitor_jm_visit_1b
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile, VisitorInterface;
+  function DirectoryBooleanFileVisitor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DirectoryBooleanFileVisitor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DirectoryBooleanFileVisitor)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TDirectoryBooleanFileVisitor = class(TInterfacedObject, IVisitorInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create;
-        function visit(anyType: TObject): TObject; overload; virtual;
-        function visit(file_: TAbFile): Boolean; overload; virtual;
-  end;
+  recursive function DirectoryBooleanFileVisitor_jnew_0() result(this)
+    class(DirectoryBooleanFileVisitor), pointer :: this
+    allocate(this)
+    this%jclass = 'DirectoryBooleanFileVisitor'
+        continue
+  end function
 
-implementation
+  recursive function DirectoryBooleanFileVisitor_jm_visit_1(this, j_anyType) result(jresult)
+    class(DirectoryBooleanFileVisitor), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+        jresult => this%jm_visit_1b(AbFile_jcast(j_anyType))
+        return
+  end function
 
-{AB:CODE}
-
-function TDirectoryBooleanFileVisitor.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TDirectoryBooleanFileVisitor.Create;
-begin
-    inherited Create;
-end;
-    
-
-function TDirectoryBooleanFileVisitor.visit(anyType: TObject): TObject;
-begin
-        Exit(TJava.Box(TJava.Box(Self.visit(TAbFile(TJava.ToObject(anyType))))));
-end;
-    
-
-function TDirectoryBooleanFileVisitor.visit(file_: TAbFile): Boolean;
-begin
-        if file_.isDirectory() then begin
-            Exit(True);
-        end;
-        Exit(False);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function DirectoryBooleanFileVisitor_jm_visit_1b(this, j_anyType) result(jresult)
+    class(DirectoryBooleanFileVisitor), target :: this
+    class(AbFile), target, optional :: j_anyType
+    logical :: jresult
+        if (j_anyType%jm_isDirectory_0()) then
+            jresult = .true.
+            return
+        end if
+        jresult = .false.
+        return
+  end function
+end module DirectoryBooleanFileVisitor_m
 

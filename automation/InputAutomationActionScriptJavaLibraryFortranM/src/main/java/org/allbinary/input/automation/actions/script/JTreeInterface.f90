@@ -1,31 +1,44 @@
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script
-unit JTreeInterface;
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script
+module JTreeInterface_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: JTreeInterface
+  contains
+    procedure :: jm_updateJTree_0 => JTreeInterface_jm_updateJTree_0
+    procedure :: jm_getActionScriptJTree_0 => JTreeInterface_jm_getActionScriptJTree_0
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, JTree;
+contains
 
-type
-  {AB:TYPES}
-  IJTreeInterface = interface(IJavaObject) ['IJTreeInterface']
-        procedure updateJTree;
-        function getActionScriptJTree: TJTree;
-  end;
-  TJTreeInterface = IJTreeInterface;
+  function JTreeInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JTreeInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JTreeInterface)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function JTreeInterface_jnew_0() result(this)
+    class(JTreeInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'JTreeInterface'
+  end function
 
-{AB:CODE}
+  recursive subroutine JTreeInterface_jm_updateJTree_0(this)
+    class(JTreeInterface), target :: this
+    error stop 'AbstractMethodError: JTreeInterface.updateJTree'
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function JTreeInterface_jm_getActionScriptJTree_0(this) result(jresult)
+    class(JTreeInterface), target :: this
+    class(JTree), pointer :: jresult
+    error stop 'AbstractMethodError: JTreeInterface.getActionScriptJTree'
+  end function
+end module JTreeInterface_m
 

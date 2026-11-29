@@ -84,9 +84,9 @@ contains
 
   recursive function VectorMirrorGenerator_jm_getInstance_2(this, j_points, j_width) result(jresult)
     class(VectorMirrorGenerator), target :: this
-    integer(4) :: j_points(:,:,:)
+    type(JIntArray2) :: j_points(:)
     integer(4), value :: j_width
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     class(PointFactory), pointer :: j_pointFactory
     class(BasicArrayList), pointer :: j_pointBasicArrayList
     integer(4), allocatable :: j_nextPoints(:,:)
@@ -95,7 +95,7 @@ contains
     class(BasicArrayList), pointer :: j_pointsBasicArrayList
     integer(4) :: j_index
     integer(4) :: j_frame
-    integer(4), allocatable :: j_newPoints(:,:,:)
+    type(JIntArray2), allocatable :: j_newPoints(:)
     class(CommonStrings), pointer :: j_commonStrings
     class(NullUtil), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
@@ -105,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_pointFactory => PointFactory_jm_getInstance_0()
             continue
@@ -114,7 +115,7 @@ contains
             j_pointsBasicArrayList => BasicArrayListS_jnew_1(j_size)
             j_frame = 0
             do while ((j_frame < j_size))
-                j_nextPoints = j_points((j_frame) + 1, :)
+                j_nextPoints = j_points((j_frame) + 1)%v
                 j_size2 = size(j_nextPoints, 1)
                 j_pointBasicArrayList => BasicArrayListS_jnew_1(j_size2)
                 j_index = 0
@@ -148,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_graphicsPipe => BasicGraphicsPipeline_jnew_1(j_pointBasicArrayList)
         call j_graphicsPipe%jm_createMatrix_0()
         call j_graphicsPipe%jm_mirror_1(j_width)

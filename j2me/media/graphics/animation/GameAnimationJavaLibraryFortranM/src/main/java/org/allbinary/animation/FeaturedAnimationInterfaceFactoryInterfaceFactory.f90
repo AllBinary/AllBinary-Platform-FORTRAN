@@ -29,18 +29,19 @@ module FeaturedAnimationInterfaceFactoryInterfaceFactory_m
   use AnimationInterfaceFactoryInterface_m
   use BasicAnimationInterfaceFactoryInterface_m
   use NullAnimationFactory_m
+  use ABHashtable_m
   implicit none
 
   type, extends(FeaturedResourceFactory) :: FeaturedAnimationInterfaceFactoryInterfaceFactory
   contains
-    procedure :: jm_getRectangle_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getRectangle_1
-    procedure :: jm_getRectangleXY_3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleXY_3
-    procedure :: jm_getProcedural_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getProcedural_1
+    procedure :: jm_getRectangle_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_02628a60
+    procedure :: jm_getRectangleXY_3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_f3e6e5a3
+    procedure :: jm_getProcedural_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_0bcba6d0
     procedure :: jm_get_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_get_1
-    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInstance_1
+    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_9e9d566f
   end type
 
-  class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer, save :: FeaturedAnimationInterfaceFactoryInterfaceFactory_jcell_INSTANCE => null()
+  class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer, save :: FeaturedAnimationInterfaceFactoryInterfaceFactory_jcel_e9fa818f => null()
   logical, save :: FeaturedAnimationInterfaceFactoryInterfaceFactory_jset_INSTANCE = .false.
 
 contains
@@ -56,22 +57,22 @@ contains
     end select
   end function
 
-  function FeaturedAnimationInterfaceFactoryInterfaceFactory_jstatic_INSTANCE() result(jresult)
+  function FeaturedAnimationInterfaceFactoryInterfaceFactory_jsta_78cb6ec3() result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jresult
     if (.not. FeaturedAnimationInterfaceFactoryInterfaceFactory_jset_INSTANCE) then
       FeaturedAnimationInterfaceFactoryInterfaceFactory_jset_INSTANCE = .true.
-      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcell_INSTANCE => FeaturedAnimationInterfaceFactoryInterfaceFactory_jnew_0()
+      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcel_e9fa818f => FeaturedAnimationInterfaceFactoryInterfaceFactory_jnew_0()
     end if
-    jresult => FeaturedAnimationInterfaceFactoryInterfaceFactory_jcell_INSTANCE
+    jresult => FeaturedAnimationInterfaceFactoryInterfaceFactory_jcel_e9fa818f
   end function
 
-  subroutine FeaturedAnimationInterfaceFactoryInterfaceFactory_jsetstatic_INSTANCE(jvalue)
+  subroutine FeaturedAnimationInterfaceFactoryInterfaceFactory_jset_0113be07(jvalue)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), target, optional :: jvalue
     FeaturedAnimationInterfaceFactoryInterfaceFactory_jset_INSTANCE = .true.
     if (present(jvalue)) then
-      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcell_INSTANCE => jvalue
+      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcel_e9fa818f => jvalue
     else
-      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcell_INSTANCE => null()
+      FeaturedAnimationInterfaceFactoryInterfaceFactory_jcel_e9fa818f => null()
     end if
   end subroutine
 
@@ -82,13 +83,13 @@ contains
         continue
   end function
 
-  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0() result(jresult)
+  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227() result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jresult
-        jresult => FeaturedAnimationInterfaceFactoryInterfaceFactory_jstatic_INSTANCE()
+        jresult => FeaturedAnimationInterfaceFactoryInterfaceFactory_jsta_78cb6ec3()
         return
   end function
 
-  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getRectangle_1(this, j_resource) result(jresult)
+  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_02628a60(this, j_resource) result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(Rectangle), pointer :: jresult
@@ -96,7 +97,7 @@ contains
         return
   end function
 
-  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getRectangleXY_3(this, j_resource, j_x, j_y) result(jresult)
+  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_f3e6e5a3(this, j_resource, j_x, j_y) result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     integer(4), value :: j_x
@@ -109,7 +110,7 @@ contains
     class(FeatureResourceAnimationInterfaceFactoryInterface), pointer :: j_featureInterface
     class(Rectangle), pointer :: j_rectangle
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp1
+    integer(4) :: jtemp1
     class(GameConfigurationCentral), pointer :: jtemp2
     class(BasicArrayList), pointer :: jtemp3
     class(StringMaker), pointer :: jtemp4
@@ -118,8 +119,8 @@ contains
         j_pointFactory => PointFactory_jm_getInstance_0()
         j_list => this%jm_getList_0()
         jtemp2 => GameConfigurationCentral_jm_getInstance_0()
-        jtemp1 => jtemp2%f_SCALE%jm_getValue_0()
-        j_scale = jtemp1%jm_intValue_0()
+        jtemp1 = jtemp2%f_SCALE%jm_getValue_0()
+        j_scale = int(jtemp1, 4)
         jtemp3 => this%jm_getList_0()
         j_size = jtemp3%jm_size_0()
         j_index = 0
@@ -140,7 +141,7 @@ contains
         error stop JR_toString(JR_newJObject('Exception'))
   end function
 
-  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getProcedural_1(this, j_resource) result(jresult)
+  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_0bcba6d0(this, j_resource) result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
@@ -156,7 +157,7 @@ contains
         return
   end function
 
-  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInstance_1(this, j_resource) result(jresult)
+  recursive function FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_9e9d566f(this, j_resource) result(jresult)
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(BasicAnimationInterfaceFactoryInterface), pointer :: jresult
@@ -193,6 +194,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getList_0()
         j_resourceTypeAvailableList => BasicArrayListD_jnew_0()
         jtemp7 => this%jm_getList_0()

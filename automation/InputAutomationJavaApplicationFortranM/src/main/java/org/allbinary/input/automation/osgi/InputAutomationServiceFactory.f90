@@ -1,92 +1,109 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.osgi
+module InputAutomationServiceFactory_m
+  use JR_m
+  use Bundle_m
+  use ServiceFactory_m
+  use ServiceRegistration_m
+  use InputAutomationJFrame_m
+  use LogUtil_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.osgi
-unit InputAutomationServiceFactory;
+  type, extends(ServiceFactory) :: InputAutomationServiceFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_getService_2 => InputAutomationServiceFactory_jm_getService_2
+    procedure :: jm_ungetService_3 => InputAutomationServiceFactory_jm_ungetService_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(InputAutomationServiceFactory), pointer, save :: InputAutomationServiceFactory_jcell_inputAutomationSer_a06b3eda => null()
+  logical, save :: InputAutomationServiceFactory_jset_inputAutomationServ_f61992b8 = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Bundle, ServiceFactory, ServiceRegistration, LogUtil, CommonStrings;
+  function InputAutomationServiceFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationServiceFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationServiceFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInputAutomationServiceFactory = class(TInterfacedObject, IServiceFactory)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    class var inputAutomationServiceFactory: TInputAutomationServiceFactory;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        class function getInstance: TInputAutomationServiceFactory; static;
-        function getService(bundle_: TBundle; registration: TServiceRegistration): TObject; virtual;
-        procedure ungetService(bundle_: TBundle; registration: TServiceRegistration; service: TObject); virtual;
-  end;
+  function InputAutomationServiceFactory_jstatic_inputAutomationS_50f5caa6() result(jresult)
+    class(InputAutomationServiceFactory), pointer :: jresult
+    if (.not. InputAutomationServiceFactory_jset_inputAutomationServ_f61992b8) then
+      InputAutomationServiceFactory_jset_inputAutomationServ_f61992b8 = .true.
+      InputAutomationServiceFactory_jcell_inputAutomationSer_a06b3eda => InputAutomationServiceFactory_jnew_0()
+    end if
+    jresult => InputAutomationServiceFactory_jcell_inputAutomationSer_a06b3eda
+  end function
 
-implementation
-uses
-  InputAutomationJFrame;
+  subroutine InputAutomationServiceFactory_jsetstatic_inputAutomati_931db7e6(jvalue)
+    class(InputAutomationServiceFactory), target, optional :: jvalue
+    InputAutomationServiceFactory_jset_inputAutomationServ_f61992b8 = .true.
+    if (present(jvalue)) then
+      InputAutomationServiceFactory_jcell_inputAutomationSer_a06b3eda => jvalue
+    else
+      InputAutomationServiceFactory_jcell_inputAutomationSer_a06b3eda => null()
+    end if
+  end subroutine
 
+  recursive function InputAutomationServiceFactory_jnew_0() result(this)
+    class(InputAutomationServiceFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationServiceFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function InputAutomationServiceFactory_jm_getInstance_0() result(jresult)
+    class(InputAutomationServiceFactory), pointer :: jresult
+        jresult => InputAutomationServiceFactory_jstatic_inputAutomationS_50f5caa6()
+        return
+  end function
 
-procedure TInputAutomationServiceFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
+  recursive function InputAutomationServiceFactory_jm_getService_2(this, j_bundle, j_registration) result(jresult)
+    class(InputAutomationServiceFactory), target :: this
+    class(Bundle), target, optional :: j_bundle
+    class(ServiceRegistration), target, optional :: j_registration
+    class(JObject), pointer :: jresult
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getService')
+        jresult => InputAutomationJFrame_jm_getInstance_0()
+        return
+  end function
 
-function TInputAutomationServiceFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TInputAutomationServiceFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-class function TInputAutomationServiceFactory.getInstance: TInputAutomationServiceFactory;
-begin
-        Exit(TInputAutomationServiceFactory.inputAutomationServiceFactory);
-end;
-    
-
-function TInputAutomationServiceFactory.getService(bundle_: TBundle; registration: TServiceRegistration): TObject;
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'getService');
-        Exit(TJava.Box(TInputAutomationJFrame.getInstance()));
-end;
-    
-
-procedure TInputAutomationServiceFactory.ungetService(bundle_: TBundle; registration: TServiceRegistration; service: TObject);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TInputAutomationServiceFactory.inputAutomationServiceFactory := TInputAutomationServiceFactory.Create();
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationServiceFactory_jm_ungetService_3(this, j_bundle, j_registration, j_service)
+    class(InputAutomationServiceFactory), target :: this
+    class(Bundle), target, optional :: j_bundle
+    class(ServiceRegistration), target, optional :: j_registration
+    class(JObject), target, optional :: j_service
+    continue
+  end subroutine
+end module InputAutomationServiceFactory_m
 

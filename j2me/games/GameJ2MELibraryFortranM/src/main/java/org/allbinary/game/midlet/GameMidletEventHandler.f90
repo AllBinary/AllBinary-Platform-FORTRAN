@@ -85,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameMidletEventListener => GameMidletEventListener_jcast(j_eventListenerInterface)
         call j_gameMidletEventListener%jm_onGameEnd_1(j_eventObject)
   end subroutine

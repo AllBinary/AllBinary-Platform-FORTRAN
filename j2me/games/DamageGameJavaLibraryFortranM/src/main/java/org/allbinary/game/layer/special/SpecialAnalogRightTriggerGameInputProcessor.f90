@@ -59,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_collidableDestroyableDamageableLayer%jm_rightTrigger_3(j_allbinaryLayerManager, j_gameKeyEvent, j_analogValue)
   end subroutine
 end module SpecialAnalogRightTriggerGameInputProcessor_m

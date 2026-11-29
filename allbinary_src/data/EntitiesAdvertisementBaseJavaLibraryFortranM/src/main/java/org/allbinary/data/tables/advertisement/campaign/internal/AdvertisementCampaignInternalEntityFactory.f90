@@ -1,76 +1,85 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.advertisement.campaign.internal
+module AdvertisementCampaignInternalEntityFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use AdvertisementCampaignInternalEntity_m
+  use AdvertisementCampaignInternalEntityInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.advertisement.campaign.internal
-unit AdvertisementCampaignInternalEntityFactory;
+  type, extends(JObject) :: AdvertisementCampaignInternalEntityFactory
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: AdvertisementCampaignInternalEntityFactory_jcell_CLASSNAME
+  logical, save :: AdvertisementCampaignInternalEntityFactory_jset_CLASSNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AdvertisementCampaignInternalEntityInterface;
+  function AdvertisementCampaignInternalEntityFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementCampaignInternalEntityFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementCampaignInternalEntityFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisementCampaignInternalEntityFactory = class(TObject)
-  public
-    class var CLASSNAME: string;
-        constructor Create;
-        class function getInstance: IAdvertisementCampaignInternalEntityInterface; static;
-  end;
+  function AdvertisementCampaignInternalEntityFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. AdvertisementCampaignInternalEntityFactory_jset_CLASSNAME) then
+      AdvertisementCampaignInternalEntityFactory_jset_CLASSNAME = .true.
+      AdvertisementCampaignInternalEntityFactory_jcell_CLASSNAME = 'org.allbinary.data.tables.AdvertisementCampaignEntity'
+    end if
+    jresult = AdvertisementCampaignInternalEntityFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  AdvertisementCampaignInternalEntity, LogUtil, CommonStrings;
+  subroutine AdvertisementCampaignInternalEntityFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    AdvertisementCampaignInternalEntityFactory_jset_CLASSNAME = .true.
+    AdvertisementCampaignInternalEntityFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  recursive function AdvertisementCampaignInternalEntityFactory_jnew_0() result(this)
+    class(AdvertisementCampaignInternalEntityFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementCampaignInternalEntityFactory'
+        continue
+  end function
 
-{AB:CODE}
-    
-
-constructor TAdvertisementCampaignInternalEntityFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TAdvertisementCampaignInternalEntityFactory.getInstance: IAdvertisementCampaignInternalEntityInterface;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            Exit((TJava.ToObject(TAdvertisementCampaignInternalEntity.Create()) as IAdvertisementCampaignInternalEntityInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('AdvertisementCampaignEntityFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAdvertisementCampaignInternalEntityFactory.CLASSNAME := 'org.allbinary.data.tables.AdvertisementCampaignEntity';
-  {AB:END}
-
-end.
+  recursive function AdvertisementCampaignInternalEntityFactory_jm_getInstance_0() result(jresult)
+    class(AdvertisementCampaignInternalEntityInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jresult => AdvertisementCampaignInternalEntityInterface_jcast(AdvertisementCampaignInternalEntity_jnew_0())
+            return
+  end function
+end module AdvertisementCampaignInternalEntityFactory_m
 

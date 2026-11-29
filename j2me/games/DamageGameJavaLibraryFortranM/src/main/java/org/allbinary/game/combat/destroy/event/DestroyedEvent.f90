@@ -58,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'DestroyedEvent'
     this%f_allBinaryGameCanvas => NullGameCanvas_jm_getInstance_0()
@@ -104,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('DestroyedEvent: \n'))
         jdiscardRef => j_stringBuffer%jm_append_1('AllBinaryLayerInterface: ')

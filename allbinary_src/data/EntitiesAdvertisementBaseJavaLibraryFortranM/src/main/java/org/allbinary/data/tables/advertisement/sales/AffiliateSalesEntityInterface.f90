@@ -1,49 +1,67 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.advertisement.sales
+module AffiliateSalesEntityInterface_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicDataTableInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.advertisement.sales
-unit AffiliateSalesEntityInterface;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, BasicDataTableInterface;
-
-type
-  {AB:TYPES}
-  IAffiliateSalesEntityInterface = interface(IBasicDataTableInterface) ['IAffiliateSalesEntityInterface']
-        procedure delete_(value: string);
-        procedure insert(values: TBasicArrayList);
-        procedure update(updatedValues: TJavaHashMap<TObject, TObject>);
-  end;
-  TAffiliateSalesEntityInterface = IAffiliateSalesEntityInterface;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(BasicDataTableInterface) :: AffiliateSalesEntityInterface
+  contains
+    procedure :: jm_delete_1 => AffiliateSalesEntityInterface_jm_delete_1
+    procedure :: jm_insert_1 => AffiliateSalesEntityInterface_jm_insert_1
+    procedure :: jm_update_1 => AffiliateSalesEntityInterface_jm_update_1
+  end type
 
 
-{AB:CODE}
+contains
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  function AffiliateSalesEntityInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AffiliateSalesEntityInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AffiliateSalesEntityInterface)
+      jresult => object
+    end select
+  end function
 
-end.
+  function AffiliateSalesEntityInterface_jnew_0() result(this)
+    class(AffiliateSalesEntityInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'AffiliateSalesEntityInterface'
+  end function
+
+  recursive subroutine AffiliateSalesEntityInterface_jm_delete_1(this, j_value)
+    class(AffiliateSalesEntityInterface), target :: this
+    character(len=*), intent(in) :: j_value
+    error stop 'AbstractMethodError: AffiliateSalesEntityInterface.delete'
+  end subroutine
+
+  recursive subroutine AffiliateSalesEntityInterface_jm_insert_1(this, j_values)
+    class(AffiliateSalesEntityInterface), target :: this
+    class(BasicArrayList), target, optional :: j_values
+    error stop 'AbstractMethodError: AffiliateSalesEntityInterface.insert'
+  end subroutine
+
+  recursive subroutine AffiliateSalesEntityInterface_jm_update_1(this, j_updatedValues)
+    class(AffiliateSalesEntityInterface), target :: this
+    class(HashMap), target, optional :: j_updatedValues
+    error stop 'AbstractMethodError: AffiliateSalesEntityInterface.update'
+  end subroutine
+end module AffiliateSalesEntityInterface_m
 

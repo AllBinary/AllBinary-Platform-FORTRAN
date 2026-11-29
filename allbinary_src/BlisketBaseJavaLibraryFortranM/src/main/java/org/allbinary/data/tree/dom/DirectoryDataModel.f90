@@ -1,145 +1,213 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tree.dom
+module DirectoryDataModel_m
+  use JR_m
+  use XmlDocumentHelper_m
+  use AbFile_m
+  use Directory_m
+  use TransformInterface_m
+  use TransformDocumentFactory_m
+  use TransformDocumentInterface_m
+  use TransformInfoInterface_m
+  use BasicArrayList_m
+  use Document_m
+  use Node_m
+  use DomNodeInterface_m
+  use FileDomDataModel_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tree.dom
-unit DirectoryDataModel;
+  type, extends(DomNodeInterface) :: DirectoryDataModel
+    class(BasicArrayList), pointer :: f_fileBasicArrayList => null()
+    class(TransformDocumentInterface), pointer :: f_transformDocumentInterface => null()
+    integer(4) :: f_NO_TYPE = 0
+  contains
+    procedure :: jm_getTypeId_0 => DirectoryDataModel_jm_getTypeId_0
+    procedure :: jm_getTransformInfoInterface_0 => DirectoryDataModel_jm_getTransformInfoInterface_0
+    procedure :: jm_setTransformDocumentInterface_1 => DirectoryDataModel_jm_setTransformDocumentInterface_1
+    procedure :: jm_getTransformDocumentInterface_0 => DirectoryDataModel_jm_getTransformDocumentInterface_0
+    procedure :: jm_toXmlNode_1 => DirectoryDataModel_jm_toXmlNode_1
+    procedure :: jm_toXmlDoc_0 => DirectoryDataModel_jm_toXmlDoc_0
+    procedure :: jm_view_0 => DirectoryDataModel_jm_view_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile, TransformInterface, TransformDocumentInterface, TransformInfoInterface, BasicArrayList, Document, Node, DomNodeInterface;
-
-type
-  {AB:TYPES}
-  TDirectoryDataModel = class(TInterfacedObject, IDomNodeInterface, ITransformInterface)
-  public
-    fileBasicArrayList: TBasicArrayList;
-    transformDocumentInterface: ITransformDocumentInterface;
-    NO_TYPE: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(file_: TAbFile);
-        function getTypeId: Integer; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-        procedure setTransformDocumentInterface(transformDocumentInterface_: ITransformDocumentInterface); virtual;
-        function getTransformDocumentInterface: ITransformDocumentInterface; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function toXmlDoc: TDocument; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  FileDomDataModel, XmlDocumentHelper, Directory, TransformDocumentFactory;
+  ! DirectoryDataModel used as a TransformInterface
+  type, extends(TransformInterface) :: DirectoryDataModel_jas_TransformInterface
+    class(DirectoryDataModel), pointer :: jtarget => null()
+  contains
+    procedure :: jm_getTypeId_0 => DirectoryDataModel_jas_TransformInterface_jm_getTypeId_0
+    procedure :: jm_setTransformDocumentInterface_1 => DirectoryDataModel_jas_TransformInterface_jm_setTransf_bbe95a2c
+    procedure :: jm_getTransformDocumentInterface_0 => DirectoryDataModel_jas_TransformInterface_jm_getTransf_c0fff71f
+    procedure :: jm_view_0 => DirectoryDataModel_jas_TransformInterface_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TDirectoryDataModel.InitFields;
-begin
-  
-  
-  Self.NO_TYPE := 0;
-end;
+  function DirectoryDataModel_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DirectoryDataModel), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DirectoryDataModel)
+      jresult => object
+    class is (DirectoryDataModel_jas_TransformInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TDirectoryDataModel.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function DirectoryDataModel_jas_TransformInterface_jnew(object) result(jresult)
+    class(DirectoryDataModel), target :: object
+    class(DirectoryDataModel_jas_TransformInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'DirectoryDataModel'
+    jresult%jtarget => object
+  end function
+
+  recursive function DirectoryDataModel_jas_TransformInterface_jm_getTypeId_0(this) result(jresult)
+    class(DirectoryDataModel_jas_TransformInterface), target :: this
+    integer(4) :: jresult
+    jresult = this%jtarget%jm_getTypeId_0()
+  end function
+
+  recursive subroutine DirectoryDataModel_jas_TransformInterface_jm_setTransf_bbe95a2c(this, j_viewDocumentInterface)
+    class(DirectoryDataModel_jas_TransformInterface), target :: this
+    class(TransformDocumentInterface), target, optional :: j_viewDocumentInterface
+    call this%jtarget%jm_setTransformDocumentInterface_1(j_viewDocumentInterface)
+  end subroutine
+
+  recursive function DirectoryDataModel_jas_TransformInterface_jm_getTransf_c0fff71f(this) result(jresult)
+    class(DirectoryDataModel_jas_TransformInterface), target :: this
+    class(TransformDocumentInterface), pointer :: jresult
+    jresult => this%jtarget%jm_getTransformDocumentInterface_0()
+  end function
+
+  recursive function DirectoryDataModel_jas_TransformInterface_jm_view_0(this) result(jresult)
+    class(DirectoryDataModel_jas_TransformInterface), target :: this
+    character(len=:), allocatable :: jresult
+    jresult = this%jtarget%jm_view_0()
+  end function
+
+  recursive function DirectoryDataModel_jnew_1(j_file) result(this)
+    class(AbFile), target, optional :: j_file
+    class(DirectoryDataModel), pointer :: this
+    class(Directory), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'DirectoryDataModel'
     
-
-constructor TDirectoryDataModel.Create(file_: TAbFile);
-begin
-    inherited Create;
-    InitFields;
-        Self.fileBasicArrayList := TDirectory.getInstance().search(file_);
-        Self.transformDocumentInterface := (TJava.ToObject(TTransformDocumentFactory.getInstance()) as ITransformDocumentInterface);
-end;
     
+    this%f_NO_TYPE = 0
+        jtemp1 => Directory_jm_getInstance_0()
+        this%f_fileBasicArrayList => jtemp1%jm_search_1(j_file)
+        this%f_transformDocumentInterface => TransformDocumentInterface_jcast(TransformDocumentFactory_jm_getInstance_0())
+  end function
 
-function TDirectoryDataModel.getTypeId: Integer;
-begin
-        Exit(Self.NO_TYPE);
-end;
-    
+  recursive function DirectoryDataModel_jm_getTypeId_0(this) result(jresult)
+    class(DirectoryDataModel), target :: this
+    integer(4) :: jresult
+        jresult = this%f_NO_TYPE
+        return
+  end function
 
-// throws Exception
-function TDirectoryDataModel.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(nil);
-end;
-    
+  recursive function DirectoryDataModel_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(DirectoryDataModel), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-procedure TDirectoryDataModel.setTransformDocumentInterface(transformDocumentInterface_: ITransformDocumentInterface);
-begin
-        Self.transformDocumentInterface := transformDocumentInterface_;
-end;
-    
+  recursive subroutine DirectoryDataModel_jm_setTransformDocumentInterface_1(this, j_transformDocumentInterface)
+    class(DirectoryDataModel), target :: this
+    class(TransformDocumentInterface), target, optional :: j_transformDocumentInterface
+        this%f_transformDocumentInterface => j_transformDocumentInterface
+  end subroutine
 
-function TDirectoryDataModel.getTransformDocumentInterface: ITransformDocumentInterface;
-begin
-        Exit(Self.transformDocumentInterface);
-end;
-    
+  recursive function DirectoryDataModel_jm_getTransformDocumentInterface_0(this) result(jresult)
+    class(DirectoryDataModel), target :: this
+    class(TransformDocumentInterface), pointer :: jresult
+        jresult => this%f_transformDocumentInterface
+        return
+  end function
 
-// throws Exception
-function TDirectoryDataModel.toXmlNode(document_: TDocument): TNode;
-var
-  dirNode: TNode;
-  size: Integer;
-  nextFile: TAbFile;
-  fileNode: TNode;
-  index: Integer;
-begin
-        dirNode := document_.createElement('dir');
-        size := Self.fileBasicArrayList.size();
-        
-        
-        for index := 0 to size - 1 do begin
-            nextFile := TAbFile(TJava.ToObject(Self.fileBasicArrayList.get(index)));
-            fileNode := TFileDomDataModel.Create(nextFile).toXmlNode(document_);
-            dirNode.appendChild(fileNode);
-        end;
-        Exit(dirNode);
-end;
-    
+  recursive function DirectoryDataModel_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(DirectoryDataModel), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_dirNode
+    integer(4) :: j_size
+    class(AbFile), pointer :: j_nextFile
+    class(Node), pointer :: j_fileNode
+    integer(4) :: j_index
+    class(FileDomDataModel), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_dirNode => j_document%jm_createElement_1('dir')
+        j_size = this%f_fileBasicArrayList%jm_size_0()
+        continue
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_nextFile => AbFile_jcast(this%f_fileBasicArrayList%jm_get_1(j_index))
+            jtemp2 => FileDomDataModel_jnew_1(j_nextFile)
+            j_fileNode => jtemp2%jm_toXmlNode_1(j_document)
+            call j_dirNode%jm_appendChild_1(j_fileNode)
+            j_index = j_index + 1
+        end do
+        jresult => j_dirNode
+        return
+  end function
 
-// throws Exception
-function TDirectoryDataModel.toXmlDoc: TDocument;
-begin
-        Exit(Self.getTransformDocumentInterface().getDoc());
-end;
-    
+  recursive function DirectoryDataModel_jm_toXmlDoc_0(this) result(jresult)
+    class(DirectoryDataModel), target :: this
+    class(Document), pointer :: jresult
+    class(TransformDocumentInterface), pointer :: jtemp3
+        jtemp3 => this%jm_getTransformDocumentInterface_0()
+        jresult => jtemp3%jm_getDoc_0()
+        return
+  end function
 
-// throws Exception
-function TDirectoryDataModel.view: string;
-var
-  node_: TNode;
-begin
-        node_ := Self.toXmlNode(Self.getTransformDocumentInterface().getDoc());
-        Self.getTransformDocumentInterface().getBaseNode().appendChild(node_);
-        Exit(TXmlDocumentHelper.toString(Self.getTransformDocumentInterface().getDoc()));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function DirectoryDataModel_jm_view_0(this) result(jresult)
+    class(DirectoryDataModel), target :: this
+    character(len=:), allocatable :: jresult
+    class(Node), pointer :: j_node
+    class(TransformDocumentInterface), pointer :: jtemp4
+    class(Node), pointer :: jtemp5
+    class(TransformDocumentInterface), pointer :: jtemp6
+    class(TransformDocumentInterface), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp4 => this%jm_getTransformDocumentInterface_0()
+        j_node => this%jm_toXmlNode_1(jtemp4%jm_getDoc_0())
+        jtemp6 => this%jm_getTransformDocumentInterface_0()
+        jtemp5 => jtemp6%jm_getBaseNode_0()
+        jdiscardRef => jtemp5%jm_appendChild_1(j_node)
+        jtemp7 => this%jm_getTransformDocumentInterface_0()
+        jresult = XmlDocumentHelper_jm_toString_1(jtemp7%jm_getDoc_0())
+        return
+  end function
+end module DirectoryDataModel_m
 

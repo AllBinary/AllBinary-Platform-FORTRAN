@@ -130,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         if ((j_deviceId < this%f_MAX_FAST_DEVICEID)) then
             j_playerInputId = this%f_deviceIdToplayerId((j_deviceId) + 1)
@@ -211,6 +212,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp15 => StringMaker_jnew_0()
         jtemp14 => jtemp15%jm_append_1('Setting PlayerInPlay with playerInputId: ')
         jtemp13 => jtemp14%jm_appendint_1(j_playerInputId)
@@ -231,6 +233,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp18 => StringMaker_jnew_0()
         jtemp17 => jtemp18%jm_append_1('Setting PlayerOutOfPlay with playerInputId: ')
         jtemp16 => jtemp17%jm_appendint_1(j_playerInputId)

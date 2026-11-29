@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.pickup.life
 module LifeLayer_m
   use JR_m
+  use Graphics_m
   use Life_m
   use LifeVisitorInterface_m
   use PointFactory_m
@@ -47,6 +48,8 @@ contains
     select type (object)
     class is (LifeLayer)
       jresult => object
+    class is (LifeLayer_jas_LifeVisitorInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -91,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_lifeInterface%jm_add_1(JR_i16(1))
   end subroutine
 end module LifeLayer_m

@@ -19,7 +19,7 @@ module CompleteMotionGestureListenerInterface_m
 
   type, extends(JObject) :: CompleteMotionGestureListenerInterface
   contains
-    procedure :: jm_onMotionGestureCompleted_1 => CompleteMotionGestureListenerInterface_jm_onMotionGestureCompleted_1
+    procedure :: jm_onMotionGestureCompleted_1 => CompleteMotionGestureListenerInterface_jm_onMotionGest_b4e7aaf1
   end type
 
 
@@ -42,7 +42,7 @@ contains
     this%jclass = 'CompleteMotionGestureListenerInterface'
   end function
 
-  recursive subroutine CompleteMotionGestureListenerInterface_jm_onMotionGestureCompleted_1(this, j_list)
+  recursive subroutine CompleteMotionGestureListenerInterface_jm_onMotionGest_b4e7aaf1(this, j_list)
     class(CompleteMotionGestureListenerInterface), target :: this
     class(BasicArrayList), target, optional :: j_list
     error stop 'AbstractMethodError: CompleteMotionGestureListenerInterface.onMotionGestureCompleted'

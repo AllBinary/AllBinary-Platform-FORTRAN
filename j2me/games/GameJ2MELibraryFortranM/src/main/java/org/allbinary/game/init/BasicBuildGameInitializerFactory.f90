@@ -24,8 +24,8 @@ module BasicBuildGameInitializerFactory_m
     procedure :: jm_getInstance_0 => BasicBuildGameInitializerFactory_jm_getInstance_0
   end type
 
-  class(BasicBuildGameInitializerFactory), pointer, save :: BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY => null()
-  logical, save :: BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = .false.
+  class(BasicBuildGameInitializerFactory), pointer, save :: BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_9ecf87f7 => null()
+  logical, save :: BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD__e5831921 = .false.
 
 contains
 
@@ -40,22 +40,22 @@ contains
     end select
   end function
 
-  function BasicBuildGameInitializerFactory_jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY() result(jresult)
+  function BasicBuildGameInitializerFactory_jstatic_NULL_BASE_BUI_dfbc3dab() result(jresult)
     class(BasicBuildGameInitializerFactory), pointer :: jresult
-    if (.not. BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) then
-      BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = .true.
-      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY => BasicBuildGameInitializerFactory_jnew_0()
+    if (.not. BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD__e5831921) then
+      BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD__e5831921 = .true.
+      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_9ecf87f7 => BasicBuildGameInitializerFactory_jnew_0()
     end if
-    jresult => BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+    jresult => BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_9ecf87f7
   end function
 
-  subroutine BasicBuildGameInitializerFactory_jsetstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(jvalue)
+  subroutine BasicBuildGameInitializerFactory_jsetstatic_NULL_BASE__d9cde033(jvalue)
     class(BasicBuildGameInitializerFactory), target, optional :: jvalue
-    BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = .true.
+    BasicBuildGameInitializerFactory_jset_NULL_BASE_BUILD__e5831921 = .true.
     if (present(jvalue)) then
-      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY => jvalue
+      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_9ecf87f7 => jvalue
     else
-      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY => null()
+      BasicBuildGameInitializerFactory_jcell_NULL_BASE_BUILD_9ecf87f7 => null()
     end if
   end subroutine
 

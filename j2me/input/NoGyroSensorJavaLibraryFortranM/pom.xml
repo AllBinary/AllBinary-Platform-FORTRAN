@@ -60,9 +60,10 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Fortran: TsUtil (hashCode) of NoneOnly instead of J2MEOnly: the J2MEOnly TsUtil uses the microemu Displayable, which uses the TempBase TsUtil, and Fortran modules of one name can not both be in a build -->
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>J2MEOnlyJavaLibraryFortran</artifactId>
+            <artifactId>NoneOnlyJavaLibraryFortran</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->

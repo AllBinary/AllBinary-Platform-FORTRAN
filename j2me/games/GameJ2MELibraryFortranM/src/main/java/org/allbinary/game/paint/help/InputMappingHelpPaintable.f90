@@ -14,6 +14,8 @@
 ! package org.allbinary.game.paint.help
 module InputMappingHelpPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use GameKey_m
   use GameKeyFactory_m
   use Input_m
@@ -32,6 +34,7 @@ module InputMappingHelpPaintable_m
   use BasicArrayList_m
   use HelpPaintable_m
   use UpdateMyFontProperties_m
+  use InputToGameKeyMapping_m
   implicit none
 
   type, extends(HelpPaintable) :: InputMappingHelpPaintable
@@ -125,6 +128,7 @@ contains
     class(BasicColor), target, optional :: j_backgroundBasicColor
     class(BasicColor), target, optional :: j_basicColor
     class(InputMappingHelpPaintable), pointer :: this
+    logical :: jsc_N70785
     class(GameKeyFactory), pointer :: jtemp1
     class(StringUtil), pointer :: jtemp2
     class(BasicColorUtil), pointer :: jtemp3
@@ -135,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'InputMappingHelpPaintable'
     this%f_EMPTY_STRING = ''
@@ -157,7 +162,11 @@ contains
         continue ! super()
         this%f_gameInputMappingArray = j_gameInputMappingArray
         call this%jm_update_2(this%f_NONE, this%f_NONE)
-        if ((JR_same(j_backgroundBasicColor, this%f_basicColorFactory%f_WHITE) .or. JR_same(j_basicColor, this%f_basicColorFactory%f_WHITE))) then
+        jsc_N70785 = JR_same(j_backgroundBasicColor, this%f_basicColorFactory%f_WHITE)
+        if (.not. jsc_N70785) then
+            jsc_N70785 = JR_same(j_basicColor, this%f_basicColorFactory%f_WHITE)
+        end if
+        if (jsc_N70785) then
             this%f_selectedBasicColor => this%f_basicColorFactory%f_RED
         else
             this%f_selectedBasicColor => this%f_basicColorFactory%f_WHITE
@@ -192,6 +201,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         j_updateMyFontProperties => UpdateMyFontProperties_jnew_0()
         j_updateMyFontProperties%f_charHeight = j_font%jm_getHeight_0()
@@ -226,9 +236,12 @@ contains
             j_updateMyFontProperties%f_keymappingBeginWidthArray((j_index) + 1) = (shifta(j_font%jm_stringWidth_1(jtemp8%jm_toString_0()), iand(1, 31)))
             j_updateMyFontProperties%f_actionStringDeltaXArray((j_index) + 1) = j_font%jm_stringWidth_1(j_actionString)
             j_size2 = j_list%jm_size_0()
-            j_updateMyFontProperties%f_inputDeltaXArray((j_index) + 1, :) = JR_newIntArray(j_size2)
-            j_updateMyFontProperties%f_sepArray((j_index) + 1, :) = JR_newStringArray(j_size2)
-            j_updateMyFontProperties%f_sepWidthArray((j_index) + 1, :) = JR_newIntArray(j_size2)
+            if (size(j_updateMyFontProperties%f_inputDeltaXArray, 2) < (j_size2)) j_updateMyFontProperties%f_inputDeltaXArray = reshape(j_updateMyFontProperties%f_inputDeltaXArray, [size(j_updateMyFontProperties%f_inputDeltaXArray, 1), int(j_size2)], pad=[0])
+            j_updateMyFontProperties%f_inputDeltaXArray((j_index) + 1, :) = 0
+            if (size(j_updateMyFontProperties%f_sepArray, 2) < (j_size2)) j_updateMyFontProperties%f_sepArray = reshape(j_updateMyFontProperties%f_sepArray, [size(j_updateMyFontProperties%f_sepArray, 1), int(j_size2)], pad=[JString()])
+            j_updateMyFontProperties%f_sepArray((j_index) + 1, :) = JString()
+            if (size(j_updateMyFontProperties%f_sepWidthArray, 2) < (j_size2)) j_updateMyFontProperties%f_sepWidthArray = reshape(j_updateMyFontProperties%f_sepWidthArray, [size(j_updateMyFontProperties%f_sepWidthArray, 1), int(j_size2)], pad=[0])
+            j_updateMyFontProperties%f_sepWidthArray((j_index) + 1, :) = 0
             j_index2 = 0
             do while ((j_index2 < j_size2))
                 j_input => Input_jcast(j_list%f_objectArray((j_index2) + 1)%v)
@@ -245,7 +258,7 @@ contains
                         end if
                     end if
                 end if
-                if ((.not. JR_same(j_updateMyFontProperties%f_sepArray((j_index) + 1, (j_index2) + 1)%v, this%f_EMPTY_STRING))) then
+                if ((.not. JR_strEquals(j_updateMyFontProperties%f_sepArray((j_index) + 1, (j_index2) + 1)%v, this%f_EMPTY_STRING))) then
                     j_updateMyFontProperties%f_sepWidthArray((j_index) + 1, (j_index2) + 1) = j_font%jm_stringWidth_1(j_updateMyFontProperties%f_sepArray((j_index) + 1, (j_index2) + 1)%v)
                 end if
                 j_index2 = j_index2 + 1
@@ -293,6 +306,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         jtemp15 => CommonLabels_jm_getInstance_0()
         jtemp14 => j_stringMaker%jm_append_1(jtemp15%f_START_LABEL)
@@ -318,10 +332,11 @@ contains
             jtemp17 => j_gameKeyMapping%jm_getInputMapping_0()
             j_list => jtemp17%jm_getMappedInput_1(j_gameKey)
             j_size2 = j_list%jm_size_0()
-            j_inputBasicColorArray((j_index) + 1, :) => JR_newRefArray(j_size2)
+            if (size(j_inputBasicColorArray, 2) < (j_size2)) j_inputBasicColorArray = reshape(j_inputBasicColorArray, [size(j_inputBasicColorArray, 1), int(j_size2)], pad=[JRef()])
+            j_inputBasicColorArray((j_index) + 1, :) = JRef()
             j_index2 = 0
             do while ((j_index2 < j_size2))
-                j_inputBasicColorArray((j_index) + 1, (j_index2) + 1)%v = this%f_basicColor
+                j_inputBasicColorArray((j_index) + 1, (j_index2) + 1)%v => this%f_basicColor
                 j_index2 = j_index2 + 1
             end do
             if (JR_same(j_gameKey, j_selectedGameKey)) then
@@ -336,7 +351,7 @@ contains
                     jtemp21 => j_stringMaker%jm_append_1('Found: selected Input: ')
                     jtemp20 => jtemp21%jm_append_1(this%f_stringUtil%jm_toString_1(j_selectedInput))
                     call this%f_logUtil%jm_putF_3(jtemp20%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
-                    j_inputBasicColorArray((j_index) + 1, (j_indexOfSelectedInput) + 1)%v = this%f_selectedBasicColor
+                    j_inputBasicColorArray((j_index) + 1, (j_indexOfSelectedInput) + 1)%v => this%f_selectedBasicColor
                 end if
             else
                 j_actionBasicColor((j_index) + 1)%v => this%f_basicColor
@@ -367,6 +382,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         continue
         j_size = j_keyList%jm_size_0()
@@ -414,6 +430,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_halfWidth = this%f_displayInfo%jm_getLastHalfWidth_0()
         call j_graphics%jm_setColor_1(this%f_basicColor%jm_intValue_0())
@@ -444,7 +461,9 @@ contains
             j_index2 = 0
             do while ((j_index2 < j_size2))
                 j_input => Input_jcast(j_list%f_objectArray((j_index2) + 1)%v)
-                call j_graphics%jm_setColor_1(this%f_inputBasicColorArray((j_index) + 1, (j_index2) + 1)%v%jm_intValue_0())
+                associate (jstaticref2 => BasicColor_jcast(this%f_inputBasicColorArray((j_index) + 1, (j_index2) + 1)%v))
+                call j_graphics%jm_setColor_1(jstaticref2%jm_intValue_0())
+                end associate
                 call j_graphics%jm_drawString_4(j_input%jm_getName_0(), ((j_halfWidth - j_beginWidth) + j_deltaX), j_y, this%f_anchor)
                 j_deltaX = (j_deltaX + this%f_updateMyFontProperties%f_inputDeltaXArray((j_index) + 1, (j_index2) + 1))
                 j_sep = this%f_updateMyFontProperties%f_sepArray((j_index) + 1, (j_index2) + 1)%v

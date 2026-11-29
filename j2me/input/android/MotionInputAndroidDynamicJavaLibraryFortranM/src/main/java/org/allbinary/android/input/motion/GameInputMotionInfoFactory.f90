@@ -1,66 +1,61 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2009 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.motion
+module GameInputMotionInfoFactory_m
+  use JR_m
+  use AndroidInfoFactory_m
+  use GameInputMotionInfoAPI1_m
+  use GameInputMotionInfoAPI5_m
+  use GameInputMotionInfo_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2009 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.motion
-unit GameInputMotionInfoFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GameInputMotionInfo;
-
-type
-  {AB:TYPES}
-  TGameInputMotionInfoFactory = class(TObject)
-  public
-    constructor Create;
-        class function getInstance: TGameInputMotionInfo; static;
-  end;
-
-implementation
-uses
-  AndroidInfoFactory, GameInputMotionInfoAPI1, GameInputMotionInfoAPI5;
+  type, extends(JObject) :: GameInputMotionInfoFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TGameInputMotionInfoFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function GameInputMotionInfoFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GameInputMotionInfoFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GameInputMotionInfoFactory)
+      jresult => object
+    end select
+  end function
 
-class function TGameInputMotionInfoFactory.getInstance: TGameInputMotionInfo;
-var
-  SDK_VERSION: Integer;
-begin
-        SDK_VERSION := TAndroidInfoFactory.getInstance().getVersion();
-        if (SDK_VERSION) <= (4) then begin
-            Exit(TGameInputMotionInfoAPI1.getInstance());
-        end else begin
-            Exit(TGameInputMotionInfoAPI5.getInstance());
-        end;
-end;
+  function GameInputMotionInfoFactory_jnew_0() result(this)
+    class(GameInputMotionInfoFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'GameInputMotionInfoFactory'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function GameInputMotionInfoFactory_jm_getInstance_0() result(jresult)
+    class(GameInputMotionInfo), pointer :: jresult
+    integer(4) :: j_SDK_VERSION
+    class(AndroidInfoFactory), pointer :: jtemp1
+        jtemp1 => AndroidInfoFactory_jm_getInstance_0()
+        j_SDK_VERSION = jtemp1%jm_getVersion_0()
+        if ((j_SDK_VERSION <= 4)) then
+            jresult => GameInputMotionInfoAPI1_jm_getInstance_0()
+            return
+        else
+            jresult => GameInputMotionInfoAPI5_jm_getInstance_0()
+            return
+        end if
+  end function
+end module GameInputMotionInfoFactory_m
 

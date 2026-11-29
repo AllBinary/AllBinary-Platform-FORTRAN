@@ -1,89 +1,97 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.user.commerce.inventory.item.special
+module SpecialItemsEntityFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use SpecialItemsEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.user.commerce.inventory.item.special
-unit SpecialItemsEntityFactory;
+  type, extends(JObject) :: SpecialItemsEntityFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getSpecialItemsEntityInstance_0 => SpecialItemsEntityFactory_jm_getSpecialItemsEntityInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(SpecialItemsEntityFactory), pointer, save :: SpecialItemsEntityFactory_jcell_instance => null()
+  logical, save :: SpecialItemsEntityFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, SpecialItemsEntity;
+  function SpecialItemsEntityFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SpecialItemsEntityFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SpecialItemsEntityFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TSpecialItemsEntityFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TSpecialItemsEntityFactory;
-    procedure InitFields;
-        class function getInstance: TSpecialItemsEntityFactory; static;
-        constructor Create;
-        function getSpecialItemsEntityInstance: TSpecialItemsEntity; virtual;
-  end;
+  function SpecialItemsEntityFactory_jstatic_instance() result(jresult)
+    class(SpecialItemsEntityFactory), pointer :: jresult
+    if (.not. SpecialItemsEntityFactory_jset_instance) then
+      SpecialItemsEntityFactory_jset_instance = .true.
+      SpecialItemsEntityFactory_jcell_instance => SpecialItemsEntityFactory_jnew_0()
+    end if
+    jresult => SpecialItemsEntityFactory_jcell_instance
+  end function
 
-implementation
-uses
-  CommonStrings;
+  subroutine SpecialItemsEntityFactory_jsetstatic_instance(jvalue)
+    class(SpecialItemsEntityFactory), target, optional :: jvalue
+    SpecialItemsEntityFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      SpecialItemsEntityFactory_jcell_instance => jvalue
+    else
+      SpecialItemsEntityFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function SpecialItemsEntityFactory_jnew_0() result(this)
+    class(SpecialItemsEntityFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'SpecialItemsEntityFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function SpecialItemsEntityFactory_jm_getInstance_0() result(jresult)
+    class(SpecialItemsEntityFactory), pointer :: jresult
+        jresult => SpecialItemsEntityFactory_jstatic_instance()
+        return
+  end function
 
-procedure TSpecialItemsEntityFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TSpecialItemsEntityFactory.getInstance: TSpecialItemsEntityFactory;
-begin
-        Exit(TSpecialItemsEntityFactory.instance);
-end;
-    
-
-constructor TSpecialItemsEntityFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TSpecialItemsEntityFactory.getSpecialItemsEntityInstance: TSpecialItemsEntity;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            Exit(TSpecialItemsEntity.Create());
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TSpecialItemsEntityFactory.instance := TSpecialItemsEntityFactory.Create();
-  {AB:END}
-
-end.
+  recursive function SpecialItemsEntityFactory_jm_getSpecialItemsEntityInstance_0(this) result(jresult)
+    class(SpecialItemsEntityFactory), target :: this
+    class(SpecialItemsEntity), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => SpecialItemsEntity_jnew_0()
+            return
+  end function
+end module SpecialItemsEntityFactory_m
 

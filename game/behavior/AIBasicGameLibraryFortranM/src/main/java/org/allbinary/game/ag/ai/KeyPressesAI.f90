@@ -85,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_on) then
             j_index = 0
             do while ((j_index < size(this%f_keys, 1)))
@@ -103,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%jm_isOn_0()) then
             call this%jm_setOn_1(.false.)
         else
@@ -119,6 +121,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setOn_1(.false.)
   end subroutine
 
@@ -131,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setOn_1(.true.)
   end subroutine
 

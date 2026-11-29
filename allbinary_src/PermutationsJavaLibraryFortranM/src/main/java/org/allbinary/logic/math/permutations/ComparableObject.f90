@@ -20,6 +20,7 @@ module ComparableObject_m
   type, extends(JObject) :: ComparableObject
   contains
     procedure :: jm_compareTo_1 => ComparableObject_jm_compareTo_1
+    procedure :: jr_compareTo => ComparableObject_jr_compareTo
   end type
 
 
@@ -34,6 +35,13 @@ contains
     class is (ComparableObject)
       jresult => object
     end select
+  end function
+
+  function ComparableObject_jr_compareTo(this, other) result(jresult)
+    class(ComparableObject), target :: this
+    class(JObject), pointer, intent(in) :: other
+    integer(4) :: jresult
+    jresult = this%jm_compareTo_1(other)
   end function
 
   function ComparableObject_jnew_0() result(this)
@@ -55,9 +63,13 @@ contains
         if ((jtemp1%jm_hashCode_1(this) < jtemp2%jm_hashCode_1(j_anyType))) then
             jresult = (-1)
             return
-        else if ((jtemp3%jm_hashCode_1(this) > jtemp4%jm_hashCode_1(j_anyType))) then
+        else
+            jtemp3 => TsUtil_jm_getInstance_0()
+        jtemp4 => TsUtil_jm_getInstance_0()
+        if ((jtemp3%jm_hashCode_1(this) > jtemp4%jm_hashCode_1(j_anyType))) then
             jresult = 1
             return
+        end if
         end if
         jresult = 0
         return

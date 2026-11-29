@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module AdjustedImageBaseRotationAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use AnimationBehavior_m
   use AngleInfo_m
   use ImageBaseRotationAnimation_m
@@ -56,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AdjustedImageBaseRotationAnimation'
     
@@ -84,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageBaseRotationAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
   end subroutine
 end module AdjustedImageBaseRotationAnimation_m

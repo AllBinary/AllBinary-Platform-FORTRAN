@@ -1,89 +1,81 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.shipping.modules
+module NoShippingModule_m
+  use JR_m
+  use OrderInterface_m
+  use Money_m
+  use CommonStrings_m
+  use ShippingInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.shipping.modules
-unit NoShippingModule;
+  type, extends(ShippingInterface) :: NoShippingModule
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_name
+    character(len=:), allocatable :: f_description
+  contains
+    procedure :: jm_getCost_1 => NoShippingModule_jm_getCost_1
+    procedure :: jm_getDescription_0 => NoShippingModule_jm_getDescription_0
+    procedure :: jm_getName_0 => NoShippingModule_jm_getName_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OrderInterface, Money, CommonStrings, ShippingInterface;
+  function NoShippingModule_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NoShippingModule), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NoShippingModule)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TNoShippingModule = class(TInterfacedObject, IShippingInterface)
-  public
-    commonStrings: TCommonStrings;
-    name: string;
-    description: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getCost(order: IOrderInterface): TMoney; virtual;
-        function getDescription: string; virtual;
-        function getName: string; virtual;
-  end;
+  recursive function NoShippingModule_jnew_0() result(this)
+    class(NoShippingModule), pointer :: this
+    allocate(this)
+    this%jclass = 'NoShippingModule'
+    this%f_name = ''
+    this%f_description = ''
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_name = 'No Shipping'
+    this%f_description = 'This shipping method is for items that are not shipped.'
+        continue
+  end function
 
-implementation
+  recursive function NoShippingModule_jm_getCost_1(this, j_order) result(jresult)
+    class(NoShippingModule), target :: this
+    class(OrderInterface), target, optional :: j_order
+    class(Money), pointer :: jresult
+        jresult => Money_jnew_0()
+        return
+  end function
 
-{AB:CODE}
+  recursive function NoShippingModule_jm_getDescription_0(this) result(jresult)
+    class(NoShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_description
+        return
+  end function
 
-procedure TNoShippingModule.InitFields;
-begin
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.name := 'No Shipping';
-  Self.description := 'This shipping method is for items that are not shipped.';
-end;
-
-function TNoShippingModule.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TNoShippingModule.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TNoShippingModule.getCost(order: IOrderInterface): TMoney;
-begin
-        Exit(TMoney.Create());
-end;
-    
-
-function TNoShippingModule.getDescription: string;
-begin
-        Exit(Self.description);
-end;
-    
-
-function TNoShippingModule.getName: string;
-begin
-        Exit(Self.name);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function NoShippingModule_jm_getName_0(this) result(jresult)
+    class(NoShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
+end module NoShippingModule_m
 

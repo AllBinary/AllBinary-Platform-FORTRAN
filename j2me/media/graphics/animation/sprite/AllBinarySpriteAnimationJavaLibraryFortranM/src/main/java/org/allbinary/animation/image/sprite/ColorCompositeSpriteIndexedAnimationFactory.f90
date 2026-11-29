@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image.sprite
 module ColorCompositeSpriteIndexedAnimationFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use ProceduralAnimationInterfaceFactoryInterface_m
@@ -29,14 +31,14 @@ module ColorCompositeSpriteIndexedAnimationFactory_m
     type(JRef), allocatable :: f_basicColorArray(:)
   contains
     procedure :: jm_getInstance_1 => ColorCompositeSpriteIndexedAnimationFactory_jm_getInstance_1
-    procedure :: jm_getInstanceAnimation_1 => ColorCompositeSpriteIndexedAnimationFactory_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => ColorCompositeSpriteIndexedAnimationFactory_jm_getInst_cc7533f6
   end type
 
   ! ColorCompositeSpriteIndexedAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_45b5a215
     class(ColorCompositeSpriteIndexedAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_c182f7fd
   end type
 
 
@@ -50,19 +52,21 @@ contains
     select type (object)
     class is (ColorCompositeSpriteIndexedAnimationFactory)
       jresult => object
+    class is (ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_45b5a215)
+      jresult => object%jtarget
     end select
   end function
 
-  function ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_9dc1f4e0(object) result(jresult)
     class(ColorCompositeSpriteIndexedAnimationFactory), target :: object
-    class(ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_45b5a215), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'ColorCompositeSpriteIndexedAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(ColorCompositeSpriteIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_c182f7fd(this, j_animationInterface) result(jresult)
+    class(ColorCompositeSpriteIndexedAnimationFactory_jas_Proced_45b5a215), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
@@ -93,7 +97,7 @@ contains
         return
   end function
 
-  recursive function ColorCompositeSpriteIndexedAnimationFactory_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
+  recursive function ColorCompositeSpriteIndexedAnimationFactory_jm_getInst_cc7533f6(this, j_animationInterface) result(jresult)
     class(ColorCompositeSpriteIndexedAnimationFactory), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult

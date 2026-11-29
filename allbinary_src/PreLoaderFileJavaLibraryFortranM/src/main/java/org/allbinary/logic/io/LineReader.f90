@@ -1,136 +1,132 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io
+module LineReader_m
+  use JR_m
+  use DataInputStream_m
+  use LogUtil_m
+  use CommonSeps_m
+  use CommonStrings_m
+  use AbFileInputStream_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
+  type, extends(JObject) :: LineReader
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_fileName
+    character(len=:), allocatable :: f_string
+    integer(4) :: f_index = 0
+    class(AbFileInputStream), pointer :: f_idFile => null()
+    class(DataInputStream), pointer :: f_idData => null()
+  contains
+    procedure :: jm_hasNext_0 => LineReader_jm_hasNext_0
+    procedure :: jm_next_0 => LineReader_jm_next_0
+  end type
+
+
+contains
+
+  function LineReader_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LineReader), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LineReader)
+      jresult => object
+    end select
+  end function
+
+  recursive function LineReader_jnew_1(j_fileName) result(this)
+    character(len=*), intent(in) :: j_fileName
+    class(LineReader), pointer :: this
+    integer(4), allocatable :: j_bytes(:)
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'LineReader'
+    this%f_fileName = ''
+    this%f_string = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io
-unit LineReader;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, CommonStrings, AbFileInputStream;
-
-type
-  {AB:TYPES}
-  TLineReader = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    fileName: string;
-    string_: string;
-    index: Integer;
-    idFile: TAbFileInputStream;
-    idData: TDataInputStream;
-    procedure InitFields;
-        constructor Create(fileName: string);
-        function hasNext: Boolean; virtual;
-        function next: string; virtual;
-  end;
-
-implementation
-uses
-  CommonSeps;
-
-
-{AB:CODE}
-
-procedure TLineReader.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  Self.index := 0;
-  
-  
-end;
     
-
-constructor TLineReader.Create(fileName: string);
-var
-  bytes: TArray<ShortInt>;
-begin
-    inherited Create;
-    InitFields;
-        try
-            bytes := TJava.NewArray<ShortInt>(100000);
-            Self.fileName := fileName;
-            Self.idFile := TAbFileInputStream.Create(fileName);
-            Self.idFile.read(bytes);
-            Self.string_ := TJava.NewString(bytes);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put('File: ' + fileName, TJava.Box(Self), 'LineReader', TJava.Box(e));
-            begin
-            end;
-            end;
-        end;
-end;
+    this%f_index = 0
     
-
-function TLineReader.hasNext: Boolean;
-var
-  nextIndex: Integer;
-begin
-        try
-            nextIndex := Self.string_.indexOf(TCommonSeps.getInstance().NEW_LINE, Self.index);
-            if (nextIndex) = (-1) then begin
-                Exit(False);
-            end;
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'hasNext', TJava.Box(e));
-            begin
-            end;
-            Exit(False);
-            end;
-        end;
-end;
     
+        continue ! try
+            j_bytes = JR_newIntArray(100000)
+            this%f_fileName = j_fileName
+            this%f_idFile => AbFileInputStream_jnew_1(j_fileName)
+            jdiscardInt = this%f_idFile%jm_read_1(j_bytes)
+            this%f_string = JR_fromBytes(j_bytes)
+  end function
 
-// throws Exception
-function TLineReader.next: string;
-var
-  nextIndex: Integer;
-  temp: string;
-begin
-        try
-            nextIndex := Self.string_.indexOf(TCommonSeps.getInstance().NEW_LINE, Self.index);
-            if (nextIndex) = (-1) then begin
-                raise SysUtils.Exception.Create('next() should have been called first');
-            end;
-            temp := Copy(Self.string_, (Self.index) + 1, (nextIndex) - (Self.index));
-            Self.index := (nextIndex) + (1);
-            Exit(temp);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'next', TJava.Box(e));
-            begin
-            end;
-            raise e;
-            end;
-        end;
-end;
+  recursive function LineReader_jm_hasNext_0(this) result(jresult)
+    class(LineReader), target :: this
+    logical :: jresult
+    integer(4) :: j_nextIndex
+    class(CommonSeps), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => CommonSeps_jm_getInstance_0()
+            j_nextIndex = JR_indexOf(this%f_string, jtemp1%f_NEW_LINE, this%f_index)
+            if ((j_nextIndex == (-1))) then
+                jresult = .false.
+                return
+            end if
+            jresult = .true.
+            return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function LineReader_jm_next_0(this) result(jresult)
+    class(LineReader), target :: this
+    character(len=:), allocatable :: jresult
+    integer(4) :: j_nextIndex
+    character(len=:), allocatable :: j_temp
+    class(CommonSeps), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp2 => CommonSeps_jm_getInstance_0()
+            j_nextIndex = JR_indexOf(this%f_string, jtemp2%f_NEW_LINE, this%f_index)
+            if ((j_nextIndex == (-1))) then
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+            j_temp = JR_substring(this%f_string, this%f_index, j_nextIndex)
+            this%f_index = (j_nextIndex + 1)
+            jresult = j_temp
+            return
+  end function
+end module LineReader_m
 

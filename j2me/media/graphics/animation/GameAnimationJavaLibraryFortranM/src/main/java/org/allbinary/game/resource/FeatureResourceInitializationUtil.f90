@@ -88,9 +88,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         call this%f_logUtil%jm_putF_3(j_commonStrings%f_START, this, j_commonStrings%f_INIT)
-        j_featuredResourceFactory => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        j_featuredResourceFactory => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         call j_featuredResourceFactory%jm_init_1(j_level)
         jtemp1 => FeaturedResourceRelativeRelationshipFactory_jm_getInstance_0()
         call jtemp1%jm_init_1(j_level)

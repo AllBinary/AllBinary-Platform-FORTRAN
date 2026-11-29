@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module AnimationCompositePaintable_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use InitUpdatePaintable_m
   implicit none
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, 0, 0)
   end subroutine
 
@@ -71,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, 0, 0, 0)
   end subroutine
 end module AnimationCompositePaintable_m

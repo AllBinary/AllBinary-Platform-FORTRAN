@@ -41,7 +41,7 @@ contains
     allocate(this)
     this%jclass = 'XmlRpcClient'
     
-        this%f_url = URL_jnew_1(j_url)
+        this%f_url => URL_jnew_1(j_url)
   end function
 
   recursive function XmlRpcClient_jm_getURL_0(this) result(jresult)

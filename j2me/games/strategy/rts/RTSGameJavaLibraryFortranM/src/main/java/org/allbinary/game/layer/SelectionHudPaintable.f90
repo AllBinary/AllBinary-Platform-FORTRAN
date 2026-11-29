@@ -1,241 +1,312 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module SelectionHudPaintable_m
+  use JR_m
+  use Font_m
+  use Graphics_m
+  use StringUtil_m
+  use Animation_m
+  use NullAnimationFactory_m
+  use BasicColor_m
+  use BasicColorFactory_m
+  use DisplayInfoSingleton_m
+  use MyFontProcessor_m
+  use UpdateMyFontInterface_m
+  use UpdateMyFontProcessor_m
+  use InitUpdatePaintable_m
+  use CommonButtons_m
+  use TouchButtonLocationHelper_m
+  use PrimitiveLongUtil_m
+  implicit none
+
+  type, extends(InitUpdatePaintable) :: SelectionHudPaintable
+    integer(4) :: f_y = 0
+    class(PrimitiveLongUtil), pointer :: f_primitiveLongUtil => null()
+    class(MyFontProcessor), pointer :: f_updateMyFontProcessor => null()
+    class(MyFontProcessor), pointer :: f_myFontProcessor => null()
+    integer(4) :: f_x = 0
+    integer(4) :: f_textX = 0
+    integer(4) :: f_imageX = 0
+    class(BasicColor), pointer :: f_basicColor => null()
+    integer(4) :: f_color = 0
+    integer(4) :: f_width = 0
+    integer(4) :: f_height = 0
+    character(len=:), allocatable :: f_name
+    class(Animation), pointer :: f_animationInterface => null()
+    integer(4) :: f_backgroundColor = 0
+  contains
+    procedure :: jm_updateMeasurement_1 => SelectionHudPaintable_jm_updateMeasurement_1
+    procedure :: jm_update_0 => SelectionHudPaintable_jm_update_0
+    procedure :: jm_updateSelectionInfo_0 => SelectionHudPaintable_jm_updateSelectionInfo_0
+    procedure :: jm_updateInfo_0 => SelectionHudPaintable_jm_updateInfo_0
+    procedure :: jm_getPrimitiveLongUtil_0 => SelectionHudPaintable_jm_getPrimitiveLongUtil_0
+    procedure :: jm_setAnimationInterface_1 => SelectionHudPaintable_jm_setAnimationInterface_1
+    procedure :: jm_getAnimationInterface_0 => SelectionHudPaintable_jm_getAnimationInterface_0
+    procedure :: jm_setName_1 => SelectionHudPaintable_jm_setName_1
+    procedure :: jm_getName_0 => SelectionHudPaintable_jm_getName_0
+    procedure :: jm_setBasicColorP_1 => SelectionHudPaintable_jm_setBasicColorP_1
+    procedure :: jm_getBasicColorP_0 => SelectionHudPaintable_jm_getBasicColorP_0
+    procedure :: jm_setColor_1 => SelectionHudPaintable_jm_setColor_1
+    procedure :: jm_getColor_0 => SelectionHudPaintable_jm_getColor_0
+    procedure :: jm_getWidth_0 => SelectionHudPaintable_jm_getWidth_0
+    procedure :: jm_setHeight_1 => SelectionHudPaintable_jm_setHeight_1
+    procedure :: jm_getHeight_0 => SelectionHudPaintable_jm_getHeight_0
+    procedure :: jm_getX_0 => SelectionHudPaintable_jm_getX_0
+    procedure :: jm_paint_1 => SelectionHudPaintable_jm_paint_1
+  end type
+
+  ! SelectionHudPaintable used as a UpdateMyFontInterface
+  type, extends(UpdateMyFontInterface) :: SelectionHudPaintable_jas_UpdateMyFontInterface
+    class(SelectionHudPaintable), pointer :: jtarget => null()
+  contains
+    procedure :: jm_updateMeasurement_1 => SelectionHudPaintable_jas_UpdateMyFontInterface_jm_upd_993a39a8
+  end type
+
+
+contains
+
+  function SelectionHudPaintable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectionHudPaintable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectionHudPaintable)
+      jresult => object
+    class is (SelectionHudPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
+    end select
+  end function
+
+  function SelectionHudPaintable_jas_UpdateMyFontInterface_jnew(object) result(jresult)
+    class(SelectionHudPaintable), target :: object
+    class(SelectionHudPaintable_jas_UpdateMyFontInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'SelectionHudPaintable'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine SelectionHudPaintable_jas_UpdateMyFontInterface_jm_upd_993a39a8(this, j_graphics)
+    class(SelectionHudPaintable_jas_UpdateMyFontInterface), target :: this
+    class(Graphics), target, optional :: j_graphics
+    call this%jtarget%jm_updateMeasurement_1(j_graphics)
+  end subroutine
+
+  recursive function SelectionHudPaintable_jnew_0() result(this)
+    class(SelectionHudPaintable), pointer :: this
+    class(CommonButtons), pointer :: jtemp1
+    class(BasicColorFactory), pointer :: jtemp2
+    class(StringUtil), pointer :: jtemp3
+    class(NullAnimationFactory), pointer :: jtemp4
+    class(BasicColorFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'SelectionHudPaintable'
+    this%f_name = ''
+    jtemp1 => CommonButtons_jm_getInstance_0()
+    this%f_y = (jtemp1%f_STANDARD_BUTTON_SIZE + 17)
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit SelectionHudPaintable;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, Animation, BasicColor, MyFontProcessor, UpdateMyFontInterface, InitUpdatePaintable, PrimitiveLongUtil;
-
-type
-  {AB:TYPES}
-  TSelectionHudPaintable = class(TInitUpdatePaintable, IUpdateMyFontInterface)
-  public
-    y: Integer;
-    primitiveLongUtil: TPrimitiveLongUtil;
-    updateMyFontProcessor: TMyFontProcessor;
-    myFontProcessor: TMyFontProcessor;
-    x: Integer;
-    textX: Integer;
-    imageX: Integer;
-    basicColor: TBasicColor;
-    color: Integer;
-    width: Integer;
-    height: Integer;
-    name: string;
-    animationInterface: TAnimation;
-    backgroundColor: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        procedure updateMeasurement(graphics_: TGraphics); virtual;
-        procedure update; virtual;
-        procedure updateSelectionInfo; virtual;
-        procedure updateInfo; virtual;
-        function getPrimitiveLongUtil: TPrimitiveLongUtil; virtual;
-        procedure setAnimationInterface(animationInterface: TAnimation); virtual;
-        function getAnimationInterface: TAnimation; virtual;
-        procedure setName(name: string); virtual;
-        function getName: string; virtual;
-        procedure setBasicColorP(basicColor_: TBasicColor); virtual;
-        function getBasicColorP: TBasicColor; virtual;
-        procedure setColor(color: Integer); virtual;
-        function getColor: Integer; virtual;
-        function getWidth: Integer; virtual;
-        procedure setHeight(height: Integer); virtual;
-        function getHeight: Integer; virtual;
-        function getX: Integer; virtual;
-        procedure paint(graphics_: TGraphics); virtual;
-  end;
-
-implementation
-uses
-  Font, StringUtil, NullAnimationFactory, BasicColorFactory, DisplayInfoSingleton, UpdateMyFontProcessor, CommonButtons, TouchButtonLocationHelper;
-
-
-{AB:CODE}
-
-procedure TSelectionHudPaintable.InitFields;
-begin
-  Self.y := (TCommonButtons.getInstance().STANDARD_BUTTON_SIZE) + (17);
-  
-  Self.updateMyFontProcessor := TUpdateMyFontProcessor.Create(Self);
-  Self.myFontProcessor := Self.updateMyFontProcessor;
-  
-  
-  
-  Self.basicColor := TBasicColorFactory.getInstance().BLACK;
-  
-  
-  
-  Self.name := TStringUtil.getInstance().EMPTY_STRING;
-  Self.animationInterface := TNullAnimationFactory.getFactoryInstance().getInstance(0);
-  Self.backgroundColor := TBasicColorFactory.getInstance().GREY.intValue();
-end;
-
-function TSelectionHudPaintable.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(SelectionHudPaintable_jas_UpdateMyFontInterface_jnew(this))
+    this%f_myFontProcessor => this%f_updateMyFontProcessor
     
-
-constructor TSelectionHudPaintable.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.update();
-        Self.primitiveLongUtil := TPrimitiveLongUtil.createPowerOfTen(10000);
-end;
     
-
-procedure TSelectionHudPaintable.updateMeasurement(graphics_: TGraphics);
-var
-  commonButtons_: TCommonButtons;
-  font_: TFont;
-begin
-        commonButtons_ := TCommonButtons.getInstance();
-        font_ := graphics_.getFont();
-        Self.setHeight((commonButtons_.STANDARD_BUTTON_SIZE) + (font_.getHeight()));
-        Self.myFontProcessor := TMyFontProcessor.getInstance();
-end;
     
-
-procedure TSelectionHudPaintable.update;
-var
-  commonButtons_: TCommonButtons;
-  touchButtonLocationHelper_: TTouchButtonLocationHelper;
-  displayInfoSingleton_: TDisplayInfoSingleton;
-begin
-        commonButtons_ := TCommonButtons.getInstance();
-        touchButtonLocationHelper_ := TTouchButtonLocationHelper.Create();
-        displayInfoSingleton_ := TDisplayInfoSingleton.getInstance();
-        Self.x := (commonButtons_.STANDARD_BUTTON_SIZE) + (touchButtonLocationHelper_.getColumnsRemainderHalf());
-        Self.textX := (Self.getX()) + (4);
-        Self.width := (displayInfoSingleton_.getLastWidth()) - ((Self.getX()) * (2));
-        Self.imageX := ((Self.getWidth()) + (touchButtonLocationHelper_.getColumnsRemainderHalf())) - (10);
-        Self.myFontProcessor := Self.updateMyFontProcessor;
-end;
+    jtemp2 => BasicColorFactory_jm_getInstance_0()
+    this%f_basicColor => jtemp2%f_BLACK
     
-
-procedure TSelectionHudPaintable.updateSelectionInfo;
-begin
-end;
     
-
-procedure TSelectionHudPaintable.updateInfo;
-begin
-end;
     
+    jtemp3 => StringUtil_jm_getInstance_0()
+    this%f_name = jtemp3%f_EMPTY_STRING
+    jtemp4 => NullAnimationFactory_jm_getFactoryInstance_0()
+    this%f_animationInterface => jtemp4%jm_getInstance_1(0)
+    jtemp5 => BasicColorFactory_jm_getInstance_0()
+    this%f_backgroundColor = jtemp5%f_GREY%jm_intValue_0()
+        call this%jm_update_0()
+        this%f_primitiveLongUtil => PrimitiveLongUtil_jm_createPowerOfTen_1(10000)
+  end function
 
-function TSelectionHudPaintable.getPrimitiveLongUtil: TPrimitiveLongUtil;
-begin
-        Exit(Self.primitiveLongUtil);
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_updateMeasurement_1(this, j_graphics)
+    class(SelectionHudPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(CommonButtons), pointer :: j_commonButtons
+    class(Font), pointer :: j_font
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_commonButtons => CommonButtons_jm_getInstance_0()
+        j_font => j_graphics%jm_getFont_0()
+        call this%jm_setHeight_1((j_commonButtons%f_STANDARD_BUTTON_SIZE + j_font%jm_getHeight_0()))
+        this%f_myFontProcessor => MyFontProcessor_jm_getInstance_0()
+  end subroutine
 
-procedure TSelectionHudPaintable.setAnimationInterface(animationInterface: TAnimation);
-begin
-        Self.animationInterface := animationInterface;
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_update_0(this)
+    class(SelectionHudPaintable), target :: this
+    class(CommonButtons), pointer :: j_commonButtons
+    class(TouchButtonLocationHelper), pointer :: j_touchButtonLocationHelper
+    class(DisplayInfoSingleton), pointer :: j_displayInfoSingleton
+        j_commonButtons => CommonButtons_jm_getInstance_0()
+        j_touchButtonLocationHelper => TouchButtonLocationHelper_jnew_0()
+        j_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
+        this%f_x = (j_commonButtons%f_STANDARD_BUTTON_SIZE + j_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0())
+        this%f_textX = (this%jm_getX_0() + 4)
+        this%f_width = (j_displayInfoSingleton%jm_getLastWidth_0() - (this%jm_getX_0() * 2))
+        this%f_imageX = ((this%jm_getWidth_0() + j_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0()) - 10)
+        this%f_myFontProcessor => this%f_updateMyFontProcessor
+  end subroutine
 
-function TSelectionHudPaintable.getAnimationInterface: TAnimation;
-begin
-        Exit(Self.animationInterface);
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_updateSelectionInfo_0(this)
+    class(SelectionHudPaintable), target :: this
+    continue
+  end subroutine
 
-procedure TSelectionHudPaintable.setName(name: string);
-begin
-        Self.name := name;
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_updateInfo_0(this)
+    class(SelectionHudPaintable), target :: this
+    continue
+  end subroutine
 
-function TSelectionHudPaintable.getName: string;
-begin
-        Exit(Self.name);
-end;
-    
+  recursive function SelectionHudPaintable_jm_getPrimitiveLongUtil_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    class(PrimitiveLongUtil), pointer :: jresult
+        jresult => this%f_primitiveLongUtil
+        return
+  end function
 
-procedure TSelectionHudPaintable.setBasicColorP(basicColor_: TBasicColor);
-begin
-        Self.basicColor := basicColor_;
-        Self.setColor(basicColor_.intValue());
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_setAnimationInterface_1(this, j_animationInterface)
+    class(SelectionHudPaintable), target :: this
+    class(Animation), target, optional :: j_animationInterface
+        this%f_animationInterface => j_animationInterface
+  end subroutine
 
-function TSelectionHudPaintable.getBasicColorP: TBasicColor;
-begin
-        Exit(Self.basicColor);
-end;
-    
+  recursive function SelectionHudPaintable_jm_getAnimationInterface_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    class(Animation), pointer :: jresult
+        jresult => this%f_animationInterface
+        return
+  end function
 
-procedure TSelectionHudPaintable.setColor(color: Integer);
-begin
-        Self.color := color;
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_setName_1(this, j_name)
+    class(SelectionHudPaintable), target :: this
+    character(len=*), intent(in) :: j_name
+        this%f_name = j_name
+  end subroutine
 
-function TSelectionHudPaintable.getColor: Integer;
-begin
-        Exit(Self.color);
-end;
-    
+  recursive function SelectionHudPaintable_jm_getName_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-function TSelectionHudPaintable.getWidth: Integer;
-begin
-        Exit(Self.width);
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_setBasicColorP_1(this, j_basicColor)
+    class(SelectionHudPaintable), target :: this
+    class(BasicColor), target, optional :: j_basicColor
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        this%f_basicColor => j_basicColor
+        call this%jm_setColor_1(j_basicColor%jm_intValue_0())
+  end subroutine
 
-procedure TSelectionHudPaintable.setHeight(height: Integer);
-begin
-        Self.height := height;
-end;
-    
+  recursive function SelectionHudPaintable_jm_getBasicColorP_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    class(BasicColor), pointer :: jresult
+        jresult => this%f_basicColor
+        return
+  end function
 
-function TSelectionHudPaintable.getHeight: Integer;
-begin
-        Exit(Self.height);
-end;
-    
+  recursive subroutine SelectionHudPaintable_jm_setColor_1(this, j_color)
+    class(SelectionHudPaintable), target :: this
+    integer(4), value :: j_color
+        this%f_color = j_color
+  end subroutine
 
-function TSelectionHudPaintable.getX: Integer;
-begin
-        Exit(Self.x);
-end;
-    
+  recursive function SelectionHudPaintable_jm_getColor_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    integer(4) :: jresult
+        jresult = this%f_color
+        return
+  end function
 
-procedure TSelectionHudPaintable.paint(graphics_: TGraphics);
-begin
-        Self.myFontProcessor.process(graphics_);
-        graphics_.setColor(Self.backgroundColor);
-        graphics_.drawRect(Self.getX(), Self.y, Self.getWidth(), Self.getHeight());
-        graphics_.setColor(Self.getColor());
-        graphics_.drawString(Self.getName(), Self.textX, Self.y, 0);
-end;
+  recursive function SelectionHudPaintable_jm_getWidth_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    integer(4) :: jresult
+        jresult = this%f_width
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine SelectionHudPaintable_jm_setHeight_1(this, j_height)
+    class(SelectionHudPaintable), target :: this
+    integer(4), value :: j_height
+        this%f_height = j_height
+  end subroutine
 
-end.
+  recursive function SelectionHudPaintable_jm_getHeight_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    integer(4) :: jresult
+        jresult = this%f_height
+        return
+  end function
+
+  recursive function SelectionHudPaintable_jm_getX_0(this) result(jresult)
+    class(SelectionHudPaintable), target :: this
+    integer(4) :: jresult
+        jresult = this%f_x
+        return
+  end function
+
+  recursive subroutine SelectionHudPaintable_jm_paint_1(this, j_graphics)
+    class(SelectionHudPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_myFontProcessor%jm_process_1(j_graphics)
+        call j_graphics%jm_setColor_1(this%f_backgroundColor)
+        call j_graphics%jm_drawRect_4(this%jm_getX_0(), this%f_y, this%jm_getWidth_0(), this%jm_getHeight_0())
+        call j_graphics%jm_setColor_1(this%jm_getColor_0())
+        call j_graphics%jm_drawString_4(this%jm_getName_0(), this%f_textX, this%f_y, 0)
+  end subroutine
+end module SelectionHudPaintable_m
+
+function SelectionHudPaintable_jnew_0_jext() result(this)
+  use SelectionHudPaintable_m, only: JObject, SelectionHudPaintable_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => SelectionHudPaintable_jnew_0()
+end function
 

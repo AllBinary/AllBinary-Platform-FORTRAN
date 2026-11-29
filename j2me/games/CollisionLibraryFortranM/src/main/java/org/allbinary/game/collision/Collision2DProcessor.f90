@@ -36,7 +36,22 @@ contains
     class(AllBinaryLayer), target, optional :: j_myLayer
     class(AllBinaryLayer), target, optional :: j_myLayer2
     logical :: jresult
-        if (((((j_myLayer2%jm_getXP_0() >= j_myLayer%jm_getX2_0()) .or. (j_myLayer2%jm_getYP_0() >= j_myLayer%jm_getY2_0())) .or. (j_myLayer2%jm_getX2_0() <= j_myLayer%jm_getXP_0())) .or. (j_myLayer2%jm_getY2_0() <= j_myLayer%jm_getYP_0()))) then
+    logical :: jsc_N66573
+    logical :: jsc_N66577
+    logical :: jsc_N66581
+        jsc_N66581 = (j_myLayer2%jm_getXP_0() >= j_myLayer%jm_getX2_0())
+        if (.not. jsc_N66581) then
+            jsc_N66581 = (j_myLayer2%jm_getYP_0() >= j_myLayer%jm_getY2_0())
+        end if
+        jsc_N66577 = jsc_N66581
+        if (.not. jsc_N66577) then
+            jsc_N66577 = (j_myLayer2%jm_getX2_0() <= j_myLayer%jm_getXP_0())
+        end if
+        jsc_N66573 = jsc_N66577
+        if (.not. jsc_N66573) then
+            jsc_N66573 = (j_myLayer2%jm_getY2_0() <= j_myLayer%jm_getYP_0())
+        end if
+        if (jsc_N66573) then
             jresult = .false.
             return
         else

@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module ImageAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use DisposalUtil_m
   use AnimationBehavior_m
   use IndexedAnimation_m
@@ -127,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_drawImage_4(this%f_image, j_x, j_y, this%f_anchor)
   end subroutine
 
@@ -147,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => DisposalUtil_jm_getInstance_0()
         call jtemp1%jm_disposeImage_1(this%f_image)
   end subroutine
@@ -161,6 +165,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => DisposalUtil_jm_getInstance_0()
         call jtemp2%jm_disposeImage_1(this%f_image)
   end subroutine

@@ -1,73 +1,82 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.search
+module AdvertisementSearchData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.search
-unit AdvertisementSearchData;
+  type, extends(JObject) :: AdvertisementSearchData
+    character(len=:), allocatable :: f_TITLE
+    character(len=:), allocatable :: f_PRICE
+    character(len=:), allocatable :: f_RELEVANCY
+    character(len=:), allocatable :: f_POPULARITY
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AdvertisementSearchData), pointer, save :: AdvertisementSearchData_jcell_instance => null()
+  logical, save :: AdvertisementSearchData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function AdvertisementSearchData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementSearchData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementSearchData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisementSearchData = class(TObject)
-  public
-    TITLE: string;
-    PRICE: string;
-    RELEVANCY: string;
-    POPULARITY: string;
-    class var instance: TAdvertisementSearchData;
-    procedure InitFields;
-        class function getInstance: TAdvertisementSearchData; static;
-        constructor Create;
-  end;
+  function AdvertisementSearchData_jstatic_instance() result(jresult)
+    class(AdvertisementSearchData), pointer :: jresult
+    if (.not. AdvertisementSearchData_jset_instance) then
+      AdvertisementSearchData_jset_instance = .true.
+      AdvertisementSearchData_jcell_instance => AdvertisementSearchData_jnew_0()
+    end if
+    jresult => AdvertisementSearchData_jcell_instance
+  end function
 
-implementation
+  subroutine AdvertisementSearchData_jsetstatic_instance(jvalue)
+    class(AdvertisementSearchData), target, optional :: jvalue
+    AdvertisementSearchData_jset_instance = .true.
+    if (present(jvalue)) then
+      AdvertisementSearchData_jcell_instance => jvalue
+    else
+      AdvertisementSearchData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function AdvertisementSearchData_jnew_0() result(this)
+    class(AdvertisementSearchData), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementSearchData'
+    this%f_TITLE = ''
+    this%f_PRICE = ''
+    this%f_RELEVANCY = ''
+    this%f_POPULARITY = ''
+    this%f_TITLE = 'AFFILIATE_TITLE'
+    this%f_PRICE = 'AFFILIATE_PRICE'
+    this%f_RELEVANCY = 'AFFILIATE_RELEVANCY'
+    this%f_POPULARITY = 'AFFILIATE_POPULARITY'
+        continue
+  end function
 
-procedure TAdvertisementSearchData.InitFields;
-begin
-  Self.TITLE := 'AFFILIATE_TITLE';
-  Self.PRICE := 'AFFILIATE_PRICE';
-  Self.RELEVANCY := 'AFFILIATE_RELEVANCY';
-  Self.POPULARITY := 'AFFILIATE_POPULARITY';
-end;
-    
-
-class function TAdvertisementSearchData.getInstance: TAdvertisementSearchData;
-begin
-        Exit(TAdvertisementSearchData.instance);
-end;
-    
-
-constructor TAdvertisementSearchData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAdvertisementSearchData.instance := TAdvertisementSearchData.Create();
-  {AB:END}
-
-end.
+  recursive function AdvertisementSearchData_jm_getInstance_0() result(jresult)
+    class(AdvertisementSearchData), pointer :: jresult
+        jresult => AdvertisementSearchData_jstatic_instance()
+        return
+  end function
+end module AdvertisementSearchData_m
 

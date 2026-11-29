@@ -18,6 +18,7 @@ module DownTouchInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use TouchMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: DownTouchInputToGameKeyEventAction

@@ -1,89 +1,97 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.user.commerce.inventory.item.downloads
+module DownloadItemsEntityFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use DownloadItemsEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.user.commerce.inventory.item.downloads
-unit DownloadItemsEntityFactory;
+  type, extends(JObject) :: DownloadItemsEntityFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getDownloadItemsEntityInstance_0 => DownloadItemsEntityFactory_jm_getDownloadItemsEntityInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(DownloadItemsEntityFactory), pointer, save :: DownloadItemsEntityFactory_jcell_instance => null()
+  logical, save :: DownloadItemsEntityFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, DownloadItemsEntity;
+  function DownloadItemsEntityFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DownloadItemsEntityFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DownloadItemsEntityFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TDownloadItemsEntityFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TDownloadItemsEntityFactory;
-    procedure InitFields;
-        class function getInstance: TDownloadItemsEntityFactory; static;
-        constructor Create;
-        function getDownloadItemsEntityInstance: TDownloadItemsEntity; virtual;
-  end;
+  function DownloadItemsEntityFactory_jstatic_instance() result(jresult)
+    class(DownloadItemsEntityFactory), pointer :: jresult
+    if (.not. DownloadItemsEntityFactory_jset_instance) then
+      DownloadItemsEntityFactory_jset_instance = .true.
+      DownloadItemsEntityFactory_jcell_instance => DownloadItemsEntityFactory_jnew_0()
+    end if
+    jresult => DownloadItemsEntityFactory_jcell_instance
+  end function
 
-implementation
-uses
-  CommonStrings;
+  subroutine DownloadItemsEntityFactory_jsetstatic_instance(jvalue)
+    class(DownloadItemsEntityFactory), target, optional :: jvalue
+    DownloadItemsEntityFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      DownloadItemsEntityFactory_jcell_instance => jvalue
+    else
+      DownloadItemsEntityFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function DownloadItemsEntityFactory_jnew_0() result(this)
+    class(DownloadItemsEntityFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'DownloadItemsEntityFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function DownloadItemsEntityFactory_jm_getInstance_0() result(jresult)
+    class(DownloadItemsEntityFactory), pointer :: jresult
+        jresult => DownloadItemsEntityFactory_jstatic_instance()
+        return
+  end function
 
-procedure TDownloadItemsEntityFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TDownloadItemsEntityFactory.getInstance: TDownloadItemsEntityFactory;
-begin
-        Exit(TDownloadItemsEntityFactory.instance);
-end;
-    
-
-constructor TDownloadItemsEntityFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TDownloadItemsEntityFactory.getDownloadItemsEntityInstance: TDownloadItemsEntity;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            Exit(TDownloadItemsEntity.Create());
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TDownloadItemsEntityFactory.instance := TDownloadItemsEntityFactory.Create();
-  {AB:END}
-
-end.
+  recursive function DownloadItemsEntityFactory_jm_getDownloadItemsEntityInstance_0(this) result(jresult)
+    class(DownloadItemsEntityFactory), target :: this
+    class(DownloadItemsEntity), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => DownloadItemsEntity_jnew_0()
+            return
+  end function
+end module DownloadItemsEntityFactory_m
 

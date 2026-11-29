@@ -56,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => DragVelocityBehavior_jstatic_instance())
         call jstaticref1%jm_reduce_3(j_velocityProperties, j_nominator, FrictionData_jm_getFrictionDenominator_0())
         end associate

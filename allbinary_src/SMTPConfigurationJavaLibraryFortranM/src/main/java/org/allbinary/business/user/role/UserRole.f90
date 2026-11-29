@@ -1,98 +1,94 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.role
+module UserRole_m
+  use JR_m
+  use Serializable_m
+  use UserFactoryInterface_m
+  use BasicUserRole_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.role
-unit UserRole;
+  type, extends(JObject) :: UserRole
+    class(BasicUserRole), pointer :: f_basicUserRole => null()
+    class(UserFactoryInterface), pointer :: f_userFactoryInterface => null()
+  contains
+    procedure :: jm_toString_0 => UserRole_jm_toString_0
+    procedure :: jm_getBasicUserRole_0 => UserRole_jm_getBasicUserRole_0
+    procedure :: jm_getUserFactory_0 => UserRole_jm_getUserFactory_0
+    procedure :: jm_getSessionTimeout_0 => UserRole_jm_getSessionTimeout_0
+    procedure :: jm_getSessionInactivityTimeout_0 => UserRole_jm_getSessionInactivityTimeout_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, UserFactoryInterface, BasicUserRole;
+  function UserRole_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserRole), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserRole)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TUserRole = class(TObject)
-  public
-    basicUserRole: TBasicUserRole;
-    userFactoryInterface: IUserFactoryInterface;
-    procedure InitFields;
-        constructor Create(aBasicUserRole: TBasicUserRole; aUserFactoryInterface: IUserFactoryInterface);
-        function toString: string; virtual;
-        function getBasicUserRole: TBasicUserRole; virtual;
-        function getUserFactory: IUserFactoryInterface; virtual;
-        function getSessionTimeout: Int64; virtual;
-        function getSessionInactivityTimeout: Int64; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TUserRole.InitFields;
-begin
-  
-  
-end;
+  recursive function UserRole_jnew_2(j_aBasicUserRole, j_aUserFactoryInterface) result(this)
+    class(BasicUserRole), target, optional :: j_aBasicUserRole
+    class(UserFactoryInterface), target, optional :: j_aUserFactoryInterface
+    class(UserRole), pointer :: this
+    allocate(this)
+    this%jclass = 'UserRole'
     
-
-constructor TUserRole.Create(aBasicUserRole: TBasicUserRole; aUserFactoryInterface: IUserFactoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.basicUserRole := aBasicUserRole;
-        Self.userFactoryInterface := aUserFactoryInterface;
-end;
     
+        this%f_basicUserRole => j_aBasicUserRole
+        this%f_userFactoryInterface => j_aUserFactoryInterface
+  end function
 
-function TUserRole.toString: string;
-begin
-        Exit(Self.basicUserRole.toString());
-end;
-    
+  recursive function UserRole_jm_toString_0(this) result(jresult)
+    class(UserRole), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_basicUserRole%jm_toString_0()
+        return
+  end function
 
-function TUserRole.getBasicUserRole: TBasicUserRole;
-begin
-        Exit(Self.basicUserRole);
-end;
-    
+  recursive function UserRole_jm_getBasicUserRole_0(this) result(jresult)
+    class(UserRole), target :: this
+    class(BasicUserRole), pointer :: jresult
+        jresult => this%f_basicUserRole
+        return
+  end function
 
-// throws Exception
-function TUserRole.getUserFactory: IUserFactoryInterface;
-begin
-        Exit(Self.userFactoryInterface);
-end;
-    
+  recursive function UserRole_jm_getUserFactory_0(this) result(jresult)
+    class(UserRole), target :: this
+    class(UserFactoryInterface), pointer :: jresult
+        jresult => this%f_userFactoryInterface
+        return
+  end function
 
-function TUserRole.getSessionTimeout: Int64;
-begin
-        Exit(Self.basicUserRole.getSessionTimeout());
-end;
-    
+  recursive function UserRole_jm_getSessionTimeout_0(this) result(jresult)
+    class(UserRole), target :: this
+    integer(8) :: jresult
+        jresult = this%f_basicUserRole%jm_getSessionTimeout_0()
+        return
+  end function
 
-function TUserRole.getSessionInactivityTimeout: Int64;
-begin
-        Exit(Self.basicUserRole.getSessionInactivityTimeout());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserRole_jm_getSessionInactivityTimeout_0(this) result(jresult)
+    class(UserRole), target :: this
+    integer(8) :: jresult
+        jresult = this%f_basicUserRole%jm_getSessionInactivityTimeout_0()
+        return
+  end function
+end module UserRole_m
 

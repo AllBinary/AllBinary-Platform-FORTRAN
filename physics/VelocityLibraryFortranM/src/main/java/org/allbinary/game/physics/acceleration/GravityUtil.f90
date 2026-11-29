@@ -15,6 +15,7 @@
 module GravityUtil_m
   use JR_m
   use BasicVelocityProperties_m
+  use BasicDecimal_m
   implicit none
 
   type, extends(JObject) :: GravityUtil
@@ -85,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => j_velocityProperties%jm_getVelocityYBasicDecimalP_0()
         call jtemp1%jm_addint_1(j_customGravity)
   end subroutine

@@ -14,6 +14,7 @@
 ! package org.allbinary.content
 module NotificationUtil_m
   use JR_m
+  use Command_m
   implicit none
 
   type, extends(JObject) :: NotificationUtil

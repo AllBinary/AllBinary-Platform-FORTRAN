@@ -1,87 +1,78 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.shipping.modules
+module FedExShippingModule_m
+  use JR_m
+  use OrderInterface_m
+  use Money_m
+  use ShippingInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.shipping.modules
-unit FedExShippingModule;
+  type, extends(ShippingInterface) :: FedExShippingModule
+    character(len=:), allocatable :: f_name
+    character(len=:), allocatable :: f_description
+  contains
+    procedure :: jm_getCost_1 => FedExShippingModule_jm_getCost_1
+    procedure :: jm_getDescription_0 => FedExShippingModule_jm_getDescription_0
+    procedure :: jm_getName_0 => FedExShippingModule_jm_getName_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OrderInterface, Money, ShippingInterface;
+  function FedExShippingModule_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FedExShippingModule), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FedExShippingModule)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TFedExShippingModule = class(TInterfacedObject, IShippingInterface)
-  public
-    name: string;
-    description: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getCost(order: IOrderInterface): TMoney; virtual;
-        function getDescription: string; virtual;
-        function getName: string; virtual;
-  end;
+  recursive function FedExShippingModule_jnew_0() result(this)
+    class(FedExShippingModule), pointer :: this
+    allocate(this)
+    this%jclass = 'FedExShippingModule'
+    this%f_name = ''
+    this%f_description = ''
+    this%f_name = 'FedEx'
+    this%f_description = 'Fast Mail'
+        continue
+  end function
 
-implementation
+  recursive function FedExShippingModule_jm_getCost_1(this, j_order) result(jresult)
+    class(FedExShippingModule), target :: this
+    class(OrderInterface), target, optional :: j_order
+    class(Money), pointer :: jresult
+        jresult => Money_jnew_0()
+        return
+  end function
 
-{AB:CODE}
+  recursive function FedExShippingModule_jm_getDescription_0(this) result(jresult)
+    class(FedExShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_description
+        return
+  end function
 
-procedure TFedExShippingModule.InitFields;
-begin
-  Self.name := 'FedEx';
-  Self.description := 'Fast Mail';
-end;
-
-function TFedExShippingModule.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TFedExShippingModule.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TFedExShippingModule.getCost(order: IOrderInterface): TMoney;
-begin
-        Exit(TMoney.Create());
-end;
-    
-
-function TFedExShippingModule.getDescription: string;
-begin
-        Exit(Self.description);
-end;
-    
-
-function TFedExShippingModule.getName: string;
-begin
-        Exit(Self.name);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function FedExShippingModule_jm_getName_0(this) result(jresult)
+    class(FedExShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
+end module FedExShippingModule_m
 

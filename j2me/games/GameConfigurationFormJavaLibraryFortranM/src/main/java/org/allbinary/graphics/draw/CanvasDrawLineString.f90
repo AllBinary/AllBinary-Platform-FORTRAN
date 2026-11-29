@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.draw
 module CanvasDrawLineString_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use MyFontProcessor_m
   use UpdateMyFontInterface_m
   use UpdateMyFontProcessor_m
@@ -102,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_drawStringUtil%jm_drawCenterString_6(j_graphics, j_string, 0, len(j_string), this%f_x, (this%f_y + ((j_line * this%f_fontHeight))))
   end subroutine

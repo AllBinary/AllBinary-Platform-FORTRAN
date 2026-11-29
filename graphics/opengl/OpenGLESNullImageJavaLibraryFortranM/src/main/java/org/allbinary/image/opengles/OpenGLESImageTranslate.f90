@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_openGLESImage%f_imageProcessor%jm_translate_3(j_gl, j_x, j_y)
   end subroutine
 

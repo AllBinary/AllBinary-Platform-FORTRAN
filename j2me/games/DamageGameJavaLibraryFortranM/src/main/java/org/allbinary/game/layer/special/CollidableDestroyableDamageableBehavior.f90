@@ -27,7 +27,7 @@ module CollidableDestroyableDamageableBehavior_m
   contains
     procedure :: jm_isCollision_2 => CollidableDestroyableDamageableBehavior_jm_isCollision_2
     procedure :: jm_collide_2 => CollidableDestroyableDamageableBehavior_jm_collide_2
-    procedure :: jm_isCollisionInterface_2 => CollidableDestroyableDamageableBehavior_jm_isCollisionInterface_2
+    procedure :: jm_isCollisionInterface_2 => CollidableDestroyableDamageableBehavior_jm_isCollision_5fb4f08f
     procedure :: jm_collideInterface_2 => CollidableDestroyableDamageableBehavior_jm_collideInterface_2
   end type
 
@@ -59,10 +59,14 @@ contains
     class(CollidableCompositeLayer), target, optional :: j_ownerLayer
     class(CollidableCompositeLayer), target, optional :: j_collidableInterfaceCompositeInterface
     logical :: jresult
-        if ((j_ownerLayer%jm_getGroupInterface_0()((0) + 1) /= j_collidableInterfaceCompositeInterface%jm_getGroupInterface_0()((0) + 1))) then
+        associate (jstaticref1 => j_ownerLayer%jm_getGroupInterface_0())
+        associate (jstaticref2 => j_collidableInterfaceCompositeInterface%jm_getGroupInterface_0())
+        if ((.not. JR_same(jstaticref1((0) + 1)%v, jstaticref2((0) + 1)%v))) then
             jresult = this%CollidableBaseBehavior%jm_isCollision_2(j_ownerLayer, j_collidableInterfaceCompositeInterface)
             return
         end if
+        end associate
+        end associate
         jresult = .false.
         return
   end function
@@ -80,12 +84,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerCollidableDestroyableDamageableLayer => CollidableDestroyableDamageableLayer_jcast(j_ownerLayer)
         j_collidableDestroyableDamageableLayer => CollidableDestroyableDamageableLayer_jcast(j_collidableInterfaceCompositeInterface)
         call j_ownerCollidableDestroyableDamageableLayer%jm_damage_2(j_collidableDestroyableDamageableLayer%jm_getDamage_1(0), 0)
   end subroutine
 
-  recursive function CollidableDestroyableDamageableBehavior_jm_isCollisionInterface_2(this, j_ownerLayer, j_collidableInterfaceCompositeInterface) result(jresult)
+  recursive function CollidableDestroyableDamageableBehavior_jm_isCollision_5fb4f08f(this, j_ownerLayer, j_collidableInterfaceCompositeInterface) result(jresult)
     class(CollidableDestroyableDamageableBehavior), target :: this
     class(CollidableCompositeLayer), target, optional :: j_ownerLayer
     class(CollidableInterfaceCompositeInterface), target, optional :: j_collidableInterfaceCompositeInterface
@@ -97,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2('No Longer Used', this)
         jresult = .false.
         return
@@ -113,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2('No Longer Used', this)
   end subroutine
 end module CollidableDestroyableDamageableBehavior_m

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.input
 module InputProcessor_m
   use JR_m
+  use Canvas_m
   use GameInputStrings_m
   implicit none
 

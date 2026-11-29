@@ -14,6 +14,7 @@
 ! package org.allbinary.image.opengles
 module OpenGLImageFactory_m
   use JR_m
+  use Image_m
   use PlatformBitmapBaseFactory_m
   use PlatformTextureBaseFactory_m
   implicit none

@@ -110,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_FILEABPATH => AbPath_jnew_2(j_path, j_fileName)
         j_file => AbFile_jm_createAbFileFromAbPath_1(j_FILEABPATH)
         if (j_file%jm_exists_0()) then
@@ -133,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_FILEABPATH => AbPath_jnew_2(j_path, j_fileName)
         j_file => AbFile_jm_createAbFileFromAbPath_1(j_FILEABPATH)
         jdiscardBoolean = j_file%jm_delete_0()

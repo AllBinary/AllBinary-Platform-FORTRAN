@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module PopupMenuInputProcessor_m
   use JR_m
+  use Canvas_m
   use GameInputStrings_m
   use GameKeyEvent_m
   use GPoint_m
@@ -90,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_key == Canvas_jstatic_KEY_STAR())) then
             j_gameCanvas => AllBinaryGameCanvas_jcast(this%jm_getCanvas_0())
             call j_gameCanvas%jm_toggleMenu_0()
@@ -117,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_motionInputsIndex = this%jm_processMotionInputs_0()
             j_list => this%jm_getGameKeyEventList_0()
@@ -156,6 +159,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_lastIndex = (this%f_motionGestureEventList%jm_size_0() - 1)
         if ((j_lastIndex >= 0)) then
             j_motionGestureEvent => MotionGestureEvent_jcast(this%f_motionGestureEventList%f_objectArray((j_lastIndex) + 1)%v)
@@ -181,6 +185,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. present(j_motionGestureEvent))) then
             call this%f_logUtil%jm_putF_3('Exception: Bug', this, this%f_gameInputStrings%f_PROCESS_MOTION_INPUT)
             return

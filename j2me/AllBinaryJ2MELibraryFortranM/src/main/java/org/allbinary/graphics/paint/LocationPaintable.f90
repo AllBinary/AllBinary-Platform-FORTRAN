@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module LocationPaintable_m
   use JR_m
+  use Graphics_m
   use LocationPaintableInterface_m
   implicit none
 

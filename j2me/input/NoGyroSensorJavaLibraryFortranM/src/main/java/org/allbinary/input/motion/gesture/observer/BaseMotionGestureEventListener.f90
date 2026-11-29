@@ -21,7 +21,7 @@ module BaseMotionGestureEventListener_m
   type, extends(EventListenerInterface) :: BaseMotionGestureEventListener
   contains
     procedure :: jm_onMotionGestureEvent_1 => BaseMotionGestureEventListener_jm_onMotionGestureEvent_1
-    procedure :: jm_onScrolledMotionGestureEvent_1 => BaseMotionGestureEventListener_jm_onScrolledMotionGestureEvent_1
+    procedure :: jm_onScrolledMotionGestureEvent_1 => BaseMotionGestureEventListener_jm_onScrolledMotionGest_9ad57dad
   end type
 
 
@@ -50,7 +50,7 @@ contains
     error stop 'AbstractMethodError: BaseMotionGestureEventListener.onMotionGestureEvent'
   end subroutine
 
-  recursive subroutine BaseMotionGestureEventListener_jm_onScrolledMotionGestureEvent_1(this, j_motionGestureEvent)
+  recursive subroutine BaseMotionGestureEventListener_jm_onScrolledMotionGest_9ad57dad(this, j_motionGestureEvent)
     class(BaseMotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_motionGestureEvent
     error stop 'AbstractMethodError: BaseMotionGestureEventListener.onScrolledMotionGestureEvent'

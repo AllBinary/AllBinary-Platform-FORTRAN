@@ -1,134 +1,169 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2011 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2011 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.admin.configuration
+module AdminConfiguration_m
+  use JR_m
+  use HashMap_m
+  use ContextConfiguration_m
+  use ContextConfigurationData_m
+  use ContextConfigurationDomDocumentMapping_m
+  use ContextConfigurationInterface_m
+  use ContextConfigurationInterfaceFactory_m
+  use ContextConfigurationPathUtil_m
+  use RequestParams_m
+  use LogUtil_m
+  use CryptFileWriter_m
+  use CommonStrings_m
+  use AdminConfigurationInterface_m
+  use AdminConfigurationData_m
+  implicit none
+
+  type, extends(AdminConfigurationInterface) :: AdminConfiguration
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(ContextConfigurationInterface), pointer :: f_contextConfigurationInterface => null()
+  contains
+    procedure :: jm_getFormData_1 => AdminConfiguration_jm_getFormData_1
+    procedure :: jm_write_0 => AdminConfiguration_jm_write_0
+    procedure :: jm_getContextConfigurationInterface_0 => AdminConfiguration_jm_getContextConfigurationInterface_0
+    procedure :: jm_setContextConfigurationInterface_1 => AdminConfiguration_jm_setContextConfigurationInterface_1
+  end type
+
+
+contains
+
+  function AdminConfiguration_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdminConfiguration), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdminConfiguration)
+      jresult => object
+    end select
+  end function
+
+  recursive function AdminConfiguration_jnew_0() result(this)
+    class(AdminConfiguration), pointer :: this
+    class(ContextConfigurationInterfaceFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AdminConfiguration'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.admin.configuration
-unit AdminConfiguration;
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)
+        jtemp1 => ContextConfigurationInterfaceFactory_jm_getInstance_0()
+        this%f_contextConfigurationInterface => jtemp1%jm_getInstance_1(AdminConfigurationData_jstatic_CONTEXTNAME())
+  end function
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ContextConfigurationInterface, LogUtil, CommonStrings, AdminConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TAdminConfiguration = class(TInterfacedObject, IAdminConfigurationInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    contextConfigurationInterface: IContextConfigurationInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(request: THttpServletRequest); overload;
-        constructor Create(storeHashMap: TJavaHashMap<TObject, TObject>); overload;
-        procedure getFormData(storeHashMap: TJavaHashMap<TObject, TObject>);
-        procedure write; virtual;
-        function getContextConfigurationInterface: IContextConfigurationInterface; virtual;
-        procedure setContextConfigurationInterface(contextConfigurationInterface_: IContextConfigurationInterface); virtual;
-  end;
-
-implementation
-uses
-  AdminConfigurationData, ContextConfiguration, ContextConfigurationData, ContextConfigurationDomDocumentMapping, ContextConfigurationInterfaceFactory, ContextConfigurationPathUtil, RequestParams, CryptFileWriter;
-
-
-{AB:CODE}
-
-procedure TAdminConfiguration.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-end;
-
-function TAdminConfiguration.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function AdminConfiguration_jnew_1(j_request) result(this)
+    class(HttpServletRequest), target, optional :: j_request
+    class(AdminConfiguration), pointer :: this
+    class(RequestParams), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AdminConfiguration'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)
+        jtemp2 => RequestParams_jnew_1(j_request)
+        call this%jm_getFormData_1(jtemp2%jm_toHashMap_0())
+  end function
 
-constructor TAdminConfiguration.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        Self.contextConfigurationInterface := TContextConfigurationInterfaceFactory.getInstance().getInstance(TAdminConfigurationData.CONTEXTNAME);
-end;
+  recursive function AdminConfiguration_jnew_1b(j_storeHashMap) result(this)
+    class(HashMap), target, optional :: j_storeHashMap
+    class(AdminConfiguration), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AdminConfiguration'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)
+        call this%jm_getFormData_1(j_storeHashMap)
+  end function
 
-constructor TAdminConfiguration.Create(request: THttpServletRequest);
-begin
-    inherited Create;
-    InitFields;
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        Self.getFormData(TRequestParams.Create(request).toHashMap());
-end;
-    
+  recursive subroutine AdminConfiguration_jm_getFormData_1(this, j_storeHashMap)
+    class(AdminConfiguration), target :: this
+    class(HashMap), target, optional :: j_storeHashMap
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getFormData')
+        call this%jm_setContextConfigurationInterface_1(ContextConfigurationInterface_jcast(ContextConfiguration_jnew_1(j_storeHashMap)))
+  end subroutine
 
-constructor TAdminConfiguration.Create(storeHashMap: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        Self.getFormData(storeHashMap);
-end;
-    
+  recursive subroutine AdminConfiguration_jm_write_0(this)
+    class(AdminConfiguration), target :: this
+    class(ContextConfigurationDomDocumentMapping), pointer :: j_contextConfigurationDomDocumentMapping
+    class(CryptFileWriter), pointer :: j_cryptFileWriter
+    class(ContextConfigurationData), pointer :: jtemp3
+    class(ContextConfigurationData), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_contextConfigurationDomDocumentMapping => ContextConfigurationDomDocumentMapping_jnew_1(this%jm_getContextConfigurationInterface_0())
+        jtemp3 => ContextConfigurationData_jm_getInstance_0()
+        jtemp4 => ContextConfigurationData_jm_getInstance_0()
+        j_cryptFileWriter => CryptFileWriter_jnew_2(jtemp3%f_UNCRYPTED_EXTENSION, jtemp4%f_ENCRYPTED_EXTENSION)
+        call j_cryptFileWriter%jm_write_2(ContextConfigurationPathUtil_jm_getAbPath_1(AdminConfigurationData_jstatic_CONTEXTNAME()), j_contextConfigurationDomDocumentMapping%jm_toXmlDoc_0())
+  end subroutine
 
-// throws Exception
-procedure TAdminConfiguration.getFormData(storeHashMap: TJavaHashMap<TObject, TObject>);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'getFormData');
-        Self.setContextConfigurationInterface((TJava.ToObject(TContextConfiguration.Create(storeHashMap)) as IContextConfigurationInterface));
-end;
-    
+  recursive function AdminConfiguration_jm_getContextConfigurationInterface_0(this) result(jresult)
+    class(AdminConfiguration), target :: this
+    class(ContextConfigurationInterface), pointer :: jresult
+        jresult => this%f_contextConfigurationInterface
+        return
+  end function
 
-// throws Exception
-procedure TAdminConfiguration.write;
-var
-  contextConfigurationDomDocumentMapping_: TContextConfigurationDomDocumentMapping;
-  cryptFileWriter_: TCryptFileWriter;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        contextConfigurationDomDocumentMapping_ := TContextConfigurationDomDocumentMapping.Create(Self.getContextConfigurationInterface());
-        cryptFileWriter_ := TCryptFileWriter.Create(TContextConfigurationData.getInstance().UNCRYPTED_EXTENSION, TContextConfigurationData.getInstance().ENCRYPTED_EXTENSION);
-        cryptFileWriter_.write(TContextConfigurationPathUtil.getAbPath(TAdminConfigurationData.CONTEXTNAME), contextConfigurationDomDocumentMapping_.toXmlDoc());
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
-
-function TAdminConfiguration.getContextConfigurationInterface: IContextConfigurationInterface;
-begin
-        Exit(Self.contextConfigurationInterface);
-end;
-    
-
-procedure TAdminConfiguration.setContextConfigurationInterface(contextConfigurationInterface_: IContextConfigurationInterface);
-begin
-        Self.contextConfigurationInterface := contextConfigurationInterface_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AdminConfiguration_jm_setContextConfigurationInterface_1(this, j_contextConfigurationInterface)
+    class(AdminConfiguration), target :: this
+    class(ContextConfigurationInterface), target, optional :: j_contextConfigurationInterface
+        this%f_contextConfigurationInterface => j_contextConfigurationInterface
+  end subroutine
+end module AdminConfiguration_m
 

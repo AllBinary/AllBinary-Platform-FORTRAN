@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer.special
 module SpecialGameInput_m
   use JR_m
+  use Graphics_m
   use GameKeyEvent_m
   use AllBinaryLayerManager_m
   use SpecialGameInputInterface_m

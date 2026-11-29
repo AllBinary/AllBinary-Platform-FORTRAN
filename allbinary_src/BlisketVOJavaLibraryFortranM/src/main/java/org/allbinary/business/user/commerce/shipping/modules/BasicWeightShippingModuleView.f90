@@ -1,151 +1,182 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.shipping.modules
+module BasicWeightShippingModuleView_m
+  use JR_m
+  use ShippingMethodData_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use DomDocumentHelper_m
+  use LogUtil_m
+  use Document_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use BasicWeightShippingModule_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.shipping.modules
-unit BasicWeightShippingModuleView;
+  type, extends(BasicWeightShippingModule) :: BasicWeightShippingModuleView
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_isValid_0 => BasicWeightShippingModuleView_jm_isValid_0
+    procedure :: jm_toValidationInfoDoc_0 => BasicWeightShippingModuleView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => BasicWeightShippingModuleView_jm_toValidationInfoNode_1
+    procedure :: jm_validationInfo_0 => BasicWeightShippingModuleView_jm_validationInfo_0
+    procedure :: jm_toXmlNode_1 => BasicWeightShippingModuleView_jm_toXmlNode_1
+    procedure :: jm_toXmlDoc_0 => BasicWeightShippingModuleView_jm_toXmlDoc_0
+    procedure :: jm_view_0 => BasicWeightShippingModuleView_jm_view_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil, Document, Node, BasicWeightShippingModule;
-
-type
-  {AB:TYPES}
-  TBasicWeightShippingModuleView = class(TBasicWeightShippingModule, IDomNodeInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function isValid: Boolean; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function validationInfo: string; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function toXmlDoc: TDocument; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  ShippingMethodData, ModDomHelper, DomDocumentHelper;
+  ! BasicWeightShippingModuleView used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: BasicWeightShippingModuleView_jas_DomNodeInterface
+    class(BasicWeightShippingModuleView), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => BasicWeightShippingModuleView_jas_DomNodeInterface_jm__1918da01
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBasicWeightShippingModuleView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function BasicWeightShippingModuleView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicWeightShippingModuleView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicWeightShippingModuleView)
+      jresult => object
+    class is (BasicWeightShippingModuleView_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TBasicWeightShippingModuleView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function BasicWeightShippingModuleView_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(BasicWeightShippingModuleView), target :: object
+    class(BasicWeightShippingModuleView_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'BasicWeightShippingModuleView'
+    jresult%jtarget => object
+  end function
 
-constructor TBasicWeightShippingModuleView.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function BasicWeightShippingModuleView_jas_DomNodeInterface_jm__1918da01(this, j_document) result(jresult)
+    class(BasicWeightShippingModuleView_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
 
-function TBasicWeightShippingModuleView.isValid: Boolean;
-begin
-        Exit(nil);
-end;
-    
+  recursive function BasicWeightShippingModuleView_jnew_0() result(this)
+    class(BasicWeightShippingModuleView), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicWeightShippingModuleView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-function TBasicWeightShippingModuleView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function BasicWeightShippingModuleView_jm_isValid_0(this) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    logical :: jresult
+        jresult = null()
+        return
+  end function
 
-function TBasicWeightShippingModuleView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function BasicWeightShippingModuleView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TBasicWeightShippingModuleView.validationInfo: string;
-begin
-        Exit(nil);
-end;
-    
+  recursive function BasicWeightShippingModuleView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TBasicWeightShippingModuleView.toXmlNode(document_: TDocument): TNode;
-var
-  shippingMethodNode: TNode;
-begin
-        try
-            shippingMethodNode := document_.createElement(TShippingMethodData.NAME);
-            shippingMethodNode.appendChild(TModDomHelper.createNameValueNodes(document_, TShippingMethodData.NAME, Self.getName()));
-            shippingMethodNode.appendChild(TModDomHelper.createNameValueNodes(document_, TShippingMethodData.DESCRIPTION, Self.getDescription()));
-            Exit(shippingMethodNode);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'toXmlNode', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function BasicWeightShippingModuleView_jm_validationInfo_0(this) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-function TBasicWeightShippingModuleView.toXmlDoc: TDocument;
-var
-  document_: TDocument;
-begin
-        try
-            document_ := TDomDocumentHelper.create_();
-            Exit(document_);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'toXmlDoc', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function BasicWeightShippingModuleView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_shippingMethodNode
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_shippingMethodNode => j_document%jm_createElement_1(ShippingMethodData_jstatic_NAME())
+            call j_shippingMethodNode%jm_appendChild_1(ModDomHelper_jm_createNameValueNodes_3(j_document, ShippingMethodData_jstatic_NAME(), this%jm_getName_0()))
+            call j_shippingMethodNode%jm_appendChild_1(ModDomHelper_jm_createNameValueNodes_3(j_document, ShippingMethodData_jstatic_DESCRIPTION(), this%jm_getDescription_0()))
+            jresult => j_shippingMethodNode
+            return
+  end function
 
-function TBasicWeightShippingModuleView.view: string;
-begin
-        try
-            Exit(Self.commonStrings.NOT_IMPLEMENTED);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function BasicWeightShippingModuleView_jm_toXmlDoc_0(this) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    class(Document), pointer :: jresult
+    class(Document), pointer :: j_document
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_document => DomDocumentHelper_jm_create_0()
+            jresult => j_document
+            return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function BasicWeightShippingModuleView_jm_view_0(this) result(jresult)
+    class(BasicWeightShippingModuleView), target :: this
+    character(len=:), allocatable :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult = this%f_commonStrings%f_NOT_IMPLEMENTED
+            return
+  end function
+end module BasicWeightShippingModuleView_m
 
-end.
+function BasicWeightShippingModuleView_jnew_0_jext() result(this)
+  use BasicWeightShippingModuleView_m, only: JObject, BasicWeightShippingModuleView_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => BasicWeightShippingModuleView_jnew_0()
+end function
 

@@ -1,61 +1,69 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageSwtUtil;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageSwtUtil_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ImageSwtUtil
+  end type
 
-interface
+  class(ImageSwtUtil), pointer, save :: ImageSwtUtil_jcell_instance => null()
+  logical, save :: ImageSwtUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TImageSwtUtil = class(TObject)
-  public
-    class var instance: TImageSwtUtil;
-    constructor Create;
-        class function getInstance: TImageSwtUtil; static;
-  end;
+  function ImageSwtUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageSwtUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageSwtUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  Color, RGB, BareMain;
+  function ImageSwtUtil_jstatic_instance() result(jresult)
+    class(ImageSwtUtil), pointer :: jresult
+    if (.not. ImageSwtUtil_jset_instance) then
+      ImageSwtUtil_jset_instance = .true.
+      ImageSwtUtil_jcell_instance => ImageSwtUtil_jnew_0()
+    end if
+    jresult => ImageSwtUtil_jcell_instance
+  end function
 
+  subroutine ImageSwtUtil_jsetstatic_instance(jvalue)
+    class(ImageSwtUtil), target, optional :: jvalue
+    ImageSwtUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageSwtUtil_jcell_instance => jvalue
+    else
+      ImageSwtUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function ImageSwtUtil_jnew_0() result(this)
+    class(ImageSwtUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageSwtUtil'
+  end function
 
-constructor TImageSwtUtil.Create;
-begin
-  inherited Create;
-end;
-    
-
-class function TImageSwtUtil.getInstance: TImageSwtUtil;
-begin
-        Exit(TImageSwtUtil.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageSwtUtil.instance := TImageSwtUtil.Create();
-  {AB:END}
-
-end.
+  recursive function ImageSwtUtil_jm_getInstance_0() result(jresult)
+    class(ImageSwtUtil), pointer :: jresult
+        jresult => ImageSwtUtil_jstatic_instance()
+        return
+  end function
+end module ImageSwtUtil_m
 

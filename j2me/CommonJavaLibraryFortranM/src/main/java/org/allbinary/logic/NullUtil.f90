@@ -25,7 +25,7 @@ module NullUtil_m
     integer(4), allocatable :: f_NULL_SHORT_ARRAY_ARRAY(:,:)
     integer(4), allocatable :: f_NULL_INT_ARRAY(:)
     integer(4), allocatable :: f_NULL_INT_ARRAY_ARRAY(:,:)
-    integer(4), allocatable :: f_NULL_INT_ARRAY_ARRAY_ARRAY(:,:,:)
+    type(JIntArray2), allocatable :: f_NULL_INT_ARRAY_ARRAY_ARRAY(:)
     real(4), allocatable :: f_NULL_FLOAT_ARRAY(:)
   end type
 

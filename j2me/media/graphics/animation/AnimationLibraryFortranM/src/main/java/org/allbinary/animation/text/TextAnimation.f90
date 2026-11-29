@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.text
 module TextAnimation_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use AnimationBehavior_m
   use IndexedAnimation_m
   use Anchor_m
@@ -64,6 +66,8 @@ contains
     select type (object)
     class is (TextAnimation)
       jresult => object
+    class is (TextAnimation_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -93,9 +97,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TextAnimation'
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(TextAnimation_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     jtemp1 => StringUtil_jm_getInstance_0()
     this%f_textArrayP = jtemp1%f_ONE_EMPTY_STRING_ARRAY
@@ -120,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         this%f_fontHeight = j_font%jm_getHeight_0()
         j_adjustedFontHeight = JR_d2i(real((-((real(this%f_fontHeight, 8) * 2.00d0))), 8))
@@ -147,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%jm_paintXYNoUpdate_3(j_graphics, j_x, j_y)
   end subroutine
@@ -165,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         j_size = size(this%f_textArrayP, 1)
         j_index = 0
@@ -185,6 +193,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setText_1(j_text)
         this%f_textChangeListener => j_textChangeListener
   end subroutine
@@ -206,6 +215,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => BasicArrayListD_jnew_0()
         if ((len(j_text) > 0)) then
             j_index = 0
@@ -230,7 +240,7 @@ contains
             j_size = j_list%jm_size_0()
             j_index = 0
             do while ((j_index < j_size))
-                j_textArray((j_index) + 1)%v = j_list%jm_get_1(j_index)
+                j_textArray((j_index) + 1)%v = JR_toString(j_list%jm_get_1(j_index))
                 j_index = j_index + 1
             end do
             this%f_textArrayP = j_textArray

@@ -77,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => NumberInSameGroupSequence_jm_getInstance_0()
         j_integerArray = jtemp1%f_NUMBER_ON_SAME_TEAM_SEQUENCE
         j_list => BasicArrayListD_jnew_0()

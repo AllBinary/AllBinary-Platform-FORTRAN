@@ -79,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%jm_setRunning_1(.true.)
             call this%f_demoCanvas%jm_stopGameDemo_0()

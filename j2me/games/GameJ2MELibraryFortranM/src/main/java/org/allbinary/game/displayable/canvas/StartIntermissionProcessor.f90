@@ -18,6 +18,8 @@ module StartIntermissionProcessor_m
   use LogUtil_m
   use CommonStrings_m
   use AllBinaryGameCanvas_m
+  use TimeDelayHelper_m
+  use IntermissionInterface_m
   implicit none
 
   type, extends(Processor) :: StartIntermissionProcessor
@@ -67,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => this%f_gameCanvas%jm_getStartIntermissionInterface_0()
         jtemp1 => jtemp2%jm_getTimeDelayHelper_0()
         if (jtemp1%jm_isElapsedTNT_1(this%f_WAIT)) then

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration
 module GameOptionsFormFactory_m
   use JR_m
+  use CommandListener_m
   use BasicColor_m
   use CommandForm_m
   use LogUtil_m
@@ -91,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult => GameOptionsForm_jnew_4(j_commandListener, j_title, j_backgrounBasicColor, j_foregroundBasicColor)
             return

@@ -27,8 +27,8 @@ module PickedUpLayerInterfaceFactoryBase_m
     procedure :: jm_getPickedUpLayerType_0 => PickedUpLayerInterfaceFactoryBase_jm_getPickedUpLayerType_0
   end type
 
-  class(PickedUpLayerInterfaceFactoryBase), pointer, save :: PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE => null()
-  logical, save :: PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP_LAYER_FACTORY_BASE = .false.
+  class(PickedUpLayerInterfaceFactoryBase), pointer, save :: PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_6d5a4a97 => null()
+  logical, save :: PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP__6c204a31 = .false.
 
 contains
 
@@ -43,22 +43,22 @@ contains
     end select
   end function
 
-  function PickedUpLayerInterfaceFactoryBase_jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE() result(jresult)
+  function PickedUpLayerInterfaceFactoryBase_jstatic_NULL_PICKED__bfd077e3() result(jresult)
     class(PickedUpLayerInterfaceFactoryBase), pointer :: jresult
-    if (.not. PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP_LAYER_FACTORY_BASE) then
-      PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP_LAYER_FACTORY_BASE = .true.
-      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE => PickedUpLayerInterfaceFactoryBase_jnew_0()
+    if (.not. PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP__6c204a31) then
+      PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP__6c204a31 = .true.
+      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_6d5a4a97 => PickedUpLayerInterfaceFactoryBase_jnew_0()
     end if
-    jresult => PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE
+    jresult => PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_6d5a4a97
   end function
 
-  subroutine PickedUpLayerInterfaceFactoryBase_jsetstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(jvalue)
+  subroutine PickedUpLayerInterfaceFactoryBase_jsetstatic_NULL_PICK_9f35c1df(jvalue)
     class(PickedUpLayerInterfaceFactoryBase), target, optional :: jvalue
-    PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP_LAYER_FACTORY_BASE = .true.
+    PickedUpLayerInterfaceFactoryBase_jset_NULL_PICKED_UP__6c204a31 = .true.
     if (present(jvalue)) then
-      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE => jvalue
+      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_6d5a4a97 => jvalue
     else
-      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE => null()
+      PickedUpLayerInterfaceFactoryBase_jcell_NULL_PICKED_UP_6d5a4a97 => null()
     end if
   end subroutine
 

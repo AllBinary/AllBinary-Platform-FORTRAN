@@ -14,6 +14,9 @@
 ! package org.allbinary.graphics.displayable.screen
 module WebCommandProcessor_m
   use JR_m
+  use Canvas_m
+  use Command_m
+  use CommandListener_m
   use LogUtil_m
   use CommonStrings_m
   use BasicArrayList_m
@@ -92,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jdiscardRef => this%f_list%jm_removeAt_1(0)
   end subroutine

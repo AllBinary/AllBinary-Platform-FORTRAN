@@ -29,8 +29,8 @@ module NullPlayerGameInputComposite_m
     procedure :: jm_getPlayerGameInput_0 => NullPlayerGameInputComposite_jm_getPlayerGameInput_0
   end type
 
-  class(NullPlayerGameInputComposite), pointer, save :: NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE => null()
-  logical, save :: NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INPUT_COMPOSITE = .false.
+  class(NullPlayerGameInputComposite), pointer, save :: NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_IN_3ca9a406 => null()
+  logical, save :: NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INP_0e96af0a = .false.
 
 contains
 
@@ -45,22 +45,22 @@ contains
     end select
   end function
 
-  function NullPlayerGameInputComposite_jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE() result(jresult)
+  function NullPlayerGameInputComposite_jstatic_NULL_PLAYER_GAME__a187e0fa() result(jresult)
     class(NullPlayerGameInputComposite), pointer :: jresult
-    if (.not. NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INPUT_COMPOSITE) then
-      NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INPUT_COMPOSITE = .true.
-      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE => NullPlayerGameInputComposite_jnew_0()
+    if (.not. NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INP_0e96af0a) then
+      NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INP_0e96af0a = .true.
+      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_IN_3ca9a406 => NullPlayerGameInputComposite_jnew_0()
     end if
-    jresult => NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE
+    jresult => NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_IN_3ca9a406
   end function
 
-  subroutine NullPlayerGameInputComposite_jsetstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE(jvalue)
+  subroutine NullPlayerGameInputComposite_jsetstatic_NULL_PLAYER_GA_ad5a265c(jvalue)
     class(NullPlayerGameInputComposite), target, optional :: jvalue
-    NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INPUT_COMPOSITE = .true.
+    NullPlayerGameInputComposite_jset_NULL_PLAYER_GAME_INP_0e96af0a = .true.
     if (present(jvalue)) then
-      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE => jvalue
+      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_IN_3ca9a406 => jvalue
     else
-      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE => null()
+      NullPlayerGameInputComposite_jcell_NULL_PLAYER_GAME_IN_3ca9a406 => null()
     end if
   end subroutine
 

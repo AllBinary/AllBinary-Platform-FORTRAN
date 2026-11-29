@@ -1,44 +1,65 @@
-// Generated Code Do Not Modify
-// package org.platform.graphics
-unit OpenGLImageUtil;
+! Generated Code Do Not Modify
+! package org.platform.graphics
+module OpenGLImageUtil_m
+  use JR_m
+  use OpenGLImageUtilBase_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(OpenGLImageUtilBase) :: OpenGLImageUtil
+  end type
 
-interface
+  class(OpenGLImageUtil), pointer, save :: OpenGLImageUtil_jcell_instance => null()
+  logical, save :: OpenGLImageUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OpenGLImageUtilBase;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLImageUtil = class(TOpenGLImageUtilBase)
-  public
-    class var instance: TOpenGLImageUtil;
-    constructor Create;
-        class function getInstance: TOpenGLImageUtil; static;
-  end;
+  function OpenGLImageUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLImageUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLImageUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLImageUtil_jstatic_instance() result(jresult)
+    class(OpenGLImageUtil), pointer :: jresult
+    if (.not. OpenGLImageUtil_jset_instance) then
+      OpenGLImageUtil_jset_instance = .true.
+      OpenGLImageUtil_jcell_instance => OpenGLImageUtil_jnew_0()
+    end if
+    jresult => OpenGLImageUtil_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine OpenGLImageUtil_jsetstatic_instance(jvalue)
+    class(OpenGLImageUtil), target, optional :: jvalue
+    OpenGLImageUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLImageUtil_jcell_instance => jvalue
+    else
+      OpenGLImageUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-constructor TOpenGLImageUtil.Create;
-begin
-  inherited Create;
-end;
-    
+  function OpenGLImageUtil_jnew_0() result(this)
+    class(OpenGLImageUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLImageUtil'
+  end function
 
-class function TOpenGLImageUtil.getInstance: TOpenGLImageUtil;
-begin
-        Exit(TOpenGLImageUtil.instance);
-end;
+  recursive function OpenGLImageUtil_jm_getInstance_0() result(jresult)
+    class(OpenGLImageUtil), pointer :: jresult
+        jresult => OpenGLImageUtil_jstatic_instance()
+        return
+  end function
+end module OpenGLImageUtil_m
 
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLImageUtil.instance := TOpenGLImageUtil.Create();
-  {AB:END}
-
-end.
+function OpenGLImageUtil_jnew_0_jext() result(this)
+  use OpenGLImageUtil_m, only: JObject, OpenGLImageUtil_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => OpenGLImageUtil_jnew_0()
+end function
 

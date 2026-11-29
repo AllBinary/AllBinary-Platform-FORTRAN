@@ -2,6 +2,7 @@
 ! package javax.microedition.khronos.opengles
 module GL11Ext_m
   use JR_m
+  use GL_m
   implicit none
 
   type, extends(GL) :: GL11Ext

@@ -1,101 +1,110 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.anyType.clazz
+module ClassUtil_m
+  use JR_m
+  use ConstructorUtil_m
+  use InterfaceUtil_m
+  use MethodUtil_m
+  use StringMaker_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.anyType.clazz
-unit ClassUtil;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TClassUtil = class(TObject)
-  public
-        constructor Create;
-        class function viewAll(anyType: TObject; lineBreak: string): string; overload; static;
-        class function viewAll(myClass: TClass; lineBreak: string): string; overload; static;
-  end;
-
-implementation
-uses
-  ConstructorUtil, InterfaceUtil, MethodUtil, StringMaker;
+  type, extends(JObject) :: ClassUtil
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TClassUtil.Create;
-begin
-    inherited Create;
-end;
-    
+  function ClassUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ClassUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ClassUtil)
+      jresult => object
+    end select
+  end function
 
-class function TClassUtil.viewAll(anyType: TObject; lineBreak: string): string;
-begin
-        if (anyType) <> (nil) then begin
-            Exit(TClassUtil.viewAll(TJava.ToObject(anyType).ClassType, lineBreak));
-        end else begin
-            Exit('Object Null');
-        end;
-end;
-    
+  recursive function ClassUtil_jnew_0() result(this)
+    class(ClassUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ClassUtil'
+        continue
+  end function
 
-class function TClassUtil.viewAll(myClass: TClass; lineBreak: string): string;
-var
-  stringBuffer: TStringMaker;
-  classes: TArray<TClass>;
-  index: Integer;
-begin
-        if (myClass) <> (nil) then begin
-            stringBuffer := TStringMaker.Create();
-            classes := myClass.getClasses();
-            stringBuffer.append(lineBreak);
-            stringBuffer.append('Class: ');
-            stringBuffer.append(myClass.ClassName);
-            stringBuffer.append(' uses ');
-            stringBuffer.appendint(System.Length(classes));
-            stringBuffer.append(' other classes');
-            stringBuffer.append(lineBreak);
-            stringBuffer.append(lineBreak);
-            stringBuffer.append('Classes: ');
-            stringBuffer.append(lineBreak);
-            for index := 0 to System.Length(classes) - 1 do begin
-                stringBuffer.append('Class: ');
-                stringBuffer.append(classes[index].ClassName);
-                stringBuffer.append(lineBreak);
-            end;
-            stringBuffer.append(TInterfaceUtil.viewAll(myClass, lineBreak));
-            stringBuffer.append(lineBreak);
-            stringBuffer.append(TConstructorUtil.viewAll(myClass, lineBreak));
-            stringBuffer.append(lineBreak);
-            stringBuffer.append(TMethodUtil.viewAll(myClass, lineBreak));
-            Exit(stringBuffer.toString());
-        end else begin
-            Exit('Class Null');
-        end;
-end;
+  recursive function ClassUtil_jm_viewAll_2(j_anyType, j_lineBreak) result(jresult)
+    class(JObject), target, optional :: j_anyType
+    character(len=*), intent(in) :: j_lineBreak
+    character(len=:), allocatable :: jresult
+        if (present(j_anyType)) then
+            jresult = ClassUtil_jm_viewAll_2(JR_className(j_anyType), j_lineBreak)
+            return
+        else
+            jresult = 'Object Null'
+        return
+        end if
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ClassUtil_jm_viewAll_2b(j_myClass, j_lineBreak) result(jresult)
+    character(len=*), intent(in) :: j_myClass
+    character(len=*), intent(in) :: j_lineBreak
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    type(JRef), allocatable :: j_classes(:)
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (present(j_myClass)) then
+            j_stringBuffer => StringMaker_jnew_0()
+            j_classes = j_myClass%jm_getClasses_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            jdiscardRef => j_stringBuffer%jm_append_1('Class: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_myClass)
+            jdiscardRef => j_stringBuffer%jm_append_1(' uses ')
+            jdiscardRef => j_stringBuffer%jm_appendint_1(size(j_classes, 1))
+            jdiscardRef => j_stringBuffer%jm_append_1(' other classes')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            jdiscardRef => j_stringBuffer%jm_append_1('Classes: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            j_index = 0
+            do while ((j_index < size(j_classes, 1)))
+                jdiscardRef => j_stringBuffer%jm_append_1('Class: ')
+                associate (jstaticref1 => Class_jcast(j_classes((j_index) + 1)%v))
+                jdiscardRef => j_stringBuffer%jm_append_1(jstaticref1%jm_getName_0())
+                end associate
+                jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+                j_index = j_index + 1
+            end do
+            jdiscardRef => j_stringBuffer%jm_append_1(InterfaceUtil_jm_viewAll_2b(j_myClass, j_lineBreak))
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            jdiscardRef => j_stringBuffer%jm_append_1(ConstructorUtil_jm_viewAll_2b(j_myClass, j_lineBreak))
+            jdiscardRef => j_stringBuffer%jm_append_1(j_lineBreak)
+            jdiscardRef => j_stringBuffer%jm_append_1(MethodUtil_jm_viewAll_2b(j_myClass, j_lineBreak))
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+        else
+            jresult = 'Class Null'
+        return
+        end if
+  end function
+end module ClassUtil_m
 

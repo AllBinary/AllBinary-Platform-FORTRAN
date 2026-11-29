@@ -19,7 +19,7 @@ module HealthVectorData_m
   type, extends(JObject) :: HealthVectorData
   end type
 
-  integer(4), allocatable, save :: HealthVectorData_jcell_points(:,:,:)
+  type(JIntArray2), allocatable, save :: HealthVectorData_jcell_points(:)
   logical, save :: HealthVectorData_jset_points = .false.
 
 contains
@@ -36,16 +36,16 @@ contains
   end function
 
   function HealthVectorData_jstatic_points() result(jresult)
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     if (.not. HealthVectorData_jset_points) then
       HealthVectorData_jset_points = .true.
-      HealthVectorData_jcell_points = reshape([integer(4) :: [integer(4) :: 2, 1], [integer(4) :: 3, 2], [integer(4) :: 3, 2], [integer(4) :: 4, 1], [integer(4) :: 4, 1], [integer(4) :: 5, 1], [integer(4) :: 5, 1], [integer(4) :: 6, 2], [integer(4) :: 6, 2], [integer(4) :: 6, 3], [integer(4) :: 6, 3], [integer(4) :: 3, 6], [integer(4) :: 3, 6], [integer(4) :: 0, 3], [integer(4) :: 0, 3], [integer(4) :: 0, 2], [integer(4) :: 0, 2], [integer(4) :: 1, 1], [integer(4) :: 1, 1], [integer(4) :: 2, 1], [integer(4) :: 1000, 1000]], [1, 21], order=[2, 1])
+      HealthVectorData_jcell_points = [JIntArray2 :: JIntArray2(reshape([integer(4) :: 2, 1, 3, 2, 3, 2, 4, 1, 4, 1, 5, 1, 5, 1, 6, 2, 6, 2, 6, 3, 6, 3, 3, 6, 3, 6, 0, 3, 0, 3, 0, 2, 0, 2, 1, 1, 1, 1, 2, 1, 1000, 1000], [21, 2], order=[2, 1]))]
     end if
     jresult = HealthVectorData_jcell_points
   end function
 
   subroutine HealthVectorData_jsetstatic_points(jvalue)
-    integer(4) :: jvalue(:,:,:)
+    type(JIntArray2) :: jvalue(:)
     HealthVectorData_jset_points = .true.
     HealthVectorData_jcell_points = jvalue
   end subroutine

@@ -26,10 +26,10 @@ module SimultaneousCompoundIndexAnimationInterfaceFactory_m
     type(JRef), allocatable :: f_basicAnimationInterfaceFactoryInterfaceArray(:)
     class(AnimationBehaviorFactory), pointer :: f_animationBehaviorFactory => null()
   contains
-    procedure :: jm_getInstance_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getInstance_1
-    procedure :: jm_getOrCreate_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getOrCreate_1
-    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0
-    procedure :: jm_setInitialScale_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm_setInitialScale_1
+    procedure :: jm_getInstance_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm__e29be6f7
+    procedure :: jm_getOrCreate_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm__0f8554a1
+    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm__7a095708
+    procedure :: jm_setInitialScale_1 => SimultaneousCompoundIndexAnimationInterfaceFactory_jm__620e3e94
   end type
 
 
@@ -58,7 +58,7 @@ contains
         this%f_animationBehaviorFactory => j_animationBehaviorFactory
   end function
 
-  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getInstance_1(this, j_instanceId) result(jresult)
+  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm__e29be6f7(this, j_instanceId) result(jresult)
     class(SimultaneousCompoundIndexAnimationInterfaceFactory), target :: this
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
@@ -69,14 +69,16 @@ contains
         j_animationInterfaceArray = JR_newRefArray(j_size)
         j_index = 0
         do while ((j_index < j_size))
-            j_animationInterfaceArray((j_index) + 1)%v => IndexedAnimation_jcast(AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArray((j_index) + 1)%v)%jm_getInstance_1(j_instanceId))
+            associate (jstaticref1 => AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArray((j_index) + 1)%v))
+            j_animationInterfaceArray((j_index) + 1)%v => IndexedAnimation_jcast(jstaticref1%jm_getInstance_1(j_instanceId))
+            end associate
             j_index = j_index + 1
         end do
         jresult => this%jm_getOrCreate_1(j_animationInterfaceArray)
         return
   end function
 
-  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getOrCreate_1(this, j_animationInterfaceArray) result(jresult)
+  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm__0f8554a1(this, j_animationInterfaceArray) result(jresult)
     class(SimultaneousCompoundIndexAnimationInterfaceFactory), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
     class(Animation), pointer :: jresult
@@ -84,14 +86,14 @@ contains
         return
   end function
 
-  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0(this) result(jresult)
+  recursive function SimultaneousCompoundIndexAnimationInterfaceFactory_jm__7a095708(this) result(jresult)
     class(SimultaneousCompoundIndexAnimationInterfaceFactory), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_basicAnimationInterfaceFactoryInterfaceArray
         return
   end function
 
-  recursive subroutine SimultaneousCompoundIndexAnimationInterfaceFactory_jm_setInitialScale_1(this, j_scaleProperties)
+  recursive subroutine SimultaneousCompoundIndexAnimationInterfaceFactory_jm__620e3e94(this, j_scaleProperties)
     class(SimultaneousCompoundIndexAnimationInterfaceFactory), target :: this
     class(ScaleProperties), target, optional :: j_scaleProperties
     continue

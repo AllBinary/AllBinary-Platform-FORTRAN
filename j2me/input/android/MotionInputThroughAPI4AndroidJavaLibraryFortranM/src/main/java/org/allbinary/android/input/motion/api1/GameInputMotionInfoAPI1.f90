@@ -1,59 +1,78 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2009 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.motion.api1
+module GameInputMotionInfoAPI1_m
+  use JR_m
+  use GameInputMotionInfo_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2009 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.motion.api1
-unit GameInputMotionInfoAPI1;
+  type, extends(GameInputMotionInfo) :: GameInputMotionInfoAPI1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(GameInputMotionInfoAPI1), pointer, save :: GameInputMotionInfoAPI1_jcell_instance => null()
+  logical, save :: GameInputMotionInfoAPI1_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GameInputMotionInfo;
+  function GameInputMotionInfoAPI1_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GameInputMotionInfoAPI1), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GameInputMotionInfoAPI1)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGameInputMotionInfoAPI1 = class(TGameInputMotionInfo)
-  public
-    class var instance: TGameInputMotionInfoAPI1;
-        class function getInstance: TGameInputMotionInfoAPI1; static;
-        constructor Create;
-  end;
+  function GameInputMotionInfoAPI1_jstatic_instance() result(jresult)
+    class(GameInputMotionInfoAPI1), pointer :: jresult
+    if (.not. GameInputMotionInfoAPI1_jset_instance) then
+      GameInputMotionInfoAPI1_jset_instance = .true.
+      GameInputMotionInfoAPI1_jcell_instance => GameInputMotionInfoAPI1_jnew_0()
+    end if
+    jresult => GameInputMotionInfoAPI1_jcell_instance
+  end function
 
-implementation
+  subroutine GameInputMotionInfoAPI1_jsetstatic_instance(jvalue)
+    class(GameInputMotionInfoAPI1), target, optional :: jvalue
+    GameInputMotionInfoAPI1_jset_instance = .true.
+    if (present(jvalue)) then
+      GameInputMotionInfoAPI1_jcell_instance => jvalue
+    else
+      GameInputMotionInfoAPI1_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
-    
+  recursive function GameInputMotionInfoAPI1_jnew_0() result(this)
+    class(GameInputMotionInfoAPI1), pointer :: this
+    allocate(this)
+    this%jclass = 'GameInputMotionInfoAPI1'
+        continue ! super()
+  end function
 
-class function TGameInputMotionInfoAPI1.getInstance: TGameInputMotionInfoAPI1;
-begin
-        Exit(TGameInputMotionInfoAPI1.instance);
-end;
-    
+  recursive function GameInputMotionInfoAPI1_jm_getInstance_0() result(jresult)
+    class(GameInputMotionInfoAPI1), pointer :: jresult
+        jresult => GameInputMotionInfoAPI1_jstatic_instance()
+        return
+  end function
+end module GameInputMotionInfoAPI1_m
 
-constructor TGameInputMotionInfoAPI1.Create;
-begin
-        inherited Create(4, 1);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TGameInputMotionInfoAPI1.instance := TGameInputMotionInfoAPI1.Create();
-  {AB:END}
-
-end.
+function GameInputMotionInfoAPI1_jnew_0_jext() result(this)
+  use GameInputMotionInfoAPI1_m, only: JObject, GameInputMotionInfoAPI1_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => GameInputMotionInfoAPI1_jnew_0()
+end function
 

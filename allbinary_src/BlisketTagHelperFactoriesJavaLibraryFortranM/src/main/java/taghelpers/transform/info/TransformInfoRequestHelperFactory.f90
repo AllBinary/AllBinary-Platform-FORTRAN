@@ -1,78 +1,80 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package taghelpers.transform.info
+module TransformInfoRequestHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use TagHelperFactory_m
+  use LogUtil_m
+  use LicensingException_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TransformInfoRequestHelper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package taghelpers.transform.info
-unit TransformInfoRequestHelperFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactory, LogUtil;
-
-type
-  {AB:TYPES}
-  TTransformInfoRequestHelperFactory = class(TTagHelperFactory)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
-
-implementation
-uses
-  TransformInfoRequestHelper, LicensingException;
+  type, extends(TagHelperFactory) :: TransformInfoRequestHelperFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_2 => TransformInfoRequestHelperFactory_jm_getInstance_2
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TTransformInfoRequestHelperFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function TransformInfoRequestHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoRequestHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoRequestHelperFactory)
+      jresult => object
+    end select
+  end function
 
-constructor TTransformInfoRequestHelperFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function TransformInfoRequestHelperFactory_jnew_0() result(this)
+    class(TransformInfoRequestHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoRequestHelperFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-// throws LicensingException
-function TTransformInfoRequestHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        try
-            Exit(TJava.Box(TTransformInfoRequestHelper.Create(hashMap_, pageContext_)));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function TransformInfoRequestHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(TransformInfoRequestHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => TransformInfoRequestHelper_jnew_2(j_hashMap, j_pageContext)
+            return
+  end function
+end module TransformInfoRequestHelperFactory_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function TransformInfoRequestHelperFactory_jnew_0_jext() result(this)
+  use TransformInfoRequestHelperFactory_m, only: JObject, TransformInfoRequestHelperFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => TransformInfoRequestHelperFactory_jnew_0()
+end function
 

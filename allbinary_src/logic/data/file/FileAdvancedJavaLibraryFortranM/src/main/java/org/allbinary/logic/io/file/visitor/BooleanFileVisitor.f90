@@ -1,120 +1,128 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file.visitor
+module BooleanFileVisitor_m
+  use JR_m
+  use PreLogUtil_m
+  use AbFile_m
+  use VisitorInterface_m
+  use CommonStrings_m
+  use BasicArrayList_m
+  use Boolean_m
+  use Any_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file.visitor
-unit BooleanFileVisitor;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile, VisitorInterface, CommonStrings, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TBooleanFileVisitor = class(TInterfacedObject, IVisitorInterface)
-  public
-    commonStrings: TCommonStrings;
-    filterStringBasicArrayList: TBasicArrayList;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(filterStringBasicArrayList: TBasicArrayList);
-        function visit(anyType: TObject): TObject; overload; virtual;
-        function visit(file_: TAbFile): Boolean; overload; virtual;
-        function getFilterStringBasicArrayList: TBasicArrayList; virtual;
-        procedure setFilterStringBasicArrayList(filterStringBasicArrayList: TBasicArrayList); virtual;
-        function visit(file_: TAbFile; fileNameString: string): Boolean; overload; virtual;
-  end;
-
-implementation
-uses
-  PreLogUtil;
+  type, extends(VisitorInterface) :: BooleanFileVisitor
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(BasicArrayList), pointer :: f_filterStringBasicArrayList => null()
+  contains
+    procedure :: jm_visit_1 => BooleanFileVisitor_jm_visit_1
+    procedure :: jm_visit_1b => BooleanFileVisitor_jm_visit_1b
+    procedure :: jm_getFilterStringBasicArrayList_0 => BooleanFileVisitor_jm_getFilterStringBasicArrayList_0
+    procedure :: jm_setFilterStringBasicArrayList_1 => BooleanFileVisitor_jm_setFilterStringBasicArrayList_1
+    procedure :: jm_visit_2 => BooleanFileVisitor_jm_visit_2
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBooleanFileVisitor.InitFields;
-begin
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-end;
+  function BooleanFileVisitor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BooleanFileVisitor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BooleanFileVisitor)
+      jresult => object
+    end select
+  end function
 
-function TBooleanFileVisitor.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function BooleanFileVisitor_jnew_1(j_filterStringBasicArrayList) result(this)
+    class(BasicArrayList), target, optional :: j_filterStringBasicArrayList
+    class(BooleanFileVisitor), pointer :: this
+    class(BasicArrayList), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'BooleanFileVisitor'
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
+        call this%jm_setFilterStringBasicArrayList_1(j_filterStringBasicArrayList)
+        jtemp1 => this%jm_getFilterStringBasicArrayList_0()
+        call PreLogUtil_jm_put_3(('Filter BasicArrayList: ' // jtemp1%jm_toString_0()), this, this%f_commonStrings%f_CONSTRUCTOR)
+  end function
 
-constructor TBooleanFileVisitor.Create(filterStringBasicArrayList: TBasicArrayList);
-begin
-    inherited Create;
-    InitFields;
-        Self.setFilterStringBasicArrayList(filterStringBasicArrayList);
-        TPreLogUtil.put('Filter BasicArrayList: ' + Self.getFilterStringBasicArrayList().toString(), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-end;
-    
+  recursive function BooleanFileVisitor_jm_visit_1(this, j_anyType) result(jresult)
+    class(BooleanFileVisitor), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+        jresult => this%jm_visit_1b(AbFile_jcast(j_anyType))
+        return
+  end function
 
-function TBooleanFileVisitor.visit(anyType: TObject): TObject;
-begin
-        Exit(TJava.Box(TJava.Box(Self.visit(TAbFile(TJava.ToObject(anyType))))));
-end;
-    
+  recursive function BooleanFileVisitor_jm_visit_1b(this, j_anyType) result(jresult)
+    class(BooleanFileVisitor), target :: this
+    class(AbFile), target, optional :: j_anyType
+    logical :: jresult
+    class(BasicArrayList), pointer :: j_list
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_nextFileFilterString
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp2
+        j_list => this%jm_getFilterStringBasicArrayList_0()
+        j_size = j_list%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_nextFileFilterString = JR_toString(j_list%jm_get_1(j_index))
+            jtemp2 => this%jm_visit_2(j_anyType, j_nextFileFilterString)
+            if (jtemp2) then
+                jresult = .true.
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .false.
+        return
+  end function
 
-function TBooleanFileVisitor.visit(file_: TAbFile): Boolean;
-var
-  list: TBasicArrayList;
-  size: Integer;
-  nextFileFilterString: string;
-  index: Integer;
-begin
-        list := Self.getFilterStringBasicArrayList();
-        size := list.size();
-        
-        for index := 0 to size - 1 do begin
-            nextFileFilterString := TJava.UnboxString(TJava.ToObject(list.get(index)));
-            if Self.visit(file_, nextFileFilterString).booleanValue() then begin
-                Exit(True);
-            end;
-        end;
-        Exit(False);
-end;
-    
+  recursive function BooleanFileVisitor_jm_getFilterStringBasicArrayList_0(this) result(jresult)
+    class(BooleanFileVisitor), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_filterStringBasicArrayList
+        return
+  end function
 
-function TBooleanFileVisitor.getFilterStringBasicArrayList: TBasicArrayList;
-begin
-        Exit(Self.filterStringBasicArrayList);
-end;
-    
+  recursive subroutine BooleanFileVisitor_jm_setFilterStringBasicArrayList_1(this, j_filterStringBasicArrayList)
+    class(BooleanFileVisitor), target :: this
+    class(BasicArrayList), target, optional :: j_filterStringBasicArrayList
+        this%f_filterStringBasicArrayList => j_filterStringBasicArrayList
+  end subroutine
 
-procedure TBooleanFileVisitor.setFilterStringBasicArrayList(filterStringBasicArrayList: TBasicArrayList);
-begin
-        Self.filterStringBasicArrayList := filterStringBasicArrayList;
-end;
-    
-
-function TBooleanFileVisitor.visit(file_: TAbFile; fileNameString: string): Boolean;
-begin
-        Exit(False);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BooleanFileVisitor_jm_visit_2(this, j_file, j_fileNameString) result(jresult)
+    class(BooleanFileVisitor), target :: this
+    class(AbFile), target, optional :: j_file
+    character(len=*), intent(in) :: j_fileNameString
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
+end module BooleanFileVisitor_m
 

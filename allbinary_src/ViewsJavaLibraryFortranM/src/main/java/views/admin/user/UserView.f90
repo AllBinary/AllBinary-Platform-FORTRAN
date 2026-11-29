@@ -1,88 +1,89 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.user
+module UserView_m
+  use JR_m
+  use UserDomNode_m
+  use UserInterface_m
+  use DomNodeInterface_m
+  use LogUtil_m
+  use TransformInfoInterface_m
+  use HttpContextView_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.user
-unit UserView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, UserInterface, LogUtil, TransformInfoInterface, HttpContextView;
-
-type
-  {AB:TYPES}
-  TUserView = class(THttpContextView)
-  public
-    logUtil: TLogUtil;
-    user: IUserInterface;
-    procedure InitFields;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        procedure addDomNodeInterfaces; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  UserDomNode, DomNodeInterface;
+  type, extends(HttpContextView) :: UserView
+    class(UserInterface), pointer :: f_user => null()
+  contains
+    procedure :: jm_addDomNodeInterfaces_0 => UserView_jm_addDomNodeInterfaces_0
+    procedure :: jm_view_0 => UserView_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function UserView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserView)
+      jresult => object
+    end select
+  end function
+
+  recursive function UserView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(UserView), pointer :: this
+    allocate(this)
+    this%jclass = 'UserView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        continue ! super()
+  end function
 
-constructor TUserView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-end;
-    
+  recursive subroutine UserView_jm_addDomNodeInterfaces_0(this)
+    class(UserView), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_addDomNodeInterface_1(DomNodeInterface_jcast(UserDomNode_jnew_1(this%f_user)))
+  end subroutine
 
-procedure TUserView.addDomNodeInterfaces;
-begin
-        Self.addDomNodeInterface((TJava.ToObject(TUserDomNode.Create(Self.user)) as IDomNodeInterface));
-end;
-    
-
-// throws Exception
-function TUserView.view: string;
-begin
-        try
-            Self.addDomNodeInterfaces();
-            Exit(inherited view());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserView_jm_view_0(this) result(jresult)
+    class(UserView), target :: this
+    character(len=:), allocatable :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_addDomNodeInterfaces_0()
+            jresult = this%HttpContextView%jm_view_0()
+            return
+  end function
+end module UserView_m
 

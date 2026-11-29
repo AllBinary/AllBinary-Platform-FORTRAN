@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration.persistance
 module NullRecordComparator_m
   use JR_m
+  use RecordComparator_m
   implicit none
 
   type, extends(RecordComparator) :: NullRecordComparator

@@ -97,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_LISTENER = ' Listener: '
         jdiscardRef => j_stringBuffer%jm_append_1('Total Listeners: ')
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_eventListenerInterfaceList%jm_contains_1(j_eventListenerInterface))) then
             jdiscardBoolean = this%f_eventListenerInterfaceList%jm_add_1(j_eventListenerInterface)
         end if
@@ -145,6 +147,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_eventListenerInterfaceList%jm_contains_1(j_eventListenerInterface))) then
             jdiscardBoolean = this%f_eventListenerInterfaceList%jm_add_1(j_eventListenerInterface)
         end if
@@ -160,6 +163,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_eventListenerInterfaceList%jm_remove_1(j_eventListenerInterface)
   end subroutine
 
@@ -173,6 +177,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_eventListenerInterfaceList%jm_remove_1(j_eventListenerInterface)
   end subroutine
 
@@ -190,6 +195,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         continue
         do while ((j_index < this%f_eventListenerInterfaceList%jm_size_0()))
@@ -211,6 +217,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_eventListenerInterface%jm_onEvent_1(j_eventObject)
   end subroutine
 

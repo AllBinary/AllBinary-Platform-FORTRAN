@@ -1,65 +1,88 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package taghelpers
+module OrderHistoryHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LicensingException_m
+  use HelperFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package taghelpers
-unit OrderHistoryHelperFactory;
+  type, extends(JObject) :: OrderHistoryHelperFactory
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: OrderHistoryHelperFactory_jcell_CLASSNAME
+  logical, save :: OrderHistoryHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: OrderHistoryHelperFactory_jcell_FACTORYNAME
+  logical, save :: OrderHistoryHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function OrderHistoryHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OrderHistoryHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OrderHistoryHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TOrderHistoryHelperFactory = class(TObject)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-        constructor Create;
-        class function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; static;
-  end;
+  function OrderHistoryHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. OrderHistoryHelperFactory_jset_CLASSNAME) then
+      OrderHistoryHelperFactory_jset_CLASSNAME = .true.
+      OrderHistoryHelperFactory_jcell_CLASSNAME = 'taghelpers.OrderHistoryHelper'
+    end if
+    jresult = OrderHistoryHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  LicensingException, HelperFactory;
+  subroutine OrderHistoryHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    OrderHistoryHelperFactory_jset_CLASSNAME = .true.
+    OrderHistoryHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function OrderHistoryHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. OrderHistoryHelperFactory_jset_FACTORYNAME) then
+      OrderHistoryHelperFactory_jset_FACTORYNAME = .true.
+      OrderHistoryHelperFactory_jcell_FACTORYNAME = 'taghelpers.OrderHistoryHelperFactory'
+    end if
+    jresult = OrderHistoryHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
-    
+  subroutine OrderHistoryHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    OrderHistoryHelperFactory_jset_FACTORYNAME = .true.
+    OrderHistoryHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-constructor TOrderHistoryHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  recursive function OrderHistoryHelperFactory_jnew_0() result(this)
+    class(OrderHistoryHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OrderHistoryHelperFactory'
+        continue
+  end function
 
-// throws LicensingException
-class function TOrderHistoryHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TOrderHistoryHelperFactory.FACTORYNAME, TOrderHistoryHelperFactory.CLASSNAME, hashMap_, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOrderHistoryHelperFactory.CLASSNAME := 'taghelpers.OrderHistoryHelper';
-  TOrderHistoryHelperFactory.FACTORYNAME := 'taghelpers.OrderHistoryHelperFactory';
-  {AB:END}
-
-end.
+  recursive function OrderHistoryHelperFactory_jm_getInstance_2(j_hashMap, j_pageContext) result(jresult)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(OrderHistoryHelperFactory_jstatic_FACTORYNAME(), OrderHistoryHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module OrderHistoryHelperFactory_m
 

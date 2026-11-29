@@ -25,7 +25,7 @@ module VectorRotationAnimationInterfaceFactory_m
   implicit none
 
   type, extends(AnimationInterfaceFactoryInterface) :: VectorRotationAnimationInterfaceFactory
-    integer(4), allocatable :: f_currentPoints(:,:,:)
+    type(JIntArray2), allocatable :: f_currentPoints(:)
     class(BasicColor), pointer :: f_basicColor => null()
     class(AnimationBehaviorFactory), pointer :: f_animationBehaviorFactory => null()
   contains
@@ -50,7 +50,7 @@ contains
   end function
 
   recursive function VectorRotationAnimationInterfaceFactory_jnew_3(j_currentPoints, j_basicColor, j_animationBehaviorFactory) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehaviorFactory), target, optional :: j_animationBehaviorFactory
     class(VectorRotationAnimationInterfaceFactory), pointer :: this
@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorRotationAnimationInterfaceFactory'
     jtemp1 => NullUtil_jm_getInstance_0()

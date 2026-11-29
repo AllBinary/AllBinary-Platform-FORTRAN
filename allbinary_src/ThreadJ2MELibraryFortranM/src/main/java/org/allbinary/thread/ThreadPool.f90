@@ -144,6 +144,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_isAlive)) then
             this%f_isAlive = .true.
             this%f_taskQueue => BasicArrayListD_jnew_0()
@@ -177,6 +178,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             if ((.not. this%f_isAlive)) then
                 call this%jm_init_0()
@@ -214,6 +216,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             if ((.not. this%f_isAlive)) then
                 call this%jm_init_0()
@@ -235,6 +238,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             do while ((this%f_taskQueue%jm_size_0() == 0))
                 if ((.not. this%f_isAlive)) then
@@ -257,6 +261,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             if (this%f_isAlive) then
                 call this%f_taskQueue%jm_clear_0()
@@ -272,6 +277,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             if (this%f_isAlive) then
                 this%f_isAlive = .false.
@@ -288,6 +294,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             this%f_isAlive = .false.
             call this%f_taskQueue%jm_clear_0()
@@ -327,6 +334,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_numThreads == 1)) then
             this%f_isAlive = .false.
             call this%f_taskQueue%jm_clear_0()

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module ItemIndexPaintable_m
   use JR_m
+  use Graphics_m
   use ABCustomItem_m
   implicit none
 

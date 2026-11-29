@@ -1,81 +1,101 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.tags
+module ParentInventoryTagHelper_m
+  use JR_m
+  use StringMaker_m
+  use HelperTag_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.tags
-unit ParentInventoryTagHelper;
+  type, extends(JObject) :: ParentInventoryTagHelper
+  contains
+    procedure :: jm_isValid_2 => ParentInventoryTagHelper_jm_isValid_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ParentInventoryTagHelper), pointer, save :: ParentInventoryTagHelper_jcell_instance => null()
+  logical, save :: ParentInventoryTagHelper_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ParentInventoryTagHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ParentInventoryTagHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ParentInventoryTagHelper)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TParentInventoryTagHelper = class(TObject)
-  public
-    class var instance: TParentInventoryTagHelper;
-    constructor Create;
-        class function getInstance: TParentInventoryTagHelper; static;
-        procedure isValid(tagClass: TObject; parentTag: TTag); virtual;
-  end;
+  function ParentInventoryTagHelper_jstatic_instance() result(jresult)
+    class(ParentInventoryTagHelper), pointer :: jresult
+    if (.not. ParentInventoryTagHelper_jset_instance) then
+      ParentInventoryTagHelper_jset_instance = .true.
+      ParentInventoryTagHelper_jcell_instance => ParentInventoryTagHelper_jnew_0()
+    end if
+    jresult => ParentInventoryTagHelper_jcell_instance
+  end function
 
-implementation
-uses
-  HelperTag, StringMaker;
+  subroutine ParentInventoryTagHelper_jsetstatic_instance(jvalue)
+    class(ParentInventoryTagHelper), target, optional :: jvalue
+    ParentInventoryTagHelper_jset_instance = .true.
+    if (present(jvalue)) then
+      ParentInventoryTagHelper_jcell_instance => jvalue
+    else
+      ParentInventoryTagHelper_jcell_instance => null()
+    end if
+  end subroutine
 
+  function ParentInventoryTagHelper_jnew_0() result(this)
+    class(ParentInventoryTagHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'ParentInventoryTagHelper'
+  end function
 
-{AB:CODE}
+  recursive function ParentInventoryTagHelper_jm_getInstance_0() result(jresult)
+    class(ParentInventoryTagHelper), pointer :: jresult
+        jresult => ParentInventoryTagHelper_jstatic_instance()
+        return
+  end function
 
-constructor TParentInventoryTagHelper.Create;
-begin
-  inherited Create;
-end;
-    
-
-class function TParentInventoryTagHelper.getInstance: TParentInventoryTagHelper;
-begin
-        Exit(TParentInventoryTagHelper.instance);
-end;
-    
-
-// throws Exception
-procedure TParentInventoryTagHelper.isValid(tagClass: TObject; parentTag: TTag);
-var
-  stringBuffer: TStringMaker;
-begin
-        if (parentTag) = (nil) then begin
-            raise SysUtils.Exception.Create('Must have parent tag.');
-        end else if not (((TJava.ToObject(parentTag) is THelperTag))) then begin
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append('Must have at least a ');
-            stringBuffer.append('tags.HelperTag');
-            stringBuffer.append(' as parent');
-            stringBuffer.append('and not: ');
-            stringBuffer.append(TJava.ToObject(parentTag).ClassType.ClassName);
-            raise SysUtils.Exception.Create(stringBuffer.toString());
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TParentInventoryTagHelper.instance := TParentInventoryTagHelper.Create();
-  {AB:END}
-
-end.
+  recursive subroutine ParentInventoryTagHelper_jm_isValid_2(this, j_tagClass, j_parentTag)
+    class(ParentInventoryTagHelper), target :: this
+    class(JObject), target, optional :: j_tagClass
+    class(Tag), target, optional :: j_parentTag
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. present(j_parentTag))) then
+            error stop JR_toString(JR_newJObject('Exception'))
+        else if ((.not. ((JR_className(j_parentTag) == 'HelperTag')))) then
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1('Must have at least a ')
+            jdiscardRef => j_stringBuffer%jm_append_1('tags.HelperTag')
+            jdiscardRef => j_stringBuffer%jm_append_1(' as parent')
+            jdiscardRef => j_stringBuffer%jm_append_1('and not: ')
+            jtemp1 = JR_className(j_parentTag)
+            jdiscardRef => j_stringBuffer%jm_append_1(jtemp1)
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+  end subroutine
+end module ParentInventoryTagHelper_m
 

@@ -98,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_length = size(j_data, 1)
         j_i = (j_length - 1)
         j_tsUtil => TsUtil_jm_getInstance_0()
@@ -160,6 +161,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_iterations = this%jm_factorial_1(size(j_data, 1))
         call JR_print(this%f_TOTAL_ITERATIONS_TABLE)
         call JR_println(JR_longString(j_iterations))
@@ -187,6 +189,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_TOTAL = 7
         j_data = JR_newRefArray(j_TOTAL)
         j_i = 0
@@ -198,7 +201,7 @@ contains
         j_permutationVisitor => ObjectPermutationVisitor_jnew_1(j_data)
         j_ORIGINAL_DATA_LABEL = 'Original Data: '
         call JR_print(j_ORIGINAL_DATA_LABEL)
-        jdiscardRef => j_permutationVisitor%jm_visit_1(j_data)
+        jdiscardRef => j_permutationVisitor%jm_visit_1(JR_boxRefArray(j_data))
         jtemp1 => OrderedObjectArrayPermutationUtil_jm_getInstance_0()
         call jtemp1%jm_generate_2(j_data, j_permutationVisitor)
   end subroutine

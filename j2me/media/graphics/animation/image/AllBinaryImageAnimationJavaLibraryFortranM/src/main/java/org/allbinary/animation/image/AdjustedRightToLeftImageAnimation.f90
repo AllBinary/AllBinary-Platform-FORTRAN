@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module AdjustedRightToLeftImageAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use AnimationBehavior_m
   use RightToLeftImageAnimation_m
   implicit none
@@ -53,6 +55,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AdjustedRightToLeftImageAnimation'
     
@@ -81,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RightToLeftImageAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
   end subroutine
 end module AdjustedRightToLeftImageAnimation_m

@@ -92,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => StringUtil_jm_getInstance_0()
         jtemp3 => StringMaker_jnew_0()
         jtemp2 => jtemp3%jm_append_1(jtemp4%jm_toString_1(j_task))
@@ -114,6 +115,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp8 => StringUtil_jm_getInstance_0()
         jtemp7 => StringMaker_jnew_0()
         jtemp6 => jtemp7%jm_append_1(this%f_threadPoolStrings%f_START_TASK)
@@ -135,6 +137,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp12 => StringUtil_jm_getInstance_0()
         jtemp11 => StringMaker_jnew_0()
         jtemp10 => jtemp11%jm_append_1(this%f_threadPoolStrings%f_COMPLETE_TASK)

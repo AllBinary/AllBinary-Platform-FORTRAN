@@ -1,72 +1,81 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.shader
-unit ShaderStrings;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles.shader
+module ShaderStrings_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ShaderStrings
+    character(len=:), allocatable :: f_NO_PROGRAM_HANDLE
+    character(len=:), allocatable :: f_UNIFORM_BLOCK_HANDLE
+    character(len=:), allocatable :: f_UNIFORM_HANDLE
+    character(len=:), allocatable :: f_UNIFORM_ATTRIBUTE_HANDLE
+  end type
 
-interface
+  class(ShaderStrings), pointer, save :: ShaderStrings_jcell_instance => null()
+  logical, save :: ShaderStrings_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TShaderStrings = class(TObject)
-  public
-    NO_PROGRAM_HANDLE: string;
-    UNIFORM_BLOCK_HANDLE: string;
-    UNIFORM_HANDLE: string;
-    UNIFORM_ATTRIBUTE_HANDLE: string;
-    class var instance: TShaderStrings;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TShaderStrings; static;
-  end;
+  function ShaderStrings_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ShaderStrings), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ShaderStrings)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ShaderStrings_jstatic_instance() result(jresult)
+    class(ShaderStrings), pointer :: jresult
+    if (.not. ShaderStrings_jset_instance) then
+      ShaderStrings_jset_instance = .true.
+      ShaderStrings_jcell_instance => ShaderStrings_jnew_0()
+    end if
+    jresult => ShaderStrings_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine ShaderStrings_jsetstatic_instance(jvalue)
+    class(ShaderStrings), target, optional :: jvalue
+    ShaderStrings_jset_instance = .true.
+    if (present(jvalue)) then
+      ShaderStrings_jcell_instance => jvalue
+    else
+      ShaderStrings_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TShaderStrings.InitFields;
-begin
-  Self.NO_PROGRAM_HANDLE := 'No program handle';
-  Self.UNIFORM_BLOCK_HANDLE := 'Uniform Block Handle: ';
-  Self.UNIFORM_HANDLE := 'Uniform Handle: ';
-  Self.UNIFORM_ATTRIBUTE_HANDLE := 'Uniform Attribute Handle: ';
-end;
+  function ShaderStrings_jnew_0() result(this)
+    class(ShaderStrings), pointer :: this
+    allocate(this)
+    this%jclass = 'ShaderStrings'
+    this%f_NO_PROGRAM_HANDLE = ''
+    this%f_UNIFORM_BLOCK_HANDLE = ''
+    this%f_UNIFORM_HANDLE = ''
+    this%f_UNIFORM_ATTRIBUTE_HANDLE = ''
+    this%f_NO_PROGRAM_HANDLE = 'No program handle'
+    this%f_UNIFORM_BLOCK_HANDLE = 'Uniform Block Handle: '
+    this%f_UNIFORM_HANDLE = 'Uniform Handle: '
+    this%f_UNIFORM_ATTRIBUTE_HANDLE = 'Uniform Attribute Handle: '
+  end function
 
-constructor TShaderStrings.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TShaderStrings.getInstance: TShaderStrings;
-begin
-        Exit(TShaderStrings.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TShaderStrings.instance := TShaderStrings.Create();
-  {AB:END}
-
-end.
+  recursive function ShaderStrings_jm_getInstance_0() result(jresult)
+    class(ShaderStrings), pointer :: jresult
+        jresult => ShaderStrings_jstatic_instance()
+        return
+  end function
+end module ShaderStrings_m
 

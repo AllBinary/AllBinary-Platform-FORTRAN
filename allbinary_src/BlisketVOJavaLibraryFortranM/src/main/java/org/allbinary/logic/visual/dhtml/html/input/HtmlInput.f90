@@ -1,121 +1,140 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.dhtml.html.input
+module HtmlInput_m
+  use JR_m
+  use StringUtil_m
+  use HtmlTag_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.dhtml.html.input
-unit HtmlInput;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, HtmlTag;
-
-type
-  {AB:TYPES}
-  THtmlInput = class(THtmlTag)
-  public
-    END_: string;
-    STARTINPUT: string;
-    ENDINPUT: string;
-    TYPE__: string;
-    NAME_: string;
-    before: string;
-    type_: string;
-    name: string;
-    after: string;
-    procedure InitFields;
-        constructor Create(before: string; type_: string; name: string; after: string);
-        function toString: string; override;
-  end;
-
-implementation
-uses
-  StringUtil;
+  type, extends(HtmlTag) :: HtmlInput
+    character(len=:), allocatable :: f_END
+    character(len=:), allocatable :: f_STARTINPUT
+    character(len=:), allocatable :: f_ENDINPUT
+    character(len=:), allocatable :: f_TYPE_u4
+    character(len=:), allocatable :: f_NAME_u4
+    character(len=:), allocatable :: f_before
+    character(len=:), allocatable :: f_type_u0
+    character(len=:), allocatable :: f_name_u0
+    character(len=:), allocatable :: f_after
+  contains
+    procedure :: jm_toString_0 => HtmlInput_jm_toString_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure THtmlInput.InitFields;
-begin
-  Self.END_ := '>';
-  Self.STARTINPUT := '<INPUT ';
-  Self.ENDINPUT := '</INPUT>';
-  Self.TYPE__ := 'TYPE="';
-  Self.NAME_ := 'NAME="';
-  
-  
-  
-  
-end;
+  function HtmlInput_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(HtmlInput), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (HtmlInput)
+      jresult => object
+    end select
+  end function
+
+  recursive function HtmlInput_jnew_4(j_before, j_type, j_name, j_after) result(this)
+    character(len=*), intent(in) :: j_before
+    character(len=*), intent(in) :: j_type
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_after
+    class(HtmlInput), pointer :: this
+    allocate(this)
+    this%jclass = 'HtmlInput'
+    this%f_END = ''
+    this%f_STARTINPUT = ''
+    this%f_ENDINPUT = ''
+    this%f_TYPE_u4 = ''
+    this%f_NAME_u4 = ''
+    this%f_before = ''
+    this%f_type_u0 = ''
+    this%f_name_u0 = ''
+    this%f_after = ''
+    this%f_END = '>'
+    this%f_STARTINPUT = '<INPUT '
+    this%f_ENDINPUT = '</INPUT>'
+    this%f_TYPE_u4 = JR_unescape('TYPE=\"')
+    this%f_NAME_u4 = JR_unescape('NAME=\"')
     
-
-constructor THtmlInput.Create(before: string; type_: string; name: string; after: string);
-begin
-    inherited Create;
-    InitFields;
-        Self.before := before;
-        Self.type_ := type_;
-        Self.name := name;
-        Self.after := after;
-end;
     
+    
+    
+        this%f_before = j_before
+        this%f_type_u0 = j_type
+        this%f_name_u0 = j_name
+        this%f_after = j_after
+  end function
 
-function THtmlInput.toString: string;
-var
-  stringUtil_: TStringUtil;
-  result_: string;
-  attributeKeys: TArray<TObject>;
-  attributeSize: Integer;
-  key: string;
-  value: string;
-  i: Integer;
-begin
-        stringUtil_ := TStringUtil.getInstance();
-        result_ := stringUtil_.EMPTY_STRING;
-        attributeKeys := Self.otherAttributes.keySet().toArray();
-        attributeSize := System.Length(attributeKeys);
-        result_ := Self.before;
-        result_ := result_ + Self.STARTINPUT;
-        result_ := result_ + Self.TYPE__;
-        result_ := result_ + Self.type_;
-        result_ := result_ + '" ';
-        result_ := result_ + Self.NAME_;
-        result_ := result_ + Self.name;
-        result_ := result_ + '" ';
-        for i := 0 to attributeSize - 1 do begin
-            key := TJava.UnboxString(TJava.ToObject(attributeKeys[i]));
-            value := TJava.UnboxString(TJava.ToObject(Self.otherAttributes.get(key)));
-            if ((value) <> ('')) and ((CompareStr(value, stringUtil_.EMPTY_STRING)) <> (0)) then begin
-                result_ := result_ + key;
-                result_ := result_ + '="';
-                result_ := result_ + value;
-                result_ := result_ + '" ';
-            end;
-        end;
-        result_ := result_ + Self.END_;
-        result_ := result_ + Self.ENDINPUT;
-        result_ := result_ + Self.after;
-        Exit(result_);
-end;
+  recursive function HtmlInput_jm_toString_0(this) result(jresult)
+    class(HtmlInput), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringUtil), pointer :: j_stringUtil
+    character(len=:), allocatable :: j_result
+    type(JRef), allocatable :: j_attributeKeys(:)
+    integer(4) :: j_attributeSize
+    character(len=:), allocatable :: j_key
+    character(len=:), allocatable :: j_value
+    integer(4) :: j_i
+    class(JObject), pointer :: jtemp1
+    logical :: jsc_N67335
+        j_stringUtil => StringUtil_jm_getInstance_0()
+        j_result = j_stringUtil%f_EMPTY_STRING
+        jtemp1 => this%f_otherAttributes%jm_keySet_0()
+        j_attributeKeys = jtemp1%jm_toArray_0()
+        j_attributeSize = size(j_attributeKeys, 1)
+        j_result = this%f_before
+        j_result = j_result // this%f_STARTINPUT
+        j_result = j_result // this%f_TYPE_u4
+        j_result = j_result // this%f_type_u0
+        j_result = j_result // JR_unescape('\" ')
+        j_result = j_result // this%f_NAME_u4
+        j_result = j_result // this%f_name_u0
+        j_result = j_result // JR_unescape('\" ')
+        j_i = 0
+        do while ((j_i < j_attributeSize))
+            j_key = JR_toString(j_attributeKeys((j_i) + 1)%v)
+            j_value = JR_toString(this%f_otherAttributes%jm_get_1(j_key))
+            jsc_N67335 = .true.
+            if (jsc_N67335) then
+                jsc_N67335 = (JR_compareTo(j_value, j_stringUtil%f_EMPTY_STRING) /= 0)
+            end if
+            if (jsc_N67335) then
+                j_result = j_result // j_key
+                j_result = j_result // JR_unescape('=\"')
+                j_result = j_result // j_value
+                j_result = j_result // JR_unescape('\" ')
+            end if
+            j_i = j_i + 1
+        end do
+        j_result = j_result // this%f_END
+        j_result = j_result // this%f_ENDINPUT
+        j_result = j_result // this%f_after
+        jresult = j_result
+        return
+  end function
+end module HtmlInput_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function HtmlInput_jnew_4_jext(p1, p2, p3, p4) result(this)
+  use HtmlInput_m, only: JObject, HtmlInput_jnew_4
+  implicit none
+      character(len=*), intent(in) :: p1
+      character(len=*), intent(in) :: p2
+      character(len=*), intent(in) :: p3
+      character(len=*), intent(in) :: p4
+  class(JObject), pointer :: this
+  this => HtmlInput_jnew_4(p1, p2, p3, p4)
+end function
 

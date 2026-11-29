@@ -20,7 +20,7 @@ module VirtualKeyboardEventListenerInterface_m
 
   type, extends(EventListenerInterface) :: VirtualKeyboardEventListenerInterface
   contains
-    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardEventListenerInterface_jm_onVirtualKeyboardEvent_1
+    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardEventListenerInterface_jm_onVirtualKeyb_93e1d853
   end type
 
 
@@ -43,7 +43,7 @@ contains
     this%jclass = 'VirtualKeyboardEventListenerInterface'
   end function
 
-  recursive subroutine VirtualKeyboardEventListenerInterface_jm_onVirtualKeyboardEvent_1(this, j_virtualKeyboardEvent)
+  recursive subroutine VirtualKeyboardEventListenerInterface_jm_onVirtualKeyb_93e1d853(this, j_virtualKeyboardEvent)
     class(VirtualKeyboardEventListenerInterface), target :: this
     class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
     error stop 'AbstractMethodError: VirtualKeyboardEventListenerInterface.onVirtualKeyboardEvent'

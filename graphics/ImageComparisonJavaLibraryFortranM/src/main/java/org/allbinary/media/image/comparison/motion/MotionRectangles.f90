@@ -1,105 +1,106 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.comparison.motion
+module MotionRectangles_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use ImageComparisonResult_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.comparison.motion
-unit MotionRectangles;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, ImageComparisonResult;
-
-type
-  {AB:TYPES}
-  TMotionRectangles = class(TObject)
-  public
-    name: string;
-    rectangleVector: TBasicArrayList;
-    imageComparisonResult: TImageComparisonResult;
-    MAX_PIXEL_DISTANCE_THRESHOLD: Integer;
-    procedure InitFields;
-        constructor Create(name: string; imageComparisonResult_: TImageComparisonResult);
-        function getVector: TBasicArrayList; virtual;
-        procedure setVector(rectangleVector: TBasicArrayList); virtual;
-        function getName: string; virtual;
-        function getImageComparisonResult: TImageComparisonResult; virtual;
-        procedure setImageComparisonResult(imageComparisonResult_: TImageComparisonResult); virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(JObject) :: MotionRectangles
+    character(len=:), allocatable :: f_name
+    class(BasicArrayList), pointer :: f_rectangleVector => null()
+    class(ImageComparisonResult), pointer :: f_imageComparisonResult => null()
+    integer(4) :: f_MAX_PIXEL_DISTANCE_THRESHOLD = 0
+  contains
+    procedure :: jm_getVector_0 => MotionRectangles_jm_getVector_0
+    procedure :: jm_setVector_1 => MotionRectangles_jm_setVector_1
+    procedure :: jm_getName_0 => MotionRectangles_jm_getName_0
+    procedure :: jm_getImageComparisonResult_0 => MotionRectangles_jm_getImageComparisonResult_0
+    procedure :: jm_setImageComparisonResult_1 => MotionRectangles_jm_setImageComparisonResult_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TMotionRectangles.InitFields;
-begin
-  
-  
-  
-  Self.MAX_PIXEL_DISTANCE_THRESHOLD := 2;
-end;
+  function MotionRectangles_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MotionRectangles), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MotionRectangles)
+      jresult => object
+    end select
+  end function
+
+  recursive function MotionRectangles_jnew_2(j_name, j_imageComparisonResult) result(this)
+    character(len=*), intent(in) :: j_name
+    class(ImageComparisonResult), target, optional :: j_imageComparisonResult
+    class(MotionRectangles), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'MotionRectangles'
+    this%f_name = ''
     
-
-constructor TMotionRectangles.Create(name: string; imageComparisonResult_: TImageComparisonResult);
-begin
-    inherited Create;
-    InitFields;
-        Self.name := name;
-        Self.setImageComparisonResult(imageComparisonResult_);
-        Self.setVector(TBasicArrayListD.Create());
-end;
     
-
-function TMotionRectangles.getVector: TBasicArrayList;
-begin
-        Exit(Self.rectangleVector);
-end;
     
+    this%f_MAX_PIXEL_DISTANCE_THRESHOLD = 2
+        this%f_name = j_name
+        call this%jm_setImageComparisonResult_1(j_imageComparisonResult)
+        call this%jm_setVector_1(BasicArrayListD_jnew_0())
+  end function
 
-procedure TMotionRectangles.setVector(rectangleVector: TBasicArrayList);
-begin
-        Self.rectangleVector := rectangleVector;
-end;
-    
+  recursive function MotionRectangles_jm_getVector_0(this) result(jresult)
+    class(MotionRectangles), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_rectangleVector
+        return
+  end function
 
-function TMotionRectangles.getName: string;
-begin
-        Exit(Self.name);
-end;
-    
+  recursive subroutine MotionRectangles_jm_setVector_1(this, j_rectangleVector)
+    class(MotionRectangles), target :: this
+    class(BasicArrayList), target, optional :: j_rectangleVector
+        this%f_rectangleVector => j_rectangleVector
+  end subroutine
 
-function TMotionRectangles.getImageComparisonResult: TImageComparisonResult;
-begin
-        Exit(Self.imageComparisonResult);
-end;
-    
+  recursive function MotionRectangles_jm_getName_0(this) result(jresult)
+    class(MotionRectangles), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-procedure TMotionRectangles.setImageComparisonResult(imageComparisonResult_: TImageComparisonResult);
-begin
-        Self.imageComparisonResult := imageComparisonResult_;
-end;
+  recursive function MotionRectangles_jm_getImageComparisonResult_0(this) result(jresult)
+    class(MotionRectangles), target :: this
+    class(ImageComparisonResult), pointer :: jresult
+        jresult => this%f_imageComparisonResult
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine MotionRectangles_jm_setImageComparisonResult_1(this, j_imageComparisonResult)
+    class(MotionRectangles), target :: this
+    class(ImageComparisonResult), target, optional :: j_imageComparisonResult
+        this%f_imageComparisonResult => j_imageComparisonResult
+  end subroutine
+end module MotionRectangles_m
 

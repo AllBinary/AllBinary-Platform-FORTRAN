@@ -23,6 +23,7 @@ module LockedFeatureNotificationUtil_m
   use ErrorSound_m
   use PrimaryPlayerQueueFactory_m
   use LicenseStrings_m
+  use PlayerQueue_m
   implicit none
 
   type, extends(JObject) :: LockedFeatureNotificationUtil
@@ -90,7 +91,7 @@ contains
 
   recursive subroutine LockedFeatureNotificationUtil_jm_fire_0(this)
     class(LockedFeatureNotificationUtil), target :: this
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp5
+    class(PlayerQueue), pointer :: jtemp5
     class(GameNotificationEventHandler), pointer :: jtemp6
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -99,8 +100,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp5 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp5%jm_add_1(ErrorSound_jm_getInstance_0())
+        call jtemp5%jm_add_1(ErrorSound_jm_getInstance_0())
         jtemp6 => GameNotificationEventHandler_jm_getInstance_0()
         call jtemp6%jm_fireEvent_1(this%f_gameNotificationEvent)
   end subroutine
@@ -108,7 +110,7 @@ contains
   recursive subroutine LockedFeatureNotificationUtil_jm_fireWithColor_1(this, j_basicColor)
     class(LockedFeatureNotificationUtil), target :: this
     class(BasicColor), target, optional :: j_basicColor
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp7
+    class(PlayerQueue), pointer :: jtemp7
     class(GameNotificationEventHandler), pointer :: jtemp8
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -117,8 +119,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp7 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp7%jm_add_1(ErrorSound_jm_getInstance_0())
+        call jtemp7%jm_add_1(ErrorSound_jm_getInstance_0())
         call this%f_gameNotificationEvent%jm_setBasicColorP_1(j_basicColor)
         jtemp8 => GameNotificationEventHandler_jm_getInstance_0()
         call jtemp8%jm_fireEvent_1(this%f_gameNotificationEvent)

@@ -1,78 +1,85 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.pipeline
+module GraphicsPipeline_m
+  use JR_m
+  use GPoint_m
+  use PointFactory_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use BasicGraphicsPipeline_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.pipeline
-unit GraphicsPipeline;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, BasicGraphicsPipeline;
-
-type
-  {AB:TYPES}
-  TGraphicsPipeline = class(TBasicGraphicsPipeline)
-  public
-        constructor Create(points: TBasicArrayList);
-        procedure rotateTheta(aTheta: Double); virtual;
-  end;
-
-implementation
-uses
-  GPoint, PointFactory, BasicArrayListD;
+  type, extends(BasicGraphicsPipeline) :: GraphicsPipeline
+  contains
+    procedure :: jm_rotateTheta_1 => GraphicsPipeline_jm_rotateTheta_1
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TGraphicsPipeline.Create(points: TBasicArrayList);
-begin
-        inherited Create(points);
-end;
-    
+  function GraphicsPipeline_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GraphicsPipeline), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GraphicsPipeline)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-procedure TGraphicsPipeline.rotateTheta(aTheta: Double);
-var
-  newVector: TBasicArrayList;
-  size: Integer;
-  secondPoint: TGPoint;
-  secondX: Double;
-  secondY: Double;
-  point: TGPoint;
-  index: Integer;
-begin
-        newVector := TBasicArrayListD.Create();
-        size := Self.pointBasicArrayList.size();
-        for index := 0 to size - 1 do begin
-            secondPoint := TGPoint(TJava.ToObject(Self.pointBasicArrayList.get(index)));
-            secondX := (((secondPoint.getX()) * (Cos(aTheta)))) - (((secondPoint.getY()) * (Sin(aTheta))));
-            secondY := (((secondPoint.getX()) * (Sin(aTheta)))) + (((secondPoint.getY()) * (Cos(aTheta))));
-            point := TPointFactory.getInstance().createXY((Integer(Trunc(secondX))), (Integer(Trunc(secondY))));
-            newVector.add(TJava.Box(point));
-        end;
-        Self.pointBasicArrayList := newVector;
-end;
+  recursive function GraphicsPipeline_jnew_1(j_points) result(this)
+    class(BasicArrayList), target, optional :: j_points
+    class(GraphicsPipeline), pointer :: this
+    allocate(this)
+    this%jclass = 'GraphicsPipeline'
+        continue ! super()
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine GraphicsPipeline_jm_rotateTheta_1(this, j_aTheta)
+    class(GraphicsPipeline), target :: this
+    real(8), value :: j_aTheta
+    class(BasicArrayList), pointer :: j_newVector
+    integer(4) :: j_size
+    class(GPoint), pointer :: j_secondPoint
+    real(8) :: j_secondX
+    real(8) :: j_secondY
+    class(GPoint), pointer :: j_point
+    integer(4) :: j_index
+    class(PointFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_newVector => BasicArrayListD_jnew_0()
+        j_size = this%f_pointBasicArrayList%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_secondPoint => GPoint_jcast(this%f_pointBasicArrayList%jm_get_1(j_index))
+            j_secondX = (((real(j_secondPoint%jm_getX_0(), 8) * cos(j_aTheta))) - ((real(j_secondPoint%jm_getY_0(), 8) * sin(j_aTheta))))
+            j_secondY = (((real(j_secondPoint%jm_getX_0(), 8) * sin(j_aTheta))) + ((real(j_secondPoint%jm_getY_0(), 8) * cos(j_aTheta))))
+            jtemp1 => PointFactory_jm_getInstance_0()
+            j_point => jtemp1%jm_createXY_2((JR_d2i(real(j_secondX, 8))), (JR_d2i(real(j_secondY, 8))))
+            jdiscardBoolean = j_newVector%jm_add_1(j_point)
+            j_index = j_index + 1
+        end do
+        this%f_pointBasicArrayList => j_newVector
+  end subroutine
+end module GraphicsPipeline_m
 

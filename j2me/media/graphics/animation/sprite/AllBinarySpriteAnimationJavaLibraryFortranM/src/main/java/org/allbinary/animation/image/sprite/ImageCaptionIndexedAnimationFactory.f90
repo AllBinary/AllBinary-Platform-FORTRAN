@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image.sprite
 module ImageCaptionIndexedAnimationFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
+  use Player_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use AnimationInterfaceFactoryInterface_m
@@ -83,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ImageCaptionIndexedAnimationFactory'
     this%f_animationFactoryImageScaleUtil => AnimationFactoryImageScaleUtil_jm_getInstance_0()

@@ -14,6 +14,8 @@
 ! package org.allbinary.game.part
 module CountedLayerInterfaceFactoryPart_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Animation_m
   use NullAnimationFactory_m
   use CountedPickedUpLayerInterfaceFactory_m
@@ -49,19 +51,19 @@ module CountedLayerInterfaceFactoryPart_m
     procedure :: jm_getXOffset_0 => CountedLayerInterfaceFactoryPart_jm_getXOffset_0
     procedure :: jm_setXOffset_1 => CountedLayerInterfaceFactoryPart_jm_setXOffset_1
     procedure :: jm_getTotalString_0 => CountedLayerInterfaceFactoryPart_jm_getTotalString_0
-    procedure :: jm_getCountedPickedUpLayerInterfaceFactory_0 => CountedLayerInterfaceFactoryPart_jm_getCountedPickedUpLayerInterfaceFactory_0
-    procedure :: jm_setCountedPickedUpLayerInterfaceFactory_1 => CountedLayerInterfaceFactoryPart_jm_setCountedPickedUpLayerInterfaceFactory_1
+    procedure :: jm_getCountedPickedUpLayerInterfaceFactory_0 => CountedLayerInterfaceFactoryPart_jm_getCountedPickedUp_68fb90fc
+    procedure :: jm_setCountedPickedUpLayerInterfaceFactory_1 => CountedLayerInterfaceFactoryPart_jm_setCountedPickedUp_007d9509
   end type
 
   ! CountedLayerInterfaceFactoryPart used as a UpdateMyFontInterface
   type, extends(UpdateMyFontInterface) :: CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface
     class(CountedLayerInterfaceFactoryPart), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInter_ca6fe60e
   end type
 
-  class(CountedLayerInterfaceFactoryPart), pointer, save :: CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY => null()
-  logical, save :: CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAYER_INTERFACE_FACTORY = .false.
+  class(CountedLayerInterfaceFactoryPart), pointer, save :: CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LA_09a86ef8 => null()
+  logical, save :: CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAY_cc0e5ddc = .false.
 
 contains
 
@@ -73,6 +75,8 @@ contains
     select type (object)
     class is (CountedLayerInterfaceFactoryPart)
       jresult => object
+    class is (CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -84,28 +88,28 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInter_ca6fe60e(this, j_graphics)
     class(CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
   end subroutine
 
-  function CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY() result(jresult)
+  function CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED__aa204dec() result(jresult)
     class(CountedLayerInterfaceFactoryPart), pointer :: jresult
-    if (.not. CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAYER_INTERFACE_FACTORY) then
-      CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAYER_INTERFACE_FACTORY = .true.
-      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY => CountedLayerInterfaceFactoryPart_jnew_2(0, CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+    if (.not. CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAY_cc0e5ddc) then
+      CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAY_cc0e5ddc = .true.
+      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LA_09a86ef8 => CountedLayerInterfaceFactoryPart_jnew_2(0, CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55())
     end if
-    jresult => CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY
+    jresult => CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LA_09a86ef8
   end function
 
-  subroutine CountedLayerInterfaceFactoryPart_jsetstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(jvalue)
+  subroutine CountedLayerInterfaceFactoryPart_jsetstatic_NULL_COUNT_ef7ca82e(jvalue)
     class(CountedLayerInterfaceFactoryPart), target, optional :: jvalue
-    CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAYER_INTERFACE_FACTORY = .true.
+    CountedLayerInterfaceFactoryPart_jset_NULL_COUNTED_LAY_cc0e5ddc = .true.
     if (present(jvalue)) then
-      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY => jvalue
+      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LA_09a86ef8 => jvalue
     else
-      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY => null()
+      CountedLayerInterfaceFactoryPart_jcell_NULL_COUNTED_LA_09a86ef8 => null()
     end if
   end subroutine
 
@@ -122,9 +126,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CountedLayerInterfaceFactoryPart'
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(CountedLayerInterfaceFactoryPart_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     jtemp1 => NullAnimationFactory_jm_getFactoryInstance_0()
     this%f_animationInterface => jtemp1%jm_getInstance_1(0)
@@ -132,7 +137,7 @@ contains
     jtemp2 => NullUtil_jm_getInstance_0()
     this%f_totalString = jtemp2%f_NULL_CHAR_ARRAY
     
-    this%f_countedPickedUpLayerInterfaceFactory => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    this%f_countedPickedUpLayerInterfaceFactory => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55()
     
         this%f_primitiveLongUtil => PrimitiveLongUtil_jm_createPowerOfTen_1(1000)
         call this%jm_init_2(j_total, j_countedPickedUpLayerInterfaceFactory)
@@ -149,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         call this%jm_setXOffset_1((j_font%jm_charsWidth_3(this%f_totalString, 0, this%f_primitiveLongUtil%jm_getCurrentTotalDigits_0()) + (shifta(j_font%jm_getSize_0(), iand(1, 31)))))
         this%f_myFontProcessor => MyFontProcessor_jm_getInstance_0()
@@ -165,6 +171,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setCountedPickedUpLayerInterfaceFactory_1(j_countedPickedUpLayerInterfaceFactory)
         this%f_total = j_total
   end subroutine
@@ -184,6 +191,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_total > 0)) then
             call this%jm_setTotal_1((this%f_total - 1))
             jtemp3 => this%jm_getCountedPickedUpLayerInterfaceFactory_0()
@@ -219,6 +227,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
   end subroutine
 
@@ -261,14 +270,14 @@ contains
         return
   end function
 
-  recursive function CountedLayerInterfaceFactoryPart_jm_getCountedPickedUpLayerInterfaceFactory_0(this) result(jresult)
+  recursive function CountedLayerInterfaceFactoryPart_jm_getCountedPickedUp_68fb90fc(this) result(jresult)
     class(CountedLayerInterfaceFactoryPart), target :: this
     class(CountedPickedUpLayerInterfaceFactory), pointer :: jresult
         jresult => this%f_countedPickedUpLayerInterfaceFactory
         return
   end function
 
-  recursive subroutine CountedLayerInterfaceFactoryPart_jm_setCountedPickedUpLayerInterfaceFactory_1(this, j_countedPickedUpLayerInterfaceFactory)
+  recursive subroutine CountedLayerInterfaceFactoryPart_jm_setCountedPickedUp_007d9509(this, j_countedPickedUpLayerInterfaceFactory)
     class(CountedLayerInterfaceFactoryPart), target :: this
     class(CountedPickedUpLayerInterfaceFactory), target, optional :: j_countedPickedUpLayerInterfaceFactory
         this%f_countedPickedUpLayerInterfaceFactory => j_countedPickedUpLayerInterfaceFactory

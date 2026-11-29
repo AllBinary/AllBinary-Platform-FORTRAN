@@ -1,75 +1,84 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit SelectRTSLayerVisitorFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module SelectRTSLayerVisitorFactory_m
+  use JR_m
+  use Visitor_m
+  use SelectRTSLayerVisitorFactoryInterface_m
+  use SelectRTSLayerVisitor_m
+  use SelectedRTSLayersPlayerGameInput_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(SelectRTSLayerVisitorFactoryInterface) :: SelectRTSLayerVisitorFactory
+  contains
+    procedure :: jm_create_1 => SelectRTSLayerVisitorFactory_jm_create_1
+  end type
 
-interface
+  class(SelectRTSLayerVisitorFactory), pointer, save :: SelectRTSLayerVisitorFactory_jcell_instance => null()
+  logical, save :: SelectRTSLayerVisitorFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Visitor, SelectedRTSLayersPlayerGameInput, SelectRTSLayerVisitorFactoryInterface;
+contains
 
-type
-  {AB:TYPES}
-  TSelectRTSLayerVisitorFactory = class(TInterfacedObject, ISelectRTSLayerVisitorFactoryInterface)
-  public
-    class var instance: TSelectRTSLayerVisitorFactory;
-    function JavaObject: TObject;
-        class function getInstance: TSelectRTSLayerVisitorFactory; static;
-        constructor Create;
-        function create_(selectedRTSLayersPlayerGameInput_: TSelectedRTSLayersPlayerGameInput): TVisitor; virtual;
-  end;
+  function SelectRTSLayerVisitorFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectRTSLayerVisitorFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectRTSLayerVisitorFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  SelectRTSLayerVisitor;
+  function SelectRTSLayerVisitorFactory_jstatic_instance() result(jresult)
+    class(SelectRTSLayerVisitorFactory), pointer :: jresult
+    if (.not. SelectRTSLayerVisitorFactory_jset_instance) then
+      SelectRTSLayerVisitorFactory_jset_instance = .true.
+      SelectRTSLayerVisitorFactory_jcell_instance => SelectRTSLayerVisitorFactory_jnew_0()
+    end if
+    jresult => SelectRTSLayerVisitorFactory_jcell_instance
+  end function
 
+  subroutine SelectRTSLayerVisitorFactory_jsetstatic_instance(jvalue)
+    class(SelectRTSLayerVisitorFactory), target, optional :: jvalue
+    SelectRTSLayerVisitorFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      SelectRTSLayerVisitorFactory_jcell_instance => jvalue
+    else
+      SelectRTSLayerVisitorFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function SelectRTSLayerVisitorFactory_jnew_0() result(this)
+    class(SelectRTSLayerVisitorFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'SelectRTSLayerVisitorFactory'
+        continue
+  end function
 
-function TSelectRTSLayerVisitorFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function SelectRTSLayerVisitorFactory_jm_getInstance_0() result(jresult)
+    class(SelectRTSLayerVisitorFactory), pointer :: jresult
+        jresult => SelectRTSLayerVisitorFactory_jstatic_instance()
+        return
+  end function
 
-class function TSelectRTSLayerVisitorFactory.getInstance: TSelectRTSLayerVisitorFactory;
-begin
-        Exit(TSelectRTSLayerVisitorFactory.instance);
-end;
-    
-
-constructor TSelectRTSLayerVisitorFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-function TSelectRTSLayerVisitorFactory.create_(selectedRTSLayersPlayerGameInput_: TSelectedRTSLayersPlayerGameInput): TVisitor;
-begin
-        Exit(TSelectRTSLayerVisitor.Create());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TSelectRTSLayerVisitorFactory.instance := TSelectRTSLayerVisitorFactory.Create();
-  {AB:END}
-
-end.
+  recursive function SelectRTSLayerVisitorFactory_jm_create_1(this, j_selectedRTSLayersPlayerGameInput) result(jresult)
+    class(SelectRTSLayerVisitorFactory), target :: this
+    class(SelectedRTSLayersPlayerGameInput), target, optional :: j_selectedRTSLayersPlayerGameInput
+    class(Visitor), pointer :: jresult
+        jresult => SelectRTSLayerVisitor_jnew_0()
+        return
+  end function
+end module SelectRTSLayerVisitorFactory_m
 

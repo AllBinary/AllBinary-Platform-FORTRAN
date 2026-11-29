@@ -1,47 +1,72 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.contraints.size
+module TwoDimensionalConstraintInterface_m
+  use JR_m
+  use SizeConstraintInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.contraints.size
-unit TwoDimensionalConstraintInterface;
+  type, extends(JObject) :: TwoDimensionalConstraintInterface
+  contains
+    procedure :: jm_getHeight_0 => TwoDimensionalConstraintInterface_jm_getHeight_0
+    procedure :: jm_getWidth_0 => TwoDimensionalConstraintInterface_jm_getWidth_0
+    procedure :: jm_setHeight_1 => TwoDimensionalConstraintInterface_jm_setHeight_1
+    procedure :: jm_setWidth_1 => TwoDimensionalConstraintInterface_jm_setWidth_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, SizeConstraintInterface;
+  function TwoDimensionalConstraintInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TwoDimensionalConstraintInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TwoDimensionalConstraintInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  ITwoDimensionalConstraintInterface = interface(IJavaObject) ['ITwoDimensionalConstraintInterface']
-        function getHeight: ISizeConstraintInterface;
-        function getWidth: ISizeConstraintInterface;
-        procedure setHeight(heightSizeConstraintInterface: ISizeConstraintInterface);
-        procedure setWidth(widthSizeConstraintInterface: ISizeConstraintInterface);
-  end;
-  TTwoDimensionalConstraintInterface = ITwoDimensionalConstraintInterface;
+  function TwoDimensionalConstraintInterface_jnew_0() result(this)
+    class(TwoDimensionalConstraintInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'TwoDimensionalConstraintInterface'
+  end function
 
-implementation
+  recursive function TwoDimensionalConstraintInterface_jm_getHeight_0(this) result(jresult)
+    class(TwoDimensionalConstraintInterface), target :: this
+    class(SizeConstraintInterface), pointer :: jresult
+    error stop 'AbstractMethodError: TwoDimensionalConstraintInterface.getHeight'
+  end function
 
-{AB:CODE}
+  recursive function TwoDimensionalConstraintInterface_jm_getWidth_0(this) result(jresult)
+    class(TwoDimensionalConstraintInterface), target :: this
+    class(SizeConstraintInterface), pointer :: jresult
+    error stop 'AbstractMethodError: TwoDimensionalConstraintInterface.getWidth'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine TwoDimensionalConstraintInterface_jm_setHeight_1(this, j_heightSizeConstraintInterface)
+    class(TwoDimensionalConstraintInterface), target :: this
+    class(SizeConstraintInterface), target, optional :: j_heightSizeConstraintInterface
+    error stop 'AbstractMethodError: TwoDimensionalConstraintInterface.setHeight'
+  end subroutine
 
-end.
+  recursive subroutine TwoDimensionalConstraintInterface_jm_setWidth_1(this, j_widthSizeConstraintInterface)
+    class(TwoDimensionalConstraintInterface), target :: this
+    class(SizeConstraintInterface), target, optional :: j_widthSizeConstraintInterface
+    error stop 'AbstractMethodError: TwoDimensionalConstraintInterface.setWidth'
+  end subroutine
+end module TwoDimensionalConstraintInterface_m
 

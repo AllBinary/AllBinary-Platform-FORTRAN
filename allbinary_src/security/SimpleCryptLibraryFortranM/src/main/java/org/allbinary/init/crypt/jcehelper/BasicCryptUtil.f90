@@ -98,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_buffer => ByteArrayOutputStream_jnew_0()
         continue
         do while (.true.)
@@ -108,7 +109,7 @@ contains
             call j_buffer%jm_write_1(j_ch)
         end do
         j_decrypted = j_cryptInterface%jm_decrypt_1(j_buffer%jm_toByteArray_0())
-        j_decryptedString = j_decrypted
+        j_decryptedString = JR_fromBytes(j_decrypted)
         j_index = JR_indexOf(j_decryptedString, this%f_XML_START)
         if ((j_index > 0)) then
             j_decryptedString = JR_substring(j_decryptedString, j_index)

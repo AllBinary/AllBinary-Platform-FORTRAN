@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.vector
 module RectangleAnimation_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use BasicColor_m
   use ColorCompositeInterface_m
@@ -35,7 +36,7 @@ module RectangleAnimation_m
   type, extends(ColorCompositeInterface) :: RectangleAnimation_jas_ColorCompositeInterface
     class(RectangleAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getBasicColorP_0 => RectangleAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0
+    procedure :: jm_getBasicColorP_0 => RectangleAnimation_jas_ColorCompositeInterface_jm_getB_69361cbb
   end type
 
 
@@ -49,6 +50,8 @@ contains
     select type (object)
     class is (RectangleAnimation)
       jresult => object
+    class is (RectangleAnimation_jas_ColorCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -60,7 +63,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function RectangleAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0(this) result(jresult)
+  recursive function RectangleAnimation_jas_ColorCompositeInterface_jm_getB_69361cbb(this) result(jresult)
     class(RectangleAnimation_jas_ColorCompositeInterface), target :: this
     class(BasicColor), pointer :: jresult
     jresult => this%jtarget%jm_getBasicColorP_0()
@@ -78,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'RectangleAnimation'
     
@@ -104,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         call j_graphics%jm_drawRect_4(j_x, j_y, this%f_width, this%f_height)
   end subroutine
@@ -137,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%Animation%jm_setBasicColorP_1(j_basicColor)
   end subroutine
 end module RectangleAnimation_m

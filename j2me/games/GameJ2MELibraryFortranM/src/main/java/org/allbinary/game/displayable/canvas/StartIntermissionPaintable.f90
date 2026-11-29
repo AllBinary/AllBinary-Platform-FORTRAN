@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module StartIntermissionPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use BasicColor_m
   use BasicColorFactory_m
@@ -28,6 +30,7 @@ module StartIntermissionPaintable_m
   use StringMaker_m
   use StringUtil_m
   use AllBinaryGameCanvas_m
+  use AllBinaryGameLayerManager_m
   implicit none
 
   type, extends(InitUpdatePaintable) :: StartIntermissionPaintable
@@ -60,7 +63,7 @@ module StartIntermissionPaintable_m
   type, extends(UpdateMyFontInterface) :: StartIntermissionPaintable_jas_UpdateMyFontInterface
     class(StartIntermissionPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => StartIntermissionPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => StartIntermissionPaintable_jas_UpdateMyFontInterface_j_3531498f
   end type
 
 
@@ -74,6 +77,8 @@ contains
     select type (object)
     class is (StartIntermissionPaintable)
       jresult => object
+    class is (StartIntermissionPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -85,7 +90,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine StartIntermissionPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine StartIntermissionPaintable_jas_UpdateMyFontInterface_j_3531498f(this, j_graphics)
     class(StartIntermissionPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -107,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'StartIntermissionPaintable'
     this%f_BEGIN_LEVEL = ''
@@ -118,7 +124,7 @@ contains
     
     
     
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(StartIntermissionPaintable_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     jtemp1 => BasicColorFactory_jm_getInstance_0()
     this%f_basicColor => jtemp1%f_BLACK
@@ -156,7 +162,7 @@ contains
     class(DisplayInfoSingleton), pointer :: j_displayInfo
     integer(4) :: j_beginWidth
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp3
+    class(Font), pointer :: jtemp3
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -164,6 +170,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_existingFont => j_graphics%jm_getFont_0()
         call this%f_fontDebugFactory%jm_setFont_2(this%f_font, j_graphics)

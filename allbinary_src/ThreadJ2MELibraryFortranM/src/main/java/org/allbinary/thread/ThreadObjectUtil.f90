@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call JR_wait(j_anyType)
   end subroutine
 
@@ -88,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call JR_wait(j_anyType)
   end subroutine
 
@@ -103,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => TsUtil_jm_getInstance_0()
         call jtemp1%jm_waitFor_2(j_anyType, j_delay)
   end subroutine
@@ -118,6 +121,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_thread => Thread_jnew_1(j_runnable)
         call j_thread%jm_start_0()
   end subroutine

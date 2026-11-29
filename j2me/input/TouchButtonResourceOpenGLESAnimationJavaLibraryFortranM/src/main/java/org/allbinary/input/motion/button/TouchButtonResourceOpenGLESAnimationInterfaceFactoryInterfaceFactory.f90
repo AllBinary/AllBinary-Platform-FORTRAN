@@ -12,7 +12,7 @@
 !  
 ! Generated Code Do Not Modify
 ! package org.allbinary.input.motion.button
-module TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_m
+module TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8fa6b498
   use JR_m
   use Features_m
   use OpenGLFeatureFactory_m
@@ -20,35 +20,35 @@ module TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_m
   use TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m
   implicit none
 
-  type, extends(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) :: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
+  type, extends(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory) :: TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a
   contains
-    procedure :: jm_init_1 => TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jm_init_1
-    procedure :: jm_isFeature_0 => TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0
+    procedure :: jm_init_1 => TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8943d469
+    procedure :: jm_isFeature_0 => TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8bd72bd6
   end type
 
 
 contains
 
-  function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jcast(object) result(jresult)
+  function TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_3d8edd54(object) result(jresult)
     class(JObject), pointer, intent(in) :: object
-    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory), pointer :: jresult
+    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a), pointer :: jresult
     jresult => null()
     if (.not. associated(object)) return
     select type (object)
-    class is (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
+    class is (TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a)
       jresult => object
     end select
   end function
 
-  recursive function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jnew_0() result(this)
-    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory), pointer :: this
+  recursive function TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_74e9addc() result(this)
+    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a), pointer :: this
     allocate(this)
-    this%jclass = 'TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory'
+    this%jclass = 'TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a'
         continue ! super()
   end function
 
-  recursive subroutine TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jm_init_1(this, j_level)
-    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory), target :: this
+  recursive subroutine TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8943d469(this, j_level)
+    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a), target :: this
     integer(4), value :: j_level
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -57,11 +57,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%jm_initImageCache_2(OpenGLImageCacheFactory_jm_getInstance_0(), j_level)
   end subroutine
 
-  recursive function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0(this) result(jresult)
-    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory), target :: this
+  recursive function TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8bd72bd6(this) result(jresult)
+    class(TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_c7accb2a), target :: this
     logical :: jresult
     class(Features), pointer :: jtemp1
     class(OpenGLFeatureFactory), pointer :: jtemp2
@@ -75,12 +76,12 @@ contains
             return
         end if
   end function
-end module TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_m
+end module TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8fa6b498
 
-function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jnew_0_jext() result(this)
-  use TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_m, only: JObject, TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jnew_0
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_e7f10dfa() result(this)
+  use TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_8fa6b498, only: JObject, TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_74e9addc
   implicit none
   class(JObject), pointer :: this
-  this => TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_jnew_0()
+  this => TouchButtonResourceOpenGLESAnimationInterfaceFactoryIn_74e9addc()
 end function
 

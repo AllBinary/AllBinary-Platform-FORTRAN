@@ -1,87 +1,78 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.shipping.modules
+module UpsShippingModule_m
+  use JR_m
+  use OrderInterface_m
+  use Money_m
+  use ShippingInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.shipping.modules
-unit UpsShippingModule;
+  type, extends(ShippingInterface) :: UpsShippingModule
+    character(len=:), allocatable :: f_name
+    character(len=:), allocatable :: f_description
+  contains
+    procedure :: jm_getCost_1 => UpsShippingModule_jm_getCost_1
+    procedure :: jm_getDescription_0 => UpsShippingModule_jm_getDescription_0
+    procedure :: jm_getName_0 => UpsShippingModule_jm_getName_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OrderInterface, Money, ShippingInterface;
+  function UpsShippingModule_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UpsShippingModule), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UpsShippingModule)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TUpsShippingModule = class(TInterfacedObject, IShippingInterface)
-  public
-    name: string;
-    description: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getCost(order: IOrderInterface): TMoney; virtual;
-        function getDescription: string; virtual;
-        function getName: string; virtual;
-  end;
+  recursive function UpsShippingModule_jnew_0() result(this)
+    class(UpsShippingModule), pointer :: this
+    allocate(this)
+    this%jclass = 'UpsShippingModule'
+    this%f_name = ''
+    this%f_description = ''
+    this%f_name = 'UPS'
+    this%f_description = 'Brown Mail'
+        continue
+  end function
 
-implementation
+  recursive function UpsShippingModule_jm_getCost_1(this, j_order) result(jresult)
+    class(UpsShippingModule), target :: this
+    class(OrderInterface), target, optional :: j_order
+    class(Money), pointer :: jresult
+        jresult => Money_jnew_0()
+        return
+  end function
 
-{AB:CODE}
+  recursive function UpsShippingModule_jm_getDescription_0(this) result(jresult)
+    class(UpsShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_description
+        return
+  end function
 
-procedure TUpsShippingModule.InitFields;
-begin
-  Self.name := 'UPS';
-  Self.description := 'Brown Mail';
-end;
-
-function TUpsShippingModule.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TUpsShippingModule.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TUpsShippingModule.getCost(order: IOrderInterface): TMoney;
-begin
-        Exit(TMoney.Create());
-end;
-    
-
-function TUpsShippingModule.getDescription: string;
-begin
-        Exit(Self.description);
-end;
-    
-
-function TUpsShippingModule.getName: string;
-begin
-        Exit(Self.name);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UpsShippingModule_jm_getName_0(this) result(jresult)
+    class(UpsShippingModule), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
+end module UpsShippingModule_m
 

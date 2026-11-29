@@ -1,107 +1,107 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.j2me.workarea.tools
+module Points_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use PointsInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.j2me.workarea.tools
-unit Points;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, PointsInterface;
-
-type
-  {AB:TYPES}
-  TPoints = class(TInterfacedObject, IPointsInterface)
-  public
-    pointVector: TBasicArrayList;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        procedure init; virtual;
-        function getPoints: TBasicArrayList; virtual;
-        procedure addPoints(vector: TBasicArrayList); virtual;
-        function isValid: Boolean; virtual;
-        function getSize: Integer; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(PointsInterface) :: Points
+    class(BasicArrayList), pointer :: f_pointVector => null()
+  contains
+    procedure :: jm_init_0 => Points_jm_init_0
+    procedure :: jm_getPoints_0 => Points_jm_getPoints_0
+    procedure :: jm_addPoints_1 => Points_jm_addPoints_1
+    procedure :: jm_isValid_0 => Points_jm_isValid_0
+    procedure :: jm_getSize_0 => Points_jm_getSize_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPoints.InitFields;
-begin
-  
-end;
+  function Points_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Points), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Points)
+      jresult => object
+    end select
+  end function
 
-function TPoints.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function Points_jnew_0() result(this)
+    class(Points), pointer :: this
+    allocate(this)
+    this%jclass = 'Points'
     
+        this%f_pointVector => BasicArrayListD_jnew_0()
+  end function
 
-constructor TPoints.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.pointVector := TBasicArrayListD.Create();
-end;
-    
+  recursive subroutine Points_jm_init_0(this)
+    class(Points), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_pointVector%jm_clear_0()
+  end subroutine
 
-procedure TPoints.init;
-begin
-        Self.pointVector.clear();
-end;
-    
+  recursive function Points_jm_getPoints_0(this) result(jresult)
+    class(Points), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_pointVector
+        return
+  end function
 
-function TPoints.getPoints: TBasicArrayList;
-begin
-        Exit(Self.pointVector);
-end;
-    
+  recursive subroutine Points_jm_addPoints_1(this, j_vector)
+    class(Points), target :: this
+    class(BasicArrayList), target, optional :: j_vector
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_pointVector%jm_addAll2_1(j_vector)
+  end subroutine
 
-procedure TPoints.addPoints(vector: TBasicArrayList);
-begin
-        Self.pointVector.addAll2(vector);
-end;
-    
+  recursive function Points_jm_isValid_0(this) result(jresult)
+    class(Points), target :: this
+    logical :: jresult
+        if ((this%f_pointVector%jm_size_0() > 1)) then
+            jresult = .true.
+            return
+        else
+            jresult = .false.
+            return
+        end if
+  end function
 
-function TPoints.isValid: Boolean;
-begin
-        if (Self.pointVector.size()) > (1) then begin
-            Exit(True);
-        end else begin
-            Exit(False);
-        end;
-end;
-    
-
-function TPoints.getSize: Integer;
-begin
-        Exit(Self.pointVector.size());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function Points_jm_getSize_0(this) result(jresult)
+    class(Points), target :: this
+    integer(4) :: jresult
+        jresult = this%f_pointVector%jm_size_0()
+        return
+  end function
+end module Points_m
 

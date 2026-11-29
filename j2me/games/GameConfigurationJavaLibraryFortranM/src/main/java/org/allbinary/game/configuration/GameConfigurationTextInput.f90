@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration
 module GameConfigurationTextInput_m
   use JR_m
+  use TextField_m
   use StdUtil_m
   use StringUtil_m
   use ABHashtable_m
@@ -121,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameConfigurationTextInput'
     this%f_label = ''
@@ -147,7 +149,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_anyType => j_textField%jm_getLabel_0()
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_anyType => JR_boxString(j_textField%jm_getLabel_0())
         associate (jstaticref2 => GameConfigurationTextInput_jstatic_hashtable())
         j_gameConfigurationTextInput => GameConfigurationTextInput_jcast(jstaticref2%jm_get_1(j_anyType))
         end associate

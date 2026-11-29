@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.hud.basic.notification
 module GameNotificationHud_m
   use JR_m
+  use Graphics_m
   use BasicHud_m
   use BasicHudFactory_m
   use GameNotificationEvent_m
@@ -44,7 +45,7 @@ module GameNotificationHud_m
   type, extends(GameNotificationListenerInterface) :: GameNotificationHud_jas_GameNotificationListenerInterface
     class(GameNotificationHud), pointer :: jtarget => null()
   contains
-    procedure :: jm_onGameNotificationEvent_1 => GameNotificationHud_jas_GameNotificationListenerInterface_jm_onGameNotificationEvent_1
+    procedure :: jm_onGameNotificationEvent_1 => GameNotificationHud_jas_GameNotificationListenerInterf_cbfc2813
   end type
 
   class(GameNotificationHud), pointer, save :: GameNotificationHud_jcell_NULL_GAME_NOTIFICATION => null()
@@ -60,6 +61,8 @@ contains
     select type (object)
     class is (GameNotificationHud)
       jresult => object
+    class is (GameNotificationHud_jas_GameNotificationListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -71,7 +74,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GameNotificationHud_jas_GameNotificationListenerInterface_jm_onGameNotificationEvent_1(this, j_gameNotificationEvent)
+  recursive subroutine GameNotificationHud_jas_GameNotificationListenerInterf_cbfc2813(this, j_gameNotificationEvent)
     class(GameNotificationHud_jas_GameNotificationListenerInterface), target :: this
     class(GameNotificationEvent), target, optional :: j_gameNotificationEvent
     call this%jtarget%jm_onGameNotificationEvent_1(j_gameNotificationEvent)
@@ -127,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp4%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -141,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. JR_same(this%f_lastGameNotificationEvent, j_gameNotificationEvent))) then
             this%f_lastGameNotificationEvent => j_gameNotificationEvent
             call this%f_logUtil%jm_putF_3(j_gameNotificationEvent%jm_getString_0(), this, this%f_METHOD_NAME)

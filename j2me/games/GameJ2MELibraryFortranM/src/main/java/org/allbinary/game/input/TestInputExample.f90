@@ -14,6 +14,7 @@
 ! package org.allbinary.game.input
 module TestInputExample_m
   use JR_m
+  use Graphics_m
   use TestInputInterface_m
   implicit none
 

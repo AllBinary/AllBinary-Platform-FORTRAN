@@ -14,6 +14,9 @@
 ! package org.allbinary.game.displayable.canvas
 module BufferedGameCanvasPaintHelper_m
   use JR_m
+  use Canvas_m
+  use Graphics_m
+  use Image_m
   use NullCanvas_m
   use NullImage_m
   use Anchor_m
@@ -90,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_myCanvas => MyCanvas_jcast(this%f_gameCanvas)
         associate (jstaticref1 => Image_jcast(this%f_offScreenImage((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call j_myCanvas%jm_draw_1(jstaticref1%jm_getGraphics_0())
@@ -108,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_previousImage => Image_jcast(this%f_offScreenImage((this%f_drawCircularIndexUtil%jm_getIndex_0()) + 1)%v)
         call j_graphics%jm_drawImage_4(this%f_previousImage, 0, 0, this%f_anchor)
   end subroutine

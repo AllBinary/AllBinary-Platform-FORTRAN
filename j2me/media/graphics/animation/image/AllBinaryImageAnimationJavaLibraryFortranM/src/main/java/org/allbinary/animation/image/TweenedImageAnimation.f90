@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module TweenedImageAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use DisposalUtil_m
   use AnimationBehavior_m
   use IndexedAnimation_m
@@ -96,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
   end subroutine
 
@@ -108,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
   end subroutine
 
@@ -121,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
   end subroutine
 
@@ -166,6 +171,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_frame = this%jm_getFrame_0()
         j_currentX = (this%f_dx * j_frame)
         j_currentY = (this%f_dy * j_frame)
@@ -182,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => DisposalUtil_jm_getInstance_0()
         call jtemp1%jm_disposeImage_1(this%f_image)
   end subroutine
@@ -196,6 +203,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => DisposalUtil_jm_getInstance_0()
         call jtemp2%jm_disposeImage_1(this%f_image)
   end subroutine

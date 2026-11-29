@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_EVENT_POOL%jm_initAllBinaryEventCircularPool_1(TrackingEventFactory_jnew_0())
   end subroutine
 
@@ -99,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_trackingEvent => TrackingEvent_jcast(this%f_EVENT_POOL%jm_getNextInstance_0())
         call j_trackingEvent%jm_setLayerInterfaceForCircularStaticPool_1(j_layerInterface)
         jresult => j_trackingEvent

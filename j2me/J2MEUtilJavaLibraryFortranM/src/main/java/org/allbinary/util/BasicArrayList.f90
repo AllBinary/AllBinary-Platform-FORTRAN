@@ -100,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (((j_index > this%f_currentIndex) .or. (j_index < 0))) then
             j_stringBuffer => StringMaker_jnew_0()
             jtemp1 => CommonLabels_jm_getInstance_0()
@@ -127,6 +128,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_ensureCapacity_1((this%f_currentIndex + 1))
         jtemp2 = this%f_currentIndex
         this%f_currentIndex = this%f_currentIndex + 1
@@ -151,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_index >= this%f_currentIndex)) then
             j_stringBuffer => StringMaker_jnew_0()
             jtemp3 => CommonLabels_jm_getInstance_0()
@@ -180,6 +183,7 @@ contains
     integer(4) :: j_index
     integer(4) :: jtemp5
     integer(4) :: jtemp6
+    logical :: jsc_N68101
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -187,6 +191,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. present(j_anyType))) then
             j_index = 0
             do while ((j_index < this%f_currentIndex))
@@ -206,7 +211,11 @@ contains
         else
             j_index = 0
             do while ((j_index < this%f_currentIndex))
-                if ((JR_same(j_anyType, this%f_objectArray((j_index) + 1)%v) .or. JR_same(j_anyType, this%f_objectArray((j_index) + 1)%v))) then
+                jsc_N68101 = JR_same(j_anyType, this%f_objectArray((j_index) + 1)%v)
+                if (.not. jsc_N68101) then
+                    jsc_N68101 = JR_same(j_anyType, this%f_objectArray((j_index) + 1)%v)
+                end if
+                if (jsc_N68101) then
                     j_numMoved = ((this%f_currentIndex - j_index) - 1)
                     if ((j_numMoved > 0)) then
                         call JR_arraycopy(this%f_objectArray, (j_index + 1), this%f_objectArray, j_index, j_numMoved)
@@ -260,6 +269,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_ensureCapacity_1((this%f_currentIndex + j_list%f_currentIndex))
         j_listSize = j_list%f_currentIndex
         j_index = 0
@@ -295,6 +305,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_numSize = size(j_newObjectArray, 1)
         call this%jm_ensureCapacity_1((this%f_currentIndex + j_numSize))
         call JR_arraycopy(j_newObjectArray, 0, this%f_objectArray, this%f_currentIndex, j_numSize)
@@ -396,6 +407,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_index >= this%f_currentIndex)) then
             j_stringBuffer => StringMaker_jnew_0()
             jtemp8 => CommonLabels_jm_getInstance_0()
@@ -424,6 +436,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_index >= this%f_currentIndex)) then
             j_stringBuffer => StringMaker_jnew_0()
             jtemp9 => CommonLabels_jm_getInstance_0()
@@ -490,6 +503,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((size(j_objectArray, 1) < this%f_currentIndex)) then
             jresult = this%f_arrayUtil%jm_copyOfType_3(this%f_objectArray, this%f_currentIndex, JR_className(j_objectArray))
             return
@@ -516,6 +530,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%jm_size_0()
         j_list => BasicArrayList_jcast(BasicArrayListS_jnew_1_jext(j_size))
         continue
@@ -543,6 +558,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp10 => CommonSeps_jm_getInstance_0()
         j_COMMA_SEP = jtemp10%f_COMMA_SEP
         j_stringBuffer => StringMaker_jnew_0()

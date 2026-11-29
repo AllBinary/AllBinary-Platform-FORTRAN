@@ -24,8 +24,8 @@ module AnimationInterfaceFactoryInterfaceComposite_m
     type(JRef), allocatable :: f_animationInterfaceFactoryInterfaceArray(:)
   contains
     procedure :: jm_getInstance_1 => AnimationInterfaceFactoryInterfaceComposite_jm_getInstance_1
-    procedure :: jm_getAnimationInterfaceFactoryInterfaceArray_0 => AnimationInterfaceFactoryInterfaceComposite_jm_getAnimationInterfaceFactoryInterfaceArray_0
-    procedure :: jm_setInitialScale_1 => AnimationInterfaceFactoryInterfaceComposite_jm_setInitialScale_1
+    procedure :: jm_getAnimationInterfaceFactoryInterfaceArray_0 => AnimationInterfaceFactoryInterfaceComposite_jm_getAnim_eac28170
+    procedure :: jm_setInitialScale_1 => AnimationInterfaceFactoryInterfaceComposite_jm_setInit_22fca31a
   end type
 
 
@@ -61,14 +61,14 @@ contains
         return
   end function
 
-  recursive function AnimationInterfaceFactoryInterfaceComposite_jm_getAnimationInterfaceFactoryInterfaceArray_0(this) result(jresult)
+  recursive function AnimationInterfaceFactoryInterfaceComposite_jm_getAnim_eac28170(this) result(jresult)
     class(AnimationInterfaceFactoryInterfaceComposite), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_animationInterfaceFactoryInterfaceArray
         return
   end function
 
-  recursive subroutine AnimationInterfaceFactoryInterfaceComposite_jm_setInitialScale_1(this, j_scaleProperties)
+  recursive subroutine AnimationInterfaceFactoryInterfaceComposite_jm_setInit_22fca31a(this, j_scaleProperties)
     class(AnimationInterfaceFactoryInterfaceComposite), target :: this
     class(ScaleProperties), target, optional :: j_scaleProperties
     continue

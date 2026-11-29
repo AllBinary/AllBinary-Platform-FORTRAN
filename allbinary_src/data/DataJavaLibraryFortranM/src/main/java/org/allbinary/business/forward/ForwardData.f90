@@ -1,71 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.forward
+module ForwardData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.forward
-unit ForwardData;
+  type, extends(JObject) :: ForwardData
+    character(len=:), allocatable :: f_PAGE
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_VALUE
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ForwardData), pointer, save :: ForwardData_jcell_instance => null()
+  logical, save :: ForwardData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ForwardData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ForwardData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ForwardData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TForwardData = class(TObject)
-  public
-    PAGE: string;
-    NAME: string;
-    VALUE: string;
-    class var instance: TForwardData;
-    procedure InitFields;
-        constructor Create;
-        class function getInstance: TForwardData; static;
-  end;
+  function ForwardData_jstatic_instance() result(jresult)
+    class(ForwardData), pointer :: jresult
+    if (.not. ForwardData_jset_instance) then
+      ForwardData_jset_instance = .true.
+      ForwardData_jcell_instance => ForwardData_jnew_0()
+    end if
+    jresult => ForwardData_jcell_instance
+  end function
 
-implementation
+  subroutine ForwardData_jsetstatic_instance(jvalue)
+    class(ForwardData), target, optional :: jvalue
+    ForwardData_jset_instance = .true.
+    if (present(jvalue)) then
+      ForwardData_jcell_instance => jvalue
+    else
+      ForwardData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function ForwardData_jnew_0() result(this)
+    class(ForwardData), pointer :: this
+    allocate(this)
+    this%jclass = 'ForwardData'
+    this%f_PAGE = ''
+    this%f_NAME = ''
+    this%f_VALUE = ''
+    this%f_PAGE = 'FORWARD_PAGE'
+    this%f_NAME = 'FORWARD_NAME'
+    this%f_VALUE = 'FORWARD_VALUE'
+        continue
+  end function
 
-procedure TForwardData.InitFields;
-begin
-  Self.PAGE := 'FORWARD_PAGE';
-  Self.NAME := 'FORWARD_NAME';
-  Self.VALUE := 'FORWARD_VALUE';
-end;
-    
-
-constructor TForwardData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-class function TForwardData.getInstance: TForwardData;
-begin
-        Exit(TForwardData.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TForwardData.instance := TForwardData.Create();
-  {AB:END}
-
-end.
+  recursive function ForwardData_jm_getInstance_0() result(jresult)
+    class(ForwardData), pointer :: jresult
+        jresult => ForwardData_jstatic_instance()
+        return
+  end function
+end module ForwardData_m
 

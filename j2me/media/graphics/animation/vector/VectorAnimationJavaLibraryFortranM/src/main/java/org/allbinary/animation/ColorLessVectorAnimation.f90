@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module ColorLessVectorAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColorFactory_m
   use VectorAnimation_m
   use AnimationBehavior_m
@@ -39,7 +40,7 @@ contains
   end function
 
   recursive function ColorLessVectorAnimation_jnew_2(j_currentPoints, j_animationBehavior) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(ColorLessVectorAnimation), pointer :: this
     class(BasicColorFactory), pointer :: jtemp1
@@ -61,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_paintVectors_3(j_graphics, j_x, j_y)
   end subroutine
 end module ColorLessVectorAnimation_m

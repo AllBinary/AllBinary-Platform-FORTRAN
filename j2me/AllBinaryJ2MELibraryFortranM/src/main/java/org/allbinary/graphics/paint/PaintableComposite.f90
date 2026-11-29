@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module PaintableComposite_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   use PaintableInterface_m
   implicit none
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = (size(this%f_paintableArray, 1) - 1)
         do while ((j_index >= 0))
             associate (jstaticref1 => PaintableInterface_jcast(this%f_paintableArray((j_index) + 1)%v))
@@ -79,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = (size(this%f_paintableArray, 1) - 1)
         do while ((j_index >= 0))
             associate (jstaticref2 => PaintableInterface_jcast(this%f_paintableArray((j_index) + 1)%v))

@@ -57,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_myRandomFactory => MyRandomFactory_jm_getInstance_0()
         j_x = (-j_myRandomFactory%jm_getNextInt_1(j_howMuch))
         j_y = j_myRandomFactory%jm_getNextInt_1(j_howMuch)

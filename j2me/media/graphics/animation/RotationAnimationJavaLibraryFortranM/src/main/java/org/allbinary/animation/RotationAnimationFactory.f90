@@ -35,10 +35,10 @@ module RotationAnimationFactory_m
   end type
 
   ! RotationAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: RotationAnimationFactory_jas_ProceduralAnimationInterf_0104c77f
     class(RotationAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => RotationAnimationFactory_jas_ProceduralAnimationInterf_5b0ecce7
   end type
 
 
@@ -52,19 +52,21 @@ contains
     select type (object)
     class is (RotationAnimationFactory)
       jresult => object
+    class is (RotationAnimationFactory_jas_ProceduralAnimationInterf_0104c77f)
+      jresult => object%jtarget
     end select
   end function
 
-  function RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function RotationAnimationFactory_jas_ProceduralAnimationInterf_7403a1b6(object) result(jresult)
     class(RotationAnimationFactory), target :: object
-    class(RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(RotationAnimationFactory_jas_ProceduralAnimationInterf_0104c77f), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'RotationAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(RotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function RotationAnimationFactory_jas_ProceduralAnimationInterf_5b0ecce7(this, j_animationInterface) result(jresult)
+    class(RotationAnimationFactory_jas_ProceduralAnimationInterf_0104c77f), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)

@@ -29,10 +29,10 @@ module SingletonAnimationInterfaceFactory_m
   end type
 
   ! SingletonAnimationInterfaceFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: SingletonAnimationInterfaceFactory_jas_ProceduralAnima_6912ed59
     class(SingletonAnimationInterfaceFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => SingletonAnimationInterfaceFactory_jas_ProceduralAnima_3410f641
   end type
 
 
@@ -46,19 +46,21 @@ contains
     select type (object)
     class is (SingletonAnimationInterfaceFactory)
       jresult => object
+    class is (SingletonAnimationInterfaceFactory_jas_ProceduralAnima_6912ed59)
+      jresult => object%jtarget
     end select
   end function
 
-  function SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function SingletonAnimationInterfaceFactory_jas_ProceduralAnima_7c05141c(object) result(jresult)
     class(SingletonAnimationInterfaceFactory), target :: object
-    class(SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(SingletonAnimationInterfaceFactory_jas_ProceduralAnima_6912ed59), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'SingletonAnimationInterfaceFactory'
     jresult%jtarget => object
   end function
 
-  recursive function SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(SingletonAnimationInterfaceFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function SingletonAnimationInterfaceFactory_jas_ProceduralAnima_3410f641(this, j_animationInterface) result(jresult)
+    class(SingletonAnimationInterfaceFactory_jas_ProceduralAnima_6912ed59), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)

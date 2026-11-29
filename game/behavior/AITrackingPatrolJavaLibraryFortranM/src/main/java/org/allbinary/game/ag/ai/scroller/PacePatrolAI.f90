@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module PacePatrolAI_m
   use JR_m
+  use Canvas_m
   use Direction_m
   use DirectionCompositeInterface_m
   use DirectionFactory_m
@@ -65,6 +66,8 @@ contains
     select type (object)
     class is (PacePatrolAI)
       jresult => object
+    class is (PacePatrolAI_jas_TrackingEventListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -95,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PacePatrolAI'
     
@@ -102,7 +106,7 @@ contains
     this%f_isFollowLimitedByTerrain = .false.
         continue ! super()
         jtemp1 => TrackingEventHandler_jm_getInstance_0()
-        call jtemp1%jm_addListenerInterface_1(this)
+        call jtemp1%jm_addListenerInterface_1(PacePatrolAI_jas_TrackingEventListenerInterface_jnew(this))
         this%f_trackingList => BasicArrayListD_jnew_0()
   end function
 
@@ -118,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_update_0()
         j_direction => this%jm_setFiringDirectionForTargetIfInRange_0()
         j_directionFactory => DirectionFactory_jm_getInstance_0()
@@ -159,6 +164,8 @@ contains
     integer(4) :: j_absXDistance
     integer(4) :: j_absYDistance
     integer(4) :: j_index
+    logical :: jsc_N71932
+    logical :: jsc_N71994
         j_directionFactory => DirectionFactory_jm_getInstance_0()
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_direction => j_directionFactory%f_NOT_BORDERED_WITH
@@ -179,10 +186,20 @@ contains
             if ((j_absYDistance <= 100)) then
                 if ((j_absXDistance < (this%jm_getFiringDistance_0() / 2))) then
                     j_directionCompositeInterface => DirectionCompositeInterface_jcast(this%jm_getOwnerLayerInterface_0())
-                    if (((j_xDistance < 0) .and. (j_directionCompositeInterface%jm_getDirection_0() == j_directionFactory%f_RIGHT))) then
+                    jsc_N71932 = (j_xDistance < 0)
+                    if (jsc_N71932) then
+                        jsc_N71932 = JR_same(j_directionCompositeInterface%jm_getDirection_0(), j_directionFactory%f_RIGHT)
+                    end if
+                    if (jsc_N71932) then
                         j_direction => j_directionFactory%f_RIGHT
-                    else if (((j_xDistance > 0) .and. (j_directionCompositeInterface%jm_getDirection_0() == j_directionFactory%f_LEFT))) then
+                    else
+                        jsc_N71994 = (j_xDistance > 0)
+                    if (jsc_N71994) then
+                        jsc_N71994 = JR_same(j_directionCompositeInterface%jm_getDirection_0(), j_directionFactory%f_LEFT)
+                    end if
+                    if (jsc_N71994) then
                         j_direction => j_directionFactory%f_LEFT
+                    end if
                     end if
                 end if
             end if
@@ -208,6 +225,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp2%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -222,6 +240,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_trackingList%jm_clear_0()
         jdiscardBoolean = this%f_trackingList%jm_add_1(j_trackingEvent)
   end subroutine

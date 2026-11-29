@@ -1,134 +1,171 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.hardware.linux
+module PCComponentFactory_m
+  use JR_m
+  use LogUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use ComponentFactory_m
+  use HardwareComponentInterface_m
+  use Bridge_m
+  use Ethernet_m
+  use HardDriveController_m
+  use Media_m
+  use PCI_m
+  use Unknown_m
+  use Usb_m
+  use Video_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.hardware.linux
-unit PCComponentFactory;
+  type, extends(JObject) :: PCComponentFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(ComponentFactory), pointer :: f_componentFactory => null()
+  contains
+    procedure :: jm_getInstance_2 => PCComponentFactory_jm_getInstance_2
+    procedure :: jm_getComponentType_1 => PCComponentFactory_jm_getComponentType_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(PCComponentFactory), pointer, save :: PCComponentFactory_jcell_instance => null()
+  logical, save :: PCComponentFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ComponentFactory, HardwareComponentInterface;
+  function PCComponentFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PCComponentFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PCComponentFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TPCComponentFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    componentFactory: TComponentFactory;
-    class var instance: TPCComponentFactory;
-    procedure InitFields;
-        class function getInstance: TPCComponentFactory; overload; static;
-        constructor Create;
-        function getInstance(component: string; componentData: string): IHardwareComponentInterface; overload; virtual;
-        function getComponentType(component: string): string; virtual;
-  end;
+  function PCComponentFactory_jstatic_instance() result(jresult)
+    class(PCComponentFactory), pointer :: jresult
+    if (.not. PCComponentFactory_jset_instance) then
+      PCComponentFactory_jset_instance = .true.
+      PCComponentFactory_jcell_instance => PCComponentFactory_jnew_0()
+    end if
+    jresult => PCComponentFactory_jcell_instance
+  end function
 
-implementation
-uses
-  LogConfigTypeFactory, LogConfigTypes, Bridge, Ethernet, HardDriveController, Media, PCI, Unknown, Usb, Video, CommonStrings;
+  subroutine PCComponentFactory_jsetstatic_instance(jvalue)
+    class(PCComponentFactory), target, optional :: jvalue
+    PCComponentFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      PCComponentFactory_jcell_instance => jvalue
+    else
+      PCComponentFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function PCComponentFactory_jnew_0() result(this)
+    class(PCComponentFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'PCComponentFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_componentFactory => ComponentFactory_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function PCComponentFactory_jm_getInstance_0() result(jresult)
+    class(PCComponentFactory), pointer :: jresult
+        jresult => PCComponentFactory_jstatic_instance()
+        return
+  end function
 
-procedure TPCComponentFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.componentFactory := TComponentFactory.getInstance();
-end;
-    
+  recursive function PCComponentFactory_jm_getInstance_2(this, j_component, j_componentData) result(jresult)
+    class(PCComponentFactory), target :: this
+    character(len=*), intent(in) :: j_component
+    character(len=*), intent(in) :: j_componentData
+    class(HardwareComponentInterface), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            if (.true.) then
+                if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_ETHERNET)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(Ethernet_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_BRIDGE)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(Bridge_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_IDE)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(HardDriveController_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_MULTIMEDIA)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(Media_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_SCSI)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(HardDriveController_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_USB)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(Usb_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_VGA)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(Video_jnew_1(j_componentData))
+                    return
+                else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_PCI)) == 0)) then
+                    jresult => HardwareComponentInterface_jcast(PCI_jnew_1(j_componentData))
+                    return
+                end if
+            end if
+            jresult => HardwareComponentInterface_jcast(Unknown_jnew_1(j_componentData))
+            return
+  end function
 
-class function TPCComponentFactory.getInstance: TPCComponentFactory;
-begin
-        Exit(TPCComponentFactory.instance);
-end;
-    
-
-constructor TPCComponentFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TPCComponentFactory.getInstance(component: string; componentData: string): IHardwareComponentInterface;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            if (component) <> ('') then begin
-                if (CompareStr(component, Self.componentFactory.ETHERNET.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TEthernet.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.BRIDGE.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TBridge.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.IDE.toString())) = (0) then begin
-                    Exit((TJava.ToObject(THardDriveController.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.MULTIMEDIA.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TMedia.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.SCSI.toString())) = (0) then begin
-                    Exit((TJava.ToObject(THardDriveController.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.USB.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TUsb.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.VGA.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TVideo.Create(componentData)) as IHardwareComponentInterface));
-                end else if (CompareStr(component, Self.componentFactory.PCI.toString())) = (0) then begin
-                    Exit((TJava.ToObject(TPCI.Create(componentData)) as IHardwareComponentInterface));
-                end;
-            end;
-            Exit((TJava.ToObject(TUnknown.Create(componentData)) as IHardwareComponentInterface));
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().FACTORYERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(TUnknown.Create(commonStrings_.EXCEPTION));
-            end;
-        end;
-end;
-    
-
-function TPCComponentFactory.getComponentType(component: string): string;
-begin
-        if ((Pos(TJava.ToString(Self.componentFactory.ETHERNET.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.ETHERNET.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.BRIDGE.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.BRIDGE.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.IDE.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.IDE.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.MULTIMEDIA.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.MULTIMEDIA.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.SCSI.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.SCSI.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.USB.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.USB.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.VGA.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.VGA.toString());
-        end else if (CompareStr(component, Self.componentFactory.PCI.toString())) = (0) then begin
-            Exit(Self.componentFactory.PCI.toString());
-        end;
-        Exit(Self.componentFactory.UNKNOWN.toString());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TPCComponentFactory.instance := TPCComponentFactory.Create();
-  {AB:END}
-
-end.
+  recursive function PCComponentFactory_jm_getComponentType_1(this, j_component) result(jresult)
+    class(PCComponentFactory), target :: this
+    character(len=*), intent(in) :: j_component
+    character(len=:), allocatable :: jresult
+        if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_ETHERNET)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_ETHERNET)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_BRIDGE)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_BRIDGE)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_IDE)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_IDE)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_MULTIMEDIA)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_MULTIMEDIA)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_SCSI)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_SCSI)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_USB)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_USB)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_VGA)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_VGA)
+            return
+        else if ((JR_compareTo(j_component, JR_toString(this%f_componentFactory%f_PCI)) == 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_PCI)
+            return
+        end if
+        jresult = JR_toString(this%f_componentFactory%f_UNKNOWN)
+        return
+  end function
+end module PCComponentFactory_m
 

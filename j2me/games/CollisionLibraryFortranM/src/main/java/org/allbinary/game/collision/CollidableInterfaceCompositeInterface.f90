@@ -19,7 +19,7 @@ module CollidableInterfaceCompositeInterface_m
 
   type, extends(JObject) :: CollidableInterfaceCompositeInterface
   contains
-    procedure :: jm_getCollidableInferface_0 => CollidableInterfaceCompositeInterface_jm_getCollidableInferface_0
+    procedure :: jm_getCollidableInferface_0 => CollidableInterfaceCompositeInterface_jm_getCollidable_77808dcc
   end type
 
 
@@ -42,7 +42,7 @@ contains
     this%jclass = 'CollidableInterfaceCompositeInterface'
   end function
 
-  recursive function CollidableInterfaceCompositeInterface_jm_getCollidableInferface_0(this) result(jresult)
+  recursive function CollidableInterfaceCompositeInterface_jm_getCollidable_77808dcc(this) result(jresult)
     class(CollidableInterfaceCompositeInterface), target :: this
     class(CollidableBaseBehavior), pointer :: jresult
     error stop 'AbstractMethodError: CollidableInterfaceCompositeInterface.getCollidableInferface'

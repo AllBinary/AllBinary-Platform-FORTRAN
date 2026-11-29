@@ -1,164 +1,206 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.generic.configuration.profile
+module GenericProfile_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use DomNodeHelper_m
+  use ModDomHelper_m
+  use GenericProfileActions_m
+  use LogUtil_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use GenericProfileDataWorkerData_m
+  use GenericProfileDataWorkerType_m
+  use GenericProfileData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.generic.configuration.profile
-unit GenericProfile;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, GenericProfileActions, LogUtil, Document, Node, GenericProfileDataWorkerType;
-
-type
-  {AB:TYPES}
-  TGenericProfile = class(TObject)
-  public
-    logUtil: TLogUtil;
-    name: string;
-    vector: TBasicArrayList;
-    genericProfileActions: TGenericProfileActions;
-    procedure InitFields;
-        constructor Create(node_: TNode); overload;
-        constructor Create(name: string); overload;
-        function getGenericProfileDataWorkerTypeVector: TBasicArrayList; virtual;
-        procedure add(genericProfileDataWorkerType_: TGenericProfileDataWorkerType); virtual;
-        procedure remove(genericProfileDataWorkerType_: TGenericProfileDataWorkerType); virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function getName: string; virtual;
-        procedure setName(name: string); virtual;
-        function getGenericProfileActions: TGenericProfileActions; virtual;
-        procedure setGenericProfileActions(genericProfileActions_: TGenericProfileActions); virtual;
-  end;
-
-implementation
-uses
-  GenericProfileDataWorkerData, GenericProfileData, BasicArrayListD, DomNodeHelper, ModDomHelper, StdUtil, NodeList;
+  type, extends(JObject) :: GenericProfile
+    class(LogUtil), pointer :: f_logUtil => null()
+    character(len=:), allocatable :: f_name
+    class(BasicArrayList), pointer :: f_vector => null()
+    class(GenericProfileActions), pointer :: f_genericProfileActions => null()
+  contains
+    procedure :: jm_getGenericProfileDataWorkerTypeVector_0 => GenericProfile_jm_getGenericProfileDataWorkerTypeVector_0
+    procedure :: jm_add_1 => GenericProfile_jm_add_1
+    procedure :: jm_remove_1 => GenericProfile_jm_remove_1
+    procedure :: jm_toXmlNode_1 => GenericProfile_jm_toXmlNode_1
+    procedure :: jm_getName_0 => GenericProfile_jm_getName_0
+    procedure :: jm_setName_1 => GenericProfile_jm_setName_1
+    procedure :: jm_getGenericProfileActions_0 => GenericProfile_jm_getGenericProfileActions_0
+    procedure :: jm_setGenericProfileActions_1 => GenericProfile_jm_setGenericProfileActions_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TGenericProfile.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  
-end;
+  function GenericProfile_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GenericProfile), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GenericProfile)
+      jresult => object
+    end select
+  end function
+
+  recursive function GenericProfile_jnew_1(j_node) result(this)
+    class(Node), target, optional :: j_node
+    class(GenericProfile), pointer :: this
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_profileNode
+    class(GenericProfileDataWorkerType), pointer :: j_genericProfileDataWorkerType
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'GenericProfile'
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TGenericProfile.Create(node_: TNode);
-var
-  nodeList_: TNodeList;
-  profileNode: TNode;
-  genericProfileDataWorkerType_: TGenericProfileDataWorkerType;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        Self.setName(TDomNodeHelper.getTextNodeValue(node_));
-        Self.vector := TBasicArrayListD.Create();
-        nodeList_ := node_.getChildNodes();
-        Self.logUtil.putF('Name: ' + Self.getName() + ' Child Nodes: ' + TJava.ToString(nodeList_.getLength()), TJava.Box(Self), 'Contructor');
-        for index := 0 to nodeList_.getLength() - 1 do begin
-            profileNode := nodeList_.item(index);
-            if (profileNode.getNodeName().compareTo(TGenericProfileDataWorkerData.NAME)) = (0) then begin
-                genericProfileDataWorkerType_ := TGenericProfileDataWorkerType.getInstance(profileNode);
-                Self.logUtil.putF('Adding GenericProfileDataWorkerType: ' + genericProfileDataWorkerType_.toString(), TJava.Box(Self), 'Contructor');
-                Self.vector.add(TJava.Box(genericProfileDataWorkerType_));
-            end;
-        end;
-end;
     
-
-constructor TGenericProfile.Create(name: string);
-begin
-    inherited Create;
-    InitFields;
-        Self.setName(name);
-        Self.vector := TBasicArrayListD.Create();
-end;
     
+        call this%jm_setName_1(DomNodeHelper_jm_getTextNodeValue_1(j_node))
+        this%f_vector => BasicArrayListD_jnew_0()
+        j_nodeList => j_node%jm_getChildNodes_0()
+        call this%f_logUtil%jm_putF_3(((('Name: ' // this%jm_getName_0()) // ' Child Nodes: ') // j_nodeList%jm_getLength_0()), this, 'Contructor')
+        j_index = 0
+        do while ((j_index < j_nodeList%jm_getLength_0()))
+            j_profileNode => j_nodeList%jm_item_1(j_index)
+            jtemp1 => j_profileNode%jm_getNodeName_0()
+            if ((jtemp1%jm_compareTo_1(GenericProfileDataWorkerData_jstatic_NAME()) == 0)) then
+                j_genericProfileDataWorkerType => GenericProfileDataWorkerType_jm_getInstance_1(j_profileNode)
+                call this%f_logUtil%jm_putF_3(('Adding GenericProfileDataWorkerType: ' // j_genericProfileDataWorkerType%jm_toString_0()), this, 'Contructor')
+                jdiscardBoolean = this%f_vector%jm_add_1(j_genericProfileDataWorkerType)
+            end if
+            j_index = j_index + 1
+        end do
+  end function
 
-function TGenericProfile.getGenericProfileDataWorkerTypeVector: TBasicArrayList;
-begin
-        Exit(Self.vector);
-end;
+  recursive function GenericProfile_jnew_1b(j_name) result(this)
+    character(len=*), intent(in) :: j_name
+    class(GenericProfile), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'GenericProfile'
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-procedure TGenericProfile.add(genericProfileDataWorkerType_: TGenericProfileDataWorkerType);
-begin
-        if not (Self.vector.contains(TJava.Box(genericProfileDataWorkerType_))) then begin
-            Self.vector.add(TJava.Box(genericProfileDataWorkerType_));
-        end;
-end;
     
-
-procedure TGenericProfile.remove(genericProfileDataWorkerType_: TGenericProfileDataWorkerType);
-begin
-        Self.vector.remove(genericProfileDataWorkerType_);
-end;
     
+        call this%jm_setName_1(j_name)
+        this%f_vector => BasicArrayListD_jnew_0()
+  end function
 
-// throws Exception
-function TGenericProfile.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  size: Integer;
-  genericProfileDataWorkerType_: TGenericProfileDataWorkerType;
-  index: Integer;
-begin
-        node_ := TModDomHelper.createTextNode(document_, TGenericProfileData.NAME, Self.name);
-        size := Self.vector.size();
-        for index := 0 to size - 1 do begin
-            genericProfileDataWorkerType_ := TGenericProfileDataWorkerType(TJava.ToObject(Self.vector.get(index)));
-            node_.appendChild(genericProfileDataWorkerType_.toXmlNode(document_));
-        end;
-        Exit(node_);
-end;
-    
+  recursive function GenericProfile_jm_getGenericProfileDataWorkerTypeVector_0(this) result(jresult)
+    class(GenericProfile), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_vector
+        return
+  end function
 
-function TGenericProfile.getName: string;
-begin
-        Exit(Self.name);
-end;
-    
+  recursive subroutine GenericProfile_jm_add_1(this, j_genericProfileDataWorkerType)
+    class(GenericProfile), target :: this
+    class(GenericProfileDataWorkerType), target, optional :: j_genericProfileDataWorkerType
+        if ((.not. this%f_vector%jm_contains_1(j_genericProfileDataWorkerType))) then
+            jdiscardBoolean = this%f_vector%jm_add_1(j_genericProfileDataWorkerType)
+        end if
+  end subroutine
 
-procedure TGenericProfile.setName(name: string);
-begin
-        Self.name := name;
-end;
-    
+  recursive subroutine GenericProfile_jm_remove_1(this, j_genericProfileDataWorkerType)
+    class(GenericProfile), target :: this
+    class(GenericProfileDataWorkerType), target, optional :: j_genericProfileDataWorkerType
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_vector%jm_remove_1(j_genericProfileDataWorkerType)
+  end subroutine
 
-function TGenericProfile.getGenericProfileActions: TGenericProfileActions;
-begin
-        Exit(Self.genericProfileActions);
-end;
-    
+  recursive function GenericProfile_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(GenericProfile), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    integer(4) :: j_size
+    class(GenericProfileDataWorkerType), pointer :: j_genericProfileDataWorkerType
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_node => ModDomHelper_jm_createTextNode_3(j_document, GenericProfileData_jstatic_NAME(), this%f_name)
+        j_size = this%f_vector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_genericProfileDataWorkerType => GenericProfileDataWorkerType_jcast(this%f_vector%jm_get_1(j_index))
+            call j_node%jm_appendChild_1(j_genericProfileDataWorkerType%jm_toXmlNode_1(j_document))
+            j_index = j_index + 1
+        end do
+        jresult => j_node
+        return
+  end function
 
-procedure TGenericProfile.setGenericProfileActions(genericProfileActions_: TGenericProfileActions);
-begin
-        Self.genericProfileActions := genericProfileActions_;
-end;
+  recursive function GenericProfile_jm_getName_0(this) result(jresult)
+    class(GenericProfile), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine GenericProfile_jm_setName_1(this, j_name)
+    class(GenericProfile), target :: this
+    character(len=*), intent(in) :: j_name
+        this%f_name = j_name
+  end subroutine
 
-end.
+  recursive function GenericProfile_jm_getGenericProfileActions_0(this) result(jresult)
+    class(GenericProfile), target :: this
+    class(GenericProfileActions), pointer :: jresult
+        jresult => this%f_genericProfileActions
+        return
+  end function
+
+  recursive subroutine GenericProfile_jm_setGenericProfileActions_1(this, j_genericProfileActions)
+    class(GenericProfile), target :: this
+    class(GenericProfileActions), target, optional :: j_genericProfileActions
+        this%f_genericProfileActions => j_genericProfileActions
+  end subroutine
+end module GenericProfile_m
 

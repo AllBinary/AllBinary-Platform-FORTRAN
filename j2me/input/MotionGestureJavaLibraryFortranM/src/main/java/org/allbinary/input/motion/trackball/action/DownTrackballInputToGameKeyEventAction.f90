@@ -18,6 +18,7 @@ module DownTrackballInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use TrackballMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: DownTrackballInputToGameKeyEventAction

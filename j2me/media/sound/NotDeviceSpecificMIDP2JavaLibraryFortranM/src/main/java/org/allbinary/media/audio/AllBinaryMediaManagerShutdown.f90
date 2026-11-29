@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_logUtil => LogUtil_jm_getInstance_0()
         j_commonStrings => CommonStrings_jm_getInstance_0()
         call j_logUtil%jm_putF_3(j_commonStrings%f_START, AllBinaryMediaManagerShutdown_jstatic_instance(), 'shutdown')

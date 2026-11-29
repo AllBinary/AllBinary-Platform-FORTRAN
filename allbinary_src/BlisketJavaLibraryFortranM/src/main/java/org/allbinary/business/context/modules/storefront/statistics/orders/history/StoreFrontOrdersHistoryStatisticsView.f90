@@ -1,81 +1,69 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront.statistics.orders.history
+module StoreFrontOrdersHistoryStatisticsView_m
+  use JR_m
+  use HashMap_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use Document_m
+  use Node_m
+  use StoreFrontOrdersHistoryStatisticsInterface_m
+  use StoreFrontOrdersHistoryStatisticsData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront.statistics.orders.history
-unit StoreFrontOrdersHistoryStatisticsView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, StoreFrontOrdersHistoryStatisticsInterface;
-
-type
-  {AB:TYPES}
-  TStoreFrontOrdersHistoryStatisticsView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    storeFrontOrdersHistoryStatisticsInterface: IStoreFrontOrdersHistoryStatisticsInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(storeFrontOrdersHistoryStatisticsInterface_: IStoreFrontOrdersHistoryStatisticsInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  StoreFrontOrdersHistoryStatisticsData, ModDomHelper;
+  type, extends(DomNodeInterface) :: StoreFrontOrdersHistoryStatisticsView
+    class(StoreFrontOrdersHistoryStatisticsInterface), pointer :: f_storeFrontOrdersHistoryStatisticsInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => StoreFrontOrdersHistoryStatisticsView_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreFrontOrdersHistoryStatisticsView.InitFields;
-begin
-  
-end;
+  function StoreFrontOrdersHistoryStatisticsView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontOrdersHistoryStatisticsView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontOrdersHistoryStatisticsView)
+      jresult => object
+    end select
+  end function
 
-function TStoreFrontOrdersHistoryStatisticsView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function StoreFrontOrdersHistoryStatisticsView_jnew_1(j_storeFrontOrdersHistoryStatisticsInterface) result(this)
+    class(StoreFrontOrdersHistoryStatisticsInterface), target, optional :: j_storeFrontOrdersHistoryStatisticsInterface
+    class(StoreFrontOrdersHistoryStatisticsView), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontOrdersHistoryStatisticsView'
     
+        this%f_storeFrontOrdersHistoryStatisticsInterface => j_storeFrontOrdersHistoryStatisticsInterface
+  end function
 
-constructor TStoreFrontOrdersHistoryStatisticsView.Create(storeFrontOrdersHistoryStatisticsInterface_: IStoreFrontOrdersHistoryStatisticsInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.storeFrontOrdersHistoryStatisticsInterface := storeFrontOrdersHistoryStatisticsInterface_;
-end;
-    
-
-// throws Exception
-function TStoreFrontOrdersHistoryStatisticsView.toXmlNode(document_: TDocument): TNode;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  node_: TNode;
-begin
-        hashMap_ := Self.storeFrontOrdersHistoryStatisticsInterface.toHashMap();
-        node_ := TModDomHelper.createNameValueNodes(document_, TStoreFrontOrdersHistoryStatisticsData.getInstance().NAME, hashMap_);
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreFrontOrdersHistoryStatisticsView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(StoreFrontOrdersHistoryStatisticsView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(Node), pointer :: j_node
+    class(StoreFrontOrdersHistoryStatisticsData), pointer :: jtemp1
+        j_hashMap => this%f_storeFrontOrdersHistoryStatisticsInterface%jm_toHashMap_0()
+        jtemp1 => StoreFrontOrdersHistoryStatisticsData_jm_getInstance_0()
+        j_node => ModDomHelper_jm_createNameValueNodes_3(j_document, jtemp1%f_NAME, j_hashMap)
+        jresult => j_node
+        return
+  end function
+end module StoreFrontOrdersHistoryStatisticsView_m
 

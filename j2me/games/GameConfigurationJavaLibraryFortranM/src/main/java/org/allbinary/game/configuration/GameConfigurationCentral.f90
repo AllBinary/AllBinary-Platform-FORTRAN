@@ -152,7 +152,7 @@ contains
     class(ABHashtable), pointer :: j_hashtable
     class(JObject), pointer :: j_anyType
     character(len=:), allocatable :: j_value
-    class(JObject), pointer :: jtemp3
+    integer(4) :: jtemp3
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -160,6 +160,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         continue ! try
             j_smallIntegerSingletonFactory => SmallIntegerSingletonFactory_jm_getInstance_0()
@@ -169,10 +170,10 @@ contains
             j_list => j_keyValuePersistance%jm_getIds_0()
             if ((j_list%jm_size_0() > 0)) then
                 j_hashtable => j_keyValuePersistance%jm_get_1(0)
-                j_anyType => this%f_SCALE%jm_getName_0()
-                j_value = j_hashtable%jm_get_1(j_anyType)
-                jtemp3 => j_value
-                call this%f_SCALE%jm_setValue_1(j_smallIntegerSingletonFactory%jm_getAt_1(jtemp3%jm_intValue_0()))
+                j_anyType => JR_boxString(this%f_SCALE%jm_getName_0())
+                j_value = JR_toString(j_hashtable%jm_get_1(j_anyType))
+                jtemp3 = Integer_jm_parseInt_1(j_value)
+                call this%f_SCALE%jm_setValue_1(j_smallIntegerSingletonFactory%jm_getAt_1(int(jtemp3, 4)))
             else
                 call this%f_logUtil%jm_putF_3('No Game Configuration To Load', this, j_commonStrings%f_LOAD)
             end if
@@ -196,19 +197,19 @@ contains
     character(len=:), allocatable :: jresult
     class(StringMaker), pointer :: j_stringBuffer
     class(CommonSeps), pointer :: j_commonStrings
-    class(Integer), pointer :: jtemp4
-    class(Integer), pointer :: jtemp5
-    class(Integer), pointer :: jtemp6
-    class(Integer), pointer :: jtemp7
-    class(Integer), pointer :: jtemp8
-    class(Integer), pointer :: jtemp9
-    class(Integer), pointer :: jtemp10
-    class(Integer), pointer :: jtemp11
-    class(Integer), pointer :: jtemp12
-    class(Integer), pointer :: jtemp13
-    class(Integer), pointer :: jtemp14
-    class(Integer), pointer :: jtemp15
-    class(Integer), pointer :: jtemp16
+    integer(4) :: jtemp4
+    integer(4) :: jtemp5
+    integer(4) :: jtemp6
+    integer(4) :: jtemp7
+    integer(4) :: jtemp8
+    integer(4) :: jtemp9
+    integer(4) :: jtemp10
+    integer(4) :: jtemp11
+    integer(4) :: jtemp12
+    integer(4) :: jtemp13
+    integer(4) :: jtemp14
+    integer(4) :: jtemp15
+    integer(4) :: jtemp16
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -216,73 +217,74 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_commonStrings => CommonSeps_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SCALE%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp4 => this%f_SCALE%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp4%jm_intValue_0())
+        jtemp4 = this%f_SCALE%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp4, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_ORIENTATION%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp5 => this%f_ORIENTATION%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp5%jm_intValue_0())
+        jtemp5 = this%f_ORIENTATION%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp5, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SENSOR_UPDATE_RATE%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp6 => this%f_SENSOR_UPDATE_RATE%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp6%jm_intValue_0())
+        jtemp6 = this%f_SENSOR_UPDATE_RATE%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp6, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_VIBRATION%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp7 => this%f_VIBRATION%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp7%jm_intValue_0())
+        jtemp7 = this%f_VIBRATION%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp7, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_CHALLENGE_LEVEL%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp8 => this%f_CHALLENGE_LEVEL%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp8%jm_intValue_0())
+        jtemp8 = this%f_CHALLENGE_LEVEL%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp8, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_COLLIDE_DAMAGE%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp9 => this%f_COLLIDE_DAMAGE%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp9%jm_intValue_0())
+        jtemp9 = this%f_COLLIDE_DAMAGE%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp9, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_DURABILITY_CHALLENGE_LEVEL%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp10 => this%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp10%jm_intValue_0())
+        jtemp10 = this%f_DURABILITY_CHALLENGE_LEVEL%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp10, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPEED_CHALLENGE_LEVEL%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp11 => this%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp11%jm_intValue_0())
+        jtemp11 = this%f_SPEED_CHALLENGE_LEVEL%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp11, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_ATTACK_CHALLENGE_LEVEL%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp12 => this%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp12%jm_intValue_0())
+        jtemp12 = this%f_ATTACK_CHALLENGE_LEVEL%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp12, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_CONTROL_LEVEL%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp13 => this%f_CONTROL_LEVEL%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp13%jm_intValue_0())
+        jtemp13 = this%f_CONTROL_LEVEL%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp13, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPEED%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp14 => this%f_SPEED%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp14%jm_intValue_0())
+        jtemp14 = this%f_SPEED%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp14, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_MAX_GAME_OBJECTS%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp15 => this%f_MAX_GAME_OBJECTS%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp15%jm_intValue_0())
+        jtemp15 = this%f_MAX_GAME_OBJECTS%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp15, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_COMMA_SEP)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_MAX_LAYERS%jm_getName_0())
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonStrings%f_EQUALS)
-        jtemp16 => this%f_MAX_LAYERS%jm_getValue_0()
-        jdiscardRef => j_stringBuffer%jm_appendint_1(jtemp16%jm_intValue_0())
+        jtemp16 = this%f_MAX_LAYERS%jm_getValue_0()
+        jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp16, 4))
         jresult = j_stringBuffer%jm_toString_0()
         return
   end function

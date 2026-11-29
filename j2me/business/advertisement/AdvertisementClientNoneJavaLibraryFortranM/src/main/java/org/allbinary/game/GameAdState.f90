@@ -32,7 +32,7 @@ module GameAdState_m
   type, extends(VirtualKeyboardEventListenerInterface) :: GameAdState_jas_VirtualKeyboardEventListenerInterface
     class(GameAdState), pointer :: jtarget => null()
   contains
-    procedure :: jm_onVirtualKeyboardEvent_1 => GameAdState_jas_VirtualKeyboardEventListenerInterface_jm_onVirtualKeyboardEvent_1
+    procedure :: jm_onVirtualKeyboardEvent_1 => GameAdState_jas_VirtualKeyboardEventListenerInterface__1cb2a2ad
   end type
 
 
@@ -46,6 +46,8 @@ contains
     select type (object)
     class is (GameAdState)
       jresult => object
+    class is (GameAdState_jas_VirtualKeyboardEventListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -57,7 +59,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GameAdState_jas_VirtualKeyboardEventListenerInterface_jm_onVirtualKeyboardEvent_1(this, j_virtualKeyboardEvent)
+  recursive subroutine GameAdState_jas_VirtualKeyboardEventListenerInterface__1cb2a2ad(this, j_virtualKeyboardEvent)
     class(GameAdState_jas_VirtualKeyboardEventListenerInterface), target :: this
     class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
     call this%jtarget%jm_onVirtualKeyboardEvent_1(j_virtualKeyboardEvent)
@@ -74,11 +76,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameAdState'
         continue ! super()
         jtemp1 => VirtualKeyboardEventHandler_jm_getInstance_0()
-        call jtemp1%jm_addListenerInterface_1(this)
+        call jtemp1%jm_addListenerInterface_1(GameAdState_jas_VirtualKeyboardEventListenerInterface_jnew(this))
   end function
 
   recursive subroutine GameAdState_jm_onVirtualKeyboardEvent_1(this, j_virtualKeyboardEvent)
@@ -97,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%GameAdStateBase%jm_onEvent_1(j_eventObject)
   end subroutine
 end module GameAdState_m

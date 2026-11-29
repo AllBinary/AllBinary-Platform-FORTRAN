@@ -41,7 +41,7 @@ contains
     class(AllBinaryOrientationSensor), pointer :: jresult
     if (.not. GyroSensorFactory_jset_allBinaryGyroSensor) then
       GyroSensorFactory_jset_allBinaryGyroSensor = .true.
-      GyroSensorFactory_jcell_allBinaryGyroSensor => AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR()
+      GyroSensorFactory_jcell_allBinaryGyroSensor => AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIE_842009c0()
     end if
     jresult => GyroSensorFactory_jcell_allBinaryGyroSensor
   end function

@@ -22,6 +22,16 @@ module SequentialAnimationInterface_m
   contains
     procedure :: jm_getSize_0 => SequentialAnimationInterface_jm_getSize_0
     procedure :: jm_previousFrame_0 => SequentialAnimationInterface_jm_previousFrame_0
+    procedure :: jm_getSequence_0 => SequentialAnimationInterface_jm_getSequence_0
+    procedure :: jm_setSequence_1 => SequentialAnimationInterface_jm_setSequence_1
+  end type
+
+  ! SequentialAnimationInterface used as a SequenceInterface
+  type, extends(SequenceInterface) :: SequentialAnimationInterface_jas_SequenceInterface
+    class(SequentialAnimationInterface), pointer :: jtarget => null()
+  contains
+    procedure :: jm_getSequence_0 => SequentialAnimationInterface_jas_SequenceInterface_jm__a673c241
+    procedure :: jm_setSequence_1 => SequentialAnimationInterface_jas_SequenceInterface_jm__d498104e
   end type
 
 
@@ -35,8 +45,30 @@ contains
     select type (object)
     class is (SequentialAnimationInterface)
       jresult => object
+    class is (SequentialAnimationInterface_jas_SequenceInterface)
+      jresult => object%jtarget
     end select
   end function
+
+  function SequentialAnimationInterface_jas_SequenceInterface_jnew(object) result(jresult)
+    class(SequentialAnimationInterface), target :: object
+    class(SequentialAnimationInterface_jas_SequenceInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'SequentialAnimationInterface'
+    jresult%jtarget => object
+  end function
+
+  recursive function SequentialAnimationInterface_jas_SequenceInterface_jm__a673c241(this) result(jresult)
+    class(SequentialAnimationInterface_jas_SequenceInterface), target :: this
+    integer(4), allocatable :: jresult(:)
+    jresult = this%jtarget%jm_getSequence_0()
+  end function
+
+  recursive subroutine SequentialAnimationInterface_jas_SequenceInterface_jm__d498104e(this, j_sequence)
+    class(SequentialAnimationInterface_jas_SequenceInterface), target :: this
+    integer(4) :: j_sequence(:)
+    call this%jtarget%jm_setSequence_1(j_sequence)
+  end subroutine
 
   function SequentialAnimationInterface_jnew_0() result(this)
     class(SequentialAnimationInterface), pointer :: this
@@ -53,6 +85,18 @@ contains
   recursive subroutine SequentialAnimationInterface_jm_previousFrame_0(this)
     class(SequentialAnimationInterface), target :: this
     error stop 'AbstractMethodError: SequentialAnimationInterface.previousFrame'
+  end subroutine
+
+  recursive function SequentialAnimationInterface_jm_getSequence_0(this) result(jresult)
+    class(SequentialAnimationInterface), target :: this
+    integer(4), allocatable :: jresult(:)
+    error stop 'AbstractMethodError: SequentialAnimationInterface.getSequence'
+  end function
+
+  recursive subroutine SequentialAnimationInterface_jm_setSequence_1(this, j_sequence)
+    class(SequentialAnimationInterface), target :: this
+    integer(4) :: j_sequence(:)
+    error stop 'AbstractMethodError: SequentialAnimationInterface.setSequence'
   end subroutine
 end module SequentialAnimationInterface_m
 

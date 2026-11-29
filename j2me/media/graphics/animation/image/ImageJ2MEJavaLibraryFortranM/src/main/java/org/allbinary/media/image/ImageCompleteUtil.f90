@@ -14,6 +14,7 @@
 ! package org.allbinary.media.image
 module ImageCompleteUtil_m
   use JR_m
+  use Image_m
   implicit none
 
   type, extends(JObject) :: ImageCompleteUtil

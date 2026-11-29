@@ -89,8 +89,13 @@ contains
     character(len=*), intent(in) :: j_path
     logical :: jresult
     class(File), pointer :: j_file
+    logical :: jsc_N66729
         j_file => File_jnew_1(j_path)
-        jresult = (j_file%jm_isDirectory_0() .or. j_file%jm_isFile_0())
+        jsc_N66729 = j_file%jm_isDirectory_0()
+        if (.not. jsc_N66729) then
+            jsc_N66729 = j_file%jm_isFile_0()
+        end if
+        jresult = jsc_N66729
         return
   end function
 
@@ -148,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => NullUtil_jm_getInstance_0()
         j_closeable => jtemp3%f_NULL_OBJECT
         continue ! try
@@ -176,6 +182,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (present(j_closeable)) then
                 j_inputStream => InputStream_jcast(j_closeable)

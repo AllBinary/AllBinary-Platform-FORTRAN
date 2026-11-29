@@ -26,6 +26,7 @@ module BasicInputMappingHelpPaintable_m
   use CommonSeps_m
   use BasicArrayList_m
   use HelpPaintable_m
+  use InputToGameKeyMapping_m
   implicit none
 
   type, extends(HelpPaintable) :: BasicInputMappingHelpPaintable
@@ -63,6 +64,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicInputMappingHelpPaintable'
     
@@ -99,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => PlatformInputMappingFactory_jm_getInstance_0()
         j_gameKeyMapping => jtemp3%jm_getPersistentInputMappingInstance_0()
         j_EQUAL = ' = '
@@ -142,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()
         j_AND = 'and '

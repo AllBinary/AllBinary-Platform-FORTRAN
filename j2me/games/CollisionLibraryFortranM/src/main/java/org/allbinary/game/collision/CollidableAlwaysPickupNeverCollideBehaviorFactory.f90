@@ -22,11 +22,11 @@ module CollidableAlwaysPickupNeverCollideBehaviorFactory_m
   type, extends(CollidableBaseBehaviorFactory) :: CollidableAlwaysPickupNeverCollideBehaviorFactory
     class(CollidableAlwaysPickupNeverCollideBehavior), pointer :: f_instance => null()
   contains
-    procedure :: jm_createBehavior_0 => CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_createBehavior_0
+    procedure :: jm_createBehavior_0 => CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_c_5e2f7096
   end type
 
-  class(CollidableAlwaysPickupNeverCollideBehaviorFactory), pointer, save :: CollidableAlwaysPickupNeverCollideBehaviorFactory_jcell_instanceC => null()
-  logical, save :: CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_instanceC = .false.
+  class(CollidableAlwaysPickupNeverCollideBehaviorFactory), pointer, save :: CollidableAlwaysPickupNeverCollideBehaviorFactory_jcel_9b4a0d96 => null()
+  logical, save :: CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_9440f42c = .false.
 
 contains
 
@@ -41,22 +41,22 @@ contains
     end select
   end function
 
-  function CollidableAlwaysPickupNeverCollideBehaviorFactory_jstatic_instanceC() result(jresult)
+  function CollidableAlwaysPickupNeverCollideBehaviorFactory_jsta_152f8e62() result(jresult)
     class(CollidableAlwaysPickupNeverCollideBehaviorFactory), pointer :: jresult
-    if (.not. CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_instanceC) then
-      CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_instanceC = .true.
-      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcell_instanceC => CollidableAlwaysPickupNeverCollideBehaviorFactory_jnew_0()
+    if (.not. CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_9440f42c) then
+      CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_9440f42c = .true.
+      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcel_9b4a0d96 => CollidableAlwaysPickupNeverCollideBehaviorFactory_jnew_0()
     end if
-    jresult => CollidableAlwaysPickupNeverCollideBehaviorFactory_jcell_instanceC
+    jresult => CollidableAlwaysPickupNeverCollideBehaviorFactory_jcel_9b4a0d96
   end function
 
-  subroutine CollidableAlwaysPickupNeverCollideBehaviorFactory_jsetstatic_instanceC(jvalue)
+  subroutine CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_3a65575a(jvalue)
     class(CollidableAlwaysPickupNeverCollideBehaviorFactory), target, optional :: jvalue
-    CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_instanceC = .true.
+    CollidableAlwaysPickupNeverCollideBehaviorFactory_jset_9440f42c = .true.
     if (present(jvalue)) then
-      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcell_instanceC => jvalue
+      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcel_9b4a0d96 => jvalue
     else
-      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcell_instanceC => null()
+      CollidableAlwaysPickupNeverCollideBehaviorFactory_jcel_9b4a0d96 => null()
     end if
   end subroutine
 
@@ -67,13 +67,13 @@ contains
     this%f_instance => CollidableAlwaysPickupNeverCollideBehavior_jnew_0()
   end function
 
-  recursive function CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_getInstance_0() result(jresult)
+  recursive function CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_g_d480f565() result(jresult)
     class(CollidableAlwaysPickupNeverCollideBehaviorFactory), pointer :: jresult
-        jresult => CollidableAlwaysPickupNeverCollideBehaviorFactory_jstatic_instanceC()
+        jresult => CollidableAlwaysPickupNeverCollideBehaviorFactory_jsta_152f8e62()
         return
   end function
 
-  recursive function CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_createBehavior_0(this) result(jresult)
+  recursive function CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_c_5e2f7096(this) result(jresult)
     class(CollidableAlwaysPickupNeverCollideBehaviorFactory), target :: this
     class(CollidableBaseBehavior), pointer :: jresult
         jresult => this%f_instance

@@ -1,70 +1,69 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2009 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.motion
+module ActivityFractureInputUtilFactory_m
+  use JR_m
+  use ActivityFractureUtil_m
+  use AndroidInfoFactory_m
+  use ActivityFractureUtilAPI1_m
+  use ActivityFractureUtilAPI16_m
+  use ActivityFractureUtilAPI19_m
+  use ActivityFractureUtilAPI5_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2009 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.motion
-unit ActivityFractureInputUtilFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ActivityFractureUtil;
-
-type
-  {AB:TYPES}
-  TActivityFractureInputUtilFactory = class(TObject)
-  public
-    constructor Create;
-        class function getInstance: TActivityFractureUtil; static;
-  end;
-
-implementation
-uses
-  AndroidInfoFactory, ActivityFractureUtilAPI1, ActivityFractureUtilAPI16, ActivityFractureUtilAPI19, ActivityFractureUtilAPI5;
+  type, extends(JObject) :: ActivityFractureInputUtilFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TActivityFractureInputUtilFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function ActivityFractureInputUtilFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ActivityFractureInputUtilFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ActivityFractureInputUtilFactory)
+      jresult => object
+    end select
+  end function
 
-class function TActivityFractureInputUtilFactory.getInstance: TActivityFractureUtil;
-var
-  SDK_VERSION: Integer;
-begin
-        SDK_VERSION := TAndroidInfoFactory.getInstance().getVersion();
-        if (SDK_VERSION) <= (4) then begin
-            Exit(TActivityFractureUtilAPI1.getInstance());
-        end else if (SDK_VERSION) <= (15) then begin
-            Exit(TActivityFractureUtilAPI5.getInstance());
-        end else if (SDK_VERSION) <= (16) then begin
-            Exit(TActivityFractureUtilAPI16.getInstance());
-        end else begin
-            Exit(TActivityFractureUtilAPI19.getInstance());
-        end;
-end;
+  function ActivityFractureInputUtilFactory_jnew_0() result(this)
+    class(ActivityFractureInputUtilFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'ActivityFractureInputUtilFactory'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ActivityFractureInputUtilFactory_jm_getInstance_0() result(jresult)
+    class(ActivityFractureUtil), pointer :: jresult
+    integer(4) :: j_SDK_VERSION
+    class(AndroidInfoFactory), pointer :: jtemp1
+        jtemp1 => AndroidInfoFactory_jm_getInstance_0()
+        j_SDK_VERSION = jtemp1%jm_getVersion_0()
+        if ((j_SDK_VERSION <= 4)) then
+            jresult => ActivityFractureUtilAPI1_jm_getInstance_0()
+            return
+        else if ((j_SDK_VERSION <= 15)) then
+            jresult => ActivityFractureUtilAPI5_jm_getInstance_0()
+            return
+        else if ((j_SDK_VERSION <= 16)) then
+            jresult => ActivityFractureUtilAPI16_jm_getInstance_0()
+            return
+        else
+            jresult => ActivityFractureUtilAPI19_jm_getInstance_0()
+            return
+        end if
+  end function
+end module ActivityFractureInputUtilFactory_m
 

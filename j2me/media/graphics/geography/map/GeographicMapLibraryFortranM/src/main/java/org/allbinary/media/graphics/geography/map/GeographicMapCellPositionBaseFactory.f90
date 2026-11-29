@@ -1,57 +1,54 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map
+module GeographicMapCellPositionBaseFactory_m
+  use JR_m
+  use BasicGeographicMapCellPositionFactory_m
+  use BasicGeographicMap_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-unit GeographicMapCellPositionBaseFactory;
+  type, extends(JObject) :: GeographicMapCellPositionBaseFactory
+  contains
+    procedure :: jm_getInstance_1 => GeographicMapCellPositionBaseFactory_jm_getInstance_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicGeographicMapCellPositionFactory, BasicGeographicMap;
+  function GeographicMapCellPositionBaseFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GeographicMapCellPositionBaseFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GeographicMapCellPositionBaseFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGeographicMapCellPositionBaseFactory = class(TObject)
-  public
-    constructor Create;
-        function getInstance(geographicMapInterface: TBasicGeographicMap): TBasicGeographicMapCellPositionFactory; virtual;
-  end;
+  function GeographicMapCellPositionBaseFactory_jnew_0() result(this)
+    class(GeographicMapCellPositionBaseFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'GeographicMapCellPositionBaseFactory'
+  end function
 
-implementation
-
-{AB:CODE}
-
-constructor TGeographicMapCellPositionBaseFactory.Create;
-begin
-  inherited Create;
-end;
-    
-
-// throws Exception
-function TGeographicMapCellPositionBaseFactory.getInstance(geographicMapInterface: TBasicGeographicMap): TBasicGeographicMapCellPositionFactory;
-begin
-        Exit(TBasicGeographicMapCellPositionFactory.Create(geographicMapInterface));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function GeographicMapCellPositionBaseFactory_jm_getInstance_1(this, j_geographicMapInterface) result(jresult)
+    class(GeographicMapCellPositionBaseFactory), target :: this
+    class(BasicGeographicMap), target, optional :: j_geographicMapInterface
+    class(BasicGeographicMapCellPositionFactory), pointer :: jresult
+        jresult => BasicGeographicMapCellPositionFactory_jnew_1(j_geographicMapInterface)
+        return
+  end function
+end module GeographicMapCellPositionBaseFactory_m
 

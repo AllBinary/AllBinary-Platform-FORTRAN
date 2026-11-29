@@ -15,6 +15,7 @@
 module Animation_m
   use JR_m
   use GL_m
+  use Graphics_m
   use BasicColor_m
   use BasicColorFactory_m
   use BasicColorSetUtil_m
@@ -69,6 +70,8 @@ contains
     select type (object)
     class is (Animation)
       jresult => object
+    class is (Animation_jas_OpenGLSurfaceChangedInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -126,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
   end subroutine
 

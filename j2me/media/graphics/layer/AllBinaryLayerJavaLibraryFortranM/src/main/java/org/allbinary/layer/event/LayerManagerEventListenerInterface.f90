@@ -20,8 +20,8 @@ module LayerManagerEventListenerInterface_m
 
   type, extends(EventListenerInterface) :: LayerManagerEventListenerInterface
   contains
-    procedure :: jm_onCreateLayerManagerEvent_1 => LayerManagerEventListenerInterface_jm_onCreateLayerManagerEvent_1
-    procedure :: jm_onDeleteLayerManagerEvent_1 => LayerManagerEventListenerInterface_jm_onDeleteLayerManagerEvent_1
+    procedure :: jm_onCreateLayerManagerEvent_1 => LayerManagerEventListenerInterface_jm_onCreateLayerMan_1624f9d1
+    procedure :: jm_onDeleteLayerManagerEvent_1 => LayerManagerEventListenerInterface_jm_onDeleteLayerMan_efb320c2
   end type
 
 
@@ -44,13 +44,13 @@ contains
     this%jclass = 'LayerManagerEventListenerInterface'
   end function
 
-  recursive subroutine LayerManagerEventListenerInterface_jm_onCreateLayerManagerEvent_1(this, j_layerManagerEvent)
+  recursive subroutine LayerManagerEventListenerInterface_jm_onCreateLayerMan_1624f9d1(this, j_layerManagerEvent)
     class(LayerManagerEventListenerInterface), target :: this
     class(LayerManagerEvent), target, optional :: j_layerManagerEvent
     error stop 'AbstractMethodError: LayerManagerEventListenerInterface.onCreateLayerManagerEvent'
   end subroutine
 
-  recursive subroutine LayerManagerEventListenerInterface_jm_onDeleteLayerManagerEvent_1(this, j_layerManagerEvent)
+  recursive subroutine LayerManagerEventListenerInterface_jm_onDeleteLayerMan_efb320c2(this, j_layerManagerEvent)
     class(LayerManagerEventListenerInterface), target :: this
     class(LayerManagerEvent), target, optional :: j_layerManagerEvent
     error stop 'AbstractMethodError: LayerManagerEventListenerInterface.onDeleteLayerManagerEvent'

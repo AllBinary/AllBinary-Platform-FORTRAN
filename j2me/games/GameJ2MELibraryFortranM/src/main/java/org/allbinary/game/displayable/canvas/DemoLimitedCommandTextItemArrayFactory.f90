@@ -21,7 +21,7 @@ module DemoLimitedCommandTextItemArrayFactory_m
   type, extends(JObject) :: DemoLimitedCommandTextItemArrayFactory
     class(CommandTextItemArrayFactory), pointer :: f_commandTextItemArrayFactory => null()
   contains
-    procedure :: jm_getCommandTextItemArrayFactory_0 => DemoLimitedCommandTextItemArrayFactory_jm_getCommandTextItemArrayFactory_0
+    procedure :: jm_getCommandTextItemArrayFactory_0 => DemoLimitedCommandTextItemArrayFactory_jm_getCommandTe_5a0d4959
   end type
 
   class(DemoLimitedCommandTextItemArrayFactory), pointer, save :: DemoLimitedCommandTextItemArrayFactory_jcell_instance => null()
@@ -72,7 +72,7 @@ contains
         return
   end function
 
-  recursive function DemoLimitedCommandTextItemArrayFactory_jm_getCommandTextItemArrayFactory_0(this) result(jresult)
+  recursive function DemoLimitedCommandTextItemArrayFactory_jm_getCommandTe_5a0d4959(this) result(jresult)
     class(DemoLimitedCommandTextItemArrayFactory), target :: this
     class(CommandTextItemArrayFactory), pointer :: jresult
         jresult => this%f_commandTextItemArrayFactory

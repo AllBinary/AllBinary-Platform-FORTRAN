@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_event => this%f_motionEventCircularPool%jm_getInstance_1(j_motionGestureEvent%jm_getMotionGesture_0())
         jtemp1 => j_motionGestureEvent%jm_getPreviousPoint_0()
         j_previousNewX = this%jm_getNewX_2(jtemp1%jm_getX_0(), j_halfWidth)

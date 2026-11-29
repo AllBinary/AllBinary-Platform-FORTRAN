@@ -1,80 +1,92 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2011 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.init
-unit InitInfo2;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2011 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.business.init
+module InitInfo2_m
+  use JR_m
+  use Directory_m
+  use AbPath_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: InitInfo2
+    class(Directory), pointer :: f_directory => null()
+  contains
+    procedure :: jm_isTestHtmlPathValid_1 => InitInfo2_jm_isTestHtmlPathValid_1
+    procedure :: jm_isMainPathValid_1 => InitInfo2_jm_isMainPathValid_1
+  end type
 
-interface
+  class(InitInfo2), pointer, save :: InitInfo2_jcell_instance => null()
+  logical, save :: InitInfo2_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Directory, AbPath;
+contains
 
-type
-  {AB:TYPES}
-  TInitInfo2 = class(TObject)
-  public
-    directory: TDirectory;
-    class var instance: TInitInfo2;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TInitInfo2; static;
-        function isTestHtmlPathValid(value: TAbPath): Boolean; virtual;
-        function isMainPathValid(value: TAbPath): Boolean; virtual;
-  end;
+  function InitInfo2_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InitInfo2), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InitInfo2)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function InitInfo2_jstatic_instance() result(jresult)
+    class(InitInfo2), pointer :: jresult
+    if (.not. InitInfo2_jset_instance) then
+      InitInfo2_jset_instance = .true.
+      InitInfo2_jcell_instance => InitInfo2_jnew_0()
+    end if
+    jresult => InitInfo2_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine InitInfo2_jsetstatic_instance(jvalue)
+    class(InitInfo2), target, optional :: jvalue
+    InitInfo2_jset_instance = .true.
+    if (present(jvalue)) then
+      InitInfo2_jcell_instance => jvalue
+    else
+      InitInfo2_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TInitInfo2.InitFields;
-begin
-  Self.directory := TDirectory.getInstance();
-end;
+  function InitInfo2_jnew_0() result(this)
+    class(InitInfo2), pointer :: this
+    allocate(this)
+    this%jclass = 'InitInfo2'
+    this%f_directory => Directory_jm_getInstance_0()
+  end function
 
-constructor TInitInfo2.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive function InitInfo2_jm_getInstance_0() result(jresult)
+    class(InitInfo2), pointer :: jresult
+        jresult => InitInfo2_jstatic_instance()
+        return
+  end function
 
-class function TInitInfo2.getInstance: TInitInfo2;
-begin
-        Exit(TInitInfo2.instance);
-end;
-    
+  recursive function InitInfo2_jm_isTestHtmlPathValid_1(this, j_value) result(jresult)
+    class(InitInfo2), target :: this
+    class(AbPath), target, optional :: j_value
+    logical :: jresult
+        jresult = this%f_directory%jm_create_1(j_value)
+        return
+  end function
 
-function TInitInfo2.isTestHtmlPathValid(value: TAbPath): Boolean;
-begin
-        Exit(Self.directory.create_(value));
-end;
-    
-
-function TInitInfo2.isMainPathValid(value: TAbPath): Boolean;
-begin
-        Exit(Self.directory.create_(value));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TInitInfo2.instance := TInitInfo2.Create();
-  {AB:END}
-
-end.
+  recursive function InitInfo2_jm_isMainPathValid_1(this, j_value) result(jresult)
+    class(InitInfo2), target :: this
+    class(AbPath), target, optional :: j_value
+    logical :: jresult
+        jresult = this%f_directory%jm_create_1(j_value)
+        return
+  end function
+end module InitInfo2_m
 

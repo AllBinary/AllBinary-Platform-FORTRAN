@@ -2,6 +2,7 @@
 ! package org.allbinary.animation
 module FillAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use IndexedAnimation_m
   use AnimationBehavior_m
@@ -57,6 +58,7 @@ contains
     class(BasicColor), target, optional :: j_basicColor
     logical :: j_changed
     class(BasicColor), pointer :: jtemp1
+    logical :: jsc_N67464
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -64,9 +66,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
-        jtemp1 => this%jm_getBasicColorP_0()
-        if (((.not. associated(this%jm_getBasicColorP_0())) .or. (jtemp1%jm_intValue_0() /= j_basicColor%jm_intValue_0()))) then
+        jsc_N67464 = (.not. associated(this%jm_getBasicColorP_0()))
+        if (.not. jsc_N67464) then
+            jtemp1 => this%jm_getBasicColorP_0()
+            jsc_N67464 = (jtemp1%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N67464) then
             j_changed = .true.
         end if
         call this%IndexedAnimation%jm_setBasicColorP_1(j_basicColor)
@@ -80,6 +87,7 @@ contains
     class(BasicColor), target, optional :: j_basicColor
     logical :: j_changed
     class(BasicColor), pointer :: jtemp2
+    logical :: jsc_N67714
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -87,9 +95,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
-        jtemp2 => this%jm_getChangeBasicColor_0()
-        if (((.not. associated(this%jm_getChangeBasicColor_0())) .or. (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0()))) then
+        jsc_N67714 = (.not. associated(this%jm_getChangeBasicColor_0()))
+        if (.not. jsc_N67714) then
+            jtemp2 => this%jm_getChangeBasicColor_0()
+            jsc_N67714 = (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N67714) then
             j_changed = .true.
         end if
         call this%IndexedAnimation%jm_changeBasicColor_1(j_basicColor)
@@ -109,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_changed = .false.
         if ((this%f_alphaP /= j_alpha)) then
             j_changed = .true.
@@ -148,6 +162,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_g%jm_drawRGB_8(this%f_pixelBuffer, 0, this%f_width, 0, 0, this%f_width, this%f_height, .true.)
   end subroutine
 end module FillAnimation_m

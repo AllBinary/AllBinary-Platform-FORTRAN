@@ -14,8 +14,11 @@
 ! package org.allbinary.image
 module PaintableToImageUtil_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use PaintableInterface_m
   use GameFeatureImageCacheFactory_m
+  use ImageCache_m
   implicit none
 
   type, extends(JObject) :: PaintableToImageUtil
@@ -69,7 +72,7 @@ contains
     class(Image), pointer :: jresult
     class(Image), pointer :: j_image
     class(Graphics), pointer :: j_graphics
-    class(GameFeatureImageCacheFactory), pointer :: jtemp1
+    class(ImageCache), pointer :: jtemp1
     character(len=:), allocatable :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -78,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 = JR_className(PaintableToImageUtil_jstatic_instance())
         jtemp1 => GameFeatureImageCacheFactory_jm_getInstance_0()
         j_image => jtemp1%jm_get_3(jtemp2, j_width, j_height)

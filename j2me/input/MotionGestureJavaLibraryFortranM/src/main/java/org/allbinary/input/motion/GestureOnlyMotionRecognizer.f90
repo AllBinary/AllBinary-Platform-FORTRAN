@@ -108,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => GestureOnlyMotionRecognizer_jstatic_pointCircularPool())
         j_point => CustomGPoint_jcast(jstaticref1%jm_getNextInstance_0())
         end associate
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref2 => GestureOnlyMotionRecognizer_jstatic_pointCircularPool())
         j_point => CustomGPoint_jcast(jstaticref2%jm_getNextInstance_0())
         end associate
@@ -152,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref3 => GestureOnlyMotionRecognizer_jstatic_pointCircularPool())
         j_point => CustomGPoint_jcast(jstaticref3%jm_getNextInstance_0())
         end associate

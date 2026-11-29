@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.displayable
 module DisplayableInterface_m
   use JR_m
+  use Command_m
+  use CommandListener_m
   implicit none
 
   type, extends(JObject) :: DisplayableInterface

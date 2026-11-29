@@ -14,10 +14,12 @@
 ! package org.allbinary.graphics.draw
 module DrawStringUtil_m
   use JR_m
+  use Graphics_m
   use Anchor_m
   use PreLogUtil_m
   use StringMaker_m
   use StringUtil_m
+  use Font_m
   implicit none
 
   type, extends(JObject) :: DrawStringUtil
@@ -89,7 +91,7 @@ contains
     integer(4), value :: j_x
     integer(4), value :: j_y
     integer(4) :: j_width
-    class(JObject), pointer :: jtemp2
+    class(Font), pointer :: jtemp2
     class(StringMaker), pointer :: jtemp3
     class(StringMaker), pointer :: jtemp4
     class(StringMaker), pointer :: jtemp5
@@ -104,6 +106,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => j_graphics%jm_getFont_0()
         j_width = (shifta(jtemp2%jm_substringWidth_3(j_string, j_offset, j_length), iand(1, 31)))
         continue ! try
@@ -127,8 +130,9 @@ contains
     integer(4) :: j_currentLength
     integer(4) :: j_size
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp10
+    class(Font), pointer :: jtemp10
     integer(4) :: jtemp11
+    logical :: jsc_N68150
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -136,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_extraLines = 0
         j_index = 0
         do while ((j_index < size(j_stringArray, 1)))
@@ -156,7 +161,12 @@ contains
                         j_currentLength = (j_size - j_offset)
                     end if
                     if (((j_offset + j_currentLength) /= j_size)) then
-                        do while (((j_currentLength > 0) .and. (j_stringArray((j_index) + 1)%v%jm_charAt_1((j_offset + j_currentLength)) /= iachar(' '))))
+                        do
+                            jsc_N68150 = (j_currentLength > 0)
+                            if (jsc_N68150) then
+                                jsc_N68150 = (JR_charAt(j_stringArray((j_index) + 1)%v, (j_offset + j_currentLength)) /= iachar(' '))
+                            end if
+                            if (.not. (jsc_N68150)) exit
                             j_currentLength = j_currentLength - 1
                         end do
                         if ((j_currentLength <= 4)) then

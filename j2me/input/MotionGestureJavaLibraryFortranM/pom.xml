@@ -113,6 +113,7 @@
         </dependency>
         -->
 
+        <!-- Fortran variant classes (2026-11-27): no NoTouchButtonJavaLibraryFortran dependency. The touch-button group uses the real projects (user decision): this project compiles its own touch classes and NoTouchButtonJavaLibraryFortran depends on it instead (fortran-variants.txt) -->
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

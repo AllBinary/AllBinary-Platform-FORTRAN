@@ -15,6 +15,7 @@
 module GameFeatureUtil_m
   use JR_m
   use Enumeration_m
+  use ChoiceGroup_m
   use TsUtil_m
   use LogUtil_m
   use StringMaker_m
@@ -118,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_METHOD_NAME = 'setDefault'
         j_SELECTED_ARRAY_RETURN = 'selectedArray_return['
@@ -164,6 +166,8 @@ contains
     character(len=:), allocatable :: j_selectedChoiceLabel
     class(Feature), pointer :: j_gameFeature
     integer(4) :: j_index
+    logical :: jsc_N71489
+    logical :: jsc_N71537
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -171,6 +175,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_METHOD_NAME = 'updateMultiple'
         j_SELECTED_ARRAY_RETURN = 'selectedArray_return['
@@ -192,10 +197,20 @@ contains
             call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_METHOD_NAME)
             j_selectedChoiceLabel = j_choiceGroup%jm_getString_1(j_index)
             j_gameFeature => Feature_jm_getInstance_1(j_selectedChoiceLabel)
-            if (((.not. j_isSelected) .and. j_features%jm_isFeature_1(j_gameFeature))) then
+            jsc_N71489 = (.not. j_isSelected)
+            if (jsc_N71489) then
+                jsc_N71489 = j_features%jm_isFeature_1(j_gameFeature)
+            end if
+            if (jsc_N71489) then
                 call j_features%jm_remove_1(j_gameFeature)
-            else if ((j_isSelected .and. (.not. j_features%jm_isFeature_1(j_gameFeature)))) then
+            else
+                jsc_N71537 = j_isSelected
+            if (jsc_N71537) then
+                jsc_N71537 = (.not. j_features%jm_isFeature_1(j_gameFeature))
+            end if
+            if (jsc_N71537) then
                 call j_features%jm_add_1(j_gameFeature)
+            end if
             end if
             j_index = j_index + 1
         end do
@@ -220,6 +235,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_METHOD_NAME = 'updateExclusive'
         j_SELECTED_ARRAY_RETURN = 'selectedArray_return['
@@ -259,7 +275,7 @@ contains
         j_enumeration => jtemp1%jm_keys_0()
         continue
         do while (this%f_enumerationUtil%jm_hasMoreElements_1(j_enumeration))
-            j_name = this%f_enumerationUtil%jm_nextElement_1(j_enumeration)
+            j_name = JR_toString(this%f_enumerationUtil%jm_nextElement_1(j_enumeration))
             if ((this%f_tsUtil%jm_compareTo_2(j_itemLabel, j_name) == 0)) then
                 jresult = .true.
                 return
@@ -292,6 +308,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => CommonLabels_jm_getInstance_0()
         jtemp5 => StringMaker_jnew_0()
         jtemp4 => jtemp5%jm_append_1(jtemp6%f_ITEM_LABEL)
@@ -329,6 +346,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_list%jm_contains_1(j_gameFeature)) then
             j_features => Features_jm_getInstance_0()
             j_addIndex = j_list%jm_indexOf_1(j_gameFeature)

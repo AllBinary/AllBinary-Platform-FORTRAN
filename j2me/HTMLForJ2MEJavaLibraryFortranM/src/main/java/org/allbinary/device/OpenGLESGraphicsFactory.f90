@@ -1,42 +1,40 @@
-// Generated Code Do Not Modify
-// package org.allbinary.device
-unit OpenGLESGraphicsFactory;
+! Generated Code Do Not Modify
+! package org.allbinary.device
+module OpenGLESGraphicsFactory_m
+  use JR_m
+  use OpenGLESGraphics_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLESGraphicsFactory
+  contains
+    procedure :: jm_getOpenGLESGraphicsInstance_0 => OpenGLESGraphicsFactory_jm_getOpenGLESGraphicsInstance_0
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OpenGLESGraphics;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLESGraphicsFactory = class(TObject)
-  public
-    constructor Create;
-        function getOpenGLESGraphicsInstance: TOpenGLESGraphics; virtual;
-  end;
+  function OpenGLESGraphicsFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLESGraphicsFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLESGraphicsFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLESGraphicsFactory_jnew_0() result(this)
+    class(OpenGLESGraphicsFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLESGraphicsFactory'
+  end function
 
-{AB:CODE}
-
-constructor TOpenGLESGraphicsFactory.Create;
-begin
-  inherited Create;
-end;
-    
-
-function TOpenGLESGraphicsFactory.getOpenGLESGraphicsInstance: TOpenGLESGraphics;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function OpenGLESGraphicsFactory_jm_getOpenGLESGraphicsInstance_0(this) result(jresult)
+    class(OpenGLESGraphicsFactory), target :: this
+    class(OpenGLESGraphics), pointer :: jresult
+        jresult => null()
+        return
+  end function
+end module OpenGLESGraphicsFactory_m
 

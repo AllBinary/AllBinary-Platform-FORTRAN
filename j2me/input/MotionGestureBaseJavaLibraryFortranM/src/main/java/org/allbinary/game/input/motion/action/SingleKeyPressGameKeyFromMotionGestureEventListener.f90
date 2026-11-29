@@ -29,8 +29,8 @@ module SingleKeyPressGameKeyFromMotionGestureEventListener_m
   type, extends(CompleteMotionGestureInputEventListener) :: SingleKeyPressGameKeyFromMotionGestureEventListener
     class(LogUtil), pointer :: f_logUtil => null()
   contains
-    procedure :: jm_onEvent_1 => SingleKeyPressGameKeyFromMotionGestureEventListener_jm_onEvent_1
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => SingleKeyPressGameKeyFromMotionGestureEventListener_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onEvent_1 => SingleKeyPressGameKeyFromMotionGestureEventListener_jm_811a43aa
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => SingleKeyPressGameKeyFromMotionGestureEventListener_jm_d1adc01a
   end type
 
 
@@ -54,7 +54,7 @@ contains
     this%f_logUtil => LogUtil_jm_getInstance_0()
   end function
 
-  recursive subroutine SingleKeyPressGameKeyFromMotionGestureEventListener_jm_onEvent_1(this, j_eventObject)
+  recursive subroutine SingleKeyPressGameKeyFromMotionGestureEventListener_jm_811a43aa(this, j_eventObject)
     class(SingleKeyPressGameKeyFromMotionGestureEventListener), target :: this
     class(AllBinaryEventObject), target, optional :: j_eventObject
     class(EventStrings), pointer :: jtemp1
@@ -65,11 +65,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
   end subroutine
 
-  recursive subroutine SingleKeyPressGameKeyFromMotionGestureEventListener_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine SingleKeyPressGameKeyFromMotionGestureEventListener_jm_d1adc01a(this, j_completeMotionGestureInputEvent)
     class(SingleKeyPressGameKeyFromMotionGestureEventListener), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     class(GameKeyCompleteMotionGestureInputEvent), pointer :: j_gameKeyCompleteMotionGestureInputEvent
@@ -83,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKeyCompleteMotionGestureInputEvent => GameKeyCompleteMotionGestureInputEvent_jcast(j_completeMotionGestureInputEvent)
             j_gameKeyEvent => j_gameKeyCompleteMotionGestureInputEvent%jm_getGameKeyEvent_0()

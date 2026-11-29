@@ -1,95 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.media.image.capture
+module CapturedBufferedImagesCacheSingleton_m
+  use JR_m
+  use LogUtil_m
+  use AutomaticCacheInterface_m
+  use CacheInterface_m
+  use CacheInterfaceFactory_m
+  use CachePolicyFactory_m
+  use CacheTypeFactory_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.media.image.capture
-unit CapturedBufferedImagesCacheSingleton;
+  type, extends(JObject) :: CapturedBufferedImagesCacheSingleton
+    class(LogUtil), pointer :: f_logUtil => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AutomaticCacheInterface), pointer, save :: CapturedBufferedImagesCacheSingleton_jcell_cacheInterface => null()
+  logical, save :: CapturedBufferedImagesCacheSingleton_jset_cacheInterface = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AutomaticCacheInterface, CacheInterface;
+  function CapturedBufferedImagesCacheSingleton_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CapturedBufferedImagesCacheSingleton), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CapturedBufferedImagesCacheSingleton)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCapturedBufferedImagesCacheSingleton = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var cacheInterface: IAutomaticCacheInterface;
-    procedure InitFields;
-    class procedure StaticInitializer; static;
-        constructor Create;
-        class function getInstance: ICacheInterface; static;
-  end;
+  function CapturedBufferedImagesCacheSingleton_jstatic_cacheInterface() result(jresult)
+    class(AutomaticCacheInterface), pointer :: jresult
+    if (.not. CapturedBufferedImagesCacheSingleton_jset_cacheInterface) then
+      CapturedBufferedImagesCacheSingleton_jset_cacheInterface = .true.
+      CapturedBufferedImagesCacheSingleton_jcell_cacheInterface => null()
+    end if
+    jresult => CapturedBufferedImagesCacheSingleton_jcell_cacheInterface
+  end function
 
-implementation
-uses
-  CacheInterfaceFactory, CachePolicyFactory, CacheTypeFactory, CommonStrings;
+  subroutine CapturedBufferedImagesCacheSingleton_jsetstatic_cacheInterface(jvalue)
+    class(AutomaticCacheInterface), target, optional :: jvalue
+    CapturedBufferedImagesCacheSingleton_jset_cacheInterface = .true.
+    if (present(jvalue)) then
+      CapturedBufferedImagesCacheSingleton_jcell_cacheInterface => jvalue
+    else
+      CapturedBufferedImagesCacheSingleton_jcell_cacheInterface => null()
+    end if
+  end subroutine
 
+  recursive function CapturedBufferedImagesCacheSingleton_jnew_0() result(this)
+    class(CapturedBufferedImagesCacheSingleton), pointer :: this
+    allocate(this)
+    this%jclass = 'CapturedBufferedImagesCacheSingleton'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
-
-procedure TCapturedBufferedImagesCacheSingleton.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-constructor TCapturedBufferedImagesCacheSingleton.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-class function TCapturedBufferedImagesCacheSingleton.getInstance: ICacheInterface;
-begin
-        Exit(TCapturedBufferedImagesCacheSingleton.cacheInterface);
-end;
-    
-
-class procedure TCapturedBufferedImagesCacheSingleton.StaticInitializer;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  STATIC_BLOCK: string;
-  instance: string;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        STATIC_BLOCK := 'Static Block';
-        instance := 'CapturedBufferedImagesCacheSingleton';
-        try
-            logUtil_.putFS(commonStrings_.START, instance, STATIC_BLOCK);
-            TCapturedBufferedImagesCacheSingleton.cacheInterface := (TJava.ToObject(TCacheInterfaceFactory.getInstance((TCacheTypeFactory.getInstance().SET_), (TCachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX))) as IAutomaticCacheInterface);
-            logUtil_.putFS(commonStrings_.END_, instance, STATIC_BLOCK);
-        except
-            on e: SysUtils.Exception do begin
-            logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(instance), STATIC_BLOCK, TJava.Box(e));
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TCapturedBufferedImagesCacheSingleton.cacheInterface := nil;
-  TCapturedBufferedImagesCacheSingleton.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function CapturedBufferedImagesCacheSingleton_jm_getInstance_0() result(jresult)
+    class(CacheInterface), pointer :: jresult
+        jresult => CapturedBufferedImagesCacheSingleton_jstatic_cacheInterface()
+        return
+  end function
+end module CapturedBufferedImagesCacheSingleton_m
 

@@ -105,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_timeDelayHelper%jm_setStartTimeTNT_0()
         this%f_totalRefreshes = 0_8
         this%f_totalFrames = 0_8
@@ -162,9 +163,14 @@ contains
     integer(4) :: j_tens
     integer(4) :: j_removeTens
     integer(4) :: j_refreshesPerSec
+    logical :: jsc_N68088
         j_totalTime = this%f_timeDelayHelper%jm_getElapsed_1(this%f_gameTickTimeDelayHelper%f_startTime)
         j_totalTime = (shifta(j_totalTime, iand(this%f_DEFAULT_SCALE_FACTOR, 63)))
-        if (((j_totalTime > 0_8) .and. this%f_updateDelayHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime))) then
+        jsc_N68088 = (j_totalTime > 0_8)
+        if (jsc_N68088) then
+            jsc_N68088 = this%f_updateDelayHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)
+        end if
+        if (jsc_N68088) then
             j_framesPerSec = JR_l2i(((this%f_totalFrames / j_totalTime)))
             if ((j_framesPerSec < 10)) then
                 this%f_CHAR_ARRAY((1) + 1, (0) + 1) = this%f_SPACE_CHAR
@@ -234,6 +240,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_STRING_ARRAY((0) + 1)%v)
         jdiscardRef => j_stringBuffer%jm_appendlong_1(j_totalTime)

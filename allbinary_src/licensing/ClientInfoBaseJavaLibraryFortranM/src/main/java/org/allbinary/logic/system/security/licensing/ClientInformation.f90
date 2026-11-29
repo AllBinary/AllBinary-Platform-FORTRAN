@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ClientInformation'
     this%f_name = ''
@@ -176,7 +177,7 @@ contains
     class(ClientInformation), target :: this
     integer(4), value :: j_index
     character(len=:), allocatable :: jresult
-        jresult = this%f_licenseServers%f_objectArray((j_index) + 1)%v
+        jresult = JR_toString(this%f_licenseServers%f_objectArray((j_index) + 1)%v)
         return
   end function
 
@@ -204,14 +205,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_abeClientInformationData => AbeClientInformationData_jm_getInstance_0()
         j_genericOperatingSystem => this%jm_getOperatingSystemInterface_0()
         jtemp8 => StdUtil_jm_getInstance_0()
         j_clientInfoHashtable => jtemp8%jm_createHashtable_0()
-        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_NAME_u4, this%f_name)
-        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_VERSION_u7, this%f_version)
-        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_SPECIALNAME_u11, this%f_specialName)
-        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_LICENSEID_u9, this%jm_getLicenseId_0())
+        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_NAME, this%f_name)
+        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_VERSION, this%f_version)
+        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_SPECIALNAME, this%f_specialName)
+        jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_LICENSEID, this%jm_getLicenseId_0())
         jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_OSNAME, j_genericOperatingSystem%jm_getName_0())
         jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_OSARCH, j_genericOperatingSystem%jm_getArch_0())
         jdiscardRef => j_clientInfoHashtable%jm_put_2(j_abeClientInformationData%f_OSVERSION, j_genericOperatingSystem%jm_getVersion_0())
@@ -255,10 +257,10 @@ contains
         end if
         j_index = j_size
         do while ((j_index >= 0))
-            j_newServerName = j_vector%f_objectArray((j_index) + 1)%v
+            j_newServerName = JR_toString(j_vector%f_objectArray((j_index) + 1)%v)
             j_index2 = j_currentSize
             do while ((j_index2 >= 0))
-                j_nextOldServerName = this%f_licenseServers%f_objectArray((j_index) + 1)%v
+                j_nextOldServerName = JR_toString(this%f_licenseServers%f_objectArray((j_index) + 1)%v)
                 if ((this%f_tsUtil%jm_compareTo_2(j_newServerName, j_nextOldServerName) /= 0)) then
                     jresult = .true.
                     return

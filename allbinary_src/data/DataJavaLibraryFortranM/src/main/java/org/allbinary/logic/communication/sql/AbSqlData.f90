@@ -1,62 +1,145 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.sql
+module AbSqlData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.sql
-unit AbSqlData;
+  type, extends(JObject) :: AbSqlData
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: AbSqlData_jcell_ANYSINGLECHARACTERMATCH
+  logical, save :: AbSqlData_jset_ANYSINGLECHARACTERMATCH = .false.
+  character(len=:), allocatable, save :: AbSqlData_jcell_ANYMULTICHARACTERMATCH
+  logical, save :: AbSqlData_jset_ANYMULTICHARACTERMATCH = .false.
+  integer(4), save :: AbSqlData_jcell_MAXNUM
+  logical, save :: AbSqlData_jset_MAXNUM = .false.
+  integer(4), save :: AbSqlData_jcell_MINSTRING
+  logical, save :: AbSqlData_jset_MINSTRING = .false.
+  integer(4), save :: AbSqlData_jcell_MAXSTRING
+  logical, save :: AbSqlData_jset_MAXSTRING = .false.
+  integer(4), save :: AbSqlData_jcell_MAXBLOB
+  logical, save :: AbSqlData_jset_MAXBLOB = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function AbSqlData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbSqlData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbSqlData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAbSqlData = class(TObject)
-  public
-    class var ANYSINGLECHARACTERMATCH: string;
-    class var ANYMULTICHARACTERMATCH: string;
-    class var MAXNUM: Integer;
-    class var MINSTRING: Integer;
-    class var MAXSTRING: Integer;
-    class var MAXBLOB: Integer;
-        constructor Create;
-  end;
+  function AbSqlData_jstatic_ANYSINGLECHARACTERMATCH() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. AbSqlData_jset_ANYSINGLECHARACTERMATCH) then
+      AbSqlData_jset_ANYSINGLECHARACTERMATCH = .true.
+      AbSqlData_jcell_ANYSINGLECHARACTERMATCH = '_'
+    end if
+    jresult = AbSqlData_jcell_ANYSINGLECHARACTERMATCH
+  end function
 
-implementation
+  subroutine AbSqlData_jsetstatic_ANYSINGLECHARACTERMATCH(jvalue)
+    character(len=*), intent(in) :: jvalue
+    AbSqlData_jset_ANYSINGLECHARACTERMATCH = .true.
+    AbSqlData_jcell_ANYSINGLECHARACTERMATCH = jvalue
+  end subroutine
 
-{AB:CODE}
-    
+  function AbSqlData_jstatic_ANYMULTICHARACTERMATCH() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. AbSqlData_jset_ANYMULTICHARACTERMATCH) then
+      AbSqlData_jset_ANYMULTICHARACTERMATCH = .true.
+      AbSqlData_jcell_ANYMULTICHARACTERMATCH = '%'
+    end if
+    jresult = AbSqlData_jcell_ANYMULTICHARACTERMATCH
+  end function
 
-constructor TAbSqlData.Create;
-begin
-    inherited Create;
-end;
+  subroutine AbSqlData_jsetstatic_ANYMULTICHARACTERMATCH(jvalue)
+    character(len=*), intent(in) :: jvalue
+    AbSqlData_jset_ANYMULTICHARACTERMATCH = .true.
+    AbSqlData_jcell_ANYMULTICHARACTERMATCH = jvalue
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  TAbSqlData.ANYSINGLECHARACTERMATCH := '_';
-  TAbSqlData.ANYMULTICHARACTERMATCH := '%';
-  TAbSqlData.MAXNUM := 19;
-  TAbSqlData.MINSTRING := 1;
-  TAbSqlData.MAXSTRING := 255;
-  TAbSqlData.MAXBLOB := 32000;
-  {AB:END}
+  function AbSqlData_jstatic_MAXNUM() result(jresult)
+    integer(4) :: jresult
+    if (.not. AbSqlData_jset_MAXNUM) then
+      AbSqlData_jset_MAXNUM = .true.
+      AbSqlData_jcell_MAXNUM = 19
+    end if
+    jresult = AbSqlData_jcell_MAXNUM
+  end function
 
-end.
+  subroutine AbSqlData_jsetstatic_MAXNUM(jvalue)
+    integer(4), value :: jvalue
+    AbSqlData_jset_MAXNUM = .true.
+    AbSqlData_jcell_MAXNUM = jvalue
+  end subroutine
+
+  function AbSqlData_jstatic_MINSTRING() result(jresult)
+    integer(4) :: jresult
+    if (.not. AbSqlData_jset_MINSTRING) then
+      AbSqlData_jset_MINSTRING = .true.
+      AbSqlData_jcell_MINSTRING = 1
+    end if
+    jresult = AbSqlData_jcell_MINSTRING
+  end function
+
+  subroutine AbSqlData_jsetstatic_MINSTRING(jvalue)
+    integer(4), value :: jvalue
+    AbSqlData_jset_MINSTRING = .true.
+    AbSqlData_jcell_MINSTRING = jvalue
+  end subroutine
+
+  function AbSqlData_jstatic_MAXSTRING() result(jresult)
+    integer(4) :: jresult
+    if (.not. AbSqlData_jset_MAXSTRING) then
+      AbSqlData_jset_MAXSTRING = .true.
+      AbSqlData_jcell_MAXSTRING = 255
+    end if
+    jresult = AbSqlData_jcell_MAXSTRING
+  end function
+
+  subroutine AbSqlData_jsetstatic_MAXSTRING(jvalue)
+    integer(4), value :: jvalue
+    AbSqlData_jset_MAXSTRING = .true.
+    AbSqlData_jcell_MAXSTRING = jvalue
+  end subroutine
+
+  function AbSqlData_jstatic_MAXBLOB() result(jresult)
+    integer(4) :: jresult
+    if (.not. AbSqlData_jset_MAXBLOB) then
+      AbSqlData_jset_MAXBLOB = .true.
+      AbSqlData_jcell_MAXBLOB = 32000
+    end if
+    jresult = AbSqlData_jcell_MAXBLOB
+  end function
+
+  subroutine AbSqlData_jsetstatic_MAXBLOB(jvalue)
+    integer(4), value :: jvalue
+    AbSqlData_jset_MAXBLOB = .true.
+    AbSqlData_jcell_MAXBLOB = jvalue
+  end subroutine
+
+  recursive function AbSqlData_jnew_0() result(this)
+    class(AbSqlData), pointer :: this
+    allocate(this)
+    this%jclass = 'AbSqlData'
+        continue
+  end function
+end module AbSqlData_m
 

@@ -119,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_setTouchPaintableP_1(NullPaintable_jm_getInstance_0())
   end subroutine
 
@@ -158,9 +159,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         jtemp1 => GameTypeFactory_jm_getInstance_0()
-        call this%f_logUtil%jm_putF_3(JR_toString(jtemp1%f_BOT), this, j_commonStrings%f_RUN)
+        call this%f_logUtil%jm_putF_3(jtemp1%f_BOT%jm_toString_0(), this, j_commonStrings%f_RUN)
   end subroutine
 
   recursive subroutine DemoGameBehavior_jm_setHighScore_6(this, j_abeClientInformation, j_allBinaryGameCanvas, j_name, j_score, j_autoSubmit, j_isLast)

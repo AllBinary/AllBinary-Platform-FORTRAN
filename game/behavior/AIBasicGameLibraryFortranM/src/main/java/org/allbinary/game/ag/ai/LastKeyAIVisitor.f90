@@ -68,13 +68,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_basicAI => BasicAI_jcast(j_anyType)
             j_key = j_basicAI%jm_getLastKey_0()
             if ((j_key /= (-1))) then
                 call j_basicAI%jm_processKeyAI_1(j_key)
             end if
-        jresult => this%f_TRUE
+        jresult => JR_boxBoolean(this%f_TRUE)
         return
   end function
 end module LastKeyAIVisitor_m

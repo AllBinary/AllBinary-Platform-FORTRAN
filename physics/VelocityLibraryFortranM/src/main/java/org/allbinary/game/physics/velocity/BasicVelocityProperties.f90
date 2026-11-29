@@ -39,9 +39,9 @@ module BasicVelocityProperties_m
     procedure :: jm_getVelocityXBasicDecimalP_0 => BasicVelocityProperties_jm_getVelocityXBasicDecimalP_0
     procedure :: jm_getVelocityYBasicDecimalP_0 => BasicVelocityProperties_jm_getVelocityYBasicDecimalP_0
     procedure :: jm_getVelocityZBasicDecimalP_0 => BasicVelocityProperties_jm_getVelocityZBasicDecimalP_0
-    procedure :: jm_setVelocityWithBigDecimalAndDirection_3 => BasicVelocityProperties_jm_setVelocityWithBigDecimalAndDirection_3
+    procedure :: jm_setVelocityWithBigDecimalAndDirection_3 => BasicVelocityProperties_jm_setVelocityWithBigDecimalAn_f45e94d7
     procedure :: jm_setVelocityWithDirection_3 => BasicVelocityProperties_jm_setVelocityWithDirection_3
-    procedure :: jm_addVelocityWithBigDecimalAndDirection_3 => BasicVelocityProperties_jm_addVelocityWithBigDecimalAndDirection_3
+    procedure :: jm_addVelocityWithBigDecimalAndDirection_3 => BasicVelocityProperties_jm_addVelocityWithBigDecimalAn_367d5d96
     procedure :: jm_addVelocityWithDirection_3 => BasicVelocityProperties_jm_addVelocityWithDirection_3
     procedure :: jm_setVelocityWithBigDecimal_3 => BasicVelocityProperties_jm_setVelocityWithBigDecimal_3
     procedure :: jm_addVelocityWithBigDecimal_3 => BasicVelocityProperties_jm_addVelocityWithBigDecimal_3
@@ -90,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_velocityXBasicDecimal%jm_setint_1(0)
         call this%f_velocityYBasicDecimal%jm_setint_1(0)
         call this%f_velocityZBasicDecimal%jm_setint_1(0)
@@ -116,7 +117,7 @@ contains
         return
   end function
 
-  recursive subroutine BasicVelocityProperties_jm_setVelocityWithBigDecimalAndDirection_3(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
+  recursive subroutine BasicVelocityProperties_jm_setVelocityWithBigDecimalAn_f45e94d7(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
     class(BasicVelocityProperties), target :: this
     class(BasicDecimal), target, optional :: j_magnitudeBasicDecimal
     class(Direction), target, optional :: j_direction
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getAngle_1(j_direction)
         j_otherAngle => this%f_directionUtil%jm_getAngle_1(j_otherDirection)
         call this%jm_setVelocityWithBigDecimal_3(j_magnitudeBasicDecimal, j_angle, j_otherAngle)
@@ -149,12 +151,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getAngle_1(j_direction)
         j_otherAngle => this%f_directionUtil%jm_getAngle_1(j_otherDirection)
         call this%jm_setVelocity_3(j_magnitude, j_angle, j_otherAngle)
   end subroutine
 
-  recursive subroutine BasicVelocityProperties_jm_addVelocityWithBigDecimalAndDirection_3(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
+  recursive subroutine BasicVelocityProperties_jm_addVelocityWithBigDecimalAn_367d5d96(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
     class(BasicVelocityProperties), target :: this
     class(BasicDecimal), target, optional :: j_magnitudeBasicDecimal
     class(Direction), target, optional :: j_direction
@@ -168,6 +171,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getAngle_1(j_direction)
         j_otherAngle => this%f_directionUtil%jm_getAngle_1(j_otherDirection)
         call this%jm_addVelocityWithBigDecimal_3(j_magnitudeBasicDecimal, j_angle, j_otherAngle)
@@ -187,6 +191,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getAngle_1(j_direction)
         j_otherAngle => this%f_directionUtil%jm_getAngle_1(j_otherDirection)
         call this%jm_addVelocity_3(j_magnitude, j_angle, j_otherAngle)
@@ -205,6 +210,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_magnitude = j_magnitudeBasicDecimal%jm_getUnscaled_0()
         call this%jm_setVelocity_3(j_magnitude, j_angle, j_otherAngle)
   end subroutine
@@ -222,6 +228,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_magnitude = j_magnitudeBasicDecimal%jm_getUnscaled_0()
         call this%jm_addVelocity_3(j_magnitude, j_angle, j_otherAngle)
   end subroutine
@@ -238,6 +245,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setVelocityi_3(j_magnitude, j_angle%jm_getValue_0(), j_otherAngle%jm_getValue_0())
   end subroutine
 
@@ -253,6 +261,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_addVelocityi_3(j_magnitude, j_angle%jm_getValue_0(), j_otherAngle%jm_getValue_0())
   end subroutine
 
@@ -271,6 +280,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_xVector = ((this%f_axisMathVectorUtil%jm_calculateX_2(j_magnitude, j_angle) / int(this%f_velocityXBasicDecimal%jm_getScaledFactorValue_0(), 8)))
         j_yVector = ((this%f_axisMathVectorUtil%jm_calculateY_2(j_magnitude, j_angle) / int(this%f_velocityYBasicDecimal%jm_getScaledFactorValue_0(), 8)))
         j_zVector = ((this%f_axisMathVectorUtil%jm_calculateZ_2(j_magnitude, j_otherAngle) / int(this%f_velocityZBasicDecimal%jm_getScaledFactorValue_0(), 8)))
@@ -294,6 +304,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_xVector = ((this%f_axisMathVectorUtil%jm_calculateX_2(j_magnitude, j_angle) / int(this%f_velocityXBasicDecimal%jm_getScaledFactorValue_0(), 8)))
         j_yVector = ((this%f_axisMathVectorUtil%jm_calculateY_2(j_magnitude, j_angle) / int(this%f_velocityYBasicDecimal%jm_getScaledFactorValue_0(), 8)))
         j_zVector = ((this%f_axisMathVectorUtil%jm_calculateZ_2(j_magnitude, j_otherAngle) / int(this%f_velocityZBasicDecimal%jm_getScaledFactorValue_0(), 8)))
@@ -316,6 +327,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_positionStrings => PositionStrings_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()

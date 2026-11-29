@@ -22,6 +22,7 @@ module ReleaseTouchInputToGameKeyEventAction_m
   use TouchMotionGestureFactory_m
   use NullUtil_m
   use CommonStrings_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: ReleaseTouchInputToGameKeyEventAction
@@ -82,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ReleaseTouchInputToGameKeyEventAction'
     jtemp3 => GameKeyFactory_jm_getInstance_0()
@@ -93,7 +95,7 @@ contains
         continue ! try
             call this%jm_setGameKey_1(this%f_NONE)
             jtemp7 => GameKeyEventFactory_jm_getInstance_0()
-            call this%jm_setGameKeyEvent_1(jtemp7%jm_getInstanceForInput_2(this, this%f_NONE))
+            call this%jm_setGameKeyEvent_1(jtemp7%jm_getInstanceForInput_2(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_15cec569(this), this%f_NONE))
   end function
 
   recursive function ReleaseTouchInputToGameKeyEventAction_jm_getInstance_0() result(jresult)

@@ -1,97 +1,93 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.j2me.workarea.canvas.event
+module MyCanvasEvent_m
+  use JR_m
+  use EventObject_m
+  use MyCanvasEventSource_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.j2me.workarea.canvas.event
-unit MyCanvasEvent;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, EventObject;
-
-type
-  {AB:TYPES}
-  TMyCanvasEvent = class(TEventObject)
-  public
-        constructor Create(source: TObject);
-        function getSource: TObject; virtual;
-        function toString: string; override;
-        function getCommand: string; virtual;
-        function getTreeNode: TMutableTreeNode; virtual;
-        function getAngle: Double; virtual;
-  end;
-
-implementation
-uses
-  MyCanvasEventSource;
+  type, extends(EventObject) :: MyCanvasEvent
+  contains
+    procedure :: jm_getSource_0 => MyCanvasEvent_jm_getSource_0
+    procedure :: jm_toString_0 => MyCanvasEvent_jm_toString_0
+    procedure :: jm_getCommand_0 => MyCanvasEvent_jm_getCommand_0
+    procedure :: jm_getTreeNode_0 => MyCanvasEvent_jm_getTreeNode_0
+    procedure :: jm_getAngle_0 => MyCanvasEvent_jm_getAngle_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TMyCanvasEvent.Create(source: TObject);
-begin
-        inherited Create(source);
-end;
-    
+  function MyCanvasEvent_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MyCanvasEvent), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MyCanvasEvent)
+      jresult => object
+    end select
+  end function
 
-function TMyCanvasEvent.getSource: TObject;
-begin
-        Exit(TJava.Box(inherited getSource()));
-end;
-    
+  recursive function MyCanvasEvent_jnew_1(j_source) result(this)
+    class(JObject), target, optional :: j_source
+    class(MyCanvasEvent), pointer :: this
+    allocate(this)
+    this%jclass = 'MyCanvasEvent'
+        continue ! super()
+  end function
 
-function TMyCanvasEvent.toString: string;
-begin
-        Exit(inherited toString());
-end;
-    
+  recursive function MyCanvasEvent_jm_getSource_0(this) result(jresult)
+    class(MyCanvasEvent), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%EventObject%jm_getSource_0()
+        return
+  end function
 
-function TMyCanvasEvent.getCommand: string;
-var
-  myEventSource: TMyCanvasEventSource;
-begin
-        myEventSource := TMyCanvasEventSource(TJava.ToObject(Self.getSource()));
-        Exit(myEventSource.getCommand());
-end;
-    
+  recursive function MyCanvasEvent_jm_toString_0(this) result(jresult)
+    class(MyCanvasEvent), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%EventObject%jm_toString_0()
+        return
+  end function
 
-function TMyCanvasEvent.getTreeNode: TMutableTreeNode;
-var
-  myEventSource: TMyCanvasEventSource;
-begin
-        myEventSource := TMyCanvasEventSource(TJava.ToObject(Self.getSource()));
-        Exit(myEventSource.getTreeNode());
-end;
-    
+  recursive function MyCanvasEvent_jm_getCommand_0(this) result(jresult)
+    class(MyCanvasEvent), target :: this
+    character(len=:), allocatable :: jresult
+    class(MyCanvasEventSource), pointer :: j_myEventSource
+        j_myEventSource => MyCanvasEventSource_jcast(this%jm_getSource_0())
+        jresult = j_myEventSource%jm_getCommand_0()
+        return
+  end function
 
-function TMyCanvasEvent.getAngle: Double;
-var
-  myEventSource: TMyCanvasEventSource;
-begin
-        myEventSource := TMyCanvasEventSource(TJava.ToObject(Self.getSource()));
-        Exit(myEventSource.getAngle());
-end;
+  recursive function MyCanvasEvent_jm_getTreeNode_0(this) result(jresult)
+    class(MyCanvasEvent), target :: this
+    class(MutableTreeNode), pointer :: jresult
+    class(MyCanvasEventSource), pointer :: j_myEventSource
+        j_myEventSource => MyCanvasEventSource_jcast(this%jm_getSource_0())
+        jresult => j_myEventSource%jm_getTreeNode_0()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function MyCanvasEvent_jm_getAngle_0(this) result(jresult)
+    class(MyCanvasEvent), target :: this
+    real(8) :: jresult
+    class(MyCanvasEventSource), pointer :: j_myEventSource
+        j_myEventSource => MyCanvasEventSource_jcast(this%jm_getSource_0())
+        jresult = j_myEventSource%jm_getAngle_0()
+        return
+  end function
+end module MyCanvasEvent_m
 

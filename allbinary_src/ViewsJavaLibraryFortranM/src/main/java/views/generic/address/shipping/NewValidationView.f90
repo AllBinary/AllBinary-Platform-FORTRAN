@@ -1,96 +1,109 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.generic.address.shipping
+module NewValidationView_m
+  use JR_m
+  use StreetAddress_m
+  use ValidationComponentInterface_m
+  use TransformInfoInterface_m
+  use Document_m
+  use Node_m
+  use Boolean_m
+  use ShippingAddressView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.generic.address.shipping
-unit NewValidationView;
+  type, extends(ShippingAddressView) :: NewValidationView
+  contains
+    procedure :: jm_isValid_0 => NewValidationView_jm_isValid_0
+    procedure :: jm_validationInfo_0 => NewValidationView_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => NewValidationView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => NewValidationView_jm_toValidationInfoNode_1
+    procedure :: jm_getTransformInfoInterface_0 => NewValidationView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ValidationComponentInterface, TransformInfoInterface, Document, Node, ShippingAddressView;
-
-type
-  {AB:TYPES}
-  TNewValidationView = class(TShippingAddressView, IValidationComponentInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  StreetAddress;
+  ! NewValidationView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: NewValidationView_jas_ValidationComponentInterface
+    class(NewValidationView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-function TNewValidationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function NewValidationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NewValidationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NewValidationView)
+      jresult => object
+    class is (NewValidationView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-constructor TNewValidationView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-end;
-    
+  function NewValidationView_jas_ValidationComponentInterface_jnew(object) result(jresult)
+    class(NewValidationView), target :: object
+    class(NewValidationView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'NewValidationView'
+    jresult%jtarget => object
+  end function
 
-function TNewValidationView.isValid: Boolean;
-begin
-        Self.streetAddress := TStreetAddress.Create();
-        Exit(True);
-end;
-    
+  recursive function NewValidationView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(NewValidationView), pointer :: this
+    allocate(this)
+    this%jclass = 'NewValidationView'
+        continue ! super()
+  end function
 
-function TNewValidationView.validationInfo: string;
-begin
-        Exit('Please contact the administrator.');
-end;
-    
+  recursive function NewValidationView_jm_isValid_0(this) result(jresult)
+    class(NewValidationView), target :: this
+    logical :: jresult
+        this%f_streetAddress => StreetAddress_jnew_0()
+        jresult = .true.
+        return
+  end function
 
-function TNewValidationView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function NewValidationView_jm_validationInfo_0(this) result(jresult)
+    class(NewValidationView), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = 'Please contact the administrator.'
+        return
+  end function
 
-function TNewValidationView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function NewValidationView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(NewValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TNewValidationView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
+  recursive function NewValidationView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(NewValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function NewValidationView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(NewValidationView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%ShippingAddressView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module NewValidationView_m
 

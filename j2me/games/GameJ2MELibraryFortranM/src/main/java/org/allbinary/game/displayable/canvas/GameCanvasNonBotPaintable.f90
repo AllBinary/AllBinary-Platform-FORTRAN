@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module GameCanvasNonBotPaintable_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   use AllBinaryGameCanvas_m
   implicit none
@@ -57,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_gameCanvas%jm_nonBotPaint_1(j_graphics)
   end subroutine
 end module GameCanvasNonBotPaintable_m

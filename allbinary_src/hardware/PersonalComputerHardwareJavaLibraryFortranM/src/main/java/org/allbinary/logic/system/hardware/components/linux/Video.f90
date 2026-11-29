@@ -1,79 +1,82 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.hardware.components.linux
+module Video_m
+  use JR_m
+  use HardwareComponentInterface_m
+  use VideoInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.hardware.components.linux
-unit Video;
+  type, extends(HardwareComponentInterface) :: Video
+    character(len=:), allocatable :: f_data
+  contains
+    procedure :: jm_compareTo_1 => Video_jm_compareTo_1
+    procedure :: jm_toString_0 => Video_jm_toString_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! Video used as a VideoInterface
+  type, extends(VideoInterface) :: Video_jas_VideoInterface
+    class(Video), pointer :: jtarget => null()
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, HardwareComponentInterface, VideoInterface;
+contains
 
-type
-  {AB:TYPES}
-  TVideo = class(TInterfacedObject, IHardwareComponentInterface, IVideoInterface)
-  public
-    data: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(data: string);
-        function compareTo(componentInterface: IHardwareComponentInterface): Boolean; virtual;
-        function toString: string; virtual;
-  end;
+  function Video_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Video), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Video)
+      jresult => object
+    class is (Video_jas_VideoInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
+  function Video_jas_VideoInterface_jnew(object) result(jresult)
+    class(Video), target :: object
+    class(Video_jas_VideoInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'Video'
+    jresult%jtarget => object
+  end function
 
-{AB:CODE}
-
-procedure TVideo.InitFields;
-begin
-  
-end;
-
-function TVideo.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function Video_jnew_1(j_data) result(this)
+    character(len=*), intent(in) :: j_data
+    class(Video), pointer :: this
+    allocate(this)
+    this%jclass = 'Video'
+    this%f_data = ''
     
+        this%f_data = j_data
+  end function
 
-constructor TVideo.Create(data: string);
-begin
-    inherited Create;
-    InitFields;
-        Self.data := data;
-end;
-    
+  recursive function Video_jm_compareTo_1(this, j_componentInterface) result(jresult)
+    class(Video), target :: this
+    class(HardwareComponentInterface), target, optional :: j_componentInterface
+    logical :: jresult
+        jresult = .true.
+        return
+  end function
 
-function TVideo.compareTo(componentInterface: IHardwareComponentInterface): Boolean;
-begin
-        Exit(True);
-end;
-    
-
-function TVideo.toString: string;
-begin
-        Exit(Self.data);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function Video_jm_toString_0(this) result(jresult)
+    class(Video), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_data
+        return
+  end function
+end module Video_m
 

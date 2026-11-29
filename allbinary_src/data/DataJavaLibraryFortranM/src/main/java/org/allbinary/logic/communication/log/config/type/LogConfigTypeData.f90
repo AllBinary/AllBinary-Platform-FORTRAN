@@ -1,69 +1,76 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log.config.type
+module LogConfigTypeData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log.config.type
-unit LogConfigTypeData;
+  type, extends(JObject) :: LogConfigTypeData
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_DESCRIPTION
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(LogConfigTypeData), pointer, save :: LogConfigTypeData_jcell_instance => null()
+  logical, save :: LogConfigTypeData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function LogConfigTypeData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogConfigTypeData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogConfigTypeData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TLogConfigTypeData = class(TObject)
-  public
-    NAME: string;
-    DESCRIPTION: string;
-    class var instance: TLogConfigTypeData;
-    procedure InitFields;
-        class function getInstance: TLogConfigTypeData; static;
-        constructor Create;
-  end;
+  function LogConfigTypeData_jstatic_instance() result(jresult)
+    class(LogConfigTypeData), pointer :: jresult
+    if (.not. LogConfigTypeData_jset_instance) then
+      LogConfigTypeData_jset_instance = .true.
+      LogConfigTypeData_jcell_instance => LogConfigTypeData_jnew_0()
+    end if
+    jresult => LogConfigTypeData_jcell_instance
+  end function
 
-implementation
+  subroutine LogConfigTypeData_jsetstatic_instance(jvalue)
+    class(LogConfigTypeData), target, optional :: jvalue
+    LogConfigTypeData_jset_instance = .true.
+    if (present(jvalue)) then
+      LogConfigTypeData_jcell_instance => jvalue
+    else
+      LogConfigTypeData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function LogConfigTypeData_jnew_0() result(this)
+    class(LogConfigTypeData), pointer :: this
+    allocate(this)
+    this%jclass = 'LogConfigTypeData'
+    this%f_NAME = ''
+    this%f_DESCRIPTION = ''
+    this%f_NAME = 'LOG_CONFIG_TYPE_NAME'
+    this%f_DESCRIPTION = 'LOG_CONFIG_TYPE_DESCRIPTION'
+        continue
+  end function
 
-procedure TLogConfigTypeData.InitFields;
-begin
-  Self.NAME := 'LOG_CONFIG_TYPE_NAME';
-  Self.DESCRIPTION := 'LOG_CONFIG_TYPE_DESCRIPTION';
-end;
-    
-
-class function TLogConfigTypeData.getInstance: TLogConfigTypeData;
-begin
-        Exit(TLogConfigTypeData.instance);
-end;
-    
-
-constructor TLogConfigTypeData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogConfigTypeData.instance := TLogConfigTypeData.Create();
-  {AB:END}
-
-end.
+  recursive function LogConfigTypeData_jm_getInstance_0() result(jresult)
+    class(LogConfigTypeData), pointer :: jresult
+        jresult => LogConfigTypeData_jstatic_instance()
+        return
+  end function
+end module LogConfigTypeData_m
 

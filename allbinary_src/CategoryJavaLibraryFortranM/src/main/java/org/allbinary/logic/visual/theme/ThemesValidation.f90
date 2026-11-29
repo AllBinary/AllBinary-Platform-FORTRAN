@@ -1,131 +1,168 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.theme
+module ThemesValidation_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use DomNodeInterface_m
+  use Validation_m
+  use Document_m
+  use Node_m
+  use Boolean_m
+  use ThemesData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.theme
-unit ThemesValidation;
+  type, extends(Validation) :: ThemesValidation
+    class(BasicArrayList), pointer :: f_themeVector => null()
+  contains
+    procedure :: jm_isValid_0 => ThemesValidation_jm_isValid_0
+    procedure :: jm_validationInfo_0 => ThemesValidation_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => ThemesValidation_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => ThemesValidation_jm_toValidationInfoNode_1
+    procedure :: jm_toXmlNode_1 => ThemesValidation_jm_toXmlNode_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, DomNodeInterface, Validation, Document, Node;
-
-type
-  {AB:TYPES}
-  TThemesValidation = class(TValidation, IDomNodeInterface)
-  public
-    themeVector: TBasicArrayList;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(node_: TNode); overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  ThemesData, BasicArrayListD, StdUtil;
+  ! ThemesValidation used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: ThemesValidation_jas_DomNodeInterface
+    class(ThemesValidation), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => ThemesValidation_jas_DomNodeInterface_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TThemesValidation.InitFields;
-begin
-  
-end;
+  function ThemesValidation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ThemesValidation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ThemesValidation)
+      jresult => object
+    class is (ThemesValidation_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TThemesValidation.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function ThemesValidation_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(ThemesValidation), target :: object
+    class(ThemesValidation_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'ThemesValidation'
+    jresult%jtarget => object
+  end function
+
+  recursive function ThemesValidation_jas_DomNodeInterface_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(ThemesValidation_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
+
+  recursive function ThemesValidation_jnew_0() result(this)
+    class(ThemesValidation), pointer :: this
+    allocate(this)
+    this%jclass = 'ThemesValidation'
     
+        this%f_themeVector => BasicArrayListD_jnew_0()
+  end function
 
-constructor TThemesValidation.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.themeVector := TBasicArrayListD.Create();
-end;
+  recursive function ThemesValidation_jnew_1(j_node) result(this)
+    class(Node), target, optional :: j_node
+    class(ThemesValidation), pointer :: this
+    allocate(this)
+    this%jclass = 'ThemesValidation'
     
+        continue
+  end function
 
-constructor TThemesValidation.Create(node_: TNode);
-begin
-    inherited Create;
-    InitFields;
-end;
+  recursive function ThemesValidation_jnew_1b(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(ThemesValidation), pointer :: this
+    allocate(this)
+    this%jclass = 'ThemesValidation'
     
+        continue
+  end function
 
-constructor TThemesValidation.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function ThemesValidation_jm_isValid_0(this) result(jresult)
+    class(ThemesValidation), target :: this
+    logical :: jresult
+        jresult = .true.
+        return
+  end function
 
-function TThemesValidation.isValid: Boolean;
-begin
-        Exit(True);
-end;
-    
+  recursive function ThemesValidation_jm_validationInfo_0(this) result(jresult)
+    class(ThemesValidation), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-function TThemesValidation.validationInfo: string;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ThemesValidation_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(ThemesValidation), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TThemesValidation.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ThemesValidation_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(ThemesValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TThemesValidation.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ThemesValidation_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(ThemesValidation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    integer(4) :: j_size
+    class(DomNodeInterface), pointer :: j_themeDomNodeInterface
+    integer(4) :: j_i
+    class(ThemesData), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => ThemesData_jm_getInstance_0()
+        j_node => j_document%jm_createElement_1(jtemp1%f_NAME)
+        j_size = this%f_themeVector%jm_size_0()
+        j_i = 0
+        do while ((j_i < j_size))
+            j_themeDomNodeInterface => DomNodeInterface_jcast(this%f_themeVector%jm_get_1(j_i))
+            call j_node%jm_appendChild_1(j_themeDomNodeInterface%jm_toXmlNode_1(j_document))
+            j_i = j_i + 1
+        end do
+        jresult => j_node
+        return
+  end function
+end module ThemesValidation_m
 
-// throws Exception
-function TThemesValidation.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  size: Integer;
-  themeDomNodeInterface: IDomNodeInterface;
-  i: Integer;
-begin
-        node_ := document_.createElement(TThemesData.getInstance().NAME);
-        size := Self.themeVector.size();
-        for i := 0 to size - 1 do begin
-            themeDomNodeInterface := (TJava.ToObject(Self.themeVector.get(i)) as IDomNodeInterface);
-            node_.appendChild(themeDomNodeInterface.toXmlNode(document_));
-        end;
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function ThemesValidation_jnew_0_jext() result(this)
+  use ThemesValidation_m, only: JObject, ThemesValidation_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ThemesValidation_jnew_0()
+end function
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.tactical
 module LurchAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use DisplayInfoSingleton_m
@@ -69,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_currentSpeed == (-1))) then
             this%f_currentSpeed = 5
         else
@@ -127,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_y = j_ownerLayerInterface%jm_getYP_0()
         jtemp2 => DisplayInfoSingleton_jm_getInstance_0()

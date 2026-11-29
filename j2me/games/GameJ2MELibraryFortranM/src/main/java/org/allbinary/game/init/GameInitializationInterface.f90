@@ -14,6 +14,7 @@
 ! package org.allbinary.game.init
 module GameInitializationInterface_m
   use JR_m
+  use CommandListener_m
   use AbeClientInformationInterface_m
   implicit none
 

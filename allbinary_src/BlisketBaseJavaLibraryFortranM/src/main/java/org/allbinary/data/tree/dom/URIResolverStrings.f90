@@ -1,80 +1,93 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tree.dom
-unit URIResolverStrings;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.data.tree.dom
+module URIResolverStrings_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: URIResolverStrings
+    character(len=:), allocatable :: f_IMPORT_URL
+    character(len=:), allocatable :: f_ATTEMPT
+    character(len=:), allocatable :: f_BASE
+    character(len=:), allocatable :: f_NEW_PATH
+    character(len=:), allocatable :: f_NOTE
+    character(len=:), allocatable :: f_URL_GLOBAL
+    character(len=:), allocatable :: f_REQUIRED_EXTENSION
+    character(len=:), allocatable :: f_RESOLVE
+  end type
 
-interface
+  class(URIResolverStrings), pointer, save :: URIResolverStrings_jcell_instance => null()
+  logical, save :: URIResolverStrings_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TURIResolverStrings = class(TObject)
-  public
-    IMPORT_URL: string;
-    ATTEMPT: string;
-    BASE: string;
-    NEW_PATH: string;
-    NOTE: string;
-    URL_GLOBAL: string;
-    REQUIRED_EXTENSION: string;
-    RESOLVE: string;
-    class var instance: TURIResolverStrings;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TURIResolverStrings; static;
-  end;
+  function URIResolverStrings_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(URIResolverStrings), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (URIResolverStrings)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function URIResolverStrings_jstatic_instance() result(jresult)
+    class(URIResolverStrings), pointer :: jresult
+    if (.not. URIResolverStrings_jset_instance) then
+      URIResolverStrings_jset_instance = .true.
+      URIResolverStrings_jcell_instance => URIResolverStrings_jnew_0()
+    end if
+    jresult => URIResolverStrings_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine URIResolverStrings_jsetstatic_instance(jvalue)
+    class(URIResolverStrings), target, optional :: jvalue
+    URIResolverStrings_jset_instance = .true.
+    if (present(jvalue)) then
+      URIResolverStrings_jcell_instance => jvalue
+    else
+      URIResolverStrings_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TURIResolverStrings.InitFields;
-begin
-  Self.IMPORT_URL := '/{import url}';
-  Self.ATTEMPT := 'attempt to use xsl:import: href=';
-  Self.BASE := ''#10'Base= ';
-  Self.NEW_PATH := ''#10'New path= ';
-  Self.NOTE := ''#10'Note: ';
-  Self.URL_GLOBAL := ' is a urlglobal';
-  Self.REQUIRED_EXTENSION := ''#10'Required Extension: ';
-  Self.RESOLVE := 'resolve';
-end;
+  function URIResolverStrings_jnew_0() result(this)
+    class(URIResolverStrings), pointer :: this
+    allocate(this)
+    this%jclass = 'URIResolverStrings'
+    this%f_IMPORT_URL = ''
+    this%f_ATTEMPT = ''
+    this%f_BASE = ''
+    this%f_NEW_PATH = ''
+    this%f_NOTE = ''
+    this%f_URL_GLOBAL = ''
+    this%f_REQUIRED_EXTENSION = ''
+    this%f_RESOLVE = ''
+    this%f_IMPORT_URL = '/{import url}'
+    this%f_ATTEMPT = 'attempt to use xsl:import: href='
+    this%f_BASE = JR_unescape('\nBase= ')
+    this%f_NEW_PATH = JR_unescape('\nNew path= ')
+    this%f_NOTE = JR_unescape('\nNote: ')
+    this%f_URL_GLOBAL = ' is a urlglobal'
+    this%f_REQUIRED_EXTENSION = JR_unescape('\nRequired Extension: ')
+    this%f_RESOLVE = 'resolve'
+  end function
 
-constructor TURIResolverStrings.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TURIResolverStrings.getInstance: TURIResolverStrings;
-begin
-        Exit(TURIResolverStrings.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TURIResolverStrings.instance := TURIResolverStrings.Create();
-  {AB:END}
-
-end.
+  recursive function URIResolverStrings_jm_getInstance_0() result(jresult)
+    class(URIResolverStrings), pointer :: jresult
+        jresult => URIResolverStrings_jstatic_instance()
+        return
+  end function
+end module URIResolverStrings_m
 

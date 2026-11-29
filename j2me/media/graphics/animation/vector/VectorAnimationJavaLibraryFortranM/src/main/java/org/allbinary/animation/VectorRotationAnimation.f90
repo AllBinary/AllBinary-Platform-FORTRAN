@@ -21,6 +21,7 @@ module VectorRotationAnimation_m
   use AngleInfo_m
   use VectorBaseRotationAnimation_m
   use AnimationBehavior_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(VectorBaseRotationAnimation) :: VectorRotationAnimation
@@ -47,7 +48,7 @@ contains
   end function
 
   recursive function VectorRotationAnimation_jnew_3(j_currentPoints, j_basicColor, j_animationBehavior) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(VectorRotationAnimation), pointer :: this
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorRotationAnimation'
         jtemp1 => AngleFactory_jm_getInstance_0()
@@ -77,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getFrameAngle_1(j_direction)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
@@ -91,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
 
@@ -104,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%VectorBaseRotationAnimation%jm_setFrame_1(j_index)
         call this%f_angleInfo%jm_adjustAngle_1(this%jm_getFrame_0())
   end subroutine
@@ -111,7 +116,7 @@ contains
   recursive subroutine VectorRotationAnimation_jm_adjustFrame_1(this, j_angle)
     class(VectorRotationAnimation), target :: this
     integer(4), value :: j_angle
-    class(JObject), pointer :: jtemp2
+    class(AngleIncrementInfo), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -119,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => this%f_angleInfo%jm_getAngleIncrementInfo_0()
         call this%jm_setFrame_1(this%f_frameUtil%jm_getFrameForAngle_2(j_angle, jtemp2%jm_getAngleIncrement_0()))
   end subroutine
@@ -133,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrame_1(j_angle%jm_getValue_0())
   end subroutine
 end module VectorRotationAnimation_m

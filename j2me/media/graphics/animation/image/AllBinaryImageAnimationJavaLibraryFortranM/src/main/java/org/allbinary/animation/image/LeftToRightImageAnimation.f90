@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image
 module LeftToRightImageAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use Anchor_m
   use ImageSegmentAnimation_m
@@ -21,6 +24,7 @@ module LeftToRightImageAnimation_m
 
   type, extends(ImageSegmentAnimation) :: LeftToRightImageAnimation
     integer(4) :: f_currentWidth = 0
+    integer(4) :: f_anchor_jc = 0
   contains
     procedure :: jm_nextFrame_0 => LeftToRightImageAnimation_jm_nextFrame_0
     procedure :: jm_previousFrame_0 => LeftToRightImageAnimation_jm_previousFrame_0
@@ -55,15 +59,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LeftToRightImageAnimation'
     
-    this%f_anchor = Anchor_jstatic_TOP_LEFT()
+    this%f_anchor_jc = Anchor_jstatic_TOP_LEFT()
         continue ! super()
         this%f_currentWidth = 0
-        if ((this%jm_getSequence_0()((0) + 1) == (-1))) then
+        associate (jstaticref1 => this%jm_getSequence_0())
+        if ((jstaticref1((0) + 1) == (-1))) then
             call this%jm_setFrame_1((this%jm_getSize_0() - 1))
         end if
+        end associate
   end function
 
   recursive subroutine LeftToRightImageAnimation_jm_nextFrame_0(this)
@@ -75,11 +82,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((this%jm_getSequence_0()((0) + 1) == (-1))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstaticref2 => this%jm_getSequence_0())
+        if ((jstaticref2((0) + 1) == (-1))) then
             call this%ImageSegmentAnimation%jm_previousFrame_0()
         else
             call this%ImageSegmentAnimation%jm_nextFrame_0()
         end if
+        end associate
         call this%jm_update_0()
   end subroutine
 
@@ -92,11 +102,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((this%jm_getSequence_0()((0) + 1) == (-1))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstaticref3 => this%jm_getSequence_0())
+        if ((jstaticref3((0) + 1) == (-1))) then
             call this%ImageSegmentAnimation%jm_nextFrame_0()
         else
             call this%ImageSegmentAnimation%jm_previousFrame_0()
         end if
+        end associate
         call this%jm_update_0()
   end subroutine
 
@@ -110,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageSegmentAnimation%jm_setFrame_1(j_index)
         call this%jm_update_0()
   end subroutine
@@ -131,7 +145,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call j_graphics%jm_drawRegion_9(this%jm_getImage_0(), this%jm_getStartX_0(), this%jm_getStartY_0(), this%f_currentWidth, this%jm_getDrawHeight_0(), Sprite_jstatic_TRANS_NONE(), j_x, j_y, this%f_anchor)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_graphics%jm_drawRegion_9(this%jm_getImage_0(), this%jm_getStartX_0(), this%jm_getStartY_0(), this%f_currentWidth, this%jm_getDrawHeight_0(), Sprite_jstatic_TRANS_NONE(), j_x, j_y, this%f_anchor_jc)
   end subroutine
 end module LeftToRightImageAnimation_m
 

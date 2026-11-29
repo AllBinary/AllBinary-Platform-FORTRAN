@@ -1,66 +1,59 @@
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.configuration
-unit ContextConfigurationPathUtil;
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.configuration
+module ContextConfigurationPathUtil_m
+  use JR_m
+  use AbFile_m
+  use AbPath_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ContextConfigurationPathUtil
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile, AbPath;
+contains
 
-type
-  {AB:TYPES}
-  TContextConfigurationPathUtil = class(TObject)
-  public
-    constructor Create;
-        class function getAbFile(contextName: string): TAbFile; static;
-        class function getAbPath(contextName: string): TAbPath; static;
-        class function getPath: string; static;
-        class function getFileName(contextName: string): string; static;
-  end;
+  function ContextConfigurationPathUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ContextConfigurationPathUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ContextConfigurationPathUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ContextConfigurationPathUtil_jnew_0() result(this)
+    class(ContextConfigurationPathUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ContextConfigurationPathUtil'
+  end function
 
-{AB:CODE}
+  recursive function ContextConfigurationPathUtil_jm_getAbFile_1(j_contextName) result(jresult)
+    character(len=*), intent(in) :: j_contextName
+    class(AbFile), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-constructor TContextConfigurationPathUtil.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive function ContextConfigurationPathUtil_jm_getAbPath_1(j_contextName) result(jresult)
+    character(len=*), intent(in) :: j_contextName
+    class(AbPath), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-class function TContextConfigurationPathUtil.getAbFile(contextName: string): TAbFile;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ContextConfigurationPathUtil_jm_getPath_0() result(jresult)
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-// throws Exception
-class function TContextConfigurationPathUtil.getAbPath(contextName: string): TAbPath;
-begin
-        Exit(nil);
-end;
-    
-
-// throws Exception
-class function TContextConfigurationPathUtil.getPath: string;
-begin
-        Exit(nil);
-end;
-    
-
-class function TContextConfigurationPathUtil.getFileName(contextName: string): string;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ContextConfigurationPathUtil_jm_getFileName_1(j_contextName) result(jresult)
+    character(len=*), intent(in) :: j_contextName
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
+end module ContextConfigurationPathUtil_m
 

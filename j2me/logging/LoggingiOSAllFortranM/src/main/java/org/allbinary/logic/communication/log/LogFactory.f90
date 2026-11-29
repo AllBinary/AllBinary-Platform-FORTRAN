@@ -1,74 +1,77 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log
+module LogFactory_m
+  use JR_m
+  use NullUtil_m
+  use StringUtil_m
+  use Log_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log
-unit LogFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Log;
-
-type
-  {AB:TYPES}
-  // ActualPlatform
-  TLogFactory = class(TObject)
-  public
-    constructor Create;
-        class function getInstanceNoF(specialMessage: string; anyType: TObject; exception: TObject): TLog; static;
-        class function getInstance(specialMessage: string; anyType: TObject; functionName: string; exception: TObject): TLog; static;
-        class function getInstanceF(specialMessage: string; anyType: TObject; functionName: string): TLog; static;
-  end;
-
-implementation
-uses
-  NullUtil, StringUtil;
+  type, extends(JObject) :: LogFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TLogFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function LogFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogFactory)
+      jresult => object
+    end select
+  end function
 
-class function TLogFactory.getInstanceNoF(specialMessage: string; anyType: TObject; exception: TObject): TLog;
-begin
-        Exit(TLog.Create(specialMessage, TJava.Box(anyType), TStringUtil.getInstance().EMPTY_STRING, TJava.Box(exception)));
-end;
-    
+  function LogFactory_jnew_0() result(this)
+    class(LogFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'LogFactory'
+  end function
 
-class function TLogFactory.getInstance(specialMessage: string; anyType: TObject; functionName: string; exception: TObject): TLog;
-begin
-        Exit(TLog.Create(specialMessage, TJava.Box(anyType), functionName, TJava.Box(exception)));
-end;
-    
+  recursive function LogFactory_jm_getInstanceNoF_3(j_specialMessage, j_anyType, j_exception) result(jresult)
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_anyType
+    class(JObject), target, optional :: j_exception
+    class(Log), pointer :: jresult
+    class(StringUtil), pointer :: jtemp1
+        jtemp1 => StringUtil_jm_getInstance_0()
+        jresult => Log_jnew_4(j_specialMessage, j_anyType, jtemp1%f_EMPTY_STRING, j_exception)
+        return
+  end function
 
-class function TLogFactory.getInstanceF(specialMessage: string; anyType: TObject; functionName: string): TLog;
-begin
-        Exit(TLog.Create(specialMessage, TJava.Box(anyType), functionName, TJava.Box(TNullUtil.getInstance().NULL_OBJECT)));
-end;
+  recursive function LogFactory_jm_getInstance_4(j_specialMessage, j_anyType, j_functionName, j_exception) result(jresult)
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_anyType
+    character(len=*), intent(in) :: j_functionName
+    class(JObject), target, optional :: j_exception
+    class(Log), pointer :: jresult
+        jresult => Log_jnew_4(j_specialMessage, j_anyType, j_functionName, j_exception)
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function LogFactory_jm_getInstanceF_3(j_specialMessage, j_anyType, j_functionName) result(jresult)
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_anyType
+    character(len=*), intent(in) :: j_functionName
+    class(Log), pointer :: jresult
+    class(NullUtil), pointer :: jtemp2
+        jtemp2 => NullUtil_jm_getInstance_0()
+        jresult => Log_jnew_4(j_specialMessage, j_anyType, j_functionName, jtemp2%f_NULL_OBJECT)
+        return
+  end function
+end module LogFactory_m
 

@@ -74,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LogConfigTypeFactory'
     this%f_NO_DESCRIPTION = ''
@@ -86,11 +87,11 @@ contains
     this%f_REPLACE => LogConfigType_jnew_2('Replace', this%f_NO_DESCRIPTION)
     this%f_REPLACE_INFO => LogConfigType_jnew_2('Replace Info', this%f_NO_DESCRIPTION)
     this%f_REPLACEERROR => LogConfigType_jnew_2('Replace Error', this%f_NO_DESCRIPTION)
-        associate (jstatic_N66575 => LogConfigTypes_jstatic_LOGGING())
-        jdiscardBoolean = jstatic_N66575%jm_add_1(this%f_OS)
+        associate (jstatic_N66588 => LogConfigTypes_jstatic_LOGGING())
+        jdiscardBoolean = jstatic_N66588%jm_add_1(this%f_OS)
         end associate
-        associate (jstatic_N66614 => LogConfigTypes_jstatic_LOGGING())
-        jdiscardBoolean = jstatic_N66614%jm_add_1(this%f_FACTORYERROR)
+        associate (jstatic_N66627 => LogConfigTypes_jstatic_LOGGING())
+        jdiscardBoolean = jstatic_N66627%jm_add_1(this%f_FACTORYERROR)
         end associate
   end function
 

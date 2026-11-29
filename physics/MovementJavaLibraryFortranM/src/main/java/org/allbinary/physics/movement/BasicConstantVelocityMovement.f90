@@ -41,10 +41,10 @@ module BasicConstantVelocityMovement_m
   end type
 
   ! BasicConstantVelocityMovement used as a VelocityInterfaceCompositeInterface
-  type, extends(VelocityInterfaceCompositeInterface) :: BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface
+  type, extends(VelocityInterfaceCompositeInterface) :: BasicConstantVelocityMovement_jas_VelocityInterfaceCom_9609e70a
     class(BasicConstantVelocityMovement), pointer :: jtarget => null()
   contains
-    procedure :: jm_getVelocityProperties_0 => BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jm_getVelocityProperties_0
+    procedure :: jm_getVelocityProperties_0 => BasicConstantVelocityMovement_jas_VelocityInterfaceCom_466d7570
   end type
 
 
@@ -58,19 +58,21 @@ contains
     select type (object)
     class is (BasicConstantVelocityMovement)
       jresult => object
+    class is (BasicConstantVelocityMovement_jas_VelocityInterfaceCom_9609e70a)
+      jresult => object%jtarget
     end select
   end function
 
-  function BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jnew(object) result(jresult)
+  function BasicConstantVelocityMovement_jas_VelocityInterfaceCom_0d8b810b(object) result(jresult)
     class(BasicConstantVelocityMovement), target :: object
-    class(BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface), pointer :: jresult
+    class(BasicConstantVelocityMovement_jas_VelocityInterfaceCom_9609e70a), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'BasicConstantVelocityMovement'
     jresult%jtarget => object
   end function
 
-  recursive function BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface_jm_getVelocityProperties_0(this) result(jresult)
-    class(BasicConstantVelocityMovement_jas_VelocityInterfaceCompositeInterface), target :: this
+  recursive function BasicConstantVelocityMovement_jas_VelocityInterfaceCom_466d7570(this) result(jresult)
+    class(BasicConstantVelocityMovement_jas_VelocityInterfaceCom_9609e70a), target :: this
     class(BasicVelocityProperties), pointer :: jresult
     jresult => this%jtarget%jm_getVelocityProperties_0()
   end function
@@ -86,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicConstantVelocityMovement'
     
@@ -108,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_speedBasicDecimal => j_speedBasicDecimal
         j_angleFactory => AngleFactory_jm_getInstance_0()
         call this%f_velocityProperties%jm_setVelocityWithBigDecimal_3(j_speedBasicDecimal, j_angleFactory%jm_getAt_1(j_angle), j_angleFactory%jm_getAt_1(j_otherAngle))
@@ -130,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scaleFactorValue = this%f_speedBasicDecimal%jm_getScaledFactorValue_0()
         j_xVector = JR_l2i(((this%f_axisMathVectorUtil%jm_calculateX_2(j_radius, j_angle) / int(j_scaleFactorValue, 8))))
         j_yVector = JR_l2i(((this%f_axisMathVectorUtil%jm_calculateY_2(j_radius, j_angle) / int(j_scaleFactorValue, 8))))
@@ -150,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%f_velocityProperties%jm_getVelocityXBasicDecimalP_0()
         jtemp2 => this%f_velocityProperties%jm_getVelocityYBasicDecimalP_0()
         jtemp3 => this%f_velocityProperties%jm_getVelocityZBasicDecimalP_0()
@@ -172,6 +178,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_velocityProperties%jm_zero_0()
   end subroutine
 

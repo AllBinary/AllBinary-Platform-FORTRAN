@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form.item
 module CommandTextItem_m
   use JR_m
+  use Command_m
   use BasicColor_m
   use ABTextItem_m
   implicit none

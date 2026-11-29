@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameFeatureListenerInterface => GameFeatureListenerInterface_jcast(j_eventListenerInterface)
         call j_gameFeatureListenerInterface%jm_onGameFeatureChange_1(GameFeatureEvent_jcast(j_eventObject))
   end subroutine

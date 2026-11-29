@@ -100,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getList_0()
         j_size = j_list%jm_size_0()
         j_destroyedEventHandler => DestroyedEventHandler_jm_getInstance_0()

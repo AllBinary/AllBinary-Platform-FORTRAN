@@ -1,163 +1,188 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.business.context.modules.storefront.customizer.bodies.generic.title
+module InsertTitleBodyValidationView_m
+  use JR_m
+  use HashMap_m
+  use DomNodeInterface_m
+  use RequestParams_m
+  use LogUtil_m
+  use ValidationComponentInterface_m
+  use StringMaker_m
+  use TransformInfoInterface_m
+  use TitleBodyValidation_m
+  use Document_m
+  use Node_m
+  use CustomizerUtil_m
+  use StoreCustomizerComponentUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use TitleBodyCustomizerView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.business.context.modules.storefront.customizer.bodies.generic.title
-unit InsertTitleBodyValidationView;
+  type, extends(TitleBodyCustomizerView) :: InsertTitleBodyValidationView
+  contains
+    procedure :: jm_toXmlDoc_0 => InsertTitleBodyValidationView_jm_toXmlDoc_0
+    procedure :: jm_isValid_0 => InsertTitleBodyValidationView_jm_isValid_0
+    procedure :: jm_validationInfo_0 => InsertTitleBodyValidationView_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => InsertTitleBodyValidationView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => InsertTitleBodyValidationView_jm_toValidationInfoNode_1
+    procedure :: jm_view_0 => InsertTitleBodyValidationView_jm_view_0
+    procedure :: jm_getTransformInfoInterface_0 => InsertTitleBodyValidationView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ValidationComponentInterface, TransformInfoInterface, Document, Node, TitleBodyCustomizerView;
-
-type
-  {AB:TYPES}
-  TInsertTitleBodyValidationView = class(TTitleBodyCustomizerView, IValidationComponentInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function toXmlDoc: TDocument; virtual;
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function view: string; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  DomNodeInterface, RequestParams, StringMaker, TitleBodyValidation, CustomizerUtil, StoreCustomizerComponentUtil;
+  ! InsertTitleBodyValidationView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: InsertTitleBodyValidationView_jas_ValidationComponentInterface
+    class(InsertTitleBodyValidationView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInsertTitleBodyValidationView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function InsertTitleBodyValidationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InsertTitleBodyValidationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InsertTitleBodyValidationView)
+      jresult => object
+    class is (InsertTitleBodyValidationView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TInsertTitleBodyValidationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function InsertTitleBodyValidationView_jas_ValidationComponentI_9d944e7d(object) result(jresult)
+    class(InsertTitleBodyValidationView), target :: object
+    class(InsertTitleBodyValidationView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'InsertTitleBodyValidationView'
+    jresult%jtarget => object
+  end function
 
-constructor TInsertTitleBodyValidationView.Create(transformInfoInterface_: ITransformInfoInterface);
-var
-  requestHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-        requestHashMap := TRequestParams.Create(Self.getPageContext()).toHashMap();
-        Self.titleBody := TTitleBodyValidation.Create(requestHashMap);
-end;
-    
+  recursive function InsertTitleBodyValidationView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(InsertTitleBodyValidationView), pointer :: this
+    class(HashMap), pointer :: j_requestHashMap
+    class(RequestParams), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'InsertTitleBodyValidationView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+        jtemp1 => RequestParams_jnew_1(this%jm_getPageContext_0())
+        j_requestHashMap => jtemp1%jm_toHashMap_0()
+        this%f_titleBody => TitleBodyValidation_jnew_1(j_requestHashMap)
+  end function
 
-// throws Exception
-function TInsertTitleBodyValidationView.toXmlDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_toXmlDoc_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TInsertTitleBodyValidationView.isValid: Boolean;
-var
-  isValid: Boolean;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('Started Validation', TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            isValid := Self.titleBody.isValid();
-            if (isValid) = (True) then begin
-                TCustomizerUtil.getInstance().insert(Self.getTransformInfoInterface(), (TJava.ToObject(Self.titleBody) as IDomNodeInterface));
-            end;
-            Exit(isValid);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to validate', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_isValid_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    logical :: jresult
+    logical :: j_isValid
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(CustomizerUtil), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N71095 => LogConfigTypes_jstatic_LOGGING())
+            jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71095%jm_contains_1(jtemp2%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3('Started Validation', this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            j_isValid = this%f_titleBody%jm_isValid_0()
+            if (JR_same(j_isValid, .true.)) then
+                jtemp3 => CustomizerUtil_jm_getInstance_0()
+                call jtemp3%jm_insert_2(this%jm_getTransformInfoInterface_0(), DomNodeInterface_jcast(this%f_titleBody))
+            end if
+            jresult = j_isValid
+            return
+  end function
 
-function TInsertTitleBodyValidationView.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append(Self.titleBody.validationInfo());
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('Error Getting Validation Info');
-            end;
-        end;
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_validationInfo_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_titleBody%jm_validationInfo_0())
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TInsertTitleBodyValidationView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TInsertTitleBodyValidationView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TInsertTitleBodyValidationView.view: string;
-begin
-        try
-            Exit(TStoreCustomizerComponentUtil.getInstance().generate(Self.abeClientInformation, Self.getTransformInfoInterface()));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive function InsertTitleBodyValidationView_jm_view_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    character(len=:), allocatable :: jresult
+    class(StoreCustomizerComponentUtil), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp6 => StoreCustomizerComponentUtil_jm_getInstance_0()
+            jresult = jtemp6%jm_generate_2(this%f_abeClientInformation, this%jm_getTransformInfoInterface_0())
+            return
+  end function
 
-// throws Exception
-function TInsertTitleBodyValidationView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InsertTitleBodyValidationView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(InsertTitleBodyValidationView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%TitleBodyCustomizerView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module InsertTitleBodyValidationView_m
 

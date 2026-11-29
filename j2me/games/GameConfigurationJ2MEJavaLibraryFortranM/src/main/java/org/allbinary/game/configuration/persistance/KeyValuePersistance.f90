@@ -18,6 +18,8 @@ module KeyValuePersistance_m
   use ByteArrayOutputStream_m
   use DataInputStream_m
   use DataOutputStream_m
+  use RecordEnumeration_m
+  use RecordStore_m
   use TsUtil_m
   use PreLogUtil_m
   use SmallIntegerSingletonFactory_m
@@ -75,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_loadAllSize_2(j_abeClientInformation, 1)
   end subroutine
 
@@ -103,6 +106,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(j_abeClientInformation), .true.)
@@ -129,13 +133,13 @@ contains
                     j_index = 0
                     do while ((j_index < j_size))
                         j_name = j_inputStream%jm_readUTF_0()
-                        call j_inputStream%jm_readUTF_0()
+                        jdiscardString = j_inputStream%jm_readUTF_0()
                         j_value = j_inputStream%jm_readUTF_0()
                         jdiscardRef => j_hashtable%jm_put_2(j_name, j_value)
                         j_index = j_index + 1
                     end do
                     jdiscardBoolean = this%f_valueList%jm_add_1(j_hashtable)
-                    jdiscardBoolean = this%f_idList%jm_add_1(j_smallIntegerSingletonFactory%jm_getAt_1(j_id))
+                    jdiscardBoolean = this%f_idList%jm_add_1(JR_boxInt(j_smallIntegerSingletonFactory%jm_getAt_1(j_id)))
                 end if
             end do
             if (associated(j_recordStore)) then
@@ -171,6 +175,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp6 => StringUtil_jm_getInstance_0()
@@ -189,16 +194,16 @@ contains
             j_size = size(j_objectArray, 1)
             j_index = 0
             do while ((j_index < j_size))
-                call j_outputStream%jm_writeUTF_1(j_objectArray((j_index) + 1)%v)
+                call j_outputStream%jm_writeUTF_1(JR_toString(j_objectArray((j_index) + 1)%v))
                 call j_outputStream%jm_writeUTF_1(j_commonSeps%f_EQUALS)
                 j_anyType => j_objectArray((j_index) + 1)%v
-                j_value = j_hashtable%jm_get_1(j_anyType)
+                j_value = JR_toString(j_hashtable%jm_get_1(j_anyType))
                 call j_outputStream%jm_writeUTF_1(j_value)
                 j_index = j_index + 1
             end do
             j_tsUtil => TsUtil_jm_getInstance_0()
             j_savedGameBytes = j_tsUtil%jm_getByteArray_1(j_byteArrayOutputStream%jm_toString_0())
-            call j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
+            jdiscardInt = j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
             if (associated(j_recordStore)) then
                 call PreLogUtil_jm_put_3(this%f_persistanceStrings%f_CLOSING_RECORDSTORE, this, this%f_commonStrings%f_SAVE)
                 call j_recordStore%jm_closeRecordStore_0()

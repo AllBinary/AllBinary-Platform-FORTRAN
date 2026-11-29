@@ -1,95 +1,125 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.generic.configuration.profile
+module SavedCaptureGenericProfileDataWorkerType_m
+  use JR_m
+  use InputImageType_m
+  use GenericProfileDataWorkerType_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.generic.configuration.profile
-unit SavedCaptureGenericProfileDataWorkerType;
+  type, extends(GenericProfileDataWorkerType) :: SavedCaptureGenericProfileDataWorkerType
+    character(len=:), allocatable :: f_path
+    integer(4) :: f_lastFrame = 0
+  contains
+    procedure :: jm_getPath_0 => SavedCaptureGenericProfileDataWorkerType_jm_getPath_0
+    procedure :: jm_setPath_1 => SavedCaptureGenericProfileDataWorkerType_jm_setPath_1
+    procedure :: jm_getLastFrame_0 => SavedCaptureGenericProfileDataWorkerType_jm_getLastFrame_0
+    procedure :: jm_setLastFrame_1 => SavedCaptureGenericProfileDataWorkerType_jm_setLastFrame_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(SavedCaptureGenericProfileDataWorkerType), pointer, save :: SavedCaptureGenericProfileDataWorkerType_jcell_SAVED_CAPTURE => null()
+  logical, save :: SavedCaptureGenericProfileDataWorkerType_jset_SAVED_CAPTURE = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GenericProfileDataWorkerType;
+  function SavedCaptureGenericProfileDataWorkerType_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SavedCaptureGenericProfileDataWorkerType), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SavedCaptureGenericProfileDataWorkerType)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TSavedCaptureGenericProfileDataWorkerType = class(TGenericProfileDataWorkerType)
-  public
-    path: string;
-    lastFrame: Integer;
-    class var SAVED_CAPTURE: TSavedCaptureGenericProfileDataWorkerType;
-    procedure InitFields;
-        constructor Create(name: string; path: string; lastFrame: Integer);
-        function getPath: string; virtual;
-        procedure setPath(path: string); virtual;
-        function getLastFrame: Integer; virtual;
-        procedure setLastFrame(lastFrame: Integer); virtual;
-  end;
+  function SavedCaptureGenericProfileDataWorkerType_jstatic_SAVED_CAPTURE() result(jresult)
+    class(SavedCaptureGenericProfileDataWorkerType), pointer :: jresult
+    if (.not. SavedCaptureGenericProfileDataWorkerType_jset_SAVED_CAPTURE) then
+      SavedCaptureGenericProfileDataWorkerType_jset_SAVED_CAPTURE = .true.
+      SavedCaptureGenericProfileDataWorkerType_jcell_SAVED_CAPTURE => SavedCaptureGenericProfileDataWorkerType_jnew_3(('Saved ' // jstatic_N66531%jm_getName_0()), JR_unescape('c:\\share\\captures\\2\\'), 100)
+    end if
+    jresult => SavedCaptureGenericProfileDataWorkerType_jcell_SAVED_CAPTURE
+  end function
 
-implementation
-uses
-  InputImageType;
+  subroutine SavedCaptureGenericProfileDataWorkerType_jsetstatic_SA_1be3eda1(jvalue)
+    class(SavedCaptureGenericProfileDataWorkerType), target, optional :: jvalue
+    SavedCaptureGenericProfileDataWorkerType_jset_SAVED_CAPTURE = .true.
+    if (present(jvalue)) then
+      SavedCaptureGenericProfileDataWorkerType_jcell_SAVED_CAPTURE => jvalue
+    else
+      SavedCaptureGenericProfileDataWorkerType_jcell_SAVED_CAPTURE => null()
+    end if
+  end subroutine
 
-
-{AB:CODE}
-
-procedure TSavedCaptureGenericProfileDataWorkerType.InitFields;
-begin
-  
-  
-end;
+  recursive function SavedCaptureGenericProfileDataWorkerType_jnew_3(j_name, j_path, j_lastFrame) result(this)
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_path
+    integer(4), value :: j_lastFrame
+    class(SavedCaptureGenericProfileDataWorkerType), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'SavedCaptureGenericProfileDataWorkerType'
+    this%f_path = ''
     
-
-constructor TSavedCaptureGenericProfileDataWorkerType.Create(name: string; path: string; lastFrame: Integer);
-begin
-        inherited Create(name);
-        InitFields;
-        Self.setPath(path);
-        Self.setLastFrame(lastFrame);
-end;
     
+        continue ! super()
+        call this%jm_setPath_1(j_path)
+        call this%jm_setLastFrame_1(j_lastFrame)
+  end function
 
-function TSavedCaptureGenericProfileDataWorkerType.getPath: string;
-begin
-        Exit(Self.path);
-end;
-    
+  recursive function SavedCaptureGenericProfileDataWorkerType_jm_getPath_0(this) result(jresult)
+    class(SavedCaptureGenericProfileDataWorkerType), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_path
+        return
+  end function
 
-procedure TSavedCaptureGenericProfileDataWorkerType.setPath(path: string);
-begin
-        Self.path := path;
-end;
-    
+  recursive subroutine SavedCaptureGenericProfileDataWorkerType_jm_setPath_1(this, j_path)
+    class(SavedCaptureGenericProfileDataWorkerType), target :: this
+    character(len=*), intent(in) :: j_path
+        this%f_path = j_path
+  end subroutine
 
-function TSavedCaptureGenericProfileDataWorkerType.getLastFrame: Integer;
-begin
-        Exit(Self.lastFrame);
-end;
-    
+  recursive function SavedCaptureGenericProfileDataWorkerType_jm_getLastFrame_0(this) result(jresult)
+    class(SavedCaptureGenericProfileDataWorkerType), target :: this
+    integer(4) :: jresult
+        jresult = this%f_lastFrame
+        return
+  end function
 
-procedure TSavedCaptureGenericProfileDataWorkerType.setLastFrame(lastFrame: Integer);
-begin
-        Self.lastFrame := lastFrame;
-end;
+  recursive subroutine SavedCaptureGenericProfileDataWorkerType_jm_setLastFrame_1(this, j_lastFrame)
+    class(SavedCaptureGenericProfileDataWorkerType), target :: this
+    integer(4), value :: j_lastFrame
+        this%f_lastFrame = j_lastFrame
+  end subroutine
+end module SavedCaptureGenericProfileDataWorkerType_m
 
-initialization
-  {AB:INITIALIZATION}
-  TSavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE := TSavedCaptureGenericProfileDataWorkerType.Create('Saved ' + TInputImageType.CAPTURE.getName(), 'c:\share\captures\2\', 100);
-  {AB:END}
-
-end.
+function SavedCaptureGenericProfileDataWorkerType_jnew_3_jext(p1, p2, p3) result(this)
+  use SavedCaptureGenericProfileDataWorkerType_m, only: JObject, SavedCaptureGenericProfileDataWorkerType_jnew_3
+  implicit none
+      character(len=*), intent(in) :: p1
+      character(len=*), intent(in) :: p2
+      integer(4), value :: p3
+  class(JObject), pointer :: this
+  this => SavedCaptureGenericProfileDataWorkerType_jnew_3(p1, p2, p3)
+end function
 

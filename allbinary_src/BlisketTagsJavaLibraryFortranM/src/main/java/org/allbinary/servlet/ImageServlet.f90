@@ -1,122 +1,153 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.servlet
+module ImageServlet_m
+  use JR_m
+  use ByteArrayOutputStream_m
+  use IOException_m
+  use InputStream_m
+  use URLGLOBALS_m
+  use LogUtil_m
+  use CloudStreamUtil_m
+  use StreamUtil_m
+  use AbFile_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use BlisketServletUtil_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.servlet
-unit ImageServlet;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, CommonStrings;
-
-type
-  {AB:TYPES}
-  TImageServlet = class(THttpServlet)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    procedure InitFields;
-    constructor Create;
-        procedure processRequest(request: THttpServletRequest; response: THttpServletResponse); virtual;
-        procedure doGet(request: THttpServletRequest; response: THttpServletResponse); virtual;
-        procedure doPost(request: THttpServletRequest; response: THttpServletResponse); virtual;
-        function getServletInfo: string; virtual;
-  end;
-
-implementation
-uses
-  BlisketServletUtil, URLGLOBALS, CloudStreamUtil, StreamUtil, AbFile;
+  type, extends(HttpServlet) :: ImageServlet
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_processRequest_2 => ImageServlet_jm_processRequest_2
+    procedure :: jm_doGet_2 => ImageServlet_jm_doGet_2
+    procedure :: jm_doPost_2 => ImageServlet_jm_doPost_2
+    procedure :: jm_getServletInfo_0 => ImageServlet_jm_getServletInfo_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TImageServlet.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
+  function ImageServlet_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageServlet), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageServlet)
+      jresult => object
+    end select
+  end function
 
-constructor TImageServlet.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  function ImageServlet_jnew_0() result(this)
+    class(ImageServlet), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageServlet'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+  end function
 
-// throws ServletException, IOException
-procedure TImageServlet.processRequest(request: THttpServletRequest; response: THttpServletResponse);
-var
-  inputStream_: TInputStream;
-  requestURI: string;
-  file_: TAbFile;
-  outputStream: TByteArrayOutputStream;
-  byteArray: TArray<ShortInt>;
-begin
-        inputStream_ := nil;
-        try
-        try
-            TBlisketServletUtil.getInstance().init(request);
-            requestURI := request.getRequestURI();
-            file_ := TAbFile.createAbFile(TJava.ToString(TURLGLOBALS.getWebappPath()) + requestURI);
-            inputStream_ := TCloudStreamUtil.getInstance().getFileLocal(file_);
-            outputStream := TByteArrayOutputStream.Create;
-            byteArray := TStreamUtil.getInstance().getByteArray(inputStream_, outputStream, TJava.NewArray<ShortInt>(16384));
-            response.setContentType('image/jpeg;charset=utf-8');
-            response.getOutputStream().write(byteArray);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'processRequest()', TJava.Box(e));
-            end;
-            end;
-        end;
-        finally
-            TStreamUtil.getInstance().close(response.getOutputStream());
-            if not (TStreamUtil.getInstance().close(inputStream_)) then begin
-                response.sendError(THttpServletResponse.SC_NOT_FOUND);
-            end;
-        end;
-end;
-    
+  recursive subroutine ImageServlet_jm_processRequest_2(this, j_request, j_response)
+    class(ImageServlet), target :: this
+    class(HttpServletRequest), target, optional :: j_request
+    class(HttpServletResponse), target, optional :: j_response
+    class(InputStream), pointer :: j_inputStream
+    character(len=:), allocatable :: j_requestURI
+    class(AbFile), pointer :: j_file
+    class(ByteArrayOutputStream), pointer :: j_outputStream
+    integer(4), allocatable :: j_byteArray(:)
+    class(StreamUtil), pointer :: jtemp1
+    class(StreamUtil), pointer :: jtemp2
+    class(BlisketServletUtil), pointer :: jtemp3
+    class(CloudStreamUtil), pointer :: jtemp4
+    class(StreamUtil), pointer :: jtemp5
+    class(JObject), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_inputStream => null()
+        continue ! try
+            jtemp3 => BlisketServletUtil_jm_getInstance_0()
+            call jtemp3%jm_init_1(j_request)
+            j_requestURI = j_request%jm_getRequestURI_0()
+            j_file => AbFile_jm_createAbFile_1((URLGLOBALS_jm_getWebappPath_0() // j_requestURI))
+            jtemp4 => CloudStreamUtil_jm_getInstance_0()
+            j_inputStream => jtemp4%jm_getFileLocal_1(j_file)
+            j_outputStream => ByteArrayOutputStream_jnew_1(8000)
+            jtemp5 => StreamUtil_jm_getInstance_0()
+            j_byteArray = jtemp5%jm_getByteArray_3(j_inputStream, j_outputStream, JR_newIntArray(16384))
+            call j_response%jm_setContentType_1('image/jpeg;charset=utf-8')
+            jtemp6 => j_response%jm_getOutputStream_0()
+            call jtemp6%jm_write_1b(j_byteArray)
+            jtemp1 => StreamUtil_jm_getInstance_0()
+            jdiscardBoolean = jtemp1%jm_close_1(j_response%jm_getOutputStream_0())
+            jtemp2 => StreamUtil_jm_getInstance_0()
+            if ((.not. jtemp2%jm_close_1(j_inputStream))) then
+                call j_response%jm_sendError_1(HttpServletResponse_jstatic_SC_NOT_FOUND())
+            end if
+  end subroutine
 
-// throws ServletException, IOException
-procedure TImageServlet.doGet(request: THttpServletRequest; response: THttpServletResponse);
-begin
-        Self.processRequest(request, response);
-end;
-    
+  recursive subroutine ImageServlet_jm_doGet_2(this, j_request, j_response)
+    class(ImageServlet), target :: this
+    class(HttpServletRequest), target, optional :: j_request
+    class(HttpServletResponse), target, optional :: j_response
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_processRequest_2(j_request, j_response)
+  end subroutine
 
-// throws ServletException, IOException
-procedure TImageServlet.doPost(request: THttpServletRequest; response: THttpServletResponse);
-begin
-        Self.processRequest(request, response);
-end;
-    
+  recursive subroutine ImageServlet_jm_doPost_2(this, j_request, j_response)
+    class(ImageServlet), target :: this
+    class(HttpServletRequest), target, optional :: j_request
+    class(HttpServletResponse), target, optional :: j_response
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_processRequest_2(j_request, j_response)
+  end subroutine
 
-function TImageServlet.getServletInfo: string;
-begin
-        Exit('Serves Up Image');
-end;
+  recursive function ImageServlet_jm_getServletInfo_0(this) result(jresult)
+    class(ImageServlet), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = 'Serves Up Image'
+        return
+  end function
+end module ImageServlet_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function ImageServlet_jnew_0_jext() result(this)
+  use ImageServlet_m, only: JObject, ImageServlet_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ImageServlet_jnew_0()
+end function
 

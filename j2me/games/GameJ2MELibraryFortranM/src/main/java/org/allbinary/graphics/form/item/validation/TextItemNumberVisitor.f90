@@ -68,24 +68,25 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_value = j_anyType
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_value = JR_toString(j_anyType)
         if ((len(j_value) < 2)) then
             j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
             if (j_stringValidationUtil%jm_isNumber_1(j_value)) then
                 jtemp4 => BooleanFactory_jm_getInstance_0()
-                jresult => jtemp4%f_TRUE
+                jresult => JR_boxBoolean(jtemp4%f_TRUE)
                 return
             else
                 continue ! try
                     jtemp2 => TextNotificationUtil_jm_getInstance_0()
                     call jtemp2%jm_fireError_1('Numbers Only')
                 jtemp3 => BooleanFactory_jm_getInstance_0()
-                jresult => jtemp3%f_FALSE
+                jresult => JR_boxBoolean(jtemp3%f_FALSE)
                 return
             end if
         else
             jtemp1 => BooleanFactory_jm_getInstance_0()
-            jresult => jtemp1%f_FALSE
+            jresult => JR_boxBoolean(jtemp1%f_FALSE)
             return
         end if
   end function

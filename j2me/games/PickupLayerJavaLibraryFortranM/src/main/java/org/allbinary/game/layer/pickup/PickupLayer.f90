@@ -15,6 +15,7 @@
 module PickupLayer_m
   use JR_m
   use GL_m
+  use Graphics_m
   use Animation_m
   use NullAnimationFactory_m
   use CollidableAlwaysPickupNeverCollideBehaviorFactory_m
@@ -29,6 +30,7 @@ module PickupLayer_m
   use PickupableInterface_m
   use CountedPickedUpLayerInterfaceFactory_m
   use PickedUpLayerInterfaceFactoryInterface_m
+  use BasicLayerProcessor_m
   implicit none
 
   type, extends(MultiPlayerGameLayer) :: PickupLayer
@@ -53,7 +55,7 @@ module PickupLayer_m
   type, extends(PickedUpLayerInterface) :: PickupLayer_jas_PickedUpLayerInterface
     class(PickupLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_getPickedUpLayerInterfaceFactoryInterface_0 => PickupLayer_jas_PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFactoryInterface_0
+    procedure :: jm_getPickedUpLayerInterfaceFactoryInterface_0 => PickupLayer_jas_PickedUpLayerInterface_jm_getPickedUpL_991c6d2c
     procedure :: jm_setPickedUp_0 => PickupLayer_jas_PickedUpLayerInterface_jm_setPickedUp_0
   end type
 
@@ -73,6 +75,10 @@ contains
     select type (object)
     class is (PickupLayer)
       jresult => object
+    class is (PickupLayer_jas_PickedUpLayerInterface)
+      jresult => object%jtarget
+    class is (PickupLayer_jas_PickupableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -84,7 +90,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function PickupLayer_jas_PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFactoryInterface_0(this) result(jresult)
+  recursive function PickupLayer_jas_PickedUpLayerInterface_jm_getPickedUpL_991c6d2c(this) result(jresult)
     class(PickupLayer_jas_PickedUpLayerInterface), target :: this
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
     jresult => this%jtarget%jm_getPickedUpLayerInterfaceFactoryInterface_0()
@@ -122,15 +128,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PickupLayer'
-    this%f_pickedUpLayerInterfaceFactoryInterface => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    this%f_pickedUpLayerInterfaceFactoryInterface => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55()
     
     jtemp1 => NullAnimationFactory_jm_getFactoryInstance_0()
     this%f_animationInterface => jtemp1%jm_getInstance_1(0)
         jtemp2 => BasicGroupFactory_jm_getInstance_0()
         continue ! super()
-        jtemp3 => CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_getInstance_0()
+        jtemp3 => CollidableAlwaysPickupNeverCollideBehaviorFactory_jm_g_d480f565()
         call this%jm_setCollidableInferface_1(jtemp3%jm_createBehavior_0())
         call this%jm_setLayerWidth_1(10)
         call this%jm_setLayerHeight_1(10)
@@ -148,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_pickedUpLayerInterfaceFactoryInterface => j_pickedUpLayerInterfaceFactoryInterface
         this%f_animationInterface => j_animationInterface
         call this%jm_setDestroyed_1(.false.)
@@ -165,6 +173,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPosition_3(j_x, j_y, j_z)
   end subroutine
 
@@ -181,6 +190,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%jm_getViewPosition_0()
         j_viewX = j_viewPosition%jm_getX_0()
         j_viewY = j_viewPosition%jm_getY_0()
@@ -200,6 +210,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%jm_getViewPosition_0()
         j_viewX = j_viewPosition%jm_getX_0()
         j_viewY = j_viewPosition%jm_getY_0()
@@ -222,6 +233,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setDestroyed_1(.true.)
   end subroutine
 
@@ -235,7 +247,7 @@ contains
   recursive subroutine PickupLayer_jm_setDestroyed_1(this, j_destroyed)
     class(PickupLayer), target :: this
     logical, value :: j_destroyed
-    class(DestroyedLayerProcessor), pointer :: jtemp4
+    class(BasicLayerProcessor), pointer :: jtemp4
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -243,6 +255,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_destroyed = j_destroyed
         if (this%jm_isDestroyed_0()) then
             jtemp4 => DestroyedLayerProcessor_jm_getInstance_0()
@@ -276,6 +289,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_openGLSurfaceChangedInterface => OpenGLSurfaceChangedInterface_jcast(this%f_animationInterface)
         call j_openGLSurfaceChangedInterface%jm_set_1(j_gl)
   end subroutine

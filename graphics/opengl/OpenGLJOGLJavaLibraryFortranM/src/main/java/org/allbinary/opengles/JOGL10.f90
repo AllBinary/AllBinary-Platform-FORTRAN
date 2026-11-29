@@ -1,762 +1,1665 @@
-{
-
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.opengles
-unit JOGL10;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GLU, GL2, GL, Buffer, IntBuffer, FloatBuffer, GL10;
-
-type
-  {AB:TYPES}
-  // JOGLEToKhronosGL10
-  TJOGL10 = class(TInterfacedObject, IGL10, IGL)
-  public
-    RED: string;
-    GREEN: string;
-    BLUE: string;
-    ALPHA: string;
-    PNAME: string;
-    _PNAME: string;
-    PARAM: string;
-    PARAMS: string;
-    LIGHT: string;
-    FACE: string;
-    TARGET: string;
-    gl10: TGL2;
-    glu: TGLU;
-    GL_LINE: Integer;
-    GL_QUAD_STRIP: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(gl_: IGL; gl2_: TGL2);
-        function getJOGLGL: TGL2; virtual;
-        procedure glActiveTexture(texture: Integer); virtual;
-        procedure glAlphaFunc(func: Integer; ref: Single); virtual;
-        procedure glBindTexture(target: Integer; texture: Integer); virtual;
-        procedure glBlendFunc(sfactor: Integer; dfactor: Integer); virtual;
-        procedure glClear(mask: Integer); virtual;
-        procedure glClearColor(red: Single; green: Single; blue: Single; alpha: Single); virtual;
-        procedure glClearDepthf(depth: Single); virtual;
-        procedure glClearStencil(s: Integer); virtual;
-        procedure glClientActiveTexture(texture: Integer); virtual;
-        procedure glColor4f(red: Single; green: Single; blue: Single; alpha: Single); virtual;
-        procedure glColorMask(red: Boolean; green: Boolean; blue: Boolean; alpha: Boolean); virtual;
-        procedure glColorPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer); virtual;
-        procedure glCompressedTexImage2D(target: Integer; level: Integer; internalformat: Integer; width: Integer; height: Integer; border: Integer; imageSize: Integer; data: TBuffer); virtual;
-        procedure glCompressedTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; width: Integer; height: Integer; format: Integer; imageSize: Integer; data: TBuffer); virtual;
-        procedure glCopyTexImage2D(target: Integer; level: Integer; internalformat: Integer; x: Integer; y: Integer; width: Integer; height: Integer; border: Integer); virtual;
-        procedure glCopyTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; x: Integer; y: Integer; width: Integer; height: Integer); virtual;
-        procedure glCullFace(mode: Integer); virtual;
-        procedure glDeleteTextures(n: Integer; textures: TArray<Integer>; offset: Integer); overload; virtual;
-        procedure glDeleteTextures(n: Integer; textures: TIntBuffer); overload; virtual;
-        procedure glDepthFunc(func: Integer); virtual;
-        procedure glDepthMask(flag: Boolean); virtual;
-        procedure glDepthRangef(zNear: Single; zFar: Single); virtual;
-        procedure glDisable(cap: Integer); virtual;
-        procedure glDisableClientState(array_: Integer); virtual;
-        procedure glDrawArrays(mode: Integer; first: Integer; count: Integer); virtual;
-        procedure glDrawElements(mode: Integer; count: Integer; type_: Integer; indices: TBuffer); virtual;
-        procedure glEnable(cap: Integer); virtual;
-        procedure glEnableClientState(array_: Integer); virtual;
-        procedure glFinish; virtual;
-        procedure glFlush; virtual;
-        procedure glFogf(pname: Integer; param: Single); virtual;
-        procedure glFogfv(pname: Integer; params: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glFogfv(pname: Integer; params: TFloatBuffer); overload; virtual;
-        procedure glFrontFace(mode: Integer); virtual;
-        procedure glFrustumf(left: Single; right: Single; bottom: Single; top: Single; zNear: Single; zFar: Single); virtual;
-        procedure glGenTextures(n: Integer; textures: TArray<Integer>; offset: Integer); overload; virtual;
-        procedure glGenTextures(n: Integer; textures: TIntBuffer); overload; virtual;
-        function glGetError: Integer; virtual;
-        procedure glGetIntegerv(pname: Integer; params: TArray<Integer>; offset: Integer); overload; virtual;
-        procedure glGetIntegerv(pname: Integer; params: TIntBuffer); overload; virtual;
-        function glGetString(name: Integer): string; virtual;
-        procedure glHint(target: Integer; mode: Integer); virtual;
-        procedure glLightModelf(pname: Integer; param: Single); virtual;
-        procedure glLightModelfv(pname: Integer; params: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glLightModelfv(pname: Integer; params: TFloatBuffer); overload; virtual;
-        procedure glLightf(light: Integer; pname: Integer; param: Single); virtual;
-        procedure glLightfv(light: Integer; pname: Integer; params: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glLightfv(light: Integer; pname: Integer; params: TFloatBuffer); overload; virtual;
-        procedure glLineWidth(width: Single); virtual;
-        procedure glLoadIdentity; virtual;
-        procedure glLoadMatrixf(m: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glLoadMatrixf(m: TFloatBuffer); overload; virtual;
-        procedure glLogicOp(opcode: Integer); virtual;
-        procedure glMaterialf(face: Integer; pname: Integer; param: Single); virtual;
-        procedure glMaterialfv(face: Integer; pname: Integer; params: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glMaterialfv(face: Integer; pname: Integer; params: TFloatBuffer); overload; virtual;
-        procedure glMatrixMode(mode: Integer); virtual;
-        procedure glMultMatrixf(m: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glMultMatrixf(m: TFloatBuffer); overload; virtual;
-        procedure glMultiTexCoord4f(target: Integer; s: Single; t: Single; r: Single; q: Single); virtual;
-        procedure glNormal3f(nx: Single; ny: Single; nz: Single); virtual;
-        procedure glNormalPointer(type_: Integer; stride: Integer; pointer_: TBuffer); virtual;
-        procedure glOrthof(left: Single; right: Single; bottom: Single; top: Single; zNear: Single; zFar: Single); virtual;
-        procedure glPixelStorei(pname: Integer; param: Integer); virtual;
-        procedure glPointSize(size: Single); virtual;
-        procedure glPolygonOffset(factor: Single; units: Single); virtual;
-        procedure glPopMatrix; virtual;
-        procedure glPushMatrix; virtual;
-        procedure glReadPixels(x: Integer; y: Integer; width: Integer; height: Integer; format: Integer; type_: Integer; pixels: TBuffer); virtual;
-        procedure glRotatef(angle: Single; x: Single; y: Single; z: Single); virtual;
-        procedure glRotatex(angle: Integer; x: Integer; y: Integer; z: Integer); virtual;
-        procedure glSampleCoverage(value: Single; invert: Boolean); virtual;
-        procedure glScalef(x: Single; y: Single; z: Single); virtual;
-        procedure glScalex(x: Integer; y: Integer; z: Integer); virtual;
-        procedure glScissor(x: Integer; y: Integer; width: Integer; height: Integer); virtual;
-        procedure glShadeModel(mode: Integer); virtual;
-        procedure glStencilFunc(func: Integer; ref: Integer; mask: Integer); virtual;
-        procedure glStencilMask(mask: Integer); virtual;
-        procedure glStencilOp(fail: Integer; zfail: Integer; zpass: Integer); virtual;
-        procedure glTexCoordPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer); virtual;
-        procedure glTexEnvf(target: Integer; pname: Integer; param: Single); virtual;
-        procedure glTexEnvfv(target: Integer; pname: Integer; params: TArray<Single>; offset: Integer); overload; virtual;
-        procedure glTexEnvfv(target: Integer; pname: Integer; params: TFloatBuffer); overload; virtual;
-        procedure glTexImage2D(target: Integer; level: Integer; internalformat: Integer; width: Integer; height: Integer; border: Integer; format: Integer; type_: Integer; pixels: TBuffer); virtual;
-        procedure glTexParameterf(target: Integer; pname: Integer; param: Single); virtual;
-        procedure glTexParameteri(target: Integer; pname: Integer; param: Integer); virtual;
-        procedure glTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; width: Integer; height: Integer; format: Integer; type_: Integer; pixels: TBuffer); virtual;
-        procedure glTranslatef(x: Single; y: Single; z: Single); virtual;
-        procedure glVertexPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer); virtual;
-        procedure glViewport(x: Integer; y: Integer; width: Integer; height: Integer); virtual;
-        procedure glBegin(i: Integer); virtual;
-        procedure glEnd; virtual;
-        procedure glVertex3f(f: Single; f2: Single; f3: Single); virtual;
-        procedure glPolygonMode(i: Integer; i1: Integer); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TJOGL10.InitFields;
-begin
-  Self.RED := 'red: ';
-  Self.GREEN := ' green: ';
-  Self.BLUE := ' blue: ';
-  Self.ALPHA := ' alpha: ';
-  Self.PNAME := 'pname: ';
-  Self._PNAME := ' pname: ';
-  Self.PARAM := ' param: ';
-  Self.PARAMS := ' params: ';
-  Self.LIGHT := 'light: ';
-  Self.FACE := 'face: ';
-  Self.TARGET := 'target: ';
-  
-  
-  
-  
-end;
-
-function TJOGL10.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-constructor TJOGL10.Create(gl_: IGL; gl2_: TGL2);
-begin
-    inherited Create;
-    InitFields;
-        Self.gl10 := gl2_;
-        Self.glu := TGLU.createGLU(Self.gl10);
-        Self.GL_LINE := Tcom.jogamp.opengl.GL2.GL_LINE;
-        Self.GL_QUAD_STRIP := Tcom.jogamp.opengl.GL2.GL_QUAD_STRIP;
-end;
-    
-
-function TJOGL10.getJOGLGL: TGL2;
-begin
-        Exit(Self.gl10);
-end;
-    
-
-procedure TJOGL10.glActiveTexture(texture: Integer);
-begin
-        Self.gl10.glActiveTexture(texture);
-end;
-    
-
-procedure TJOGL10.glAlphaFunc(func: Integer; ref: Single);
-begin
-        Self.gl10.glAlphaFunc(func, ref);
-end;
-    
-
-procedure TJOGL10.glBindTexture(target: Integer; texture: Integer);
-begin
-        Self.gl10.glBindTexture(target, texture);
-end;
-    
-
-procedure TJOGL10.glBlendFunc(sfactor: Integer; dfactor: Integer);
-begin
-        Self.gl10.glBlendFunc(sfactor, dfactor);
-end;
-    
-
-procedure TJOGL10.glClear(mask: Integer);
-begin
-        Self.gl10.glClear(mask);
-end;
-    
-
-procedure TJOGL10.glClearColor(red: Single; green: Single; blue: Single; alpha: Single);
-begin
-        Self.gl10.glClearColor(red, green, blue, alpha);
-end;
-    
-
-procedure TJOGL10.glClearDepthf(depth: Single);
-begin
-        Self.gl10.glClearDepthf(depth);
-end;
-    
-
-procedure TJOGL10.glClearStencil(s: Integer);
-begin
-        Self.gl10.glClearStencil(s);
-end;
-    
-
-procedure TJOGL10.glClientActiveTexture(texture: Integer);
-begin
-        Self.gl10.glClientActiveTexture(texture);
-end;
-    
-
-procedure TJOGL10.glColor4f(red: Single; green: Single; blue: Single; alpha: Single);
-begin
-        Self.gl10.glColor4f(red, green, blue, alpha);
-end;
-    
-
-procedure TJOGL10.glColorMask(red: Boolean; green: Boolean; blue: Boolean; alpha: Boolean);
-begin
-        Self.gl10.glColorMask(red, green, blue, alpha);
-end;
-    
-
-procedure TJOGL10.glColorPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer);
-begin
-        Self.gl10.glColorPointer(size, type_, stride, pointer_);
-end;
-    
-
-procedure TJOGL10.glCompressedTexImage2D(target: Integer; level: Integer; internalformat: Integer; width: Integer; height: Integer; border: Integer; imageSize: Integer; data: TBuffer);
-begin
-        Self.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data);
-end;
-    
-
-procedure TJOGL10.glCompressedTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; width: Integer; height: Integer; format: Integer; imageSize: Integer; data: TBuffer);
-begin
-        Self.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data);
-end;
-    
-
-procedure TJOGL10.glCopyTexImage2D(target: Integer; level: Integer; internalformat: Integer; x: Integer; y: Integer; width: Integer; height: Integer; border: Integer);
-begin
-        Self.gl10.glCopyTexImage2D(target, level, internalformat, x, y, width, height, border);
-end;
-    
-
-procedure TJOGL10.glCopyTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; x: Integer; y: Integer; width: Integer; height: Integer);
-begin
-        Self.gl10.glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height);
-end;
-    
-
-procedure TJOGL10.glCullFace(mode: Integer);
-begin
-        Self.gl10.glCullFace(mode);
-end;
-    
-
-procedure TJOGL10.glDeleteTextures(n: Integer; textures: TArray<Integer>; offset: Integer);
-begin
-        Self.gl10.glDeleteTextures(n, textures, offset);
-end;
-    
-
-procedure TJOGL10.glDeleteTextures(n: Integer; textures: TIntBuffer);
-begin
-        Self.gl10.glDeleteTextures(n, textures);
-end;
-    
-
-procedure TJOGL10.glDepthFunc(func: Integer);
-begin
-        Self.gl10.glDepthFunc(func);
-end;
-    
-
-procedure TJOGL10.glDepthMask(flag: Boolean);
-begin
-        Self.gl10.glDepthMask(flag);
-end;
-    
-
-procedure TJOGL10.glDepthRangef(zNear: Single; zFar: Single);
-begin
-        Self.gl10.glDepthRangef(zNear, zFar);
-end;
-    
-
-procedure TJOGL10.glDisable(cap: Integer);
-begin
-        Self.gl10.glDisable(cap);
-end;
-    
-
-procedure TJOGL10.glDisableClientState(array_: Integer);
-begin
-        Self.gl10.glDisableClientState(array_);
-end;
-    
-
-procedure TJOGL10.glDrawArrays(mode: Integer; first: Integer; count: Integer);
-begin
-        Self.gl10.glDrawArrays(mode, first, count);
-end;
-    
-
-procedure TJOGL10.glDrawElements(mode: Integer; count: Integer; type_: Integer; indices: TBuffer);
-begin
-        Self.gl10.glDrawElements(mode, count, type_, indices);
-end;
-    
-
-procedure TJOGL10.glEnable(cap: Integer);
-begin
-        Self.gl10.glEnable(cap);
-end;
-    
-
-procedure TJOGL10.glEnableClientState(array_: Integer);
-begin
-        Self.gl10.glEnableClientState(array_);
-end;
-    
-
-procedure TJOGL10.glFinish;
-begin
-        Self.gl10.glFinish();
-end;
-    
-
-procedure TJOGL10.glFlush;
-begin
-        Self.gl10.glFlush();
-end;
-    
-
-procedure TJOGL10.glFogf(pname: Integer; param: Single);
-begin
-        Self.gl10.glFogf(pname, param);
-end;
-    
-
-procedure TJOGL10.glFogfv(pname: Integer; params: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glFogfv(pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glFogfv(pname: Integer; params: TFloatBuffer);
-begin
-        Self.gl10.glFogfv(pname, params);
-end;
-    
-
-procedure TJOGL10.glFrontFace(mode: Integer);
-begin
-        Self.gl10.glFrontFace(mode);
-end;
-    
-
-procedure TJOGL10.glFrustumf(left: Single; right: Single; bottom: Single; top: Single; zNear: Single; zFar: Single);
-begin
-        Self.gl10.glFrustumf(left, right, bottom, top, zNear, zFar);
-end;
-    
-
-procedure TJOGL10.glGenTextures(n: Integer; textures: TArray<Integer>; offset: Integer);
-begin
-        Self.gl10.glGenTextures(n, textures, offset);
-end;
-    
-
-procedure TJOGL10.glGenTextures(n: Integer; textures: TIntBuffer);
-begin
-        Self.gl10.glGenTextures(n, textures);
-end;
-    
-
-function TJOGL10.glGetError: Integer;
-begin
-        Exit(Self.gl10.glGetError());
-end;
-    
-
-procedure TJOGL10.glGetIntegerv(pname: Integer; params: TArray<Integer>; offset: Integer);
-begin
-        Self.gl10.glGetIntegerv(pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glGetIntegerv(pname: Integer; params: TIntBuffer);
-begin
-        Self.gl10.glGetIntegerv(pname, params);
-end;
-    
-
-function TJOGL10.glGetString(name: Integer): string;
-begin
-        Exit(Self.gl10.glGetString(name));
-end;
-    
-
-procedure TJOGL10.glHint(target: Integer; mode: Integer);
-begin
-        Self.gl10.glHint(target, mode);
-end;
-    
-
-procedure TJOGL10.glLightModelf(pname: Integer; param: Single);
-begin
-        Self.gl10.glLightModelf(pname, param);
-end;
-    
-
-procedure TJOGL10.glLightModelfv(pname: Integer; params: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glLightModelfv(pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glLightModelfv(pname: Integer; params: TFloatBuffer);
-begin
-        Self.gl10.glLightModelfv(pname, params);
-end;
-    
-
-procedure TJOGL10.glLightf(light: Integer; pname: Integer; param: Single);
-begin
-        Self.gl10.glLightf(light, pname, param);
-end;
-    
-
-procedure TJOGL10.glLightfv(light: Integer; pname: Integer; params: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glLightfv(light, pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glLightfv(light: Integer; pname: Integer; params: TFloatBuffer);
-begin
-        Self.gl10.glLightfv(light, pname, params);
-end;
-    
-
-procedure TJOGL10.glLineWidth(width: Single);
-begin
-        Self.gl10.glLineWidth(width);
-end;
-    
-
-procedure TJOGL10.glLoadIdentity;
-begin
-        Self.gl10.glLoadIdentity();
-end;
-    
-
-procedure TJOGL10.glLoadMatrixf(m: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glLoadMatrixf(m, offset);
-end;
-    
-
-procedure TJOGL10.glLoadMatrixf(m: TFloatBuffer);
-begin
-        Self.gl10.glLoadMatrixf(m);
-end;
-    
-
-procedure TJOGL10.glLogicOp(opcode: Integer);
-begin
-        Self.gl10.glLogicOp(opcode);
-end;
-    
-
-procedure TJOGL10.glMaterialf(face: Integer; pname: Integer; param: Single);
-begin
-        Self.gl10.glMaterialf(face, pname, param);
-end;
-    
-
-procedure TJOGL10.glMaterialfv(face: Integer; pname: Integer; params: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glMaterialfv(face, pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glMaterialfv(face: Integer; pname: Integer; params: TFloatBuffer);
-begin
-        Self.gl10.glMaterialfv(face, pname, params);
-end;
-    
-
-procedure TJOGL10.glMatrixMode(mode: Integer);
-begin
-        Self.gl10.glMatrixMode(mode);
-end;
-    
-
-procedure TJOGL10.glMultMatrixf(m: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glMultMatrixf(m, offset);
-end;
-    
-
-procedure TJOGL10.glMultMatrixf(m: TFloatBuffer);
-begin
-        Self.gl10.glMultMatrixf(m);
-end;
-    
-
-procedure TJOGL10.glMultiTexCoord4f(target: Integer; s: Single; t: Single; r: Single; q: Single);
-begin
-        Self.gl10.glMultiTexCoord4f(target, s, t, r, q);
-end;
-    
-
-procedure TJOGL10.glNormal3f(nx: Single; ny: Single; nz: Single);
-begin
-        Self.gl10.glNormal3f(nx, ny, nz);
-end;
-    
-
-procedure TJOGL10.glNormalPointer(type_: Integer; stride: Integer; pointer_: TBuffer);
-begin
-        Self.gl10.glNormalPointer(type_, stride, pointer_);
-end;
-    
-
-procedure TJOGL10.glOrthof(left: Single; right: Single; bottom: Single; top: Single; zNear: Single; zFar: Single);
-begin
-        Self.gl10.glOrthof(left, right, bottom, top, zNear, zFar);
-end;
-    
-
-procedure TJOGL10.glPixelStorei(pname: Integer; param: Integer);
-begin
-        Self.gl10.glPixelStorei(pname, param);
-end;
-    
-
-procedure TJOGL10.glPointSize(size: Single);
-begin
-        Self.gl10.glPointSize(size);
-end;
-    
-
-procedure TJOGL10.glPolygonOffset(factor: Single; units: Single);
-begin
-        Self.gl10.glPolygonOffset(factor, units);
-end;
-    
-
-procedure TJOGL10.glPopMatrix;
-begin
-        Self.gl10.glPopMatrix();
-end;
-    
-
-procedure TJOGL10.glPushMatrix;
-begin
-        Self.gl10.glPushMatrix();
-end;
-    
-
-procedure TJOGL10.glReadPixels(x: Integer; y: Integer; width: Integer; height: Integer; format: Integer; type_: Integer; pixels: TBuffer);
-begin
-        Self.gl10.glReadPixels(x, y, width, height, format, type_, pixels);
-end;
-    
-
-procedure TJOGL10.glRotatef(angle: Single; x: Single; y: Single; z: Single);
-begin
-        Self.gl10.glRotatef(angle, x, y, z);
-end;
-    
-
-procedure TJOGL10.glRotatex(angle: Integer; x: Integer; y: Integer; z: Integer);
-begin
-        Self.gl10.glRotatef(angle, x, y, z);
-end;
-    
-
-procedure TJOGL10.glSampleCoverage(value: Single; invert: Boolean);
-begin
-        Self.gl10.glSampleCoverage(value, invert);
-end;
-    
-
-procedure TJOGL10.glScalef(x: Single; y: Single; z: Single);
-begin
-        Self.gl10.glScalef(x, y, z);
-end;
-    
-
-procedure TJOGL10.glScalex(x: Integer; y: Integer; z: Integer);
-begin
-        Self.gl10.glScalef(x, y, z);
-end;
-    
-
-procedure TJOGL10.glScissor(x: Integer; y: Integer; width: Integer; height: Integer);
-begin
-        Self.gl10.glScissor(x, y, width, height);
-end;
-    
-
-procedure TJOGL10.glShadeModel(mode: Integer);
-begin
-        Self.gl10.glShadeModel(mode);
-end;
-    
-
-procedure TJOGL10.glStencilFunc(func: Integer; ref: Integer; mask: Integer);
-begin
-        Self.gl10.glStencilFunc(func, ref, mask);
-end;
-    
-
-procedure TJOGL10.glStencilMask(mask: Integer);
-begin
-        Self.gl10.glStencilMask(mask);
-end;
-    
-
-procedure TJOGL10.glStencilOp(fail: Integer; zfail: Integer; zpass: Integer);
-begin
-        Self.gl10.glStencilOp(fail, zfail, zpass);
-end;
-    
-
-procedure TJOGL10.glTexCoordPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer);
-begin
-        Self.gl10.glTexCoordPointer(size, type_, stride, pointer_);
-end;
-    
-
-procedure TJOGL10.glTexEnvf(target: Integer; pname: Integer; param: Single);
-begin
-        Self.gl10.glTexEnvf(target, pname, param);
-end;
-    
-
-procedure TJOGL10.glTexEnvfv(target: Integer; pname: Integer; params: TArray<Single>; offset: Integer);
-begin
-        Self.gl10.glTexEnvfv(target, pname, params, offset);
-end;
-    
-
-procedure TJOGL10.glTexEnvfv(target: Integer; pname: Integer; params: TFloatBuffer);
-begin
-        Self.gl10.glTexEnvfv(target, pname, params);
-end;
-    
-
-procedure TJOGL10.glTexImage2D(target: Integer; level: Integer; internalformat: Integer; width: Integer; height: Integer; border: Integer; format: Integer; type_: Integer; pixels: TBuffer);
-begin
-        Self.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type_, pixels);
-end;
-    
-
-procedure TJOGL10.glTexParameterf(target: Integer; pname: Integer; param: Single);
-begin
-        Self.gl10.glTexParameterf(target, pname, param);
-end;
-    
-
-procedure TJOGL10.glTexParameteri(target: Integer; pname: Integer; param: Integer);
-begin
-        Self.gl10.glTexParameteri(target, pname, param);
-end;
-    
-
-procedure TJOGL10.glTexSubImage2D(target: Integer; level: Integer; xoffset: Integer; yoffset: Integer; width: Integer; height: Integer; format: Integer; type_: Integer; pixels: TBuffer);
-begin
-        Self.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels);
-end;
-    
-
-procedure TJOGL10.glTranslatef(x: Single; y: Single; z: Single);
-begin
-        Self.gl10.glTranslatef(x, y, z);
-end;
-    
-
-procedure TJOGL10.glVertexPointer(size: Integer; type_: Integer; stride: Integer; pointer_: TBuffer);
-begin
-        Self.gl10.glVertexPointer(size, type_, stride, pointer_);
-end;
-    
-
-procedure TJOGL10.glViewport(x: Integer; y: Integer; width: Integer; height: Integer);
-begin
-        Self.gl10.glViewport(x, y, width, height);
-end;
-    
-
-procedure TJOGL10.glBegin(i: Integer);
-begin
-        Self.gl10.glBegin(i);
-end;
-    
-
-procedure TJOGL10.glEnd;
-begin
-        Self.gl10.glEnd();
-end;
-    
-
-procedure TJOGL10.glVertex3f(f: Single; f2: Single; f3: Single);
-begin
-        Self.gl10.glVertex3f(f, f2, f3);
-end;
-    
-
-procedure TJOGL10.glPolygonMode(i: Integer; i1: Integer);
-begin
-        Self.gl10.glPolygonMode(i, i1);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.opengles
+module JOGL10_m
+  use JR_m
+  use GLU_m
+  use GL_m
+  use GL2_m
+  use Buffer_m
+  use FloatBuffer_m
+  use IntBuffer_m
+  use GL10_m
+  implicit none
+
+  type, extends(GL10) :: JOGL10
+    character(len=:), allocatable :: f_RED
+    character(len=:), allocatable :: f_GREEN
+    character(len=:), allocatable :: f_BLUE
+    character(len=:), allocatable :: f_ALPHA
+    character(len=:), allocatable :: f_PNAME
+    character(len=:), allocatable :: f__PNAME
+    character(len=:), allocatable :: f_PARAM
+    character(len=:), allocatable :: f_PARAMS
+    character(len=:), allocatable :: f_LIGHT
+    character(len=:), allocatable :: f_FACE
+    character(len=:), allocatable :: f_TARGET
+    class(GL2), pointer :: f_gl10 => null()
+    class(GLU), pointer :: f_glu => null()
+    integer(4) :: f_GL_LINE = 0
+    integer(4) :: f_GL_QUAD_STRIP = 0
+  contains
+    procedure :: jm_getJOGLGL_0 => JOGL10_jm_getJOGLGL_0
+    procedure :: jm_glActiveTexture_1 => JOGL10_jm_glActiveTexture_1
+    procedure :: jm_glAlphaFunc_2 => JOGL10_jm_glAlphaFunc_2
+    procedure :: jm_glBindTexture_2 => JOGL10_jm_glBindTexture_2
+    procedure :: jm_glBlendFunc_2 => JOGL10_jm_glBlendFunc_2
+    procedure :: jm_glClear_1 => JOGL10_jm_glClear_1
+    procedure :: jm_glClearColor_4 => JOGL10_jm_glClearColor_4
+    procedure :: jm_glClearDepthf_1 => JOGL10_jm_glClearDepthf_1
+    procedure :: jm_glClearStencil_1 => JOGL10_jm_glClearStencil_1
+    procedure :: jm_glClientActiveTexture_1 => JOGL10_jm_glClientActiveTexture_1
+    procedure :: jm_glColor4f_4 => JOGL10_jm_glColor4f_4
+    procedure :: jm_glColorMask_4 => JOGL10_jm_glColorMask_4
+    procedure :: jm_glColorPointer_4 => JOGL10_jm_glColorPointer_4
+    procedure :: jm_glCompressedTexImage2D_8 => JOGL10_jm_glCompressedTexImage2D_8
+    procedure :: jm_glCompressedTexSubImage2D_9 => JOGL10_jm_glCompressedTexSubImage2D_9
+    procedure :: jm_glCopyTexImage2D_8 => JOGL10_jm_glCopyTexImage2D_8
+    procedure :: jm_glCopyTexSubImage2D_8 => JOGL10_jm_glCopyTexSubImage2D_8
+    procedure :: jm_glCullFace_1 => JOGL10_jm_glCullFace_1
+    procedure :: jm_glDeleteTextures_3 => JOGL10_jm_glDeleteTextures_3
+    procedure :: jm_glDeleteTextures_2 => JOGL10_jm_glDeleteTextures_2
+    procedure :: jm_glDepthFunc_1 => JOGL10_jm_glDepthFunc_1
+    procedure :: jm_glDepthMask_1 => JOGL10_jm_glDepthMask_1
+    procedure :: jm_glDepthRangef_2 => JOGL10_jm_glDepthRangef_2
+    procedure :: jm_glDisable_1 => JOGL10_jm_glDisable_1
+    procedure :: jm_glDisableClientState_1 => JOGL10_jm_glDisableClientState_1
+    procedure :: jm_glDrawArrays_3 => JOGL10_jm_glDrawArrays_3
+    procedure :: jm_glDrawElements_4 => JOGL10_jm_glDrawElements_4
+    procedure :: jm_glEnable_1 => JOGL10_jm_glEnable_1
+    procedure :: jm_glEnableClientState_1 => JOGL10_jm_glEnableClientState_1
+    procedure :: jm_glFinish_0 => JOGL10_jm_glFinish_0
+    procedure :: jm_glFlush_0 => JOGL10_jm_glFlush_0
+    procedure :: jm_glFogf_2 => JOGL10_jm_glFogf_2
+    procedure :: jm_glFogfv_3 => JOGL10_jm_glFogfv_3
+    procedure :: jm_glFogfv_2 => JOGL10_jm_glFogfv_2
+    procedure :: jm_glFrontFace_1 => JOGL10_jm_glFrontFace_1
+    procedure :: jm_glFrustumf_6 => JOGL10_jm_glFrustumf_6
+    procedure :: jm_glGenTextures_3 => JOGL10_jm_glGenTextures_3
+    procedure :: jm_glGenTextures_2 => JOGL10_jm_glGenTextures_2
+    procedure :: jm_glGetError_0 => JOGL10_jm_glGetError_0
+    procedure :: jm_glGetIntegerv_3 => JOGL10_jm_glGetIntegerv_3
+    procedure :: jm_glGetIntegerv_2 => JOGL10_jm_glGetIntegerv_2
+    procedure :: jm_glGetString_1 => JOGL10_jm_glGetString_1
+    procedure :: jm_glHint_2 => JOGL10_jm_glHint_2
+    procedure :: jm_glLightModelf_2 => JOGL10_jm_glLightModelf_2
+    procedure :: jm_glLightModelfv_3 => JOGL10_jm_glLightModelfv_3
+    procedure :: jm_glLightModelfv_2 => JOGL10_jm_glLightModelfv_2
+    procedure :: jm_glLightf_3 => JOGL10_jm_glLightf_3
+    procedure :: jm_glLightfv_4 => JOGL10_jm_glLightfv_4
+    procedure :: jm_glLightfv_3 => JOGL10_jm_glLightfv_3
+    procedure :: jm_glLineWidth_1 => JOGL10_jm_glLineWidth_1
+    procedure :: jm_glLoadIdentity_0 => JOGL10_jm_glLoadIdentity_0
+    procedure :: jm_glLoadMatrixf_2 => JOGL10_jm_glLoadMatrixf_2
+    procedure :: jm_glLoadMatrixf_1 => JOGL10_jm_glLoadMatrixf_1
+    procedure :: jm_glLogicOp_1 => JOGL10_jm_glLogicOp_1
+    procedure :: jm_glMaterialf_3 => JOGL10_jm_glMaterialf_3
+    procedure :: jm_glMaterialfv_4 => JOGL10_jm_glMaterialfv_4
+    procedure :: jm_glMaterialfv_3 => JOGL10_jm_glMaterialfv_3
+    procedure :: jm_glMatrixMode_1 => JOGL10_jm_glMatrixMode_1
+    procedure :: jm_glMultMatrixf_2 => JOGL10_jm_glMultMatrixf_2
+    procedure :: jm_glMultMatrixf_1 => JOGL10_jm_glMultMatrixf_1
+    procedure :: jm_glMultiTexCoord4f_5 => JOGL10_jm_glMultiTexCoord4f_5
+    procedure :: jm_glNormal3f_3 => JOGL10_jm_glNormal3f_3
+    procedure :: jm_glNormalPointer_3 => JOGL10_jm_glNormalPointer_3
+    procedure :: jm_glOrthof_6 => JOGL10_jm_glOrthof_6
+    procedure :: jm_glPixelStorei_2 => JOGL10_jm_glPixelStorei_2
+    procedure :: jm_glPointSize_1 => JOGL10_jm_glPointSize_1
+    procedure :: jm_glPolygonOffset_2 => JOGL10_jm_glPolygonOffset_2
+    procedure :: jm_glPopMatrix_0 => JOGL10_jm_glPopMatrix_0
+    procedure :: jm_glPushMatrix_0 => JOGL10_jm_glPushMatrix_0
+    procedure :: jm_glReadPixels_7 => JOGL10_jm_glReadPixels_7
+    procedure :: jm_glRotatef_4 => JOGL10_jm_glRotatef_4
+    procedure :: jm_glRotatex_4 => JOGL10_jm_glRotatex_4
+    procedure :: jm_glSampleCoverage_2 => JOGL10_jm_glSampleCoverage_2
+    procedure :: jm_glScalef_3 => JOGL10_jm_glScalef_3
+    procedure :: jm_glScalex_3 => JOGL10_jm_glScalex_3
+    procedure :: jm_glScissor_4 => JOGL10_jm_glScissor_4
+    procedure :: jm_glShadeModel_1 => JOGL10_jm_glShadeModel_1
+    procedure :: jm_glStencilFunc_3 => JOGL10_jm_glStencilFunc_3
+    procedure :: jm_glStencilMask_1 => JOGL10_jm_glStencilMask_1
+    procedure :: jm_glStencilOp_3 => JOGL10_jm_glStencilOp_3
+    procedure :: jm_glTexCoordPointer_4 => JOGL10_jm_glTexCoordPointer_4
+    procedure :: jm_glTexEnvf_3 => JOGL10_jm_glTexEnvf_3
+    procedure :: jm_glTexEnvfv_4 => JOGL10_jm_glTexEnvfv_4
+    procedure :: jm_glTexEnvfv_3 => JOGL10_jm_glTexEnvfv_3
+    procedure :: jm_glTexImage2D_9 => JOGL10_jm_glTexImage2D_9
+    procedure :: jm_glTexParameterf_3 => JOGL10_jm_glTexParameterf_3
+    procedure :: jm_glTexParameteri_3 => JOGL10_jm_glTexParameteri_3
+    procedure :: jm_glTexSubImage2D_9 => JOGL10_jm_glTexSubImage2D_9
+    procedure :: jm_glTranslatef_3 => JOGL10_jm_glTranslatef_3
+    procedure :: jm_glVertexPointer_4 => JOGL10_jm_glVertexPointer_4
+    procedure :: jm_glViewport_4 => JOGL10_jm_glViewport_4
+    procedure :: jm_glBegin_1 => JOGL10_jm_glBegin_1
+    procedure :: jm_glEnd_0 => JOGL10_jm_glEnd_0
+    procedure :: jm_glVertex3f_3 => JOGL10_jm_glVertex3f_3
+    procedure :: jm_glPolygonMode_2 => JOGL10_jm_glPolygonMode_2
+  end type
+
+
+contains
+
+  function JOGL10_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JOGL10), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JOGL10)
+      jresult => object
+    end select
+  end function
+
+  recursive function JOGL10_jnew_2(j_gl, j_gl2) result(this)
+    class(GL), target, optional :: j_gl
+    class(GL2), target, optional :: j_gl2
+    class(JOGL10), pointer :: this
+    allocate(this)
+    this%jclass = 'JOGL10'
+    this%f_RED = ''
+    this%f_GREEN = ''
+    this%f_BLUE = ''
+    this%f_ALPHA = ''
+    this%f_PNAME = ''
+    this%f__PNAME = ''
+    this%f_PARAM = ''
+    this%f_PARAMS = ''
+    this%f_LIGHT = ''
+    this%f_FACE = ''
+    this%f_TARGET = ''
+    this%f_RED = 'red: '
+    this%f_GREEN = ' green: '
+    this%f_BLUE = ' blue: '
+    this%f_ALPHA = ' alpha: '
+    this%f_PNAME = 'pname: '
+    this%f__PNAME = ' pname: '
+    this%f_PARAM = ' param: '
+    this%f_PARAMS = ' params: '
+    this%f_LIGHT = 'light: '
+    this%f_FACE = 'face: '
+    this%f_TARGET = 'target: '
+    
+    
+    
+    
+        this%f_gl10 => j_gl2
+        this%f_glu => GLU_jm_createGLU_1(this%f_gl10)
+        this%f_GL_LINE = GL2_jstatic_GL_LINE()
+        this%f_GL_QUAD_STRIP = GL2_jstatic_GL_QUAD_STRIP()
+  end function
+
+  recursive function JOGL10_jm_getJOGLGL_0(this) result(jresult)
+    class(JOGL10), target :: this
+    class(GL2), pointer :: jresult
+        jresult => this%f_gl10
+        return
+  end function
+
+  recursive subroutine JOGL10_jm_glActiveTexture_1(this, j_texture)
+    class(JOGL10), target :: this
+    integer(4), value :: j_texture
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glActiveTexture_1(j_texture)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glAlphaFunc_2(this, j_func, j_ref)
+    class(JOGL10), target :: this
+    integer(4), value :: j_func
+    real(4), value :: j_ref
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glAlphaFunc_2(j_func, j_ref)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glBindTexture_2(this, j_target, j_texture)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_texture
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glBindTexture_2(j_target, j_texture)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glBlendFunc_2(this, j_sfactor, j_dfactor)
+    class(JOGL10), target :: this
+    integer(4), value :: j_sfactor
+    integer(4), value :: j_dfactor
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glBlendFunc_2(j_sfactor, j_dfactor)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glClear_1(this, j_mask)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mask
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glClear_1(j_mask)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glClearColor_4(this, j_red, j_green, j_blue, j_alpha)
+    class(JOGL10), target :: this
+    real(4), value :: j_red
+    real(4), value :: j_green
+    real(4), value :: j_blue
+    real(4), value :: j_alpha
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glClearColor_4(j_red, j_green, j_blue, j_alpha)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glClearDepthf_1(this, j_depth)
+    class(JOGL10), target :: this
+    real(4), value :: j_depth
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glClearDepthf_1(j_depth)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glClearStencil_1(this, j_s)
+    class(JOGL10), target :: this
+    integer(4), value :: j_s
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glClearStencil_1(j_s)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glClientActiveTexture_1(this, j_texture)
+    class(JOGL10), target :: this
+    integer(4), value :: j_texture
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glClientActiveTexture_1(j_texture)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glColor4f_4(this, j_red, j_green, j_blue, j_alpha)
+    class(JOGL10), target :: this
+    real(4), value :: j_red
+    real(4), value :: j_green
+    real(4), value :: j_blue
+    real(4), value :: j_alpha
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glColor4f_4(j_red, j_green, j_blue, j_alpha)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glColorMask_4(this, j_red, j_green, j_blue, j_alpha)
+    class(JOGL10), target :: this
+    logical, value :: j_red
+    logical, value :: j_green
+    logical, value :: j_blue
+    logical, value :: j_alpha
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glColorMask_4(j_red, j_green, j_blue, j_alpha)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glColorPointer_4(this, j_size, j_type, j_stride, j_pointer)
+    class(JOGL10), target :: this
+    integer(4), value :: j_size
+    integer(4), value :: j_type
+    integer(4), value :: j_stride
+    class(Buffer), target, optional :: j_pointer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glColorPointer_4(j_size, j_type, j_stride, j_pointer)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glCompressedTexImage2D_8(this, j_target, j_level, j_internalformat, j_width, j_height, j_border, j_imageSize, j_data)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_internalformat
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_border
+    integer(4), value :: j_imageSize
+    class(Buffer), target, optional :: j_data
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glCompressedTexImage2D_8(j_target, j_level, j_internalformat, j_width, j_height, j_border, j_imageSize, j_data)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glCompressedTexSubImage2D_9(this, j_target, j_level, j_xoffset, j_yoffset, j_width, j_height, j_format, j_imageSize, j_data)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_xoffset
+    integer(4), value :: j_yoffset
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_format
+    integer(4), value :: j_imageSize
+    class(Buffer), target, optional :: j_data
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glCompressedTexSubImage2D_9(j_target, j_level, j_xoffset, j_yoffset, j_width, j_height, j_format, j_imageSize, j_data)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glCopyTexImage2D_8(this, j_target, j_level, j_internalformat, j_x, j_y, j_width, j_height, j_border)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_internalformat
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_border
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glCopyTexImage2D_8(j_target, j_level, j_internalformat, j_x, j_y, j_width, j_height, j_border)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glCopyTexSubImage2D_8(this, j_target, j_level, j_xoffset, j_yoffset, j_x, j_y, j_width, j_height)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_xoffset
+    integer(4), value :: j_yoffset
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glCopyTexSubImage2D_8(j_target, j_level, j_xoffset, j_yoffset, j_x, j_y, j_width, j_height)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glCullFace_1(this, j_mode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glCullFace_1(j_mode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDeleteTextures_3(this, j_n, j_textures, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_n
+    integer(4) :: j_textures(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDeleteTextures_3(j_n, j_textures, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDeleteTextures_2(this, j_n, j_textures)
+    class(JOGL10), target :: this
+    integer(4), value :: j_n
+    class(IntBuffer), target, optional :: j_textures
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDeleteTextures_2(j_n, j_textures)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDepthFunc_1(this, j_func)
+    class(JOGL10), target :: this
+    integer(4), value :: j_func
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDepthFunc_1(j_func)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDepthMask_1(this, j_flag)
+    class(JOGL10), target :: this
+    logical, value :: j_flag
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDepthMask_1(j_flag)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDepthRangef_2(this, j_zNear, j_zFar)
+    class(JOGL10), target :: this
+    real(4), value :: j_zNear
+    real(4), value :: j_zFar
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDepthRangef_2(j_zNear, j_zFar)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDisable_1(this, j_cap)
+    class(JOGL10), target :: this
+    integer(4), value :: j_cap
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDisable_1(j_cap)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDisableClientState_1(this, j_array)
+    class(JOGL10), target :: this
+    integer(4), value :: j_array
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDisableClientState_1(j_array)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDrawArrays_3(this, j_mode, j_first, j_count)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    integer(4), value :: j_first
+    integer(4), value :: j_count
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDrawArrays_3(j_mode, j_first, j_count)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glDrawElements_4(this, j_mode, j_count, j_type, j_indices)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    integer(4), value :: j_count
+    integer(4), value :: j_type
+    class(Buffer), target, optional :: j_indices
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glDrawElements_4(j_mode, j_count, j_type, j_indices)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glEnable_1(this, j_cap)
+    class(JOGL10), target :: this
+    integer(4), value :: j_cap
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glEnable_1(j_cap)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glEnableClientState_1(this, j_array)
+    class(JOGL10), target :: this
+    integer(4), value :: j_array
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glEnableClientState_1(j_array)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFinish_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFinish_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFlush_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFlush_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFogf_2(this, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFogf_2(j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFogfv_3(this, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    real(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFogfv_3(j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFogfv_2(this, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    class(FloatBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFogfv_2(j_pname, j_params)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFrontFace_1(this, j_mode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFrontFace_1(j_mode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glFrustumf_6(this, j_left, j_right, j_bottom, j_top, j_zNear, j_zFar)
+    class(JOGL10), target :: this
+    real(4), value :: j_left
+    real(4), value :: j_right
+    real(4), value :: j_bottom
+    real(4), value :: j_top
+    real(4), value :: j_zNear
+    real(4), value :: j_zFar
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glFrustumf_6(j_left, j_right, j_bottom, j_top, j_zNear, j_zFar)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glGenTextures_3(this, j_n, j_textures, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_n
+    integer(4) :: j_textures(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glGenTextures_3(j_n, j_textures, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glGenTextures_2(this, j_n, j_textures)
+    class(JOGL10), target :: this
+    integer(4), value :: j_n
+    class(IntBuffer), target, optional :: j_textures
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glGenTextures_2(j_n, j_textures)
+  end subroutine
+
+  recursive function JOGL10_jm_glGetError_0(this) result(jresult)
+    class(JOGL10), target :: this
+    integer(4) :: jresult
+        jresult = this%f_gl10%jm_glGetError_0()
+        return
+  end function
+
+  recursive subroutine JOGL10_jm_glGetIntegerv_3(this, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    integer(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glGetIntegerv_3(j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glGetIntegerv_2(this, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    class(IntBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glGetIntegerv_2(j_pname, j_params)
+  end subroutine
+
+  recursive function JOGL10_jm_glGetString_1(this, j_name) result(jresult)
+    class(JOGL10), target :: this
+    integer(4), value :: j_name
+    character(len=:), allocatable :: jresult
+        jresult = this%f_gl10%jm_glGetString_1(j_name)
+        return
+  end function
+
+  recursive subroutine JOGL10_jm_glHint_2(this, j_target, j_mode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_mode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glHint_2(j_target, j_mode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightModelf_2(this, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightModelf_2(j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightModelfv_3(this, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    real(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightModelfv_3(j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightModelfv_2(this, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    class(FloatBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightModelfv_2(j_pname, j_params)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightf_3(this, j_light, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_light
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightf_3(j_light, j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightfv_4(this, j_light, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_light
+    integer(4), value :: j_pname
+    real(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightfv_4(j_light, j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLightfv_3(this, j_light, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_light
+    integer(4), value :: j_pname
+    class(FloatBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLightfv_3(j_light, j_pname, j_params)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLineWidth_1(this, j_width)
+    class(JOGL10), target :: this
+    real(4), value :: j_width
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLineWidth_1(j_width)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLoadIdentity_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLoadIdentity_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLoadMatrixf_2(this, j_m, j_offset)
+    class(JOGL10), target :: this
+    real(4) :: j_m(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLoadMatrixf_2(j_m, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLoadMatrixf_1(this, j_m)
+    class(JOGL10), target :: this
+    class(FloatBuffer), target, optional :: j_m
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLoadMatrixf_1(j_m)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glLogicOp_1(this, j_opcode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_opcode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glLogicOp_1(j_opcode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMaterialf_3(this, j_face, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_face
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMaterialf_3(j_face, j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMaterialfv_4(this, j_face, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_face
+    integer(4), value :: j_pname
+    real(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMaterialfv_4(j_face, j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMaterialfv_3(this, j_face, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_face
+    integer(4), value :: j_pname
+    class(FloatBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMaterialfv_3(j_face, j_pname, j_params)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMatrixMode_1(this, j_mode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMatrixMode_1(j_mode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMultMatrixf_2(this, j_m, j_offset)
+    class(JOGL10), target :: this
+    real(4) :: j_m(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMultMatrixf_2(j_m, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMultMatrixf_1(this, j_m)
+    class(JOGL10), target :: this
+    class(FloatBuffer), target, optional :: j_m
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMultMatrixf_1(j_m)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glMultiTexCoord4f_5(this, j_target, j_s, j_t, j_r, j_q)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    real(4), value :: j_s
+    real(4), value :: j_t
+    real(4), value :: j_r
+    real(4), value :: j_q
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glMultiTexCoord4f_5(j_target, j_s, j_t, j_r, j_q)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glNormal3f_3(this, j_nx, j_ny, j_nz)
+    class(JOGL10), target :: this
+    real(4), value :: j_nx
+    real(4), value :: j_ny
+    real(4), value :: j_nz
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glNormal3f_3(j_nx, j_ny, j_nz)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glNormalPointer_3(this, j_type, j_stride, j_pointer)
+    class(JOGL10), target :: this
+    integer(4), value :: j_type
+    integer(4), value :: j_stride
+    class(Buffer), target, optional :: j_pointer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glNormalPointer_3(j_type, j_stride, j_pointer)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glOrthof_6(this, j_left, j_right, j_bottom, j_top, j_zNear, j_zFar)
+    class(JOGL10), target :: this
+    real(4), value :: j_left
+    real(4), value :: j_right
+    real(4), value :: j_bottom
+    real(4), value :: j_top
+    real(4), value :: j_zNear
+    real(4), value :: j_zFar
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glOrthof_6(j_left, j_right, j_bottom, j_top, j_zNear, j_zFar)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPixelStorei_2(this, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_pname
+    integer(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPixelStorei_2(j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPointSize_1(this, j_size)
+    class(JOGL10), target :: this
+    real(4), value :: j_size
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPointSize_1(j_size)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPolygonOffset_2(this, j_factor, j_units)
+    class(JOGL10), target :: this
+    real(4), value :: j_factor
+    real(4), value :: j_units
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPolygonOffset_2(j_factor, j_units)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPopMatrix_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPopMatrix_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPushMatrix_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPushMatrix_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glReadPixels_7(this, j_x, j_y, j_width, j_height, j_format, j_type, j_pixels)
+    class(JOGL10), target :: this
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_format
+    integer(4), value :: j_type
+    class(Buffer), target, optional :: j_pixels
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glReadPixels_7(j_x, j_y, j_width, j_height, j_format, j_type, j_pixels)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glRotatef_4(this, j_angle, j_x, j_y, j_z)
+    class(JOGL10), target :: this
+    real(4), value :: j_angle
+    real(4), value :: j_x
+    real(4), value :: j_y
+    real(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glRotatef_4(j_angle, j_x, j_y, j_z)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glRotatex_4(this, j_angle, j_x, j_y, j_z)
+    class(JOGL10), target :: this
+    integer(4), value :: j_angle
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glRotatef_4(j_angle, j_x, j_y, j_z)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glSampleCoverage_2(this, j_value, j_invert)
+    class(JOGL10), target :: this
+    real(4), value :: j_value
+    logical, value :: j_invert
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glSampleCoverage_2(j_value, j_invert)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glScalef_3(this, j_x, j_y, j_z)
+    class(JOGL10), target :: this
+    real(4), value :: j_x
+    real(4), value :: j_y
+    real(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glScalef_3(j_x, j_y, j_z)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glScalex_3(this, j_x, j_y, j_z)
+    class(JOGL10), target :: this
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glScalef_3(j_x, j_y, j_z)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glScissor_4(this, j_x, j_y, j_width, j_height)
+    class(JOGL10), target :: this
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glScissor_4(j_x, j_y, j_width, j_height)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glShadeModel_1(this, j_mode)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glShadeModel_1(j_mode)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glStencilFunc_3(this, j_func, j_ref, j_mask)
+    class(JOGL10), target :: this
+    integer(4), value :: j_func
+    integer(4), value :: j_ref
+    integer(4), value :: j_mask
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glStencilFunc_3(j_func, j_ref, j_mask)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glStencilMask_1(this, j_mask)
+    class(JOGL10), target :: this
+    integer(4), value :: j_mask
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glStencilMask_1(j_mask)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glStencilOp_3(this, j_fail, j_zfail, j_zpass)
+    class(JOGL10), target :: this
+    integer(4), value :: j_fail
+    integer(4), value :: j_zfail
+    integer(4), value :: j_zpass
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glStencilOp_3(j_fail, j_zfail, j_zpass)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexCoordPointer_4(this, j_size, j_type, j_stride, j_pointer)
+    class(JOGL10), target :: this
+    integer(4), value :: j_size
+    integer(4), value :: j_type
+    integer(4), value :: j_stride
+    class(Buffer), target, optional :: j_pointer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexCoordPointer_4(j_size, j_type, j_stride, j_pointer)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexEnvf_3(this, j_target, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexEnvf_3(j_target, j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexEnvfv_4(this, j_target, j_pname, j_params, j_offset)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_pname
+    real(4) :: j_params(:)
+    integer(4), value :: j_offset
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexEnvfv_4(j_target, j_pname, j_params, j_offset)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexEnvfv_3(this, j_target, j_pname, j_params)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_pname
+    class(FloatBuffer), target, optional :: j_params
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexEnvfv_3(j_target, j_pname, j_params)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexImage2D_9(this, j_target, j_level, j_internalformat, j_width, j_height, j_border, j_format, j_type, j_pixels)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_internalformat
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_border
+    integer(4), value :: j_format
+    integer(4), value :: j_type
+    class(Buffer), target, optional :: j_pixels
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexImage2D_9(j_target, j_level, j_internalformat, j_width, j_height, j_border, j_format, j_type, j_pixels)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexParameterf_3(this, j_target, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_pname
+    real(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexParameterf_3(j_target, j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexParameteri_3(this, j_target, j_pname, j_param)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_pname
+    integer(4), value :: j_param
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexParameteri_3(j_target, j_pname, j_param)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTexSubImage2D_9(this, j_target, j_level, j_xoffset, j_yoffset, j_width, j_height, j_format, j_type, j_pixels)
+    class(JOGL10), target :: this
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    integer(4), value :: j_xoffset
+    integer(4), value :: j_yoffset
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_format
+    integer(4), value :: j_type
+    class(Buffer), target, optional :: j_pixels
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTexSubImage2D_9(j_target, j_level, j_xoffset, j_yoffset, j_width, j_height, j_format, j_type, j_pixels)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glTranslatef_3(this, j_x, j_y, j_z)
+    class(JOGL10), target :: this
+    real(4), value :: j_x
+    real(4), value :: j_y
+    real(4), value :: j_z
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glTranslatef_3(j_x, j_y, j_z)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glVertexPointer_4(this, j_size, j_type, j_stride, j_pointer)
+    class(JOGL10), target :: this
+    integer(4), value :: j_size
+    integer(4), value :: j_type
+    integer(4), value :: j_stride
+    class(Buffer), target, optional :: j_pointer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glVertexPointer_4(j_size, j_type, j_stride, j_pointer)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glViewport_4(this, j_x, j_y, j_width, j_height)
+    class(JOGL10), target :: this
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glViewport_4(j_x, j_y, j_width, j_height)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glBegin_1(this, j_i)
+    class(JOGL10), target :: this
+    integer(4), value :: j_i
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glBegin_1(j_i)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glEnd_0(this)
+    class(JOGL10), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glEnd_0()
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glVertex3f_3(this, j_f, j_f2, j_f3)
+    class(JOGL10), target :: this
+    real(4), value :: j_f
+    real(4), value :: j_f2
+    real(4), value :: j_f3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glVertex3f_3(j_f, j_f2, j_f3)
+  end subroutine
+
+  recursive subroutine JOGL10_jm_glPolygonMode_2(this, j_i, j_i1)
+    class(JOGL10), target :: this
+    integer(4), value :: j_i
+    integer(4), value :: j_i1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_gl10%jm_glPolygonMode_2(j_i, j_i1)
+  end subroutine
+end module JOGL10_m
 

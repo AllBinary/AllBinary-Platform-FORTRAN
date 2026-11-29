@@ -24,7 +24,7 @@ module PlatformInputMappingFactory_m
     class(LogUtil), pointer :: f_logUtil => null()
     class(PersistentInputMapping), pointer :: f_inputToGameKeyMapping => null()
   contains
-    procedure :: jm_getPersistentInputMappingInstance_0 => PlatformInputMappingFactory_jm_getPersistentInputMappingInstance_0
+    procedure :: jm_getPersistentInputMappingInstance_0 => PlatformInputMappingFactory_jm_getPersistentInputMappi_e014c047
   end type
 
   class(PlatformInputMappingFactory), pointer, save :: PlatformInputMappingFactory_jcell_instance => null()
@@ -76,7 +76,7 @@ contains
         return
   end function
 
-  recursive function PlatformInputMappingFactory_jm_getPersistentInputMappingInstance_0(this) result(jresult)
+  recursive function PlatformInputMappingFactory_jm_getPersistentInputMappi_e014c047(this) result(jresult)
     class(PlatformInputMappingFactory), target :: this
     class(PersistentInputMapping), pointer :: jresult
     class(CommonStrings), pointer :: j_commonStrings
@@ -87,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (JR_same(this%f_inputToGameKeyMapping, PersistentInputMapping_jm_getNullInstance_0())) then
                 this%f_inputToGameKeyMapping => NormalJ2MEGameInputMapping_jnew_0()

@@ -26,6 +26,7 @@ module Points30kPickedUpLayerInterfaceFactory_m
   use PointsLayerCircularStaticPool_m
   use PointsLayerFactory_m
   use PointsResources_m
+  use AnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(PickedUpLayerInterfaceFactory) :: Points30kPickedUpLayerInterfaceFactory
@@ -36,14 +37,14 @@ module Points30kPickedUpLayerInterfaceFactory_m
   end type
 
   ! Points30kPickedUpLayerInterfaceFactory used as a PickupProcessorInterface
-  type, extends(PickupProcessorInterface) :: Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface
+  type, extends(PickupProcessorInterface) :: Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_837ac829
     class(Points30kPickedUpLayerInterfaceFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_process_1 => Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface_jm_process_1
+    procedure :: jm_process_1 => Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_625dc6bb
   end type
 
-  class(PickedUpLayerInterfaceFactoryInterface), pointer, save :: Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => null()
-  logical, save :: Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .false.
+  class(PickedUpLayerInterfaceFactoryInterface), pointer, save :: Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpL_61ce1c28 => null()
+  logical, save :: Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLa_b9830996 = .false.
 
 contains
 
@@ -55,39 +56,41 @@ contains
     select type (object)
     class is (Points30kPickedUpLayerInterfaceFactory)
       jresult => object
+    class is (Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_837ac829)
+      jresult => object%jtarget
     end select
   end function
 
-  function Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface_jnew(object) result(jresult)
+  function Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_2d657b4c(object) result(jresult)
     class(Points30kPickedUpLayerInterfaceFactory), target :: object
-    class(Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface), pointer :: jresult
+    class(Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_837ac829), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'Points30kPickedUpLayerInterfaceFactory'
     jresult%jtarget => object
   end function
 
-  recursive subroutine Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface_jm_process_1(this, j_sourceLayerInterface)
-    class(Points30kPickedUpLayerInterfaceFactory_jas_PickupProcessorInterface), target :: this
+  recursive subroutine Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_625dc6bb(this, j_sourceLayerInterface)
+    class(Points30kPickedUpLayerInterfaceFactory_jas_PickupProce_837ac829), target :: this
     class(AllBinaryLayer), target, optional :: j_sourceLayerInterface
     call this%jtarget%jm_process_1(j_sourceLayerInterface)
   end subroutine
 
-  function Points30kPickedUpLayerInterfaceFactory_jstatic_pickedUpLayerInterfaceFactoryInterface() result(jresult)
+  function Points30kPickedUpLayerInterfaceFactory_jstatic_pickedU_6910d75c() result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
-    if (.not. Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface) then
-      Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .true.
-      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    if (.not. Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLa_b9830996) then
+      Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLa_b9830996 = .true.
+      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpL_61ce1c28 => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55()
     end if
-    jresult => Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface
+    jresult => Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpL_61ce1c28
   end function
 
-  subroutine Points30kPickedUpLayerInterfaceFactory_jsetstatic_pickedUpLayerInterfaceFactoryInterface(jvalue)
+  subroutine Points30kPickedUpLayerInterfaceFactory_jsetstatic_pick_44ab23a8(jvalue)
     class(PickedUpLayerInterfaceFactoryInterface), target, optional :: jvalue
-    Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .true.
+    Points30kPickedUpLayerInterfaceFactory_jset_pickedUpLa_b9830996 = .true.
     if (present(jvalue)) then
-      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => jvalue
+      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpL_61ce1c28 => jvalue
     else
-      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => null()
+      Points30kPickedUpLayerInterfaceFactory_jcell_pickedUpL_61ce1c28 => null()
     end if
   end subroutine
 
@@ -106,17 +109,17 @@ contains
     jtemp1 => GameConfigurationUtil_jm_getInstance_0()
     this%f_pool => PointsLayerCircularStaticPool_jnew_2(PointsLayerFactory_jnew_1((jtemp1%jm_getCompetitionValue_0() * 30000)), 1)
         jtemp5 => PointsResources_jm_getInstance_0()
-        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp8 => PointsResources_jm_getInstance_0()
         jtemp3 => jtemp4%jm_get_1(jtemp5%f_RESOURCE_3)
-        jtemp7 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp7 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp2 => PickedUpLayerTypeFactory_jm_getInstance_0()
         jtemp6 => jtemp7%jm_get_1(jtemp8%f_RESOURCE_3)
         continue ! super()
   end function
 
   recursive subroutine Points30kPickedUpLayerInterfaceFactory_jm_init_0()
-        call Points30kPickedUpLayerInterfaceFactory_jsetstatic_pickedUpLayerInterfaceFactoryInterface(Points30kPickedUpLayerInterfaceFactory_jnew_0())
+        call Points30kPickedUpLayerInterfaceFactory_jsetstatic_pick_44ab23a8(Points30kPickedUpLayerInterfaceFactory_jnew_0())
   end subroutine
 
   recursive function Points30kPickedUpLayerInterfaceFactory_jm_getTotal_0(this) result(jresult)
@@ -128,7 +131,7 @@ contains
 
   recursive function Points30kPickedUpLayerInterfaceFactory_jm_getInstance_0() result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
-        jresult => Points30kPickedUpLayerInterfaceFactory_jstatic_pickedUpLayerInterfaceFactoryInterface()
+        jresult => Points30kPickedUpLayerInterfaceFactory_jstatic_pickedU_6910d75c()
         return
   end function
 
@@ -142,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_pool%jm_visit_1(j_sourceLayerInterface)
   end subroutine
 end module Points30kPickedUpLayerInterfaceFactory_m

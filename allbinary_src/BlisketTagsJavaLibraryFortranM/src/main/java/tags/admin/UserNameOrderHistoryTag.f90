@@ -1,92 +1,94 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package tags.admin
+module UserNameOrderHistoryTag_m
+  use JR_m
+  use AbResponseHandler_m
+  use StoreValidationTransformTag_m
+  use GLOBALS2_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package tags.admin
-unit UserNameOrderHistoryTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreValidationTransformTag;
-
-type
-  {AB:TYPES}
-  TUserNameOrderHistoryTag = class(TStoreValidationTransformTag)
-  public
-    status: string;
-    procedure InitFields;
-        constructor Create;
-        procedure setStatus(value: string); virtual;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  AbResponseHandler;
+  type, extends(StoreValidationTransformTag) :: UserNameOrderHistoryTag
+    character(len=:), allocatable :: f_status
+  contains
+    procedure :: jm_setStatus_1 => UserNameOrderHistoryTag_jm_setStatus_1
+    procedure :: jm_doStartTag_0 => UserNameOrderHistoryTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserNameOrderHistoryTag.InitFields;
-begin
-  
-end;
+  function UserNameOrderHistoryTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserNameOrderHistoryTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserNameOrderHistoryTag)
+      jresult => object
+    end select
+  end function
+
+  recursive function UserNameOrderHistoryTag_jnew_0() result(this)
+    class(UserNameOrderHistoryTag), pointer :: this
+    allocate(this)
+    this%jclass = 'UserNameOrderHistoryTag'
+    this%f_status = ''
     
+        continue ! super()
+  end function
 
-constructor TUserNameOrderHistoryTag.Create;
-begin
-        inherited Create();
-        InitFields;
-end;
-    
+  recursive subroutine UserNameOrderHistoryTag_jm_setStatus_1(this, j_value)
+    class(UserNameOrderHistoryTag), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_status = j_value
+  end subroutine
 
-procedure TUserNameOrderHistoryTag.setStatus(value: string);
-begin
-        Self.status := value;
-end;
-    
+  recursive function UserNameOrderHistoryTag_jm_doStartTag_0(this) result(jresult)
+    class(UserNameOrderHistoryTag), target :: this
+    integer(4) :: jresult
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_setName_1('Range Order History View')
+            call this%jm_setObjectFile_1('views.admin.orderhistory.UserNameOrderHistoryView')
+            if (associated(this%jm_getCommand_0())) then
+                jtemp1 = this%jm_getCommand_0()
+                if ((JR_compareTo(jtemp1, GLOBALS2_jstatic_VIEW()) == 0)) then
+                    continue
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+                jresult = this%StoreValidationTransformTag%jm_doStartTag_0()
+                return
+            end if
+            error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module UserNameOrderHistoryTag_m
 
-// throws JspTagException
-function TUserNameOrderHistoryTag.doStartTag: Integer;
-begin
-        try
-            Self.setName('Range Order History View');
-            Self.setObjectFile('views.admin.orderhistory.UserNameOrderHistoryView');
-            if not TJava.IsNull(Self.getCommand()) then begin
-                if (Self.getCommand().compareTo(Torg.allbinary.globals.GLOBALS2.VIEW)) = (0) then begin
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Command: ' + TJava.ToString(Self.getCommand()));
-                end;
-                Exit(inherited doStartTag());
-            end;
-            raise SysUtils.Exception.Create('Command Null');
-        except
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function UserNameOrderHistoryTag_jnew_0_jext() result(this)
+  use UserNameOrderHistoryTag_m, only: JObject, UserNameOrderHistoryTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => UserNameOrderHistoryTag_jnew_0()
+end function
 

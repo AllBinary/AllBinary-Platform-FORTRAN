@@ -79,7 +79,8 @@ contains
         this%f_otherName = j_otherName
         this%f_value = j_value
         this%f_frameFactor = j_frameFactor
-        Direction_jstatic_directionArray()((j_value) + 1)%v => this
+        if (.not. Direction_jset_directionArray) Direction_jcell_directionArray = Direction_jstatic_directionArray()
+        Direction_jcell_directionArray((j_value) + 1)%v => this
   end function
 
   recursive function Direction_jm_getInstance_1(j_direction) result(jresult)
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Direction: ')
         jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getName_0())

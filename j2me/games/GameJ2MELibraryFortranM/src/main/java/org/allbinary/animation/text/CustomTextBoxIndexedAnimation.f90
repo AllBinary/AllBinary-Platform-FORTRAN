@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.text
 module CustomTextBoxIndexedAnimation_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use AnimationBehavior_m
   use IndexedAnimation_m
   use RawKeyEventListener_m
@@ -23,6 +25,7 @@ module CustomTextBoxIndexedAnimation_m
   use StringUtil_m
   use TextInterface_m
   use TextChangeListener_m
+  use ABTextFieldItem_m
   implicit none
 
   type, extends(IndexedAnimation) :: CustomTextBoxIndexedAnimation
@@ -48,24 +51,24 @@ module CustomTextBoxIndexedAnimation_m
   type, extends(RawKeyEventListener) :: CustomTextBoxIndexedAnimation_jas_RawKeyEventListener
     class(CustomTextBoxIndexedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_onEventRaw_3 => CustomTextBoxIndexedAnimation_jas_RawKeyEventListener_jm_onEventRaw_3
+    procedure :: jm_onEventRaw_3 => CustomTextBoxIndexedAnimation_jas_RawKeyEventListener__b1992fb3
   end type
 
   ! CustomTextBoxIndexedAnimation used as a UpdateMyFontInterface
   type, extends(UpdateMyFontInterface) :: CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterface
     class(CustomTextBoxIndexedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterfac_180638d5
   end type
 
   ! CustomTextBoxIndexedAnimation used as a TextInterface
   type, extends(TextInterface) :: CustomTextBoxIndexedAnimation_jas_TextInterface
     class(CustomTextBoxIndexedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_setTextWithOnMeasure_2 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_setTextWithOnMeasure_2
+    procedure :: jm_setTextWithOnMeasure_2 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_set_71817ee4
     procedure :: jm_setText_1 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_setText_1
     procedure :: jm_getText_0 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_getText_0
-    procedure :: jm_getFontHeight_0 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_getFontHeight_0
+    procedure :: jm_getFontHeight_0 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_get_4d8c7316
     procedure :: jm_getWidth_0 => CustomTextBoxIndexedAnimation_jas_TextInterface_jm_getWidth_0
   end type
 
@@ -80,6 +83,12 @@ contains
     select type (object)
     class is (CustomTextBoxIndexedAnimation)
       jresult => object
+    class is (CustomTextBoxIndexedAnimation_jas_RawKeyEventListener)
+      jresult => object%jtarget
+    class is (CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
+    class is (CustomTextBoxIndexedAnimation_jas_TextInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -91,7 +100,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CustomTextBoxIndexedAnimation_jas_RawKeyEventListener_jm_onEventRaw_3(this, j_keyCode, j_deviceId, j_repeated)
+  recursive subroutine CustomTextBoxIndexedAnimation_jas_RawKeyEventListener__b1992fb3(this, j_keyCode, j_deviceId, j_repeated)
     class(CustomTextBoxIndexedAnimation_jas_RawKeyEventListener), target :: this
     integer(4), value :: j_keyCode
     integer(4), value :: j_deviceId
@@ -107,7 +116,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterfac_180638d5(this, j_graphics)
     class(CustomTextBoxIndexedAnimation_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -121,7 +130,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CustomTextBoxIndexedAnimation_jas_TextInterface_jm_setTextWithOnMeasure_2(this, j_text, j_textChangeListener)
+  recursive subroutine CustomTextBoxIndexedAnimation_jas_TextInterface_jm_set_71817ee4(this, j_text, j_textChangeListener)
     class(CustomTextBoxIndexedAnimation_jas_TextInterface), target :: this
     character(len=*), intent(in) :: j_text
     class(TextChangeListener), target, optional :: j_textChangeListener
@@ -140,7 +149,7 @@ contains
     jresult = this%jtarget%jm_getText_0()
   end function
 
-  recursive function CustomTextBoxIndexedAnimation_jas_TextInterface_jm_getFontHeight_0(this) result(jresult)
+  recursive function CustomTextBoxIndexedAnimation_jas_TextInterface_jm_get_4d8c7316(this) result(jresult)
     class(CustomTextBoxIndexedAnimation_jas_TextInterface), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getFontHeight_0()
@@ -179,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => this%f_customTextBox%jm_getTextFieldItem_0()
         call jtemp2%jm_setForegroundBasicColorP_1(j_basicColor)
   end subroutine
@@ -194,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => this%f_customTextBox%jm_getTextFieldItem_0()
         call jtemp3%jm_setBackgroundBasicColorP_1(j_basicColor)
   end subroutine
@@ -209,6 +220,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setText_1(j_text)
         this%f_textChangeListener => j_textChangeListener
   end subroutine
@@ -224,6 +236,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         call this%f_textChangeListener%jm_onMeasure_0()
         this%f_textChangeListener => TextChangeListener_jm_getInstance_0()
@@ -240,6 +253,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. JR_strEquals(this%f_lastText, j_text))) then
             this%f_hasChanged = .true.
             this%f_lastText = j_text
@@ -269,6 +283,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_customTextBox%jm_onEventRaw_3(j_keyCode, j_deviceId, j_repeated)
   end subroutine
 
@@ -293,6 +308,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_customTextBox%jm_paintXY_3(j_graphics, j_x, j_y)
   end subroutine
 

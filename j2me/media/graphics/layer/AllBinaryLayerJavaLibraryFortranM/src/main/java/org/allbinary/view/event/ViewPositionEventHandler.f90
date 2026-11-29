@@ -94,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_list%jm_contains_1(j_layerInterface))) then
             jdiscardBoolean = this%f_list%jm_add_1(j_layerInterface)
         end if
@@ -108,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
         call this%BasicEventHandler%jm_removeAllListeners_0()
   end subroutine
@@ -122,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_remove_1(j_eventListenerInterface)
         call this%BasicEventHandler%jm_removeListener_1(j_eventListenerInterface)
   end subroutine
@@ -140,10 +143,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_list%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             continue ! try
                 j_layerInterface => AllBinaryLayer_jcast(this%f_list%f_objectArray((j_index) + 1)%v)
                 call j_layerInterface%jm_onChangeEvent_1(ViewPositionEvent_jcast(j_eventObject))
@@ -163,6 +168,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPositionEventListenerInterface => ViewPositionEventListenerInterface_jcast(j_eventListenerInterface)
         call j_viewPositionEventListenerInterface%jm_onChangeEvent_1(ViewPositionEvent_jcast(j_eventObject))
   end subroutine

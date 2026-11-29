@@ -1,195 +1,192 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.loader
+module AbeFactory_m
+  use JR_m
+  use LogUtil_m
+  use ConstructorUtil_m
+  use StringMaker_m
+  use AbKeys_m
+  use AbeClientInformationInterface_m
+  use LicensingException_m
+  use CommonSeps_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use ClassLoader_m
+  use WebappClassLoaderInfo_m
+  use AbeClassLoader_m
+  use Class_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.loader
-unit AbeFactory;
+  type, extends(JObject) :: AbeFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    logical :: f_useCustomLoader = .false.
+  contains
+    procedure :: jm_getInstance_2 => AbeFactory_jm_getInstance_2
+    procedure :: jm_getInstance_4 => AbeFactory_jm_getInstance_4
+    procedure :: jm_getClass_2 => AbeFactory_jm_getClass_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AbeFactory), pointer, save :: AbeFactory_jcell_instance => null()
+  logical, save :: AbeFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface;
+  function AbeFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbeFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbeFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAbeFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    useCustomLoader: Boolean;
-    class var instance: TAbeFactory;
-    procedure InitFields;
-        class function getInstance: TAbeFactory; overload; static;
-        constructor Create;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; className: string): TObject; overload; virtual;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; className: string; classes: TArray<TClass>; params: TArray<TObject>): TObject; overload; virtual;
-        function getClass(abeClientInformation: IAbeClientInformationInterface; className: string): TClass; virtual;
-  end;
+  function AbeFactory_jstatic_instance() result(jresult)
+    class(AbeFactory), pointer :: jresult
+    if (.not. AbeFactory_jset_instance) then
+      AbeFactory_jset_instance = .true.
+      AbeFactory_jcell_instance => AbeFactory_jnew_0()
+    end if
+    jresult => AbeFactory_jcell_instance
+  end function
 
-implementation
-uses
-  WebappClassLoaderInfo, AbeClassLoader, ConstructorUtil, StringMaker, AbKeys, LicensingException, CommonSeps;
+  subroutine AbeFactory_jsetstatic_instance(jvalue)
+    class(AbeFactory), target, optional :: jvalue
+    AbeFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      AbeFactory_jcell_instance => jvalue
+    else
+      AbeFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function AbeFactory_jnew_0() result(this)
+    class(AbeFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'AbeFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_useCustomLoader = .false.
+        continue
+  end function
 
-{AB:CODE}
+  recursive function AbeFactory_jm_getInstance_0() result(jresult)
+    class(AbeFactory), pointer :: jresult
+        jresult => AbeFactory_jstatic_instance()
+        return
+  end function
 
-procedure TAbeFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.useCustomLoader := False;
-end;
-    
+  recursive function AbeFactory_jm_getInstance_2(this, j_abeClientInformation, j_className) result(jresult)
+    class(AbeFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_className
+    class(JObject), pointer :: jresult
+    class(String), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => this%jm_getClass_2(j_abeClientInformation, j_className)
+            jresult => jtemp1%jm_newInstance_0()
+            return
+  end function
 
-class function TAbeFactory.getInstance: TAbeFactory;
-begin
-        Exit(TAbeFactory.instance);
-end;
-    
+  recursive function AbeFactory_jm_getInstance_4(this, j_abeClientInformation, j_className, j_classes, j_params) result(jresult)
+    class(AbeFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_className
+    type(JRef) :: j_classes(:)
+    type(JRef) :: j_params(:)
+    class(JObject), pointer :: jresult
+    class(Constructor), pointer :: j_constructor
+    class(ClassLoader), pointer :: j_parent
+    character(len=:), allocatable :: j_myClass
+    class(ClassLoader), pointer :: j_loader
+    class(StringMaker), pointer :: j_stringBuffer
+    class(AbKeys), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(CommonSeps), pointer :: jtemp6
+    class(CommonSeps), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(CommonSeps), pointer :: jtemp9
+    class(CommonSeps), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_constructor => null()
+        continue ! try
+            j_parent => WebappClassLoaderInfo_jm_getLoader_0()
+            if (this%f_useCustomLoader) then
+                jtemp4 => AbKeys_jm_getInstance_0()
+                j_loader => AbeClassLoader_jnew_2(j_parent, jtemp4%jm_getKey_2(j_abeClientInformation, j_className))
+                j_myClass = j_loader%jm_loadClass_1(j_className)
+                j_constructor => j_myClass%jm_getConstructor_1(j_classes)
+                jresult => j_constructor%jm_newInstance_1(j_params)
+                return
+            else
+                j_myClass = j_parent%jm_loadClass_1(j_className)
+                j_constructor => j_myClass%jm_getConstructor_1(j_classes)
+                jresult => j_constructor%jm_newInstance_1(j_params)
+                return
+            end if
+  end function
 
-constructor TAbeFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws LicensingException
-function TAbeFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; className: string): TObject;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        try
-            Exit(TJava.Box(Self.getClass(abeClientInformation, className).newInstance()));
-        except
-            on e: TLicensingException do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                Self.logUtil.put('Failure for: ' + className, TJava.Box(Self), 'getInstance(classname)', TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                Self.logUtil.put('Failure for: ' + className, TJava.Box(Self), 'getInstance(classname)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
-
-// throws LicensingException
-function TAbeFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; className: string; classes: TArray<TClass>; params: TArray<TObject>): TObject;
-var
-  constructor_: TConstructor;
-  parent: TClassLoader;
-  myClass: TClass;
-  loader: TClassLoader;
-  stringBuffer: TStringMaker;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        constructor_ := nil;
-        try
-            parent := TWebappClassLoaderInfo.getLoader();
-            if Self.useCustomLoader then begin
-                loader := TAbeClassLoader.Create(parent, TAbKeys.getInstance().getKey(abeClientInformation, className));
-                myClass := loader.loadClass(className);
-                constructor_ := myClass.getConstructor(classes);
-                Exit(TJava.Box(constructor_.newInstance(params)));
-            end else begin
-                myClass := parent.loadClass(className);
-                constructor_ := myClass.getConstructor(classes);
-                Exit(TJava.Box(constructor_.newInstance(params)));
-            end;
-        except
-            on e: TLicensingException do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Failure for: ');
-                stringBuffer.append(className);
-                stringBuffer.append(TCommonSeps.getInstance().SPACE);
-                stringBuffer.append(TConstructorUtil.view(constructor_, TCommonSeps.getInstance().NEW_LINE));
-                Self.logUtil.put(stringBuffer.toString(), TJava.Box(Self), 'getInstance(className,params)', TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Failure for: ');
-                stringBuffer.append(className);
-                stringBuffer.append(TCommonSeps.getInstance().SPACE);
-                stringBuffer.append(TConstructorUtil.view(constructor_, TCommonSeps.getInstance().NEW_LINE));
-                Self.logUtil.put(stringBuffer.toString(), TJava.Box(Self), 'getInstance(className,params)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
-
-// throws LicensingException
-function TAbeFactory.getClass(abeClientInformation: IAbeClientInformationInterface; className: string): TClass;
-var
-  parent: TClassLoader;
-  c: TClass;
-  loader: TClassLoader;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        try
-            parent := TWebappClassLoaderInfo.getLoader();
-            if Self.useCustomLoader then begin
-                loader := TAbeClassLoader.Create(parent, TAbKeys.getInstance().getKey(abeClientInformation, className));
-                c := loader.loadClass(className);
-                Exit(c);
-            end else begin
-                c := parent.loadClass(className);
-                Exit(c);
-            end;
-        except
-            on e: TLicensingException do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                Self.logUtil.put('Failure for: ' + className, TJava.Box(Self), 'getClass(className)', TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().LOADERERROR) then begin
-                Self.logUtil.put('Failure for: ' + className, TJava.Box(Self), 'getClass(className)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAbeFactory.instance := TAbeFactory.Create();
-  {AB:END}
-
-end.
+  recursive function AbeFactory_jm_getClass_2(this, j_abeClientInformation, j_className) result(jresult)
+    class(AbeFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_className
+    character(len=:), allocatable :: jresult
+    class(ClassLoader), pointer :: j_parent
+    character(len=:), allocatable :: j_c
+    class(ClassLoader), pointer :: j_loader
+    class(AbKeys), pointer :: jtemp11
+    class(LogConfigTypeFactory), pointer :: jtemp12
+    class(LogConfigTypeFactory), pointer :: jtemp13
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_parent => WebappClassLoaderInfo_jm_getLoader_0()
+            if (this%f_useCustomLoader) then
+                jtemp11 => AbKeys_jm_getInstance_0()
+                j_loader => AbeClassLoader_jnew_2(j_parent, jtemp11%jm_getKey_2(j_abeClientInformation, j_className))
+                j_c = j_loader%jm_loadClass_1(j_className)
+                jresult = j_c
+                return
+            else
+                j_c = j_parent%jm_loadClass_1(j_className)
+                jresult = j_c
+                return
+            end if
+  end function
+end module AbeFactory_m
 

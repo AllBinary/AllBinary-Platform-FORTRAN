@@ -1,206 +1,252 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.osgi
+module InputAutomationModuleBundleActivator_m
+  use JR_m
+  use BundleActivator_m
+  use BundleContext_m
+  use ServiceFactory_m
+  use ServiceReference_m
+  use InputAutomationModuleServiceInterface_m
+  use InputAutomationConfigurationModuleChangeListener_m
+  use InputAutomationConfigurationModuleChangeEvent_m
+  use InputAutomationConfigurationUtil_m
+  use InputAutomationModuleFactoryInterface_m
+  use LogUtil_m
+  use OSGIActivatorUtil_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.osgi
-unit InputAutomationModuleBundleActivator;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BundleActivator, BundleContext, ServiceFactory, InputAutomationConfigurationModuleChangeListener, InputAutomationModuleFactoryInterface, LogUtil, CommonStrings;
-
-type
-  {AB:TYPES}
-  TInputAutomationModuleBundleActivator = class(TInterfacedObject, IBundleActivator)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    inputAutomationModuleInterface: TArray<IInputAutomationModuleFactoryInterface>;
-    serviceFactory: TServiceFactory;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        procedure init; virtual;
-        function getInputAutomationConfigurationModuleChangeListener(context: TBundleContext): TInputAutomationConfigurationModuleChangeListener;
-        procedure addModules(context: TBundleContext);
-        procedure registerAsService(bundleContext_: TBundleContext); virtual;
-        procedure removeModules(context: TBundleContext);
-        procedure start(context: TBundleContext); virtual;
-        procedure stop(context: TBundleContext); virtual;
-        function getInputAutomationModuleInterface: TArray<IInputAutomationModuleFactoryInterface>; virtual;
-        procedure setInputAutomationModuleInterface(inputAutomationModuleInterface: TArray<IInputAutomationModuleFactoryInterface>); virtual;
-        function getServiceFactory: TObject; virtual;
-        procedure setServiceFactory(serviceObject: TServiceFactory); virtual;
-  end;
-
-implementation
-uses
-  ServiceReference, InputAutomationModuleServiceInterface, InputAutomationConfigurationModuleChangeEvent, InputAutomationConfigurationUtil, OSGIActivatorUtil;
+  type, extends(BundleActivator) :: InputAutomationModuleBundleActivator
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    type(JRef), allocatable :: f_inputAutomationModuleInterface(:)
+    class(ServiceFactory), pointer :: f_serviceFactory => null()
+  contains
+    procedure :: jm_init_0 => InputAutomationModuleBundleActivator_jm_init_0
+    procedure :: jm_getInputAutomationConfigurationModuleChangeListener_1 => InputAutomationModuleBundleActivator_jm_getInputAutoma_cf09a56a
+    procedure :: jm_addModules_1 => InputAutomationModuleBundleActivator_jm_addModules_1
+    procedure :: jm_registerAsService_1 => InputAutomationModuleBundleActivator_jm_registerAsService_1
+    procedure :: jm_removeModules_1 => InputAutomationModuleBundleActivator_jm_removeModules_1
+    procedure :: jm_start_1 => InputAutomationModuleBundleActivator_jm_start_1
+    procedure :: jm_stop_1 => InputAutomationModuleBundleActivator_jm_stop_1
+    procedure :: jm_getInputAutomationModuleInterface_0 => InputAutomationModuleBundleActivator_jm_getInputAutoma_d4ea3c30
+    procedure :: jm_setInputAutomationModuleInterface_1 => InputAutomationModuleBundleActivator_jm_setInputAutoma_a713393d
+    procedure :: jm_getServiceFactory_0 => InputAutomationModuleBundleActivator_jm_getServiceFactory_0
+    procedure :: jm_setServiceFactory_1 => InputAutomationModuleBundleActivator_jm_setServiceFactory_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInputAutomationModuleBundleActivator.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-end;
+  function InputAutomationModuleBundleActivator_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationModuleBundleActivator), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationModuleBundleActivator)
+      jresult => object
+    end select
+  end function
 
-function TInputAutomationModuleBundleActivator.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function InputAutomationModuleBundleActivator_jnew_0() result(this)
+    class(InputAutomationModuleBundleActivator), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleBundleActivator'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TInputAutomationModuleBundleActivator.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.init();
-end;
     
+        call this%jm_init_0()
+  end function
 
-// throws Exception
-procedure TInputAutomationModuleBundleActivator.init;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_init_0(this)
+    class(InputAutomationModuleBundleActivator), target :: this
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-// throws Exception
-function TInputAutomationModuleBundleActivator.getInputAutomationConfigurationModuleChangeListener(context: TBundleContext): TInputAutomationConfigurationModuleChangeListener;
-var
-  serviceReference_: TServiceReference;
-  inputAutomationConfigurationModuleChangeListener_: TInputAutomationConfigurationModuleChangeListener;
-begin
-        serviceReference_ := context.getServiceReference(TInputAutomationConfigurationModuleChangeListener.getName());
-        if (serviceReference_) <> (nil) then begin
-            inputAutomationConfigurationModuleChangeListener_ := TInputAutomationConfigurationModuleChangeListener(TJava.ToObject(context.getService(serviceReference_)));
-            if (inputAutomationConfigurationModuleChangeListener_) = (nil) then begin
-                raise SysUtils.Exception.Create('No Service For ServiceReference');
-            end;
-            Exit(inputAutomationConfigurationModuleChangeListener_);
-        end else begin
-            Self.logUtil.putF('No ServiceReference: ' + TInputAutomationConfigurationModuleChangeListener.getName(), TJava.Box(Self), 'addModules');
-            Exit(nil);
-        end;
-end;
-    
+  recursive function InputAutomationModuleBundleActivator_jm_getInputAutoma_cf09a56a(this, j_context) result(jresult)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(InputAutomationConfigurationModuleChangeListener), pointer :: jresult
+    class(ServiceReference), pointer :: j_serviceReference
+    class(InputAutomationConfigurationModuleChangeListener), pointer :: j_inputAutomationConfigurationModuleChangeListener
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_serviceReference => j_context%jm_getServiceReference_1('InputAutomationConfigurationModuleChangeListener'%jm_getName_0())
+        if (associated(j_serviceReference)) then
+            j_inputAutomationConfigurationModuleChangeListener => InputAutomationConfigurationModuleChangeListener_jcast(j_context%jm_getService_1(j_serviceReference))
+            if ((.not. associated(j_inputAutomationConfigurationModuleChangeListener))) then
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+            jresult => j_inputAutomationConfigurationModuleChangeListener
+            return
+        else
+            call this%f_logUtil%jm_putF_3(('No ServiceReference: ' // 'InputAutomationConfigurationModuleChangeListener'%jm_getName_0()), this, 'addModules')
+            jresult => null()
+            return
+        end if
+  end function
 
-procedure TInputAutomationModuleBundleActivator.addModules(context: TBundleContext);
-var
-  inputAutomationConfigurationModuleChangeListener_: TInputAutomationConfigurationModuleChangeListener;
-  inputAutomationConfigurationModuleChangeEvent_: TInputAutomationConfigurationModuleChangeEvent;
-  index: Integer;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'addModules');
-            inputAutomationConfigurationModuleChangeListener_ := Self.getInputAutomationConfigurationModuleChangeListener(context);
-            if (inputAutomationConfigurationModuleChangeListener_) <> (nil) then begin
-                for index := 0 to System.Length(Self.getInputAutomationModuleInterface()) - 1 do begin
-                    inputAutomationConfigurationModuleChangeEvent_ := TInputAutomationConfigurationUtil.getChangeEvent(Self.getInputAutomationModuleInterface()[index]);
-                    inputAutomationConfigurationModuleChangeListener_.onAdd(inputAutomationConfigurationModuleChangeEvent_);
-                end;
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.putF(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'addModules');
-            end;
-        end;
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_addModules_1(this, j_context)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(InputAutomationConfigurationModuleChangeListener), pointer :: j_inputAutomationConfigurationModuleChangeListener
+    class(InputAutomationConfigurationModuleChangeEvent), pointer :: j_inputAutomationConfigurationModuleChangeEvent
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'addModules')
+            j_inputAutomationConfigurationModuleChangeListener => this%jm_getInputAutomationConfigurationModuleChangeListener_1(j_context)
+            if (associated(j_inputAutomationConfigurationModuleChangeListener)) then
+                j_index = 0
+                do
+                    jtemp1 => this%jm_getInputAutomationModuleInterface_0()
+                    if (.not. ((j_index < size(jtemp1, 1)))) exit
+                    associate (jstaticref1 => this%jm_getInputAutomationModuleInterface_0())
+                    j_inputAutomationConfigurationModuleChangeEvent => InputAutomationConfigurationUtil_jm_getChangeEvent_1(jstaticref1((j_index) + 1))
+                    end associate
+                    call j_inputAutomationConfigurationModuleChangeListener%jm_onAdd_1(j_inputAutomationConfigurationModuleChangeEvent)
+                    j_index = j_index + 1
+                end do
+            end if
+  end subroutine
 
-// throws Exception
-procedure TInputAutomationModuleBundleActivator.registerAsService(bundleContext_: TBundleContext);
-begin
-        TOSGIActivatorUtil.registerAsService(bundleContext_, Self.getServiceFactory(), IInputAutomationModuleServiceInterface.getName());
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_registerAsService_1(this, j_bundleContext)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_bundleContext
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call OSGIActivatorUtil_jm_registerAsService_3(j_bundleContext, this%jm_getServiceFactory_0(), 'InputAutomationModuleServiceInterface'%jm_getName_0())
+  end subroutine
 
-procedure TInputAutomationModuleBundleActivator.removeModules(context: TBundleContext);
-var
-  inputAutomationConfigurationModuleChangeListener_: TInputAutomationConfigurationModuleChangeListener;
-  inputAutomationConfigurationModuleChangeEvent_: TInputAutomationConfigurationModuleChangeEvent;
-  index: Integer;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'removeModules');
-            inputAutomationConfigurationModuleChangeListener_ := Self.getInputAutomationConfigurationModuleChangeListener(context);
-            if (inputAutomationConfigurationModuleChangeListener_) <> (nil) then begin
-                for index := 0 to System.Length(Self.getInputAutomationModuleInterface()) - 1 do begin
-                    inputAutomationConfigurationModuleChangeEvent_ := TInputAutomationConfigurationUtil.getChangeEvent(Self.getInputAutomationModuleInterface()[index]);
-                    inputAutomationConfigurationModuleChangeListener_.onRemove(inputAutomationConfigurationModuleChangeEvent_);
-                end;
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.putF(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'removeModules');
-            end;
-        end;
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_removeModules_1(this, j_context)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(InputAutomationConfigurationModuleChangeListener), pointer :: j_inputAutomationConfigurationModuleChangeListener
+    class(InputAutomationConfigurationModuleChangeEvent), pointer :: j_inputAutomationConfigurationModuleChangeEvent
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'removeModules')
+            j_inputAutomationConfigurationModuleChangeListener => this%jm_getInputAutomationConfigurationModuleChangeListener_1(j_context)
+            if (associated(j_inputAutomationConfigurationModuleChangeListener)) then
+                j_index = 0
+                do
+                    jtemp2 => this%jm_getInputAutomationModuleInterface_0()
+                    if (.not. ((j_index < size(jtemp2, 1)))) exit
+                    associate (jstaticref2 => this%jm_getInputAutomationModuleInterface_0())
+                    j_inputAutomationConfigurationModuleChangeEvent => InputAutomationConfigurationUtil_jm_getChangeEvent_1(jstaticref2((j_index) + 1))
+                    end associate
+                    call j_inputAutomationConfigurationModuleChangeListener%jm_onRemove_1(j_inputAutomationConfigurationModuleChangeEvent)
+                    j_index = j_index + 1
+                end do
+            end if
+  end subroutine
 
-// throws Exception
-procedure TInputAutomationModuleBundleActivator.start(context: TBundleContext);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.START);
-        Self.addModules(context);
-        Self.registerAsService(context);
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_start_1(this, j_context)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_START)
+        call this%jm_addModules_1(j_context)
+        call this%jm_registerAsService_1(j_context)
+  end subroutine
 
-// throws Exception
-procedure TInputAutomationModuleBundleActivator.stop(context: TBundleContext);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'stop');
-        Self.removeModules(context);
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_stop_1(this, j_context)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(BundleContext), target, optional :: j_context
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'stop')
+        call this%jm_removeModules_1(j_context)
+  end subroutine
 
-function TInputAutomationModuleBundleActivator.getInputAutomationModuleInterface: TArray<IInputAutomationModuleFactoryInterface>;
-begin
-        Exit(Self.inputAutomationModuleInterface);
-end;
-    
+  recursive function InputAutomationModuleBundleActivator_jm_getInputAutoma_d4ea3c30(this) result(jresult)
+    class(InputAutomationModuleBundleActivator), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%f_inputAutomationModuleInterface
+        return
+  end function
 
-procedure TInputAutomationModuleBundleActivator.setInputAutomationModuleInterface(inputAutomationModuleInterface: TArray<IInputAutomationModuleFactoryInterface>);
-begin
-        Self.inputAutomationModuleInterface := inputAutomationModuleInterface;
-end;
-    
+  recursive subroutine InputAutomationModuleBundleActivator_jm_setInputAutoma_a713393d(this, j_inputAutomationModuleInterface)
+    class(InputAutomationModuleBundleActivator), target :: this
+    type(JRef) :: j_inputAutomationModuleInterface(:)
+        this%f_inputAutomationModuleInterface = j_inputAutomationModuleInterface
+  end subroutine
 
-function TInputAutomationModuleBundleActivator.getServiceFactory: TObject;
-begin
-        Exit(TJava.Box(Self.serviceFactory));
-end;
-    
+  recursive function InputAutomationModuleBundleActivator_jm_getServiceFactory_0(this) result(jresult)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%f_serviceFactory
+        return
+  end function
 
-procedure TInputAutomationModuleBundleActivator.setServiceFactory(serviceObject: TServiceFactory);
-begin
-        Self.serviceFactory := serviceObject;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationModuleBundleActivator_jm_setServiceFactory_1(this, j_serviceObject)
+    class(InputAutomationModuleBundleActivator), target :: this
+    class(ServiceFactory), target, optional :: j_serviceObject
+        this%f_serviceFactory => j_serviceObject
+  end subroutine
+end module InputAutomationModuleBundleActivator_m
 

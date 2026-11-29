@@ -10,7 +10,7 @@ module CompleteMotionGestureInputEventListener_m
   type, extends(CompleteMotionGestureInputEventListenerInterface) :: CompleteMotionGestureInputEventListener
   contains
     procedure :: jm_onEvent_1 => CompleteMotionGestureInputEventListener_jm_onEvent_1
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => CompleteMotionGestureInputEventListener_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => CompleteMotionGestureInputEventListener_jm_onCompleteM_0b926ec2
   end type
 
 
@@ -39,7 +39,7 @@ contains
     continue
   end subroutine
 
-  recursive subroutine CompleteMotionGestureInputEventListener_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine CompleteMotionGestureInputEventListener_jm_onCompleteM_0b926ec2(this, j_completeMotionGestureInputEvent)
     class(CompleteMotionGestureInputEventListener), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     continue

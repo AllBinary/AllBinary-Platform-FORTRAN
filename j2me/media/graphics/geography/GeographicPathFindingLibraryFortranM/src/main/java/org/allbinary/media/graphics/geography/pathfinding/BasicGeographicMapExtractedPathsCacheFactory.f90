@@ -1,97 +1,136 @@
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-unit BasicGeographicMapExtractedPathsCacheFactory;
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.pathfinding
+module BasicGeographicMapExtractedPathsCacheFactory_m
+  use JR_m
+  use BasicArrayList_m
+  use BaseBasicArrayListCache_m
+  use BasicArrayListS_m
+  use BasicGeographicMapExtractedPathCacheFactory_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(BaseBasicArrayListCache) :: BasicGeographicMapExtractedPathsCacheFactory
+    integer(4) :: f_maxConcurrentPaths = 0
+    integer(4) :: f_maxPaths = 0
+  contains
+    procedure :: jm_init_2 => BasicGeographicMapExtractedPathsCacheFactory_jm_init_2
+    procedure :: jm_getPaths_0 => BasicGeographicMapExtractedPathsCacheFactory_jm_getPaths_0
+    procedure :: jm_release_1 => BasicGeographicMapExtractedPathsCacheFactory_jm_release_1
+  end type
 
-interface
+  class(BasicGeographicMapExtractedPathsCacheFactory), pointer, save :: BasicGeographicMapExtractedPathsCacheFactory_jcell_instance => null()
+  logical, save :: BasicGeographicMapExtractedPathsCacheFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, BaseBasicArrayListCache;
+contains
 
-type
-  {AB:TYPES}
-  TBasicGeographicMapExtractedPathsCacheFactory = class(TBaseBasicArrayListCache)
-  public
-    maxConcurrentPaths: Integer;
-    maxPaths: Integer;
-    class var instance: TBasicGeographicMapExtractedPathsCacheFactory;
-    procedure InitFields;
-        class function getInstance: TBasicGeographicMapExtractedPathsCacheFactory; static;
-        constructor Create;
-        procedure init(maxConcurrentPaths: Integer; maxPaths: Integer); virtual;
-        function getPaths: TBasicArrayList; virtual;
-        procedure release(list: TBasicArrayList); virtual;
-  end;
+  function BasicGeographicMapExtractedPathsCacheFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicGeographicMapExtractedPathsCacheFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicGeographicMapExtractedPathsCacheFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  BasicGeographicMapExtractedPathCacheFactory, BasicArrayListS;
+  function BasicGeographicMapExtractedPathsCacheFactory_jstatic_instance() result(jresult)
+    class(BasicGeographicMapExtractedPathsCacheFactory), pointer :: jresult
+    if (.not. BasicGeographicMapExtractedPathsCacheFactory_jset_instance) then
+      BasicGeographicMapExtractedPathsCacheFactory_jset_instance = .true.
+      BasicGeographicMapExtractedPathsCacheFactory_jcell_instance => BasicGeographicMapExtractedPathsCacheFactory_jnew_0()
+    end if
+    jresult => BasicGeographicMapExtractedPathsCacheFactory_jcell_instance
+  end function
 
+  subroutine BasicGeographicMapExtractedPathsCacheFactory_jsetstati_5ec77edc(jvalue)
+    class(BasicGeographicMapExtractedPathsCacheFactory), target, optional :: jvalue
+    BasicGeographicMapExtractedPathsCacheFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      BasicGeographicMapExtractedPathsCacheFactory_jcell_instance => jvalue
+    else
+      BasicGeographicMapExtractedPathsCacheFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
-
-procedure TBasicGeographicMapExtractedPathsCacheFactory.InitFields;
-begin
-  
-  
-end;
+  recursive function BasicGeographicMapExtractedPathsCacheFactory_jnew_0() result(this)
+    class(BasicGeographicMapExtractedPathsCacheFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicGeographicMapExtractedPathsCacheFactory'
     
-
-class function TBasicGeographicMapExtractedPathsCacheFactory.getInstance: TBasicGeographicMapExtractedPathsCacheFactory;
-begin
-        Exit(TBasicGeographicMapExtractedPathsCacheFactory.instance);
-end;
     
+        continue
+  end function
 
-constructor TBasicGeographicMapExtractedPathsCacheFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function BasicGeographicMapExtractedPathsCacheFactory_jm_getInstance_0() result(jresult)
+    class(BasicGeographicMapExtractedPathsCacheFactory), pointer :: jresult
+        jresult => BasicGeographicMapExtractedPathsCacheFactory_jstatic_instance()
+        return
+  end function
 
-procedure TBasicGeographicMapExtractedPathsCacheFactory.init(maxConcurrentPaths: Integer; maxPaths: Integer);
-var
-  index: Integer;
-begin
-        if (maxConcurrentPaths) <> (Self.maxConcurrentPaths) then begin
-            for index := maxConcurrentPaths downto Self.maxConcurrentPaths do begin
-                Self.list.add(TBasicArrayListS.Create(maxPaths));
-            end;
-            Self.maxConcurrentPaths := maxConcurrentPaths;
-        end;
-        Self.maxPaths := maxPaths;
-end;
-    
+  recursive subroutine BasicGeographicMapExtractedPathsCacheFactory_jm_init_2(this, j_maxConcurrentPaths, j_maxPaths)
+    class(BasicGeographicMapExtractedPathsCacheFactory), target :: this
+    integer(4), value :: j_maxConcurrentPaths
+    integer(4), value :: j_maxPaths
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((j_maxConcurrentPaths /= this%f_maxConcurrentPaths)) then
+            j_index = j_maxConcurrentPaths
+            do while ((j_index >= this%f_maxConcurrentPaths))
+                jdiscardBoolean = this%f_list%jm_add_1(BasicArrayListS_jnew_1(j_maxPaths))
+                j_index = j_index - 1
+            end do
+            this%f_maxConcurrentPaths = j_maxConcurrentPaths
+        end if
+        this%f_maxPaths = j_maxPaths
+  end subroutine
 
-function TBasicGeographicMapExtractedPathsCacheFactory.getPaths: TBasicArrayList;
-begin
-        if (Self.list.size()) > (0) then begin
-            Exit(TBasicArrayList(TJava.ToObject(Self.list.removeAt(0))));
-        end else begin
-            Exit(TBasicArrayListS.Create(Self.maxPaths));
-        end;
-end;
-    
+  recursive function BasicGeographicMapExtractedPathsCacheFactory_jm_getPaths_0(this) result(jresult)
+    class(BasicGeographicMapExtractedPathsCacheFactory), target :: this
+    class(BasicArrayList), pointer :: jresult
+        if ((this%f_list%jm_size_0() > 0)) then
+            jresult => BasicArrayList_jcast(this%f_list%jm_removeAt_1(0))
+            return
+        else
+            jresult => BasicArrayListS_jnew_1(this%f_maxPaths)
+            return
+        end if
+  end function
 
-procedure TBasicGeographicMapExtractedPathsCacheFactory.release(list: TBasicArrayList);
-var
-  index: Integer;
-begin
-        for index := (list.size()) - (1) downto 0 do begin
-            TBasicGeographicMapExtractedPathCacheFactory.getInstance().release(TBasicArrayList(TJava.ToObject(list.get(index))));
-        end;
-        list.clear();
-        Self.list.add(TJava.Box(list));
-end;
+  recursive subroutine BasicGeographicMapExtractedPathsCacheFactory_jm_release_1(this, j_list)
+    class(BasicGeographicMapExtractedPathsCacheFactory), target :: this
+    class(BasicArrayList), target, optional :: j_list
+    integer(4) :: j_index
+    class(BasicGeographicMapExtractedPathCacheFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_index = (j_list%jm_size_0() - 1)
+        do while ((j_index >= 0))
+            jtemp1 => BasicGeographicMapExtractedPathCacheFactory_jm_getInstance_0()
+            call jtemp1%jm_release_1(BasicArrayList_jcast(j_list%jm_get_1(j_index)))
+            j_index = j_index - 1
+        end do
+        call j_list%jm_clear_0()
+        jdiscardBoolean = this%f_list%jm_add_1(j_list)
+  end subroutine
+end module BasicGeographicMapExtractedPathsCacheFactory_m
 
-initialization
-  {AB:INITIALIZATION}
-  TBasicGeographicMapExtractedPathsCacheFactory.instance := TBasicGeographicMapExtractedPathsCacheFactory.Create();
-  {AB:END}
-
-end.
+function BasicGeographicMapExtractedPathsCacheFactory_jnew_0_jext() result(this)
+  use BasicGeographicMapExtractedPathsCacheFactory_m, only: JObject, BasicGeographicMapExtractedPathsCacheFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => BasicGeographicMapExtractedPathsCacheFactory_jnew_0()
+end function
 

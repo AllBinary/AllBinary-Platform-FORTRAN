@@ -20,7 +20,7 @@ module AnalogControllerConfigurationEventListenerInterface_m
 
   type, extends(EventListenerInterface) :: AnalogControllerConfigurationEventListenerInterface
   contains
-    procedure :: jm_onAnalogControllerConfigurationEvent_1 => AnalogControllerConfigurationEventListenerInterface_jm_onAnalogControllerConfigurationEvent_1
+    procedure :: jm_onAnalogControllerConfigurationEvent_1 => AnalogControllerConfigurationEventListenerInterface_jm_7b766d93
   end type
 
 
@@ -43,7 +43,7 @@ contains
     this%jclass = 'AnalogControllerConfigurationEventListenerInterface'
   end function
 
-  recursive subroutine AnalogControllerConfigurationEventListenerInterface_jm_onAnalogControllerConfigurationEvent_1(this, j_analogControllerConfigurationEvent)
+  recursive subroutine AnalogControllerConfigurationEventListenerInterface_jm_7b766d93(this, j_analogControllerConfigurationEvent)
     class(AnalogControllerConfigurationEventListenerInterface), target :: this
     class(AnalogControllerConfigurationEvent), target, optional :: j_analogControllerConfigurationEvent
     error stop 'AbstractMethodError: AnalogControllerConfigurationEventListenerInterface.onAnalogControllerConfigurationEvent'

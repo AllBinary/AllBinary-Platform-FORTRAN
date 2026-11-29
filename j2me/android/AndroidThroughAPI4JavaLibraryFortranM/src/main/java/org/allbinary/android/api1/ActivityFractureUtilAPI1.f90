@@ -1,75 +1,106 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.api1
+module ActivityFractureUtilAPI1_m
+  use JR_m
+  use ActivityFractureUtil_m
+  use Activity_m
+  use WindowManager_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.api1
-unit ActivityFractureUtilAPI1;
+  type, extends(ActivityFractureUtil) :: ActivityFractureUtilAPI1
+  contains
+    procedure :: jm_process_1 => ActivityFractureUtilAPI1_jm_process_1
+    procedure :: jm_setFullScreen_1 => ActivityFractureUtilAPI1_jm_setFullScreen_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ActivityFractureUtilAPI1), pointer, save :: ActivityFractureUtilAPI1_jcell_instance => null()
+  logical, save :: ActivityFractureUtilAPI1_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ActivityFractureUtil, Activity;
+  function ActivityFractureUtilAPI1_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ActivityFractureUtilAPI1), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ActivityFractureUtilAPI1)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TActivityFractureUtilAPI1 = class(TActivityFractureUtil)
-  public
-    class var instance: TActivityFractureUtilAPI1;
-    constructor Create;
-        class function getInstance: TActivityFractureUtilAPI1; static;
-        procedure process(activity_: TActivity); override;
-        procedure setFullScreen(activity_: TActivity); override;
-  end;
+  function ActivityFractureUtilAPI1_jstatic_instance() result(jresult)
+    class(ActivityFractureUtilAPI1), pointer :: jresult
+    if (.not. ActivityFractureUtilAPI1_jset_instance) then
+      ActivityFractureUtilAPI1_jset_instance = .true.
+      ActivityFractureUtilAPI1_jcell_instance => ActivityFractureUtilAPI1_jnew_0()
+    end if
+    jresult => ActivityFractureUtilAPI1_jcell_instance
+  end function
 
-implementation
-uses
-  WindowManager;
+  subroutine ActivityFractureUtilAPI1_jsetstatic_instance(jvalue)
+    class(ActivityFractureUtilAPI1), target, optional :: jvalue
+    ActivityFractureUtilAPI1_jset_instance = .true.
+    if (present(jvalue)) then
+      ActivityFractureUtilAPI1_jcell_instance => jvalue
+    else
+      ActivityFractureUtilAPI1_jcell_instance => null()
+    end if
+  end subroutine
 
+  function ActivityFractureUtilAPI1_jnew_0() result(this)
+    class(ActivityFractureUtilAPI1), pointer :: this
+    allocate(this)
+    this%jclass = 'ActivityFractureUtilAPI1'
+  end function
 
-{AB:CODE}
+  recursive function ActivityFractureUtilAPI1_jm_getInstance_0() result(jresult)
+    class(ActivityFractureUtilAPI1), pointer :: jresult
+        jresult => ActivityFractureUtilAPI1_jstatic_instance()
+        return
+  end function
 
-constructor TActivityFractureUtilAPI1.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive subroutine ActivityFractureUtilAPI1_jm_process_1(this, j_activity)
+    class(ActivityFractureUtilAPI1), target :: this
+    class(Activity), target, optional :: j_activity
+    continue
+  end subroutine
 
-class function TActivityFractureUtilAPI1.getInstance: TActivityFractureUtilAPI1;
-begin
-        Exit(TActivityFractureUtilAPI1.instance);
-end;
-    
+  recursive subroutine ActivityFractureUtilAPI1_jm_setFullScreen_1(this, j_activity)
+    class(ActivityFractureUtilAPI1), target :: this
+    class(Activity), target, optional :: j_activity
+    class(JObject), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N66268 => WindowManager_jstatic_LayoutParams(), jstatic_N66292 => WindowManager_jstatic_LayoutParams())
+        jtemp1 => j_activity%jm_getWindow_0()
+        call jtemp1%jm_setFlags_2(jstatic_N66268%f_FLAG_FULLSCREEN, jstatic_N66292%f_FLAG_FULLSCREEN)
+        end associate
+  end subroutine
+end module ActivityFractureUtilAPI1_m
 
-// throws Exception
-procedure TActivityFractureUtilAPI1.process(activity_: TActivity);
-begin
-end;
-    
-
-procedure TActivityFractureUtilAPI1.setFullScreen(activity_: TActivity);
-begin
-        activity_.getWindow().setFlags(TWindowManager.LayoutParams.FLAG_FULLSCREEN, TWindowManager.LayoutParams.FLAG_FULLSCREEN);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TActivityFractureUtilAPI1.instance := TActivityFractureUtilAPI1.Create();
-  {AB:END}
-
-end.
+function ActivityFractureUtilAPI1_jnew_0_jext() result(this)
+  use ActivityFractureUtilAPI1_m, only: JObject, ActivityFractureUtilAPI1_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ActivityFractureUtilAPI1_jnew_0()
+end function
 

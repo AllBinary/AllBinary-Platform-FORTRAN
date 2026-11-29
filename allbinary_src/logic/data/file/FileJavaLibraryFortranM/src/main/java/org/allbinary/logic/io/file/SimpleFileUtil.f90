@@ -140,6 +140,8 @@ contains
     integer(4) :: j_startIndex
     integer(4) :: j_returnLine
     character(len=:), allocatable :: j_s
+    logical :: jsc_N68574
+    logical :: jsc_N68675
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -147,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringList => BasicArrayListD_jnew_0()
         if ((.not. present(j_inputStream))) then
             jresult => j_stringList
@@ -167,11 +170,20 @@ contains
         j_returnLine = 0
         do while ((j_index < j_size))
             j_startIndex = j_index
-            do while (((j_index < (j_size - 1)) .and. (j_byteArray((j_index) + 1) /= JR_i8(10))))
+            do
+                jsc_N68574 = (j_index < (j_size - 1))
+                if (jsc_N68574) then
+                    jsc_N68574 = (j_byteArray((j_index) + 1) /= JR_i8(10))
+                end if
+                if (.not. (jsc_N68574)) exit
                 j_index = j_index + 1
             end do
             if ((j_includeReturnLine == 0)) then
-                if (((j_index > 0) .and. (j_byteArray(((j_index - 1)) + 1) == JR_i8(13)))) then
+                jsc_N68675 = (j_index > 0)
+                if (jsc_N68675) then
+                    jsc_N68675 = (j_byteArray(((j_index - 1)) + 1) == JR_i8(13))
+                end if
+                if (jsc_N68675) then
                     j_returnLine = 1
                 else
                     j_returnLine = 0
@@ -199,6 +211,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         j_size = size(j_stringArray, 1)
         j_index = 0

@@ -91,7 +91,7 @@ contains
   recursive function VectorRotationGenerator_jm_getInstance_1(this, j_vectorRotationInfo) result(jresult)
     class(VectorRotationGenerator), target :: this
     class(VectorInfo), target, optional :: j_vectorRotationInfo
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
         jresult = this%jm_getInstanceFrames_4(j_vectorRotationInfo%jm_getWidth_0(), j_vectorRotationInfo%jm_getHeight_0(), j_vectorRotationInfo%jm_getPoints_0(), j_vectorRotationInfo%jm_getTotalFrames_0())
         return
   end function
@@ -102,7 +102,7 @@ contains
     integer(4), value :: j_height
     integer(4) :: j_points(:,:)
     integer(4), value :: j_frames
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     integer(4) :: j_totalAngle
     integer(4) :: j_angleIncrement
     class(BasicArrayList), pointer :: j_pointsBasicArrayList
@@ -110,7 +110,7 @@ contains
     class(PointFactory), pointer :: j_pointFactory
     integer(4) :: j_size
     integer(4) :: j_index
-    integer(4), allocatable :: j_newPoints(:,:,:)
+    type(JIntArray2), allocatable :: j_newPoints(:)
     class(CommonStrings), pointer :: j_commonStrings
     class(NullUtil), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
@@ -120,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_totalAngle = this%f_angleFactory%f_TOTAL_ANGLE
             j_angleIncrement = (j_totalAngle / j_frames)
@@ -157,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_graphicsPipe => BasicGraphicsPipeline_jnew_1(j_pointBasicArrayList)
         call j_graphicsPipe%jm_createMatrix_0()
         call j_graphicsPipe%jm_translate_2((-(shifta(j_width, iand(1, 31)))), (-(shifta(j_height, iand(1, 31)))))

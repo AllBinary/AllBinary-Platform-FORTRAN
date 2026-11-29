@@ -1,86 +1,98 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-unit OpenGLVersionValidator;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles
+module OpenGLVersionValidator_m
+  use JR_m
+  use ShaderComposite_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLVersionValidator
+    integer(4) :: f_EGL_CONTEXT_CLIENT_VERSION_VALUE = 0
+  contains
+    procedure :: jm_isGL31OrHigher_0 => OpenGLVersionValidator_jm_isGL31OrHigher_0
+    procedure :: jm_isAvailable_1 => OpenGLVersionValidator_jm_isAvailable_1
+    procedure :: jm_setShaderComposite_2 => OpenGLVersionValidator_jm_setShaderComposite_2
+  end type
 
-interface
+  class(OpenGLVersionValidator), pointer, save :: OpenGLVersionValidator_jcell_instance => null()
+  logical, save :: OpenGLVersionValidator_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ShaderComposite;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLVersionValidator = class(TObject)
-  public
-    EGL_CONTEXT_CLIENT_VERSION_VALUE: Integer;
-    class var instance: TOpenGLVersionValidator;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TOpenGLVersionValidator; static;
-        function isGL31OrHigher: Boolean; virtual;
-        function isAvailable(glVersionRequired: string): Boolean; virtual;
-        procedure setShaderComposite(shaderComposite_: TShaderComposite; anyType: TObject); virtual;
-  end;
+  function OpenGLVersionValidator_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLVersionValidator), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLVersionValidator)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLVersionValidator_jstatic_instance() result(jresult)
+    class(OpenGLVersionValidator), pointer :: jresult
+    if (.not. OpenGLVersionValidator_jset_instance) then
+      OpenGLVersionValidator_jset_instance = .true.
+      OpenGLVersionValidator_jcell_instance => OpenGLVersionValidator_jnew_0()
+    end if
+    jresult => OpenGLVersionValidator_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine OpenGLVersionValidator_jsetstatic_instance(jvalue)
+    class(OpenGLVersionValidator), target, optional :: jvalue
+    OpenGLVersionValidator_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLVersionValidator_jcell_instance => jvalue
+    else
+      OpenGLVersionValidator_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TOpenGLVersionValidator.InitFields;
-begin
-  Self.EGL_CONTEXT_CLIENT_VERSION_VALUE := -1;
-end;
+  function OpenGLVersionValidator_jnew_0() result(this)
+    class(OpenGLVersionValidator), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLVersionValidator'
+    this%f_EGL_CONTEXT_CLIENT_VERSION_VALUE = (-1)
+  end function
 
-constructor TOpenGLVersionValidator.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive function OpenGLVersionValidator_jm_getInstance_0() result(jresult)
+    class(OpenGLVersionValidator), pointer :: jresult
+        jresult => OpenGLVersionValidator_jstatic_instance()
+        return
+  end function
 
-class function TOpenGLVersionValidator.getInstance: TOpenGLVersionValidator;
-begin
-        Exit(TOpenGLVersionValidator.instance);
-end;
-    
+  recursive function OpenGLVersionValidator_jm_isGL31OrHigher_0(this) result(jresult)
+    class(OpenGLVersionValidator), target :: this
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TOpenGLVersionValidator.isGL31OrHigher: Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function OpenGLVersionValidator_jm_isAvailable_1(this, j_glVersionRequired) result(jresult)
+    class(OpenGLVersionValidator), target :: this
+    character(len=*), intent(in) :: j_glVersionRequired
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TOpenGLVersionValidator.isAvailable(glVersionRequired: string): Boolean;
-begin
-        Exit(False);
-end;
-    
-
-procedure TOpenGLVersionValidator.setShaderComposite(shaderComposite_: TShaderComposite; anyType: TObject);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLVersionValidator.instance := TOpenGLVersionValidator.Create();
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLVersionValidator_jm_setShaderComposite_2(this, j_shaderComposite, j_anyType)
+    class(OpenGLVersionValidator), target :: this
+    class(ShaderComposite), target, optional :: j_shaderComposite
+    class(JObject), target, optional :: j_anyType
+    continue
+  end subroutine
+end module OpenGLVersionValidator_m
 

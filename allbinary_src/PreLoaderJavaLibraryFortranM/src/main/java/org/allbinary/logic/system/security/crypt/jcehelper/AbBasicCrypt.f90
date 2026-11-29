@@ -1,169 +1,178 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.security.crypt.jcehelper
+module AbBasicCrypt_m
+  use JR_m
+  use Provider_m
+  use Security_m
+  use KeySpec_m
+  use Cipher_m
+  use SecretKey_m
+  use SecretKeyFactory_m
+  use CryptInterface_m
+  use PreLogUtil_m
+  use CommonStrings_m
+  use SunJCE_m
+  use KeySpecFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.security.crypt.jcehelper
-unit AbBasicCrypt;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CryptInterface;
-
-type
-  {AB:TYPES}
-  TAbBasicCrypt = class(TInterfacedObject, ICryptInterface)
-  public
-    cipher: TCipher;
-    secretKey: TSecretKey;
-    algorithm: string;
-    key: TArray<ShortInt>;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(algorithm: string; key: string);
-        procedure init;
-        function encrypt(array_: TArray<ShortInt>): TArray<ShortInt>; virtual;
-        function decrypt(array_: TArray<ShortInt>): TArray<ShortInt>; virtual;
-  end;
-
-implementation
-uses
-  SunJCE, KeySpecFactory, PreLogUtil, CommonStrings;
+  type, extends(CryptInterface) :: AbBasicCrypt
+    class(Cipher), pointer :: f_cipher => null()
+    class(SecretKey), pointer :: f_secretKey => null()
+    character(len=:), allocatable :: f_algorithm
+    integer(4), allocatable :: f_key(:)
+  contains
+    procedure :: jm_init_0 => AbBasicCrypt_jm_init_0
+    procedure :: jm_encrypt_1 => AbBasicCrypt_jm_encrypt_1
+    procedure :: jm_decrypt_1 => AbBasicCrypt_jm_decrypt_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAbBasicCrypt.InitFields;
-begin
-  
-  
-  
-  
-end;
+  function AbBasicCrypt_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbBasicCrypt), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbBasicCrypt)
+      jresult => object
+    end select
+  end function
 
-function TAbBasicCrypt.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function AbBasicCrypt_jnew_2(j_algorithm, j_key) result(this)
+    character(len=*), intent(in) :: j_algorithm
+    character(len=*), intent(in) :: j_key
+    class(AbBasicCrypt), pointer :: this
+    class(CommonStrings), pointer :: j_commonStrings
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AbBasicCrypt'
+    this%f_algorithm = ''
     
-
-constructor TAbBasicCrypt.Create(algorithm: string; key: string);
-var
-  commonStrings_: TCommonStrings;
-begin
-    inherited Create;
-    InitFields;
-        try
-            Self.algorithm := algorithm;
-            Self.key := key.getBytes();
-            Self.init();
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            TPreLogUtil.putOE(commonStrings_.EXCEPTION, TJava.Box(Self), 'AbCrypt(alg,key)', TJava.Box(e));
-            end;
-        end;
-end;
     
-
-procedure TAbBasicCrypt.init;
-var
-  sunJce_: TProvider;
-  keySpec_: TKeySpec;
-  keyFactory: TSecretKeyFactory;
-  commonStrings_: TCommonStrings;
-begin
-        try
-            sunJce_ := TSunJCE.Create();
-            TSecurity.addProvider(sunJce_);
-            keySpec_ := TKeySpecFactory.getInstance().getInstance(Self.algorithm, Self.key);
-            keyFactory := TSecretKeyFactory.getInstance(Self.algorithm);
-            Self.secretKey := keyFactory.generateSecret(keySpec_);
-            Self.cipher := TCipher.getInstance(Self.algorithm);
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            TPreLogUtil.putOE('init Failed', TJava.Box(Self), commonStrings_.INIT, TJava.Box(e));
-            end;
-        end;
-end;
     
-
-function TAbBasicCrypt.encrypt(array_: TArray<ShortInt>): TArray<ShortInt>;
-var
-  ivArray: TArray<ShortInt>;
-  encrypted: TArray<ShortInt>;
-  result_: TArray<ShortInt>;
-  index: Integer;
-begin
-        try
-            Self.cipher.init(TCipher.ENCRYPT_MODE, Self.secretKey);
-            ivArray := Self.secretKey.getEncoded();
-            encrypted := Self.cipher.doFinal(array_);
-            result_ := TJava.NewArray<ShortInt>((System.Length(ivArray)) + (System.Length(encrypted)));
-            TPreLogUtil.put('ivArray Length: ' + IntToStr(System.Length(ivArray)), TJava.Box(Self), 'encrypt');
-            for index := 0 to System.Length(ivArray) - 1 do begin
-                result_[index] := ivArray[index];
-            end;
-            for index := 0 to System.Length(encrypted) - 1 do begin
-                result_[(index) + (System.Length(ivArray))] := encrypted[index];
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            TPreLogUtil.putOE('Encrypt Failed', TJava.Box(Self), 'encrypt', TJava.Box(e));
-            Exit(nil);
-            end;
-        end;
-end;
     
+        continue ! try
+            this%f_algorithm = j_algorithm
+            this%f_key = JR_getBytes(j_key)
+            call this%jm_init_0()
+  end function
 
-function TAbBasicCrypt.decrypt(array_: TArray<ShortInt>): TArray<ShortInt>;
-var
-  ivArray: TArray<ShortInt>;
-  index: Integer;
-  result_: TArray<ShortInt>;
-  decrypted: TArray<ShortInt>;
-begin
-        try
-            Self.cipher.init(TCipher.DECRYPT_MODE, Self.secretKey);
-            ivArray := TJava.NewArray<ShortInt>(8);
-            for index := 0 to 8 - 1 do begin
-                ivArray[index] := array_[index];
-            end;
-            TPreLogUtil.put('ivArray Length: ' + IntToStr(System.Length(ivArray)), TJava.Box(Self), 'encrypt');
-            result_ := TJava.NewArray<ShortInt>((System.Length(array_)) - (System.Length(ivArray)));
-            for index := System.Length(ivArray) to System.Length(array_) - 1 do begin
-                result_[(index) - (System.Length(ivArray))] := array_[index];
-            end;
-            decrypted := Self.cipher.doFinal(result_);
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            TPreLogUtil.putOE('decrypt Failed', TJava.Box(Self), 'decrypt', TJava.Box(e));
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive subroutine AbBasicCrypt_jm_init_0(this)
+    class(AbBasicCrypt), target :: this
+    class(Provider), pointer :: j_sunJce
+    class(KeySpec), pointer :: j_keySpec
+    class(SecretKeyFactory), pointer :: j_keyFactory
+    class(CommonStrings), pointer :: j_commonStrings
+    class(KeySpecFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_sunJce => SunJCE_jnew_0()
+            call Security_jm_addProvider_1(j_sunJce)
+            jtemp1 => KeySpecFactory_jm_getInstance_0()
+            j_keySpec => jtemp1%jm_getInstance_2(this%f_algorithm, this%f_key)
+            j_keyFactory => SecretKeyFactory_jm_getInstance_1(this%f_algorithm)
+            this%f_secretKey => j_keyFactory%jm_generateSecret_1(j_keySpec)
+            this%f_cipher => Cipher_jm_getInstance_1(this%f_algorithm)
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function AbBasicCrypt_jm_encrypt_1(this, j_array) result(jresult)
+    class(AbBasicCrypt), target :: this
+    integer(4) :: j_array(:)
+    integer(4), allocatable :: jresult(:)
+    integer(4), allocatable :: j_ivArray(:)
+    integer(4), allocatable :: j_encrypted(:)
+    integer(4), allocatable :: j_result(:)
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_cipher%jm_init_2(Cipher_jstatic_ENCRYPT_MODE(), this%f_secretKey)
+            j_ivArray = this%f_secretKey%jm_getEncoded_0()
+            j_encrypted = this%f_cipher%jm_doFinal_1(j_array)
+            j_result = JR_newIntArray((size(j_ivArray, 1) + size(j_encrypted, 1)))
+            call PreLogUtil_jm_put_3(('ivArray Length: ' // JR_intString(size(j_ivArray, 1))), this, 'encrypt')
+            j_index = 0
+            do while ((j_index < size(j_ivArray, 1)))
+                j_result((j_index) + 1) = j_ivArray((j_index) + 1)
+                j_index = j_index + 1
+            end do
+            j_index = 0
+            do while ((j_index < size(j_encrypted, 1)))
+                j_result(((j_index + size(j_ivArray, 1))) + 1) = j_encrypted((j_index) + 1)
+                j_index = j_index + 1
+            end do
+            jresult = j_result
+            return
+  end function
 
-end.
+  recursive function AbBasicCrypt_jm_decrypt_1(this, j_array) result(jresult)
+    class(AbBasicCrypt), target :: this
+    integer(4) :: j_array(:)
+    integer(4), allocatable :: jresult(:)
+    integer(4), allocatable :: j_ivArray(:)
+    integer(4) :: j_index
+    integer(4), allocatable :: j_result(:)
+    integer(4), allocatable :: j_decrypted(:)
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_cipher%jm_init_2(Cipher_jstatic_DECRYPT_MODE(), this%f_secretKey)
+            j_ivArray = JR_newIntArray(8)
+            j_index = 0
+            do while ((j_index < 8))
+                j_ivArray((j_index) + 1) = j_array((j_index) + 1)
+                j_index = j_index + 1
+            end do
+            call PreLogUtil_jm_put_3(('ivArray Length: ' // JR_intString(size(j_ivArray, 1))), this, 'encrypt')
+            j_result = JR_newIntArray((size(j_array, 1) - size(j_ivArray, 1)))
+            j_index = size(j_ivArray, 1)
+            do while ((j_index < size(j_array, 1)))
+                j_result(((j_index - size(j_ivArray, 1))) + 1) = j_array((j_index) + 1)
+                j_index = j_index + 1
+            end do
+            j_decrypted = this%f_cipher%jm_doFinal_1(j_result)
+            jresult = j_result
+            return
+  end function
+end module AbBasicCrypt_m
 

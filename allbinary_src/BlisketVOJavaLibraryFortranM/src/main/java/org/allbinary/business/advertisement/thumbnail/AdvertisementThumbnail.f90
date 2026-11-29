@@ -1,89 +1,78 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.thumbnail
+module AdvertisementThumbnail_m
+  use JR_m
+  use TwoDimensionalConstraintInterface_m
+  use AdvertisementThumbnailInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.thumbnail
-unit AdvertisementThumbnail;
+  type, extends(AdvertisementThumbnailInterface) :: AdvertisementThumbnail
+    character(len=:), allocatable :: f_imageFileName
+    character(len=:), allocatable :: f_imageUrl
+    class(TwoDimensionalConstraintInterface), pointer :: f_constraint => null()
+  contains
+    procedure :: jm_getFileName_0 => AdvertisementThumbnail_jm_getFileName_0
+    procedure :: jm_getUrl_0 => AdvertisementThumbnail_jm_getUrl_0
+    procedure :: jm_getTwoDimensionalConstraint_0 => AdvertisementThumbnail_jm_getTwoDimensionalConstraint_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TwoDimensionalConstraintInterface, AdvertisementThumbnailInterface;
+  function AdvertisementThumbnail_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementThumbnail), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementThumbnail)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisementThumbnail = class(TInterfacedObject, IAdvertisementThumbnailInterface)
-  public
-    imageFileName: string;
-    imageUrl: string;
-    constraint: ITwoDimensionalConstraintInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getFileName: string; virtual;
-        function getUrl: string; virtual;
-        function getTwoDimensionalConstraint: ITwoDimensionalConstraintInterface; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TAdvertisementThumbnail.InitFields;
-begin
-  
-  
-  
-end;
-
-function TAdvertisementThumbnail.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function AdvertisementThumbnail_jnew_0() result(this)
+    class(AdvertisementThumbnail), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementThumbnail'
+    this%f_imageFileName = ''
+    this%f_imageUrl = ''
     
-
-constructor TAdvertisementThumbnail.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
     
-
-function TAdvertisementThumbnail.getFileName: string;
-begin
-        Exit(Self.imageFileName);
-end;
     
+        continue
+  end function
 
-function TAdvertisementThumbnail.getUrl: string;
-begin
-        Exit(Self.imageUrl);
-end;
-    
+  recursive function AdvertisementThumbnail_jm_getFileName_0(this) result(jresult)
+    class(AdvertisementThumbnail), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_imageFileName
+        return
+  end function
 
-function TAdvertisementThumbnail.getTwoDimensionalConstraint: ITwoDimensionalConstraintInterface;
-begin
-        Exit(Self.constraint);
-end;
+  recursive function AdvertisementThumbnail_jm_getUrl_0(this) result(jresult)
+    class(AdvertisementThumbnail), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_imageUrl
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AdvertisementThumbnail_jm_getTwoDimensionalConstraint_0(this) result(jresult)
+    class(AdvertisementThumbnail), target :: this
+    class(TwoDimensionalConstraintInterface), pointer :: jresult
+        jresult => this%f_constraint
+        return
+  end function
+end module AdvertisementThumbnail_m
 

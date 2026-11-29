@@ -70,11 +70,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerInterface => this%jm_getOwnerLayerInterface_0()
         j_index = this%jm_getIndex_0()
         if ((size(this%f_numberOnSameTeam, 1) > j_index)) then
             jtemp1 => GroupLayerManagerListener_jm_getInstance_0()
-            j_size = jtemp1%jm_getGroupSizeFromInterface_1(j_layerInterface)
+            j_size = jtemp1%jm_getGroupSizeFromInterface_1(LayerInterface_jas_GroupInterfaceCompositeInterface_jnew(AllBinaryLayer_jas_LayerInterface_jnew(j_layerInterface)))
             if ((int(this%f_numberOnSameTeam((j_index) + 1), 4) > j_size)) then
                 call this%jm_next_0()
             end if

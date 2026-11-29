@@ -1,80 +1,86 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2007 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.motion.button
-unit NoBuildingSelectedTouchButtonsBuilder;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2007 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.input.motion.button
+module NoBuildingSelectedTouchButtonsBuilder_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use BasicArrayListUtil_m
+  use LogUtil_m
+  use BaseTouchInput_m
+  use BasicTouchButtonsBuilder_m
+  use BuildingScrollTouchButtonsBuilder_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, LogUtil, BaseTouchInput;
-
-type
-  {AB:TYPES}
-  TNoBuildingSelectedTouchButtonsBuilder = class(TBaseTouchInput)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    constructor Create;
-        function getList: TBasicArrayList; override;
-  end;
-
-implementation
-uses
-  BasicTouchButtonsBuilder, BuildingScrollTouchButtonsBuilder, BasicArrayListD, BasicArrayListUtil;
+  type, extends(BaseTouchInput) :: NoBuildingSelectedTouchButtonsBuilder
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getList_0 => NoBuildingSelectedTouchButtonsBuilder_jm_getList_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TNoBuildingSelectedTouchButtonsBuilder.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function NoBuildingSelectedTouchButtonsBuilder_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NoBuildingSelectedTouchButtonsBuilder), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NoBuildingSelectedTouchButtonsBuilder)
+      jresult => object
+    end select
+  end function
 
-constructor TNoBuildingSelectedTouchButtonsBuilder.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  function NoBuildingSelectedTouchButtonsBuilder_jnew_0() result(this)
+    class(NoBuildingSelectedTouchButtonsBuilder), pointer :: this
+    allocate(this)
+    this%jclass = 'NoBuildingSelectedTouchButtonsBuilder'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+  end function
 
-function TNoBuildingSelectedTouchButtonsBuilder.getList: TBasicArrayList;
-var
-  list: TBasicArrayList;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-            list := TBasicArrayListD.Create();
-            list.addAllList(TBasicTouchButtonsBuilder.Create().getList());
-            list.addAllList(TBuildingScrollTouchButtonsBuilder.Create().getList());
-            Exit(list);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_, TJava.Box(e));
-            Exit(TBasicArrayListUtil.getInstance().getImmutableInstance());
-            end;
-        end;
-end;
+  recursive function NoBuildingSelectedTouchButtonsBuilder_jm_getList_0(this) result(jresult)
+    class(NoBuildingSelectedTouchButtonsBuilder), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_list
+    class(BasicTouchButtonsBuilder), pointer :: jtemp1
+    class(BuildingScrollTouchButtonsBuilder), pointer :: jtemp2
+    class(BasicArrayListUtil), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)
+            j_list => BasicArrayListD_jnew_0()
+            jtemp1 => BasicTouchButtonsBuilder_jnew_0()
+            jdiscardBoolean = j_list%jm_addAllList_1(jtemp1%jm_getList_0())
+            jtemp2 => BuildingScrollTouchButtonsBuilder_jnew_0()
+            jdiscardBoolean = j_list%jm_addAllList_1(jtemp2%jm_getList_0())
+            jresult => j_list
+            return
+  end function
+end module NoBuildingSelectedTouchButtonsBuilder_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function NoBuildingSelectedTouchButtonsBuilder_jnew_0_jext() result(this)
+  use NoBuildingSelectedTouchButtonsBuilder_m, only: JObject, NoBuildingSelectedTouchButtonsBuilder_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => NoBuildingSelectedTouchButtonsBuilder_jnew_0()
+end function
 

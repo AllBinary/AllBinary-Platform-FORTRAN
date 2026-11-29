@@ -19,6 +19,7 @@ module PCGameInputMapping_m
   use AbeClientInformationInterface_m
   use PCKeyFactory_m
   use Input_m
+  use InputToGameKeyMapping_m
   implicit none
 
   type, extends(PersistentInputMapping) :: PCGameInputMapping
@@ -55,6 +56,7 @@ contains
     class(PCGameInputMapping), target :: this
     class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
     class(InputToGameKeyMapping), pointer :: jtemp2
+    logical :: jsc_N68853
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -62,10 +64,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_INIT)
-        call PCKeyFactory_jm_getInstance_0()
+        jdiscardRef => PCKeyFactory_jm_getInstance_0()
         call this%PersistentInputMapping%jm_init_1(j_abeClientInformation)
-        if (((this%jm_getTotalMapped_0() == 0) .or. this%jm_isDefaultNew_0())) then
+        jsc_N68853 = (this%jm_getTotalMapped_0() == 0)
+        if (.not. jsc_N68853) then
+            jsc_N68853 = this%jm_isDefaultNew_0()
+        end if
+        if (jsc_N68853) then
             jtemp2 => this%jm_getInputMapping_0()
             call jtemp2%jm_addMapping_1(this%jm_getDefault_0())
             call this%jm_save_1(j_abeClientInformation)

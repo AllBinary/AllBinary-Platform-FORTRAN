@@ -127,11 +127,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%DownGameKeyEventHandlerBase%jm_removeAllListeners_0()
         j_index = (size(DownGameKeyEventHandler_jstatic_instanceArray(), 1) - 1)
         do while ((j_index >= 0))
-            associate (jstaticref3 => DownGameKeyEventHandlerBase_jcast(DownGameKeyEventHandler_jstatic_instanceArray()((j_index) + 1)%v))
-            call jstaticref3%jm_removeAllListeners_0()
+            associate (jstaticref3 => DownGameKeyEventHandler_jstatic_instanceArray())
+            associate (jstaticref4 => DownGameKeyEventHandlerBase_jcast(jstaticref3((j_index) + 1)%v))
+            call jstaticref4%jm_removeAllListeners_0()
+            end associate
             end associate
             j_index = j_index - 1
         end do
@@ -148,11 +151,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%DownGameKeyEventHandlerBase%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)
         j_index = (size(DownGameKeyEventHandler_jstatic_instanceArray(), 1) - 1)
         do while ((j_index >= 0))
-            associate (jstaticref4 => DownGameKeyEventHandlerBase_jcast(DownGameKeyEventHandler_jstatic_instanceArray()((j_index) + 1)%v))
-            call jstaticref4%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)
+            associate (jstaticref5 => DownGameKeyEventHandler_jstatic_instanceArray())
+            associate (jstaticref6 => DownGameKeyEventHandlerBase_jcast(jstaticref5((j_index) + 1)%v))
+            call jstaticref6%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)
+            end associate
             end associate
             j_index = j_index - 1
         end do
@@ -169,11 +175,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%DownGameKeyEventHandlerBase%jm_removeListener_1(j_eventListenerInterface)
         j_index = (size(DownGameKeyEventHandler_jstatic_instanceArray(), 1) - 1)
         do while ((j_index >= 0))
-            associate (jstaticref5 => DownGameKeyEventHandlerBase_jcast(DownGameKeyEventHandler_jstatic_instanceArray()((j_index) + 1)%v))
-            call jstaticref5%jm_removeListener_1(j_eventListenerInterface)
+            associate (jstaticref7 => DownGameKeyEventHandler_jstatic_instanceArray())
+            associate (jstaticref8 => DownGameKeyEventHandlerBase_jcast(jstaticref7((j_index) + 1)%v))
+            call jstaticref8%jm_removeListener_1(j_eventListenerInterface)
+            end associate
             end associate
             j_index = j_index - 1
         end do

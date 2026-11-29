@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.form.item
 module ABTextItem_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use CustomCustomItem_m
   use ABCustomItemInterface_m
@@ -41,6 +42,8 @@ contains
     select type (object)
     class is (ABTextItem)
       jresult => object
+    class is (ABTextItem_jas_ABCustomItemInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -152,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CustomCustomItem%jm_paintXY_3(j_graphics, j_x, j_y)
   end subroutine
 end module ABTextItem_m

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer
 module PaintableLayerComposite_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   use PaintableInterface_m
   use ABLayer_m
@@ -61,10 +62,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp1 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_paintableArray, 1)
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             associate (jstaticref1 => ABLayer_jcast(this%f_paintableArray((j_index) + 1)%v))
             call jstaticref1%jm_paint_1(j_graphics)
             end associate
@@ -84,11 +87,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = size(this%f_paintableArray, 1)
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_paintableInterface => PaintableInterface_jcast(ABLayer_jcast(this%f_paintableArray((j_index) + 1)%v))
             call j_paintableInterface%jm_paintThreed_1(j_graphics)
         end do

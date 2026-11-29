@@ -1,105 +1,125 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.animation.image
+module AllBinaryAdjustedHTMLImageRotationAnimation_m
+  use JR_m
+  use Graphics_m
+  use Image_m
+  use AnimationBehavior_m
+  use AngleInfo_m
+  use AllBinaryHTMLImageRotationAnimation_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.animation.image
-unit AllBinaryAdjustedHTMLImageRotationAnimation;
+  type, extends(AllBinaryHTMLImageRotationAnimation) :: AllBinaryAdjustedHTMLImageRotationAnimation
+    integer(4) :: f_dx = 0
+    integer(4) :: f_dy = 0
+  contains
+    procedure :: jm_init_2 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_init_2
+    procedure :: jm_setDx_1 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_setDx_1
+    procedure :: jm_getDx_0 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_getDx_0
+    procedure :: jm_setDy_1 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_setDy_1
+    procedure :: jm_getDy_0 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_getDy_0
+    procedure :: jm_paintXY_3 => AllBinaryAdjustedHTMLImageRotationAnimation_jm_paintXY_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, Image, AnimationBehavior, AngleInfo, AllBinaryHTMLImageRotationAnimation;
+  function AllBinaryAdjustedHTMLImageRotationAnimation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllBinaryAdjustedHTMLImageRotationAnimation)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAllBinaryAdjustedHTMLImageRotationAnimation = class(TAllBinaryHTMLImageRotationAnimation)
-  public
-    dx: Integer;
-    dy: Integer;
-    procedure InitFields;
-        constructor Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; dx: Integer; dy: Integer; animationBehavior_: TAnimationBehavior);
-        procedure init(dx: Integer; dy: Integer); virtual;
-        procedure setDx(dx: Integer); virtual;
-        function getDx: Integer; virtual;
-        procedure setDy(dy: Integer); virtual;
-        function getDy: Integer; virtual;
-        procedure paintXY(graphics_: TGraphics; x: Integer; y: Integer); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TAllBinaryAdjustedHTMLImageRotationAnimation.InitFields;
-begin
-  
-  
-end;
+  recursive function AllBinaryAdjustedHTMLImageRotationAnimation_jnew_7(j_originalImage, j_image, j_angleInfo, j_totalAngle, j_dx, j_dy, j_animationBehavior) result(this)
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    class(AngleInfo), target, optional :: j_angleInfo
+    integer(4), value :: j_totalAngle
+    integer(4), value :: j_dx
+    integer(4), value :: j_dy
+    class(AnimationBehavior), target, optional :: j_animationBehavior
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AllBinaryAdjustedHTMLImageRotationAnimation'
     
-
-constructor TAllBinaryAdjustedHTMLImageRotationAnimation.Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; dx: Integer; dy: Integer; animationBehavior_: TAnimationBehavior);
-begin
-        inherited Create(originalImage, image_, angleInfo_, totalAngle, animationBehavior_);
-        InitFields;
-        Self.init(dx, dy);
-end;
     
+        continue ! super()
+        call this%jm_init_2(j_dx, j_dy)
+  end function
 
-// throws Exception
-procedure TAllBinaryAdjustedHTMLImageRotationAnimation.init(dx: Integer; dy: Integer);
-begin
-        Self.dx := dx;
-        Self.dy := dy;
-end;
-    
+  recursive subroutine AllBinaryAdjustedHTMLImageRotationAnimation_jm_init_2(this, j_dx, j_dy)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    integer(4), value :: j_dx
+    integer(4), value :: j_dy
+        this%f_dx = j_dx
+        this%f_dy = j_dy
+  end subroutine
 
-procedure TAllBinaryAdjustedHTMLImageRotationAnimation.setDx(dx: Integer);
-begin
-        Self.dx := dx;
-end;
-    
+  recursive subroutine AllBinaryAdjustedHTMLImageRotationAnimation_jm_setDx_1(this, j_dx)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    integer(4), value :: j_dx
+        this%f_dx = j_dx
+  end subroutine
 
-function TAllBinaryAdjustedHTMLImageRotationAnimation.getDx: Integer;
-begin
-        Exit(Self.dx);
-end;
-    
+  recursive function AllBinaryAdjustedHTMLImageRotationAnimation_jm_getDx_0(this) result(jresult)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    integer(4) :: jresult
+        jresult = this%f_dx
+        return
+  end function
 
-procedure TAllBinaryAdjustedHTMLImageRotationAnimation.setDy(dy: Integer);
-begin
-        Self.dy := dy;
-end;
-    
+  recursive subroutine AllBinaryAdjustedHTMLImageRotationAnimation_jm_setDy_1(this, j_dy)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    integer(4), value :: j_dy
+        this%f_dy = j_dy
+  end subroutine
 
-function TAllBinaryAdjustedHTMLImageRotationAnimation.getDy: Integer;
-begin
-        Exit(Self.dy);
-end;
-    
+  recursive function AllBinaryAdjustedHTMLImageRotationAnimation_jm_getDy_0(this) result(jresult)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    integer(4) :: jresult
+        jresult = this%f_dy
+        return
+  end function
 
-procedure TAllBinaryAdjustedHTMLImageRotationAnimation.paintXY(graphics_: TGraphics; x: Integer; y: Integer);
-begin
-        inherited paintXY(graphics_, (x) + (Self.dx), (y) + (Self.dy));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AllBinaryAdjustedHTMLImageRotationAnimation_jm_paintXY_3(this, j_graphics, j_x, j_y)
+    class(AllBinaryAdjustedHTMLImageRotationAnimation), target :: this
+    class(Graphics), target, optional :: j_graphics
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%AllBinaryHTMLImageRotationAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
+  end subroutine
+end module AllBinaryAdjustedHTMLImageRotationAnimation_m
 

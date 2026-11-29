@@ -14,6 +14,7 @@
 ! package org.allbinary.midlet
 module MidletExitProcessorFactory_m
   use JR_m
+  use MIDlet_m
   use AppletUtil_m
   use J2MEUtil_m
   use Processor_m
@@ -76,7 +77,12 @@ contains
     class(MidletExitProcessorFactory), target :: this
     class(MIDlet), target, optional :: j_midlet
     class(Processor), pointer :: jresult
-        if ((AppletUtil_jm_isAppletLoader_1(j_midlet) .or. J2MEUtil_jm_isJ2ME_0())) then
+    logical :: jsc_N66014
+        jsc_N66014 = AppletUtil_jm_isAppletLoader_1(j_midlet)
+        if (.not. jsc_N66014) then
+            jsc_N66014 = J2MEUtil_jm_isJ2ME_0()
+        end if
+        if (jsc_N66014) then
             jresult => Processor_jm_getInstance_0()
             return
         else

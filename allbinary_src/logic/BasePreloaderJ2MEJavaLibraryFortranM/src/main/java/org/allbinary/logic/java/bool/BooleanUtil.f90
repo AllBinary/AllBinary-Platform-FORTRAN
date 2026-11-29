@@ -108,9 +108,14 @@ contains
     logical :: jresult
     class(BooleanFactory), pointer :: j_booleanFactory
     character(len=:), allocatable :: j_booleanStringLowerCase
+    logical :: jsc_N66895
         j_booleanFactory => BooleanFactory_jm_getInstance_0()
         j_booleanStringLowerCase = JR_toLowerCase(j_booleanString)
-        if (((JR_compareTo(j_booleanStringLowerCase, j_booleanFactory%f_TRUE_STRING) == 0) .or. (JR_compareTo(j_booleanStringLowerCase, j_booleanFactory%f_FALSE_STRING) == 0))) then
+        jsc_N66895 = (JR_compareTo(j_booleanStringLowerCase, j_booleanFactory%f_TRUE_STRING) == 0)
+        if (.not. jsc_N66895) then
+            jsc_N66895 = (JR_compareTo(j_booleanStringLowerCase, j_booleanFactory%f_FALSE_STRING) == 0)
+        end if
+        if (jsc_N66895) then
             jresult = .true.
             return
         end if
@@ -132,6 +137,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         j_size = size(j_booleanArray, 1)
         j_index = 0

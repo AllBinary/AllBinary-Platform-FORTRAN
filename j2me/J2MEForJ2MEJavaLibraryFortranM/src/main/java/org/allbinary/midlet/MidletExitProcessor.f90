@@ -14,6 +14,7 @@
 ! package org.allbinary.midlet
 module MidletExitProcessor_m
   use JR_m
+  use MIDlet_m
   use Processor_m
   implicit none
 

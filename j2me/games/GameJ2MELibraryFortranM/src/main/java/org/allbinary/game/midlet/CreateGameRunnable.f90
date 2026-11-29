@@ -24,6 +24,7 @@ module CreateGameRunnable_m
   use DemoGameMidletEvent_m
   use DemoGameMidletStateFactory_m
   use DemoGameMidletEventHandler_m
+  use GameCanvasRunnableInterface_m
   implicit none
 
   type, extends(JObject) :: CreateGameRunnable
@@ -81,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START_RUNNABLE, this, this%f_commonStrings%f_RUN)
             j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()

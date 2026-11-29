@@ -1,87 +1,91 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info
+module TransformInfoHttpFactory_m
+  use JR_m
+  use HashMap_m
+  use StoreFrontFactory_m
+  use StoreFrontInterface_m
+  use WeblisketSession_m
+  use LogUtil_m
+  use StringValidationUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TransformInfoHttpContext_m
+  use TransformInfoInterface_m
+  use TransformInfoHttpStore_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info
-unit TransformInfoHttpFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TransformInfoInterface;
-
-type
-  {AB:TYPES}
-  TTransformInfoHttpFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): ITransformInfoInterface; static;
-  end;
-
-implementation
-uses
-  TransformInfoHttpContext, TransformInfoHttpStore, StoreFrontFactory, StoreFrontInterface, WeblisketSession, LogUtil, CommonStrings;
+  type, extends(JObject) :: TransformInfoHttpFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TTransformInfoHttpFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function TransformInfoHttpFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoHttpFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoHttpFactory)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class function TTransformInfoHttpFactory.getInstance(propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): ITransformInfoInterface;
-var
-  logUtil_: TLogUtil;
-  weblisketSession_: TWeblisketSession;
-  storeFrontInterface_: IStoreFrontInterface;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            weblisketSession_ := TWeblisketSession.Create(propertiesHashMap, pageContext_);
-            if not ((weblisketSession_.getStoreName() = '')) then begin
-                storeFrontInterface_ := TStoreFrontFactory.getInstance(weblisketSession_.getStoreName());
-                if (storeFrontInterface_) <> (nil) then begin
-                    Exit((TJava.ToObject(TTransformInfoHttpStore.Create(storeFrontInterface_, propertiesHashMap, pageContext_)) as ITransformInfoInterface));
-                end else begin
-                    raise SysUtils.Exception.Create('No StoreFront with: ' + TJava.ToString(weblisketSession_.getStoreName()));
-                end;
-            end else begin
-                Exit((TJava.ToObject(TTransformInfoHttpContext.Create(propertiesHashMap, pageContext_)) as ITransformInfoInterface));
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('TransformInfoFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
+  recursive function TransformInfoHttpFactory_jnew_0() result(this)
+    class(TransformInfoHttpFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoHttpFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function TransformInfoHttpFactory_jm_getInstance_2(j_propertiesHashMap, j_pageContext) result(jresult)
+    class(HashMap), target, optional :: j_propertiesHashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(TransformInfoInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(WeblisketSession), pointer :: j_weblisketSession
+    class(StoreFrontInterface), pointer :: j_storeFrontInterface
+    class(CommonStrings), pointer :: j_commonStrings
+    class(StringValidationUtil), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            j_weblisketSession => WeblisketSession_jnew_2(j_propertiesHashMap, j_pageContext)
+            jtemp1 => StringValidationUtil_jm_getInstance_0()
+            if ((.not. jtemp1%jm_isEmpty_1(j_weblisketSession%jm_getStoreName_0()))) then
+                j_storeFrontInterface => StoreFrontFactory_jm_getInstance_1(j_weblisketSession%jm_getStoreName_0())
+                if (associated(j_storeFrontInterface)) then
+                    jresult => TransformInfoInterface_jcast(TransformInfoHttpStore_jnew_3(j_storeFrontInterface, j_propertiesHashMap, j_pageContext))
+                    return
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+            else
+                jresult => TransformInfoInterface_jcast(TransformInfoHttpContext_jnew_2(j_propertiesHashMap, j_pageContext))
+                return
+            end if
+  end function
+end module TransformInfoHttpFactory_m
 

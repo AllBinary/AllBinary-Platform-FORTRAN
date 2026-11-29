@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module NullGameCanvas_m
   use JR_m
+  use CommandListener_m
+  use Graphics_m
   use NullCommandListener_m
   use BasicBuildGameInitializerFactory_m
   use AllBinaryGameLayerManager_m
@@ -120,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'NullGameCanvas'
     this%f_runningNull = .true.
@@ -139,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult => NullGameCanvas_jnew_1(AllBinaryGameLayerManager_jm_getNullInstance_0())
             return
@@ -166,6 +170,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_nullGameCanvas => NullGameCanvas_jnew_1(j_gameLayerManager)
         call j_nullGameCanvas%jm_setInitialized_1(.true.)
         call j_nullGameCanvas%jm_setTitle_1(NullGameCanvas_jstatic_NO_GAME())
@@ -202,6 +207,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPaused_1(.true.)
   end subroutine
 
@@ -214,6 +220,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPaused_1(.false.)
   end subroutine
 
@@ -227,6 +234,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         call this%jm_setCommandListener_1(j_cmdListener)
   end subroutine
@@ -252,6 +260,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START_RUNNABLE, this, this%f_commonStrings%f_RUN)
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_END_RUNNABLE, this, this%f_commonStrings%f_RUN)

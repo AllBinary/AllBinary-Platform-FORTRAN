@@ -141,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
         jtemp4 => TsUtil_jm_getInstance_0()
         jtemp3 => this%f_stringBuilder%jm_appendint_1(jtemp4%jm_hashCode_1(this))
@@ -166,6 +167,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
         jtemp10 => TsUtil_jm_getInstance_0()
         jtemp9 => this%f_stringBuilder%jm_appendint_1(jtemp10%jm_hashCode_1(this))
@@ -195,6 +197,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. present(j_layerInterface))) then
             jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
             jtemp18 => TsUtil_jm_getInstance_0()
@@ -238,6 +241,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. present(j_layerInterface))) then
             jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
             jtemp31 => TsUtil_jm_getInstance_0()
@@ -284,6 +288,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
         j_size = j_layerManager%jm_getSize_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()
@@ -315,6 +320,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_stringBuilder%jm_delete_2(0, this%f_stringBuilder%jm_length_0())
         jtemp39 => TsUtil_jm_getInstance_0()
         jtemp38 => this%f_stringBuilder%jm_appendint_1(jtemp39%jm_hashCode_1(this))

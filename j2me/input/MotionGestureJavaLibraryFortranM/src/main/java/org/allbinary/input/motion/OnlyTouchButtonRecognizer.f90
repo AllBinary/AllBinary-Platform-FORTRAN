@@ -88,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_touchButtonProcessing) then
             jdiscardBoolean = this%f_touchButtonRecognizer%jm_pressTouchButtonInput_3(j_x, j_y, j_deviceId)
         end if

@@ -1,112 +1,120 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.animation.image
+module AllBinaryFlickerAndroidImageRotationAnimationFactory_m
+  use JR_m
+  use Image_m
+  use NullImage_m
+  use Animation_m
+  use AnimationBehaviorFactory_m
+  use AnimationInterfaceFactoryInterface_m
+  use ImageCopyUtil_m
+  use AngleFactory_m
+  use AngleInfo_m
+  use ScaleProperties_m
+  use AllBinaryFlickerAndroidImageRotationAnimation_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.animation.image
-unit AllBinaryFlickerAndroidImageRotationAnimationFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, Animation, AnimationBehaviorFactory, AnimationInterfaceFactoryInterface, ScaleProperties, BasicAnimationInterfaceFactoryInterface;
-
-type
-  {AB:TYPES}
-  TAllBinaryFlickerAndroidImageRotationAnimationFactory = class(TInterfacedObject, IAnimationInterfaceFactoryInterface, IBasicAnimationInterfaceFactoryInterface)
-  public
-    image: TImage;
-    angleIncrement: SmallInt;
-    animationBehaviorFactory: TAnimationBehaviorFactory;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(image_: TImage; width: Integer; height: Integer; angleIncrement: SmallInt; animationBehaviorFactory_: TAnimationBehaviorFactory);
-        function getInstance(instanceId: Integer): TAnimation; virtual;
-        function getAngleIncrement: SmallInt; virtual;
-        procedure setImage(image_: TImage); virtual;
-        function getImage: TImage; virtual;
-        procedure setInitialScale(scaleProperties_: TScaleProperties); virtual;
-  end;
-
-implementation
-uses
-  AllBinaryFlickerAndroidImageRotationAnimation, NullImage, ForcedLogUtil, ImageCopyUtil, AngleFactory, AngleInfo;
+  type, extends(AnimationInterfaceFactoryInterface) :: AllBinaryFlickerAndroidImageRotationAnimationFactory
+    class(Image), pointer :: f_image => null()
+    integer(4) :: f_angleIncrement = 0
+    class(AnimationBehaviorFactory), pointer :: f_animationBehaviorFactory => null()
+  contains
+    procedure :: jm_getInstance_1 => AllBinaryFlickerAndroidImageRotationAnimationFactory_j_ccf12b7a
+    procedure :: jm_getAngleIncrement_0 => AllBinaryFlickerAndroidImageRotationAnimationFactory_j_8365eec0
+    procedure :: jm_setImage_1 => AllBinaryFlickerAndroidImageRotationAnimationFactory_j_047d482e
+    procedure :: jm_getImage_0 => AllBinaryFlickerAndroidImageRotationAnimationFactory_j_910bfab9
+    procedure :: jm_setInitialScale_1 => AllBinaryFlickerAndroidImageRotationAnimationFactory_j_df578997
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAllBinaryFlickerAndroidImageRotationAnimationFactory.InitFields;
-begin
-  Self.image := TNullImage.NULL_IMAGE;
-  
-  
-end;
+  function AllBinaryFlickerAndroidImageRotationAnimationFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllBinaryFlickerAndroidImageRotationAnimationFactory)
+      jresult => object
+    end select
+  end function
 
-function TAllBinaryFlickerAndroidImageRotationAnimationFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function AllBinaryFlickerAndroidImageRotationAnimationFactory_jnew_5(j_image, j_width, j_height, j_angleIncrement, j_animationBehaviorFactory) result(this)
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    integer(4), value :: j_angleIncrement
+    class(AnimationBehaviorFactory), target, optional :: j_animationBehaviorFactory
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AllBinaryFlickerAndroidImageRotationAnimationFactory'
+    this%f_image => NullImage_jstatic_NULL_IMAGE()
     
-
-constructor TAllBinaryFlickerAndroidImageRotationAnimationFactory.Create(image_: TImage; width: Integer; height: Integer; angleIncrement: SmallInt; animationBehaviorFactory_: TAnimationBehaviorFactory);
-begin
-    inherited Create;
-    InitFields;
-        Self.setImage(image_);
-        Self.angleIncrement := angleIncrement;
-        Self.animationBehaviorFactory := animationBehaviorFactory_;
-end;
     
+        call this%jm_setImage_1(j_image)
+        this%f_angleIncrement = j_angleIncrement
+        this%f_animationBehaviorFactory => j_animationBehaviorFactory
+  end function
 
-// throws Exception
-function TAllBinaryFlickerAndroidImageRotationAnimationFactory.getInstance(instanceId: Integer): TAnimation;
-var
-  image_: TImage;
-begin
-        image_ := TImageCopyUtil.getInstance().createImage(Self.getImage());
-        Exit(TAllBinaryFlickerAndroidImageRotationAnimation.Create(Self.getImage(), image_, TAngleInfo.getInstance(Self.angleIncrement), TAngleFactory.getInstance().TOTAL_ANGLE, Self.animationBehaviorFactory.getOrCreateInstance()));
-end;
-    
+  recursive function AllBinaryFlickerAndroidImageRotationAnimationFactory_j_ccf12b7a(this, j_instanceId) result(jresult)
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), target :: this
+    integer(4), value :: j_instanceId
+    class(Animation), pointer :: jresult
+    class(Image), pointer :: j_image
+    class(ImageCopyUtil), pointer :: jtemp1
+    class(AngleFactory), pointer :: jtemp2
+        jtemp1 => ImageCopyUtil_jm_getInstance_0()
+        j_image => jtemp1%jm_createImage_1(this%jm_getImage_0())
+        jtemp2 => AngleFactory_jm_getInstance_0()
+        jresult => AllBinaryFlickerAndroidImageRotationAnimation_jnew_5(this%jm_getImage_0(), j_image, AngleInfo_jm_getInstance_1(this%f_angleIncrement), jtemp2%f_TOTAL_ANGLE, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
+        return
+  end function
 
-function TAllBinaryFlickerAndroidImageRotationAnimationFactory.getAngleIncrement: SmallInt;
-begin
-        Exit(Self.angleIncrement);
-end;
-    
+  recursive function AllBinaryFlickerAndroidImageRotationAnimationFactory_j_8365eec0(this) result(jresult)
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), target :: this
+    integer(4) :: jresult
+        jresult = this%f_angleIncrement
+        return
+  end function
 
-procedure TAllBinaryFlickerAndroidImageRotationAnimationFactory.setImage(image_: TImage);
-begin
-        Self.image := image_;
-end;
-    
+  recursive subroutine AllBinaryFlickerAndroidImageRotationAnimationFactory_j_047d482e(this, j_image)
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), target :: this
+    class(Image), target, optional :: j_image
+        this%f_image => j_image
+  end subroutine
 
-function TAllBinaryFlickerAndroidImageRotationAnimationFactory.getImage: TImage;
-begin
-        Exit(Self.image);
-end;
-    
+  recursive function AllBinaryFlickerAndroidImageRotationAnimationFactory_j_910bfab9(this) result(jresult)
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), target :: this
+    class(Image), pointer :: jresult
+        jresult => this%f_image
+        return
+  end function
 
-procedure TAllBinaryFlickerAndroidImageRotationAnimationFactory.setInitialScale(scaleProperties_: TScaleProperties);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AllBinaryFlickerAndroidImageRotationAnimationFactory_j_df578997(this, j_scaleProperties)
+    class(AllBinaryFlickerAndroidImageRotationAnimationFactory), target :: this
+    class(ScaleProperties), target, optional :: j_scaleProperties
+    continue
+  end subroutine
+end module AllBinaryFlickerAndroidImageRotationAnimationFactory_m
 

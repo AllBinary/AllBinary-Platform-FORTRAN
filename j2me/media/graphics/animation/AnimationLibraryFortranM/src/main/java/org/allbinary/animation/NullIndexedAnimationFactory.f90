@@ -31,15 +31,15 @@ module NullIndexedAnimationFactory_m
   end type
 
   ! NullIndexedAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullIndexedAnimationFactory_jas_ProceduralAnimationInt_6d510353
     class(NullIndexedAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => NullIndexedAnimationFactory_jas_ProceduralAnimationInt_e65927bb
   end type
 
   type(JRef), allocatable, save :: NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_ARRAY(:)
   logical, save :: NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_ARRAY = .false.
-  class(NullIndexedAnimationFactory), pointer, save :: NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_FACTORY => null()
+  class(NullIndexedAnimationFactory), pointer, save :: NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATI_f59994cb => null()
   logical, save :: NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_FACTORY = .false.
 
 contains
@@ -52,25 +52,27 @@ contains
     select type (object)
     class is (NullIndexedAnimationFactory)
       jresult => object
+    class is (NullIndexedAnimationFactory_jas_ProceduralAnimationInt_6d510353)
+      jresult => object%jtarget
     end select
   end function
 
-  function NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function NullIndexedAnimationFactory_jas_ProceduralAnimationInt_eee7aa62(object) result(jresult)
     class(NullIndexedAnimationFactory), target :: object
-    class(NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(NullIndexedAnimationFactory_jas_ProceduralAnimationInt_6d510353), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'NullIndexedAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(NullIndexedAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function NullIndexedAnimationFactory_jas_ProceduralAnimationInt_e65927bb(this, j_animationInterface) result(jresult)
+    class(NullIndexedAnimationFactory_jas_ProceduralAnimationInt_6d510353), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
   end function
 
-  function NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMATION_ARRAY() result(jresult)
+  function NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMA_77f0078e() result(jresult)
     type(JRef), allocatable :: jresult(:)
     if (.not. NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_ARRAY) then
       NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_ARRAY = .true.
@@ -79,28 +81,28 @@ contains
     jresult = NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_ARRAY
   end function
 
-  subroutine NullIndexedAnimationFactory_jsetstatic_NULL_INDEXED_ANIMATION_ARRAY(jvalue)
+  subroutine NullIndexedAnimationFactory_jsetstatic_NULL_INDEXED_AN_08536a02(jvalue)
     type(JRef) :: jvalue(:)
     NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_ARRAY = .true.
     NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_ARRAY = jvalue
   end subroutine
 
-  function NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMATION_FACTORY() result(jresult)
+  function NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMA_26be48ff() result(jresult)
     class(NullIndexedAnimationFactory), pointer :: jresult
     if (.not. NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_FACTORY) then
       NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_FACTORY = .true.
-      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_FACTORY => NullIndexedAnimationFactory_jnew_0()
+      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATI_f59994cb => NullIndexedAnimationFactory_jnew_0()
     end if
-    jresult => NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_FACTORY
+    jresult => NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATI_f59994cb
   end function
 
-  subroutine NullIndexedAnimationFactory_jsetstatic_NULL_INDEXED_ANIMATION_FACTORY(jvalue)
+  subroutine NullIndexedAnimationFactory_jsetstatic_NULL_INDEXED_AN_2bd2de73(jvalue)
     class(NullIndexedAnimationFactory), target, optional :: jvalue
     NullIndexedAnimationFactory_jset_NULL_INDEXED_ANIMATION_FACTORY = .true.
     if (present(jvalue)) then
-      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_FACTORY => jvalue
+      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATI_f59994cb => jvalue
     else
-      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATION_FACTORY => null()
+      NullIndexedAnimationFactory_jcell_NULL_INDEXED_ANIMATI_f59994cb => null()
     end if
   end subroutine
 
@@ -114,7 +116,7 @@ contains
 
   recursive function NullIndexedAnimationFactory_jm_getFactoryInstance_0() result(jresult)
     class(NullIndexedAnimationFactory), pointer :: jresult
-        jresult => NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMATION_FACTORY()
+        jresult => NullIndexedAnimationFactory_jstatic_NULL_INDEXED_ANIMA_26be48ff()
         return
   end function
 

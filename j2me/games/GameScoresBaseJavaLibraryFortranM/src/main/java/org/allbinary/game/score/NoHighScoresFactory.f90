@@ -92,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3('Getting No HighScores', this, 'fetchHighScores')
         call j_highScoresResultsListener%jm_setHighScoresArray_1(this%f_NO_HIGH_SCORES)
   end subroutine

@@ -90,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_screenListenerInterface%jm_onFullScreen_1(j_isFullScreen)
   end subroutine
 
@@ -102,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_screenListenerInterface%jm_onFullScreenDisplay_0()
   end subroutine
 end module ScreenListenerHandler_m

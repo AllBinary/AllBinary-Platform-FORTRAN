@@ -20,6 +20,7 @@ module AccelerometerSensorUpdateProcessor_m
   use NoCompleteMotionGestureInputEventListener_m
   use SingleKeyPressGameKeyFromMotionGestureEventListener_m
   use AccelerometerSensorFactory_m
+  use AllBinaryOrientationSensor_m
   implicit none
 
   type, extends(Processor) :: AccelerometerSensorUpdateProcessor
@@ -53,9 +54,9 @@ contains
     class(Features), pointer :: jtemp1
     class(Features), pointer :: jtemp2
     class(Features), pointer :: jtemp3
-    class(AccelerometerSensorFactory), pointer :: jtemp4
-    class(AccelerometerSensorFactory), pointer :: jtemp5
-    class(AccelerometerSensorFactory), pointer :: jtemp6
+    class(AllBinaryOrientationSensor), pointer :: jtemp4
+    class(AllBinaryOrientationSensor), pointer :: jtemp5
+    class(AllBinaryOrientationSensor), pointer :: jtemp6
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -63,19 +64,26 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_sensorFeatureFactory => SensorFeatureFactory_jm_getInstance_0()
         jtemp1 => Features_jm_getInstance_0()
         if (jtemp1%jm_isFeature_1(j_sensorFeatureFactory%f_ORIENTATION_SENSORS)) then
             jtemp6 => AccelerometerSensorFactory_jm_getInstance_0()
             call jtemp6%jm_setCompleteMotionGestureInputEventListener_1(SingleKeyPressGameKeyFromMotionGestureEventListener_jnew_0())
-        else if (jtemp2%jm_isFeature_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)) then
+        else
+            jtemp2 => Features_jm_getInstance_0()
+        if (jtemp2%jm_isFeature_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)) then
             jtemp5 => AccelerometerSensorFactory_jm_getInstance_0()
             call jtemp5%jm_setCompleteMotionGestureInputEventListener_1(SingleKeyPressGameKeyFromMotionGestureEventListener_jnew_0())
-        else if (jtemp3%jm_isFeature_1(j_sensorFeatureFactory%f_NO_ORIENTATION)) then
+        else
+            jtemp3 => Features_jm_getInstance_0()
+        if (jtemp3%jm_isFeature_1(j_sensorFeatureFactory%f_NO_ORIENTATION)) then
             jtemp4 => AccelerometerSensorFactory_jm_getInstance_0()
             call jtemp4%jm_setCompleteMotionGestureInputEventListener_1(NoCompleteMotionGestureInputEventListener_jm_getInstance_0())
         else
             error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        end if
         end if
   end subroutine
 end module AccelerometerSensorUpdateProcessor_m

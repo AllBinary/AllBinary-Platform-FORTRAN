@@ -1,197 +1,293 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.configuration
+module InputAutomationModuleConfiguration_m
+  use JR_m
+  use DynamicObjectData_m
+  use DomNodeHelper_m
+  use DomSearchHelper_m
+  use ModDomHelper_m
+  use InputAutomationData_m
+  use InputAutomationModuleData_m
+  use InputAutomationModuleFactoryInterface_m
+  use LogUtil_m
+  use AbeFactory_m
+  use AbeClientInformationInterface_m
+  use CommonStrings_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.configuration
-unit InputAutomationModuleConfiguration;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, InputAutomationModuleFactoryInterface, LogUtil, AbeClientInformationInterface, CommonStrings, Document, Node;
-
-type
-  {AB:TYPES}
-  TInputAutomationModuleConfiguration = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    className: string;
-    name: string;
-    inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface;
-    procedure InitFields;
-        constructor Create; overload;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; node_: TNode); overload;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; name: string; className: string); overload;
-        constructor Create(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface); overload;
-        procedure init(abeClientInformation: IAbeClientInformationInterface; node_: TNode); overload; virtual;
-        procedure init(abeClientInformation: IAbeClientInformationInterface); overload; virtual;
-        function toDomNode(document_: TDocument): TNode; virtual;
-        function getName: string; virtual;
-        procedure setName(name: string); virtual;
-        function getClassName: string; virtual;
-        procedure setClassName(className: string); virtual;
-        function getInputAutomationModuleInterface: IInputAutomationModuleFactoryInterface; virtual;
-        procedure setInputAutomationModuleInterface(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface); virtual;
-  end;
-
-implementation
-uses
-  DynamicObjectData, DomNodeHelper, DomSearchHelper, ModDomHelper, InputAutomationData, InputAutomationModuleData, AbeFactory, NodeList;
+  type, extends(JObject) :: InputAutomationModuleConfiguration
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_className
+    character(len=:), allocatable :: f_name
+    class(InputAutomationModuleFactoryInterface), pointer :: f_inputAutomationModuleInterface => null()
+  contains
+    procedure :: jm_init_2 => InputAutomationModuleConfiguration_jm_init_2
+    procedure :: jm_init_1 => InputAutomationModuleConfiguration_jm_init_1
+    procedure :: jm_toDomNode_1 => InputAutomationModuleConfiguration_jm_toDomNode_1
+    procedure :: jm_getName_0 => InputAutomationModuleConfiguration_jm_getName_0
+    procedure :: jm_setName_1 => InputAutomationModuleConfiguration_jm_setName_1
+    procedure :: jm_getClassName_0 => InputAutomationModuleConfiguration_jm_getClassName_0
+    procedure :: jm_setClassName_1 => InputAutomationModuleConfiguration_jm_setClassName_1
+    procedure :: jm_getInputAutomationModuleInterface_0 => InputAutomationModuleConfiguration_jm_getInputAutomati_e3d63dcd
+    procedure :: jm_setInputAutomationModuleInterface_1 => InputAutomationModuleConfiguration_jm_setInputAutomati_b5ff3ada
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInputAutomationModuleConfiguration.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  
-end;
+  function InputAutomationModuleConfiguration_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationModuleConfiguration), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationModuleConfiguration)
+      jresult => object
+    end select
+  end function
+
+  recursive function InputAutomationModuleConfiguration_jnew_0() result(this)
+    class(InputAutomationModuleConfiguration), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfiguration'
+    this%f_className = ''
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TInputAutomationModuleConfiguration.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
     
-
-constructor TInputAutomationModuleConfiguration.Create(abeClientInformation: IAbeClientInformationInterface; node_: TNode);
-begin
-    inherited Create;
-    InitFields;
-        Self.init(abeClientInformation, node_);
-end;
     
+        continue
+  end function
 
-constructor TInputAutomationModuleConfiguration.Create(abeClientInformation: IAbeClientInformationInterface; name: string; className: string);
-begin
-    inherited Create;
-    InitFields;
-        Self.setName(name);
-        Self.setClassName(className);
-        Self.init(abeClientInformation);
-end;
+  recursive function InputAutomationModuleConfiguration_jnew_2(j_abeClientInformation, j_node) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(Node), target, optional :: j_node
+    class(InputAutomationModuleConfiguration), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfiguration'
+    this%f_className = ''
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TInputAutomationModuleConfiguration.Create(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.setInputAutomationModuleInterface(inputAutomationModuleInterface);
-        Self.setClassName(TJava.ToObject(Self.inputAutomationModuleInterface).ClassType.ClassName);
-end;
     
-
-// throws Exception
-procedure TInputAutomationModuleConfiguration.init(abeClientInformation: IAbeClientInformationInterface; node_: TNode);
-var
-  nodeList_: TNodeList;
-  classNameNode: TNode;
-begin
-        nodeList_ := node_.getChildNodes();
-        if (nodeList_) <> (nil) then begin
-            classNameNode := TDomSearchHelper.getNode(TDynamicObjectData.NAME, nodeList_);
-            if (classNameNode) <> (nil) then begin
-                Self.setClassName(TDomNodeHelper.getTextNodeValue(classNameNode));
-                Self.init(abeClientInformation);
-            end else begin
-                Self.logUtil.putF('Class Node Null', TJava.Box(Self), Self.commonStrings.INIT);
-            end;
-        end else begin
-            Self.logUtil.putF(TJava.ToString(TInputAutomationData.NAME) + ' Node Has No Children', TJava.Box(Self), 'Contructor');
-        end;
-end;
     
+        call this%jm_init_2(j_abeClientInformation, j_node)
+  end function
 
-procedure TInputAutomationModuleConfiguration.init(abeClientInformation: IAbeClientInformationInterface);
-begin
-        try
-            Self.logUtil.putF('Name: ' + Self.getName(), TJava.Box(Self), Self.commonStrings.INIT);
-            Self.logUtil.putF('ClassName: ' + Self.className, TJava.Box(Self), Self.commonStrings.INIT);
-            Self.setInputAutomationModuleInterface((TJava.ToObject(TAbeFactory.getInstance().getInstance().getInstance(abeClientInformation, Self.getClassName())) as IInputAutomationModuleFactoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.INIT, TJava.Box(e));
-            raise SysUtils.Exception.Create('');
-            end;
-        end;
-end;
+  recursive function InputAutomationModuleConfiguration_jnew_3(j_abeClientInformation, j_name, j_className) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_className
+    class(InputAutomationModuleConfiguration), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfiguration'
+    this%f_className = ''
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-// throws Exception
-function TInputAutomationModuleConfiguration.toDomNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  classNameNode: TNode;
-begin
-        node_ := document_.createElement(TInputAutomationModuleData.NAME);
-        classNameNode := TModDomHelper.createTextNode(document_, TDynamicObjectData.NAME, Self.getClassName());
-        node_.appendChild(classNameNode);
-        Exit(node_);
-end;
     
-
-function TInputAutomationModuleConfiguration.getName: string;
-begin
-        Exit(Self.name);
-end;
     
+        call this%jm_setName_1(j_name)
+        call this%jm_setClassName_1(j_className)
+        call this%jm_init_1(j_abeClientInformation)
+  end function
 
-procedure TInputAutomationModuleConfiguration.setName(name: string);
-begin
-        Self.logUtil.putF('Name: ' + name, TJava.Box(Self), 'setName');
-        Self.name := name;
-end;
+  recursive function InputAutomationModuleConfiguration_jnew_1(j_inputAutomationModuleInterface) result(this)
+    class(InputAutomationModuleFactoryInterface), target, optional :: j_inputAutomationModuleInterface
+    class(InputAutomationModuleConfiguration), pointer :: this
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfiguration'
+    this%f_className = ''
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-function TInputAutomationModuleConfiguration.getClassName: string;
-begin
-        Exit(Self.className);
-end;
     
-
-procedure TInputAutomationModuleConfiguration.setClassName(className: string);
-begin
-        Self.logUtil.putF('ClassName : ' + className, TJava.Box(Self), 'setClassName');
-        Self.className := className;
-end;
     
+        call this%jm_setInputAutomationModuleInterface_1(j_inputAutomationModuleInterface)
+        jtemp1 = JR_className(this%f_inputAutomationModuleInterface)
+        call this%jm_setClassName_1(jtemp1)
+  end function
 
-function TInputAutomationModuleConfiguration.getInputAutomationModuleInterface: IInputAutomationModuleFactoryInterface;
-begin
-        Exit(Self.inputAutomationModuleInterface);
-end;
-    
+  recursive subroutine InputAutomationModuleConfiguration_jm_init_2(this, j_abeClientInformation, j_node)
+    class(InputAutomationModuleConfiguration), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(Node), target, optional :: j_node
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_classNameNode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_nodeList => j_node%jm_getChildNodes_0()
+        if (associated(j_nodeList)) then
+            j_classNameNode => DomSearchHelper_jm_getNode_2(DynamicObjectData_jstatic_NAME(), j_nodeList)
+            if (associated(j_classNameNode)) then
+                call this%jm_setClassName_1(DomNodeHelper_jm_getTextNodeValue_1(j_classNameNode))
+                call this%jm_init_1(j_abeClientInformation)
+            else
+                call this%f_logUtil%jm_putF_3('Class Node Null', this, this%f_commonStrings%f_INIT)
+            end if
+        else
+            call this%f_logUtil%jm_putF_3((InputAutomationData_jstatic_NAME() // ' Node Has No Children'), this, 'Contructor')
+        end if
+  end subroutine
 
-procedure TInputAutomationModuleConfiguration.setInputAutomationModuleInterface(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface);
-begin
-        Self.logUtil.putF('InputAutomationModuleFactoryInterface : ' + TJava.ToString(inputAutomationModuleInterface), TJava.Box(Self), 'setInputAutomationModuleInterface');
-        Self.inputAutomationModuleInterface := inputAutomationModuleInterface;
-        Self.setName(Self.inputAutomationModuleInterface.getName());
-end;
+  recursive subroutine InputAutomationModuleConfiguration_jm_init_1(this, j_abeClientInformation)
+    class(InputAutomationModuleConfiguration), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(AbeFactory), pointer :: jtemp2
+    class(AbeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(('Name: ' // this%jm_getName_0()), this, this%f_commonStrings%f_INIT)
+            call this%f_logUtil%jm_putF_3(('ClassName: ' // this%f_className), this, this%f_commonStrings%f_INIT)
+            jtemp3 => AbeFactory_jm_getInstance_0()
+            jtemp2 => jtemp3%jm_getInstance_0()
+            call this%jm_setInputAutomationModuleInterface_1(InputAutomationModuleFactoryInterface_jcast(jtemp2%jm_getInstance_2(j_abeClientInformation, this%jm_getClassName_0())))
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function InputAutomationModuleConfiguration_jm_toDomNode_1(this, j_document) result(jresult)
+    class(InputAutomationModuleConfiguration), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(Node), pointer :: j_classNameNode
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_node => j_document%jm_createElement_1(InputAutomationModuleData_jstatic_NAME())
+        j_classNameNode => ModDomHelper_jm_createTextNode_3(j_document, DynamicObjectData_jstatic_NAME(), this%jm_getClassName_0())
+        call j_node%jm_appendChild_1(j_classNameNode)
+        jresult => j_node
+        return
+  end function
 
-end.
+  recursive function InputAutomationModuleConfiguration_jm_getName_0(this) result(jresult)
+    class(InputAutomationModuleConfiguration), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
+
+  recursive subroutine InputAutomationModuleConfiguration_jm_setName_1(this, j_name)
+    class(InputAutomationModuleConfiguration), target :: this
+    character(len=*), intent(in) :: j_name
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(('Name: ' // j_name), this, 'setName')
+        this%f_name = j_name
+  end subroutine
+
+  recursive function InputAutomationModuleConfiguration_jm_getClassName_0(this) result(jresult)
+    class(InputAutomationModuleConfiguration), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_className
+        return
+  end function
+
+  recursive subroutine InputAutomationModuleConfiguration_jm_setClassName_1(this, j_className)
+    class(InputAutomationModuleConfiguration), target :: this
+    character(len=*), intent(in) :: j_className
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(('ClassName : ' // j_className), this, 'setClassName')
+        this%f_className = j_className
+  end subroutine
+
+  recursive function InputAutomationModuleConfiguration_jm_getInputAutomati_e3d63dcd(this) result(jresult)
+    class(InputAutomationModuleConfiguration), target :: this
+    class(InputAutomationModuleFactoryInterface), pointer :: jresult
+        jresult => this%f_inputAutomationModuleInterface
+        return
+  end function
+
+  recursive subroutine InputAutomationModuleConfiguration_jm_setInputAutomati_b5ff3ada(this, j_inputAutomationModuleInterface)
+    class(InputAutomationModuleConfiguration), target :: this
+    class(InputAutomationModuleFactoryInterface), target, optional :: j_inputAutomationModuleInterface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(('InputAutomationModuleFactoryInterface : ' // JR_toString(j_inputAutomationModuleInterface)), this, 'setInputAutomationModuleInterface')
+        this%f_inputAutomationModuleInterface => j_inputAutomationModuleInterface
+        call this%jm_setName_1(this%f_inputAutomationModuleInterface%jm_getName_0())
+  end subroutine
+end module InputAutomationModuleConfiguration_m
 

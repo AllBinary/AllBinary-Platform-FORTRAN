@@ -14,6 +14,8 @@
 ! package org.allbinary.game.score
 module HighScoresPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use BasicColor_m
   use BasicColorFactory_m
@@ -56,7 +58,7 @@ module HighScoresPaintable_m
   type, extends(UpdateMyFontInterface) :: HighScoresPaintable_jas_UpdateMyFontInterface
     class(HighScoresPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => HighScoresPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => HighScoresPaintable_jas_UpdateMyFontInterface_jm_updat_e584c040
   end type
 
 
@@ -70,6 +72,10 @@ contains
     select type (object)
     class is (HighScoresPaintable)
       jresult => object
+    class is (HighScoresPaintable_jas_ColorChangeListener)
+      jresult => object%jtarget
+    class is (HighScoresPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -89,7 +95,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine HighScoresPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine HighScoresPaintable_jas_UpdateMyFontInterface_jm_updat_e584c040(this, j_graphics)
     class(HighScoresPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -101,7 +107,7 @@ contains
     allocate(this)
     this%jclass = 'HighScoresPaintable'
     this%f_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(HighScoresPaintable_jas_UpdateMyFontInterface_jnew(this))
     jtemp1 => BasicColorFactory_jm_getInstance_0()
     this%f_basicColor => jtemp1%f_WHITE
     this%f_highScores => NullHighScoresSingletonFactory_jm_getInstance_0()
@@ -145,9 +151,9 @@ contains
     class(HighScore), pointer :: j_highScore
     integer(4) :: j_nextScoreWidth
     class(BasicColor), pointer :: jtemp2
-    class(JObject), pointer :: jtemp3
-    class(JObject), pointer :: jtemp4
-    class(JObject), pointer :: jtemp5
+    class(Font), pointer :: jtemp3
+    class(Font), pointer :: jtemp4
+    class(Font), pointer :: jtemp5
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -155,6 +161,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_width = this%f_displayInfoSingleton%jm_getLastWidth_0()
         j_height = this%f_displayInfoSingleton%jm_getLastHeight_0()

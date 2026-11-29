@@ -1,58 +1,46 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.init
+module InitInfoDocument_m
+  use JR_m
+  use Document_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.init
-unit InitInfoDocument;
+  type, extends(JObject) :: InitInfoDocument
+    class(Document), pointer :: f_initInfoDocument => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Document;
+  function InitInfoDocument_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InitInfoDocument), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InitInfoDocument)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInitInfoDocument = class(TObject)
-  public
-    initInfoDocument: TDocument;
-    procedure InitFields;
-        constructor Create;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TInitInfoDocument.InitFields;
-begin
-  
-end;
+  recursive function InitInfoDocument_jnew_0() result(this)
+    class(InitInfoDocument), pointer :: this
+    allocate(this)
+    this%jclass = 'InitInfoDocument'
     
-
-constructor TInitInfoDocument.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+        continue
+  end function
+end module InitInfoDocument_m
 

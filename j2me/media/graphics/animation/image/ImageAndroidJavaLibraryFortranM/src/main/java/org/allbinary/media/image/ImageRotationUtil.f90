@@ -1,98 +1,126 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageRotationUtil_m
+  use JR_m
+  use Image_m
+  use Anchor_m
+  use Bitmap_m
+  use Canvas_m
+  use Matrix_m
+  use AndroidImageInterface_m
+  use ImageCreationUtil_m
+  use Graphics_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageRotationUtil;
+  type, extends(JObject) :: ImageRotationUtil
+    class(Matrix), pointer :: f_matrix => null()
+    integer(4) :: f_anchor = 0
+  contains
+    procedure :: jm_createRotatedImage_2 => ImageRotationUtil_jm_createRotatedImage_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ImageRotationUtil), pointer, save :: ImageRotationUtil_jcell_instance => null()
+  logical, save :: ImageRotationUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, Matrix;
+  function ImageRotationUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageRotationUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageRotationUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TImageRotationUtil = class(TObject)
-  public
-    matrix: TMatrix;
-    anchor: Integer;
-    class var instance: TImageRotationUtil;
-    procedure InitFields;
-        class function getInstance: TImageRotationUtil; static;
-        constructor Create;
-        function createRotatedImage(originalImage: TImage; rotationInDegrees: Integer): TImage; virtual;
-  end;
+  function ImageRotationUtil_jstatic_instance() result(jresult)
+    class(ImageRotationUtil), pointer :: jresult
+    if (.not. ImageRotationUtil_jset_instance) then
+      ImageRotationUtil_jset_instance = .true.
+      ImageRotationUtil_jcell_instance => ImageRotationUtil_jnew_0()
+    end if
+    jresult => ImageRotationUtil_jcell_instance
+  end function
 
-implementation
-uses
-  ImageCreationUtil, Anchor, Bitmap, Canvas, AndroidImageInterface;
+  subroutine ImageRotationUtil_jsetstatic_instance(jvalue)
+    class(ImageRotationUtil), target, optional :: jvalue
+    ImageRotationUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageRotationUtil_jcell_instance => jvalue
+    else
+      ImageRotationUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function ImageRotationUtil_jnew_0() result(this)
+    class(ImageRotationUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageRotationUtil'
+    this%f_matrix => Matrix_jnew_0()
+    this%f_anchor = Anchor_jstatic_TOP_LEFT()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function ImageRotationUtil_jm_getInstance_0() result(jresult)
+    class(ImageRotationUtil), pointer :: jresult
+        jresult => ImageRotationUtil_jstatic_instance()
+        return
+  end function
 
-procedure TImageRotationUtil.InitFields;
-begin
-  Self.matrix := TMatrix.Create();
-  Self.anchor := TAnchor.TOP_LEFT;
-end;
-    
-
-class function TImageRotationUtil.getInstance: TImageRotationUtil;
-begin
-        Exit(TImageRotationUtil.instance);
-end;
-    
-
-constructor TImageRotationUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TImageRotationUtil.createRotatedImage(originalImage: TImage; rotationInDegrees: Integer): TImage;
-var
-  image_: TImage;
-  bitmap_: TBitmap;
-  width: Integer;
-  height: Integer;
-  canvas_: TCanvas;
-begin
-        image_ := TImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight());
-        if image_.isMutable() then begin
-            bitmap_ := ((TJava.ToObject(image_) as IAndroidImageInterface)).getBitmap();
-            width := bitmap_.getWidth();
-            height := bitmap_.getHeight();
-            Self.matrix.setRotate(rotationInDegrees, (TJava.SignedRightShift(width, 1)), (TJava.SignedRightShift(height, 1)));
-            canvas_ := ((TJava.ToObject(image_) as IAndroidImageInterface)).getCanvas();
-            canvas_.concat(Self.matrix);
-            image_.getGraphics().drawImage(originalImage, 0, 0, Self.anchor);
-            Exit(image_);
-        end else begin
-            raise SysUtils.Exception.Create('Not Mutable');
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageRotationUtil.instance := TImageRotationUtil.Create();
-  {AB:END}
-
-end.
+  recursive function ImageRotationUtil_jm_createRotatedImage_2(this, j_originalImage, j_rotationInDegrees) result(jresult)
+    class(ImageRotationUtil), target :: this
+    class(Image), target, optional :: j_originalImage
+    integer(4), value :: j_rotationInDegrees
+    class(Image), pointer :: jresult
+    class(Image), pointer :: j_image
+    class(Bitmap), pointer :: j_bitmap
+    integer(4) :: j_width
+    integer(4) :: j_height
+    class(Canvas), pointer :: j_canvas
+    class(ImageCreationUtil), pointer :: jtemp1
+    class(Graphics), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => ImageCreationUtil_jm_getInstance_0()
+        j_image => jtemp1%jm_createImageWH_2(j_originalImage%jm_getWidth_0(), j_originalImage%jm_getHeight_0())
+        if (j_image%jm_isMutable_0()) then
+            associate (jstatic_N76030 => AndroidImageInterface_jcast(j_image))
+            j_bitmap => jstatic_N76030%jm_getBitmap_0()
+            end associate
+            j_width = j_bitmap%jm_getWidth_0()
+            j_height = j_bitmap%jm_getHeight_0()
+            call this%f_matrix%jm_setRotate_3(real(j_rotationInDegrees, 4), real((shifta(j_width, iand(1, 31))), 4), real((shifta(j_height, iand(1, 31))), 4))
+            associate (jstatic_N76296 => AndroidImageInterface_jcast(j_image))
+            j_canvas => jstatic_N76296%jm_getCanvas_0()
+            end associate
+            jdiscardString = j_canvas%jm_concat_1(this%f_matrix)
+            jtemp2 => j_image%jm_getGraphics_0()
+            call jtemp2%jm_drawImage_4(j_originalImage, 0, 0, this%f_anchor)
+            jresult => j_image
+            return
+        else
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+  end function
+end module ImageRotationUtil_m
 

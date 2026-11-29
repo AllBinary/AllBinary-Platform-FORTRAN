@@ -14,6 +14,9 @@
 ! package org.allbinary.game.displayable.canvas
 module GameInputMappingInstructionsCanvas_m
   use JR_m
+  use Command_m
+  use CommandListener_m
+  use Graphics_m
   use AllBinaryGameLayerManager_m
   use ColorFillBasePaintable_m
   use ColorFillPaintableFactory_m
@@ -21,11 +24,12 @@ module GameInputMappingInstructionsCanvas_m
   use DrawStringUtil_m
   use StringUtil_m
   use GameCommandCanvas_m
+  use Font_m
   implicit none
 
   type, extends(GameCommandCanvas) :: GameInputMappingInstructionsCanvas
     class(DrawStringUtil), pointer :: f_drawStringUtil => null()
-    character(len=:), allocatable :: f_TITLE
+    character(len=:), allocatable :: f_TITLE_jc
     type(JString), allocatable :: f_instructions(:)
     class(ColorFillBasePaintable), pointer :: f_colorFillPaintable => null()
     integer(4) :: f_anchor = 0
@@ -124,11 +128,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameInputMappingInstructionsCanvas'
-    this%f_TITLE = ''
+    this%f_TITLE_jc = ''
     this%f_drawStringUtil => DrawStringUtil_jm_getInstance_0()
-    this%f_TITLE = 'Input Instructions'
+    this%f_TITLE_jc = 'Input Instructions'
     jtemp3 => StringUtil_jm_getInstance_0()
     this%f_instructions = [JString :: JString('Add Input Mapping:'), JString('1. Select the desired action by generating a currently defined input for a given action.'), JString('(Example: Press the ''1'' key to select the Fire action)'), JString('2. Make the newly desired input for the selected action.'), JString('(Example: Press ''f'' to add it to the selected action)'), JString('Note: If the input is already mapped to another action then it will not be added. You'), JString('will need to deleted from the other action before adding it to another.'), JString('Warning: Not all keys map for a given platform and show as Unknown.'), JString(jtemp3%f_EMPTY_STRING), JString('Remove Input Mapping:'), JString('1. Select the desired action by generating a currently defined input for a given action.'), JString('(Example: Press the key ''1'' to select the Fire action)'), JString('2. Select a mapped input for the selected action.'), JString('(Example: Press the key ''1'' to select the ''1'' key input for the selected Fire action)'), JString('3. Press the Delete Key.')]
     
@@ -149,17 +154,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         call this%jm_addCommand_1(GameInputMappingInstructionsCanvas_jstatic_CLOSE())
         call this%jm_setCommandListener_1(j_cmdListener)
   end subroutine
 
-  recursive subroutine GameInputMappingInstructionsCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine GameInputMappingInstructionsCanvas_jm_paint_1(this, j_g)
     class(GameInputMappingInstructionsCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     integer(4) :: j_halfWidth
     integer(4) :: j_beginWidth
-    class(JObject), pointer :: jtemp5
+    class(Font), pointer :: jtemp5
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -167,15 +173,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_myFontProcessor%jm_process_1(j_graphics)
-        call this%f_colorFillPaintable%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_myFontProcessor%jm_process_1(j_g)
+        call this%f_colorFillPaintable%jm_paint_1(j_g)
         j_halfWidth = this%f_displayInfo%jm_getLastHalfWidth_0()
-        jtemp5 => j_graphics%jm_getFont_0()
-        j_beginWidth = (shifta(jtemp5%jm_stringWidth_1(this%f_TITLE), iand(1, 31)))
-        call j_graphics%jm_setColor_1(this%f_foregroundColor)
-        call j_graphics%jm_drawString_4(this%f_TITLE, (j_halfWidth - j_beginWidth), this%f_fontHeight, this%f_anchor)
-        call this%f_drawStringUtil%jm_drawCenterStrings_6(j_graphics, this%f_instructions, this%f_displayInfo%jm_getLastWidth_0(), this%f_fontHeight, j_halfWidth, (3 * this%f_fontHeight))
-        call this%GameCommandCanvas%jm_paint_1(j_graphics)
+        jtemp5 => j_g%jm_getFont_0()
+        j_beginWidth = (shifta(jtemp5%jm_stringWidth_1(this%f_TITLE_jc), iand(1, 31)))
+        call j_g%jm_setColor_1(this%f_foregroundColor)
+        call j_g%jm_drawString_4(this%f_TITLE_jc, (j_halfWidth - j_beginWidth), this%f_fontHeight, this%f_anchor)
+        call this%f_drawStringUtil%jm_drawCenterStrings_6(j_g, this%f_instructions, this%f_displayInfo%jm_getLastWidth_0(), this%f_fontHeight, j_halfWidth, (3 * this%f_fontHeight))
+        call this%GameCommandCanvas%jm_paint_1(j_g)
   end subroutine
 end module GameInputMappingInstructionsCanvas_m
 

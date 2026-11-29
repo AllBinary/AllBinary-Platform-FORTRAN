@@ -1,62 +1,54 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-unit NoGeographicMapCellPositionFactoryInitVisitor;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map
+module NoGeographicMapCellPositionFactoryInitVisitor_m
+  use JR_m
+  use AllBinaryTiledLayer_m
+  use GeographicMapCellPositionFactoryInitVisitorInterface_m
+  use GeographicMapCellPosition_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(GeographicMapCellPositionFactoryInitVisitorInterface) :: NoGeographicMapCellPositionFactoryInitVisitor
+  contains
+    procedure :: jm_visit_2 => NoGeographicMapCellPositionFactoryInitVisitor_jm_visit_2
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AllBinaryTiledLayer, GeographicMapCellPosition, GeographicMapCellPositionFactoryInitVisitorInterface;
+contains
 
-type
-  {AB:TYPES}
-  TNoGeographicMapCellPositionFactoryInitVisitor = class(TInterfacedObject, IGeographicMapCellPositionFactoryInitVisitorInterface)
-  public
-    function JavaObject: TObject;
-    constructor Create;
-        procedure visit(tiledLayer: TAllBinaryTiledLayer; cellPosition: TGeographicMapCellPosition); virtual;
-  end;
+  function NoGeographicMapCellPositionFactoryInitVisitor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NoGeographicMapCellPositionFactoryInitVisitor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NoGeographicMapCellPositionFactoryInitVisitor)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function NoGeographicMapCellPositionFactoryInitVisitor_jnew_0() result(this)
+    class(NoGeographicMapCellPositionFactoryInitVisitor), pointer :: this
+    allocate(this)
+    this%jclass = 'NoGeographicMapCellPositionFactoryInitVisitor'
+  end function
 
-{AB:CODE}
-
-function TNoGeographicMapCellPositionFactoryInitVisitor.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-
-constructor TNoGeographicMapCellPositionFactoryInitVisitor.Create;
-begin
-  inherited Create;
-end;
-    
-
-// throws Exception
-procedure TNoGeographicMapCellPositionFactoryInitVisitor.visit(tiledLayer: TAllBinaryTiledLayer; cellPosition: TGeographicMapCellPosition);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine NoGeographicMapCellPositionFactoryInitVisitor_jm_visit_2(this, j_tiledLayer, j_cellPosition)
+    class(NoGeographicMapCellPositionFactoryInitVisitor), target :: this
+    class(AllBinaryTiledLayer), target, optional :: j_tiledLayer
+    class(GeographicMapCellPosition), target, optional :: j_cellPosition
+    continue
+  end subroutine
+end module NoGeographicMapCellPositionFactoryInitVisitor_m
 

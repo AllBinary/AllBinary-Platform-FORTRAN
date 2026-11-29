@@ -20,7 +20,7 @@ module VectorAnimationUtil_m
 
   type, extends(JObject) :: VectorAnimationUtil
   contains
-    procedure :: jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 => VectorAnimationUtil_jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2
+    procedure :: jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 => VectorAnimationUtil_jm_toAnimationArrayFromListOfPoint_a47b5b8b
     procedure :: jm_toAnimationArrayFromListOfPointList_1 => VectorAnimationUtil_jm_toAnimationArrayFromListOfPointList_1
     procedure :: jm_toFrameArrayFromPointBasicArrayList_1 => VectorAnimationUtil_jm_toFrameArrayFromPointBasicArrayList_1
   end type
@@ -73,13 +73,13 @@ contains
         return
   end function
 
-  recursive function VectorAnimationUtil_jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2(this, j_vector, j_pointsPerFrame) result(jresult)
+  recursive function VectorAnimationUtil_jm_toAnimationArrayFromListOfPoint_a47b5b8b(this, j_vector, j_pointsPerFrame) result(jresult)
     class(VectorAnimationUtil), target :: this
     class(BasicArrayList), target, optional :: j_vector
     integer(4), value :: j_pointsPerFrame
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     integer(4) :: j_size
-    integer(4), allocatable :: j_points(:,:,:)
+    type(JIntArray2), allocatable :: j_points(:)
     class(BasicArrayList), pointer :: j_nextBasicArrayList
     integer(4), allocatable :: j_framePoints(:,:)
     integer(4) :: j_pointIndex
@@ -94,8 +94,8 @@ contains
             j_framePoints = this%jm_toFrameArrayFromPointBasicArrayList_1(j_nextBasicArrayList)
             j_pointIndex = 0
             do while ((j_pointIndex < size(j_framePoints, 1)))
-                j_points((j_index) + 1, (j_pointIndex) + 1)((0) + 1) = j_framePoints((j_pointIndex) + 1, (0) + 1)
-                j_points((j_index) + 1, (j_pointIndex) + 1)((1) + 1) = j_framePoints((j_pointIndex) + 1, (1) + 1)
+                j_points((j_index) + 1)%v((j_pointIndex) + 1, (0) + 1) = j_framePoints((j_pointIndex) + 1, (0) + 1)
+                j_points((j_index) + 1)%v((j_pointIndex) + 1, (1) + 1) = j_framePoints((j_pointIndex) + 1, (1) + 1)
                 j_pointIndex = j_pointIndex + 1
             end do
             j_index = j_index + 1
@@ -107,9 +107,9 @@ contains
   recursive function VectorAnimationUtil_jm_toAnimationArrayFromListOfPointList_1(this, j_vector) result(jresult)
     class(VectorAnimationUtil), target :: this
     class(BasicArrayList), target, optional :: j_vector
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     integer(4) :: j_size
-    integer(4), allocatable :: j_points(:,:,:)
+    type(JIntArray2), allocatable :: j_points(:)
     class(BasicArrayList), pointer :: j_nextBasicArrayList
     integer(4), allocatable :: j_framePoints(:,:)
     integer(4) :: j_pointIndex
@@ -122,11 +122,11 @@ contains
         do while ((j_index < j_size))
             j_nextBasicArrayList => BasicArrayList_jcast(j_vector%f_objectArray((j_index) + 1)%v)
             j_framePoints = this%jm_toFrameArrayFromPointBasicArrayList_1(j_nextBasicArrayList)
-            j_points((j_index) + 1, :) = JR_newIntArray2(size(j_framePoints, 1), 2)
+            j_points((j_index) + 1)%v = JR_newIntArray2(size(j_framePoints, 1), 2)
             j_pointIndex = 0
             do while ((j_pointIndex < size(j_framePoints, 1)))
-                j_points((j_index) + 1, (j_pointIndex) + 1)((0) + 1) = j_framePoints((j_pointIndex) + 1, (0) + 1)
-                j_points((j_index) + 1, (j_pointIndex) + 1)((1) + 1) = j_framePoints((j_pointIndex) + 1, (1) + 1)
+                j_points((j_index) + 1)%v((j_pointIndex) + 1, (0) + 1) = j_framePoints((j_pointIndex) + 1, (0) + 1)
+                j_points((j_index) + 1)%v((j_pointIndex) + 1, (1) + 1) = j_framePoints((j_pointIndex) + 1, (1) + 1)
                 j_pointIndex = j_pointIndex + 1
             end do
             j_index = j_index + 1

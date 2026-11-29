@@ -1,143 +1,154 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.score
+module BasicHighScoresFactory_m
+  use JR_m
+  use ARunnable_m
+  use BasicHighScoresGameInfoFactory_m
+  use GameInfo_m
+  use GameType_m
+  use GameTypeFactory_m
+  use RemoteHighScores_m
+  use LogUtil_m
+  use BooleanFactory_m
+  use SoftwareInformation_m
+  use AbeClientInformationInterface_m
+  use SecondaryThreadPool_m
+  use HighScoresBase_m
+  use HighScores_m
+  use HighScoresResultsListener_m
+  use RecordStoreHighScores_m
+  use ScoreComparator_m
+  use LastFetchHighScoresFactory_m
+  use HighScoresHelper2_m
+  use HighScoresHelperBaseInterface_m
+  use ThreadPool_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.score
-unit BasicHighScoresFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GameInfo, LogUtil, SoftwareInformation, AbeClientInformationInterface, HighScoresResultsListener, HighScoresHelperBaseInterface, HighScores, HighScoresBase;
-
-type
-  {AB:TYPES}
-  TBasicHighScoresFactory = class(THighScoresBase)
-  public
-    logUtil: TLogUtil;
-    abeClientInformation: IAbeClientInformationInterface;
-    softwareInformation: TSoftwareInformation;
-    highScoresArray: TArray<THighScores>;
-    TOP: string;
-    SCORES: string;
-    PERSONAL_HIGH_SCORES: string;
-    WORLD_TOP_SCORES: string;
-    FETCH: string;
-    procedure InitFields;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; softwareInformation_: TSoftwareInformation);
-        procedure fetchHighScores(gameInfo_: TGameInfo; highScoresResultsListener_: IHighScoresResultsListener); virtual;
-        procedure fetchHighScoresPreload(gameInfo_: TGameInfo; highScoresResultsListener_: IHighScoresResultsListener; preload: Boolean); virtual;
-        function createHighScoresHelper: IHighScoresHelperBaseInterface; virtual;
-        class function loaded(index2: Integer): Boolean; static;
-  end;
-
-implementation
-uses
-  RecordStoreHighScores, ScoreComparator, LastFetchHighScoresFactory, HighScoresHelper2, ARunnable, BasicHighScoresGameInfoFactory, GameType, GameTypeFactory, RemoteHighScores, BooleanFactory, SecondaryThreadPool;
+  type, extends(HighScoresBase) :: BasicHighScoresFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(AbeClientInformationInterface), pointer :: f_abeClientInformation => null()
+    class(SoftwareInformation), pointer :: f_softwareInformation => null()
+    type(JRef), allocatable :: f_highScoresArray(:)
+    character(len=:), allocatable :: f_TOP
+    character(len=:), allocatable :: f_SCORES
+    character(len=:), allocatable :: f_PERSONAL_HIGH_SCORES
+    character(len=:), allocatable :: f_WORLD_TOP_SCORES
+    character(len=:), allocatable :: f_FETCH
+  contains
+    procedure :: jm_fetchHighScores_2 => BasicHighScoresFactory_jm_fetchHighScores_2
+    procedure :: jm_fetchHighScoresPreload_3 => BasicHighScoresFactory_jm_fetchHighScoresPreload_3
+    procedure :: jm_createHighScoresHelper_0 => BasicHighScoresFactory_jm_createHighScoresHelper_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBasicHighScoresFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  Self.highScoresArray := TJava.NewArray<THighScores>(2);
-  Self.TOP := 'Top';
-  Self.SCORES := 'Scores';
-  Self.PERSONAL_HIGH_SCORES := 'Personal Top Scores';
-  Self.WORLD_TOP_SCORES := 'World Top Scores';
-  Self.FETCH := 'fetchHighScores';
-end;
+  function BasicHighScoresFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicHighScoresFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicHighScoresFactory)
+      jresult => object
+    end select
+  end function
+
+  recursive function BasicHighScoresFactory_jnew_2(j_abeClientInformation, j_softwareInformation) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(SoftwareInformation), target, optional :: j_softwareInformation
+    class(BasicHighScoresFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicHighScoresFactory'
+    this%f_TOP = ''
+    this%f_SCORES = ''
+    this%f_PERSONAL_HIGH_SCORES = ''
+    this%f_WORLD_TOP_SCORES = ''
+    this%f_FETCH = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TBasicHighScoresFactory.Create(abeClientInformation: IAbeClientInformationInterface; softwareInformation_: TSoftwareInformation);
-begin
-    inherited Create;
-    InitFields;
-        Self.abeClientInformation := abeClientInformation;
-        Self.softwareInformation := softwareInformation_;
-end;
     
+    this%f_highScoresArray = JR_newRefArray(2)
+    this%f_TOP = 'Top'
+    this%f_SCORES = 'Scores'
+    this%f_PERSONAL_HIGH_SCORES = 'Personal Top Scores'
+    this%f_WORLD_TOP_SCORES = 'World Top Scores'
+    this%f_FETCH = 'fetchHighScores'
+        this%f_abeClientInformation => j_abeClientInformation
+        this%f_softwareInformation => j_softwareInformation
+  end function
 
-procedure TBasicHighScoresFactory.fetchHighScores(gameInfo_: TGameInfo; highScoresResultsListener_: IHighScoresResultsListener);
-begin
-        Self.logUtil.putF('Getting Remote/Local HighScores', TJava.Box(Self), Self.FETCH);
-        Self.fetchHighScoresPreload(gameInfo_, highScoresResultsListener_, True);
-end;
-    
+  recursive subroutine BasicHighScoresFactory_jm_fetchHighScores_2(this, j_gameInfo, j_highScoresResultsListener)
+    class(BasicHighScoresFactory), target :: this
+    class(GameInfo), target, optional :: j_gameInfo
+    class(HighScoresResultsListener), target, optional :: j_highScoresResultsListener
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3('Getting Remote/Local HighScores', this, this%f_FETCH)
+        call this%jm_fetchHighScoresPreload_3(j_gameInfo, j_highScoresResultsListener, .true.)
+  end subroutine
 
-procedure TBasicHighScoresFactory.fetchHighScoresPreload(gameInfo_: TGameInfo; highScoresResultsListener_: IHighScoresResultsListener; preload: Boolean);
-begin
-        TSecondaryThreadPool.getInstance().runTask(TARunnable.Create() (* Java anonymous class body: implement it as a named class
-            
+  recursive subroutine BasicHighScoresFactory_jm_fetchHighScoresPreload_3(this, j_gameInfo, j_highScoresResultsListener, j_preload)
+    class(BasicHighScoresFactory), target :: this
+    class(GameInfo), target, optional :: j_gameInfo
+    class(HighScoresResultsListener), target, optional :: j_highScoresResultsListener
+    logical, value :: j_preload
+    class(LogUtil), pointer :: j_logUtil
+    class(GameType), pointer :: j_gameType
+    class(GameTypeFactory), pointer :: j_gameTypeFactory
+    class(GameInfo), pointer :: j_gameInfo2
+    class(ThreadPool), pointer :: jtemp1
+    class(BasicHighScoresGameInfoFactory), pointer :: jtemp2
+    class(BasicHighScoresGameInfoFactory), pointer :: jtemp3
+    class(BooleanFactory), pointer :: jtemp4
+    class(LastFetchHighScoresFactory), pointer :: jtemp5
+    logical :: jsc_N71191
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => SecondaryThreadPool_jm_getInstance_0()
+        call jtemp1%jm_runTask_1(ARunnable_jnew_0())
+  end subroutine
 
-        procedure T.run;
-var
-  logUtil_: TLogUtil;
-  gameType_: TGameType;
-  gameTypeFactory_: TGameTypeFactory;
-  gameInfo2: TGameInfo;
-begin
-                logUtil_ := TLogUtil.getInstance();
-                try
-                    logUtil_.putF(Self.commonStrings.START, TJava.Box(Self), Self.FETCH);
-                    Self.highScoresArray[0] := TRecordStoreHighScores.getInstance(Self.abeClientInformation, gameInfo_, Self.TOP, Self.PERSONAL_HIGH_SCORES, Self.SCORES, TScoreComparator.Create(True));
-                    gameType_ := gameInfo_.getGameType();
-                    gameTypeFactory_ := TGameTypeFactory.getInstance();
-                    gameInfo2 := gameInfo_;
-                    if ((gameType_) = (gameTypeFactory_.SINGLE_PLAYER)) or ((gameType_) = (gameTypeFactory_.BOT)) then begin
-                        gameInfo2 := TBasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER;
-                    end else if (gameType_) = (gameTypeFactory_.MULTI_PLAYER) then begin
-                        gameInfo2 := TBasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER;
-                    end;
-                    Self.highScoresArray[1] := TRemoteHighScores.getInstancePreload(Self.abeClientInformation, Self.softwareInformation, gameInfo2, Self.WORLD_TOP_SCORES, Self.SCORES, TBooleanFactory.getInstance().FALSE_, preload);
-                    logUtil_.putF(Self.commonStrings.END_, TJava.Box(Self), Self.FETCH);
-                    TLastFetchHighScoresFactory.getInstance().highScoresArray := Self.highScoresArray;
-                    highScoresResultsListener_.setHighScoresArray(Self.highScoresArray);
-                except
-                    on e: SysUtils.Exception do begin
-                    logUtil_.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.FETCH, TJava.Box(e));
-                    end;
-                end;
-end;
-*));
-end;
-    
+  recursive function BasicHighScoresFactory_jm_createHighScoresHelper_0(this) result(jresult)
+    class(BasicHighScoresFactory), target :: this
+    class(HighScoresHelperBaseInterface), pointer :: jresult
+        jresult => HighScoresHelper2_jnew_0()
+        return
+  end function
 
-function TBasicHighScoresFactory.createHighScoresHelper: IHighScoresHelperBaseInterface;
-begin
-        Exit(THighScoresHelper2.Create());
-end;
-    
-
-class function TBasicHighScoresFactory.loaded(index2: Integer): Boolean;
-begin
-        if (index2) >= (0) then begin
-            Exit(True);
-        end;
-        Exit(False);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicHighScoresFactory_jm_loaded_1(j_index2) result(jresult)
+    integer(4), value :: j_index2
+    logical :: jresult
+        if ((j_index2 >= 0)) then
+            jresult = .true.
+            return
+        end if
+        jresult = .false.
+        return
+  end function
+end module BasicHighScoresFactory_m
 

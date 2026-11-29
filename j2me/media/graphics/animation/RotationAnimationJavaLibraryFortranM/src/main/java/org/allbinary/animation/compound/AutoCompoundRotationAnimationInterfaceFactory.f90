@@ -25,7 +25,7 @@ module AutoCompoundRotationAnimationInterfaceFactory_m
   type, extends(CompoundAnimationInterfaceFactory) :: AutoCompoundRotationAnimationInterfaceFactory
   contains
     procedure :: jm_createArray_1 => AutoCompoundRotationAnimationInterfaceFactory_jm_createArray_1
-    procedure :: jm_createAnimation_1 => AutoCompoundRotationAnimationInterfaceFactory_jm_createAnimation_1
+    procedure :: jm_createAnimation_1 => AutoCompoundRotationAnimationInterfaceFactory_jm_creat_a261e4c0
   end type
 
 
@@ -59,7 +59,7 @@ contains
         return
   end function
 
-  recursive function AutoCompoundRotationAnimationInterfaceFactory_jm_createAnimation_1(this, j_animationInterfaceArray) result(jresult)
+  recursive function AutoCompoundRotationAnimationInterfaceFactory_jm_creat_a261e4c0(this, j_animationInterfaceArray) result(jresult)
     class(AutoCompoundRotationAnimationInterfaceFactory), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
     class(Animation), pointer :: jresult

@@ -2,6 +2,7 @@
 ! package org.allbinary.game.configuration.feature
 module MultiPlayerGameFeatureFactory_m
   use JR_m
+  use Canvas_m
   use GameCommandsFactory_m
   implicit none
 
@@ -70,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         j_canvas => Canvas_jcast(j_anyType)
         call j_canvas%jm_addCommand_1(j_gameCommandsFactory%f_QUIT_COMMAND)

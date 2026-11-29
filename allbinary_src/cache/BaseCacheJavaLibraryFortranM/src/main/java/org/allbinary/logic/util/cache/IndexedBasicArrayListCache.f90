@@ -54,6 +54,8 @@ contains
     select type (object)
     class is (IndexedBasicArrayListCache)
       jresult => object
+    class is (IndexedBasicArrayListCache_jas_CacheInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -103,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_indexedBasicArrayListCache => IndexedBasicArrayListCache_jnew_0()
         call j_indexedBasicArrayListCache%jm_init_1(j_size)
         jresult => j_indexedBasicArrayListCache
@@ -120,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_size < j_size)) then
             call this%f_list%jm_ensureCapacity_1(j_size)
             j_index = (j_size - 1)
@@ -154,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_anyType)
   end subroutine
 
@@ -167,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_cacheableInterface)
   end subroutine
 

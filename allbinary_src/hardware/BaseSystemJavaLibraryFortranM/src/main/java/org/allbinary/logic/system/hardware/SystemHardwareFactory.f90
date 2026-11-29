@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (JR_same(this%f_hardwareInterface, NoHardware_jm_getInstance_0())) then
                 jtemp1 => HardwareFactory_jm_getInstance_0()
@@ -117,11 +118,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_systemHardwareFactory => SystemHardwareFactory_jm_getInstance_0()
         j_osBuffer => StringMaker_jnew_0()
         jdiscardRef => j_osBuffer%jm_append_1(JR_unescape('Hardware Info: \n'))
         if (associated(j_systemHardwareFactory%f_hardwareInterface)) then
-            jdiscardRef => j_osBuffer%jm_append_1(JR_toString(j_systemHardwareFactory%f_hardwareInterface))
+            jdiscardRef => j_osBuffer%jm_append_1(j_systemHardwareFactory%f_hardwareInterface%jm_toString_0())
         else
             jtemp2 => StringUtil_jm_getInstance_0()
             jdiscardRef => j_osBuffer%jm_append_1(jtemp2%f_NULL_STRING)

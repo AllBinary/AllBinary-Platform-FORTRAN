@@ -16,6 +16,7 @@ module FormPlayerGameInputProcessor_m
   use JR_m
   use Processor_m
   use PlayerGameInputCompositeInterface_m
+  use PlayerGameInput_m
   implicit none
 
   type, extends(Processor) :: FormPlayerGameInputProcessor
@@ -57,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%f_playerGameInputCompositeInterface%jm_getPlayerGameInput_0()
         call jtemp1%jm_update_0()
   end subroutine

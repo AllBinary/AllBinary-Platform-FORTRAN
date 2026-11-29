@@ -1,58 +1,78 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2002 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot  
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.audio
-unit DowngradeSound;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2002 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot  
+! Generated Code Do Not Modify
+! package org.allbinary.media.audio
+module DowngradeSound_m
+  use JR_m
+  use CompositeSound_m
+  use Sound_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(CompositeSound) :: DowngradeSound
+  end type
 
-interface
+  class(Sound), pointer, save :: DowngradeSound_jcell_soundInterface => null()
+  logical, save :: DowngradeSound_jset_soundInterface = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CompositeSound, Sound;
+contains
 
-type
-  {AB:TYPES}
-  TDowngradeSound = class(TCompositeSound)
-  public
-    class var soundInterface: TSound;
-        constructor Create;
-        class function getInstance: TSound; static;
-  end;
+  function DowngradeSound_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DowngradeSound), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DowngradeSound)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function DowngradeSound_jstatic_soundInterface() result(jresult)
+    class(Sound), pointer :: jresult
+    if (.not. DowngradeSound_jset_soundInterface) then
+      DowngradeSound_jset_soundInterface = .true.
+      DowngradeSound_jcell_soundInterface => DowngradeSound_jnew_0()
+    end if
+    jresult => DowngradeSound_jcell_soundInterface
+  end function
 
-{AB:CODE}
-    
+  subroutine DowngradeSound_jsetstatic_soundInterface(jvalue)
+    class(Sound), target, optional :: jvalue
+    DowngradeSound_jset_soundInterface = .true.
+    if (present(jvalue)) then
+      DowngradeSound_jcell_soundInterface => jvalue
+    else
+      DowngradeSound_jcell_soundInterface => null()
+    end if
+  end subroutine
 
-constructor TDowngradeSound.Create;
-begin
-        inherited Create('resource:/wav/downgrade.wav');
-end;
-    
+  recursive function DowngradeSound_jnew_0() result(this)
+    class(DowngradeSound), pointer :: this
+    allocate(this)
+    this%jclass = 'DowngradeSound'
+        continue ! super()
+  end function
 
-class function TDowngradeSound.getInstance: TSound;
-begin
-        Exit(TDowngradeSound.soundInterface);
-end;
+  recursive function DowngradeSound_jm_getInstance_0() result(jresult)
+    class(Sound), pointer :: jresult
+        jresult => DowngradeSound_jstatic_soundInterface()
+        return
+  end function
+end module DowngradeSound_m
 
-initialization
-  {AB:INITIALIZATION}
-  TDowngradeSound.soundInterface := TDowngradeSound.Create();
-  {AB:END}
-
-end.
+function DowngradeSound_jnew_0_jext() result(this)
+  use DowngradeSound_m, only: JObject, DowngradeSound_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => DowngradeSound_jnew_0()
+end function
 

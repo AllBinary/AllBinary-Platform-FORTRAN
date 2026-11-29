@@ -18,6 +18,11 @@ module RecordStoreHighScores_m
   use DataInputStream_m
   use EOFException_m
   use IOException_m
+  use RecordComparator_m
+  use RecordEnumeration_m
+  use RecordStore_m
+  use RecordStoreException_m
+  use RecordStoreNotFoundException_m
   use TsUtil_m
   use GameInfo_m
   use NullRecordComparator_m
@@ -111,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'RecordStoreHighScores'
     this%f_RECORD_ID = ''
@@ -147,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => RecordStoreHighScores_jstatic_hashTable())
         j_highScoresCanBeNull => jstaticref1%jm_get_1(j_highScoreName)
         end associate
@@ -196,6 +203,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp9 => StringMaker_jnew_0()
@@ -240,6 +248,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(this%f_abeClientInformation), .true.)
@@ -300,6 +309,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(this%f_abeClientInformation), .true.)
@@ -347,6 +357,7 @@ contains
     class(StringMaker), pointer :: jtemp14
     class(StringMaker), pointer :: jtemp15
     class(StringMaker), pointer :: jtemp16
+    logical :: jsc_N74900
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -354,8 +365,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jtemp13 => this%jm_getList_0()
-        if ((associated(this%jm_getList_0()) .and. (jtemp13%jm_size_0() < this%f_MAXHIGHSCORES))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N74900 = associated(this%jm_getList_0())
+        if (jsc_N74900) then
+            jtemp13 => this%jm_getList_0()
+            jsc_N74900 = (jtemp13%jm_size_0() < this%f_MAXHIGHSCORES)
+        end if
+        if (jsc_N74900) then
             jresult = .false.
             return
         else
@@ -383,6 +399,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if ((.not. this%jm_isTooManyHighScores_0())) then
                 call this%f_logUtil%jm_putF_3('Slot Available for a High Score', this, 'isBestScore')
@@ -423,6 +440,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%HighScores%jm_toString_0())
         j_list => this%jm_getList_0()

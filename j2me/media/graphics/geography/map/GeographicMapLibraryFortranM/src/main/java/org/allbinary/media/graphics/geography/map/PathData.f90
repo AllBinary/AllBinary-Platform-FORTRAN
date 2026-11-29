@@ -1,66 +1,71 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map
+module PathData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-unit PathData;
+  type, extends(JObject) :: PathData
+    integer(4) :: f_OFFSET = 0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(PathData), pointer, save :: PathData_jcell_instance => null()
+  logical, save :: PathData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function PathData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PathData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PathData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TPathData = class(TObject)
-  public
-    OFFSET: Integer;
-    class var instance: TPathData;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TPathData; static;
-  end;
+  function PathData_jstatic_instance() result(jresult)
+    class(PathData), pointer :: jresult
+    if (.not. PathData_jset_instance) then
+      PathData_jset_instance = .true.
+      PathData_jcell_instance => PathData_jnew_0()
+    end if
+    jresult => PathData_jcell_instance
+  end function
 
-implementation
+  subroutine PathData_jsetstatic_instance(jvalue)
+    class(PathData), target, optional :: jvalue
+    PathData_jset_instance = .true.
+    if (present(jvalue)) then
+      PathData_jcell_instance => jvalue
+    else
+      PathData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function PathData_jnew_0() result(this)
+    class(PathData), pointer :: this
+    allocate(this)
+    this%jclass = 'PathData'
+    this%f_OFFSET = 400
+  end function
 
-procedure TPathData.InitFields;
-begin
-  Self.OFFSET := 400;
-end;
-
-constructor TPathData.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TPathData.getInstance: TPathData;
-begin
-        Exit(TPathData.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TPathData.instance := TPathData.Create();
-  {AB:END}
-
-end.
+  recursive function PathData_jm_getInstance_0() result(jresult)
+    class(PathData), pointer :: jresult
+        jresult => PathData_jstatic_instance()
+        return
+  end function
+end module PathData_m
 

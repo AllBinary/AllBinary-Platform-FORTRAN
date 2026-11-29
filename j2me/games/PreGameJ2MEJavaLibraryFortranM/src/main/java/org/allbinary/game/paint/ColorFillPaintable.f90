@@ -14,6 +14,7 @@
 ! package org.allbinary.game.paint
 module ColorFillPaintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use DisplayInfoSingleton_m
   use ColorFillBasePaintable_m
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setColor_1(this%f_colorP)
         call j_graphics%jm_fillRect_4(0, 0, this%f_displayInfoSingleton%jm_getLastWidth_0(), this%f_displayInfoSingleton%jm_getLastHeight_0())
   end subroutine

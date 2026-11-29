@@ -14,6 +14,7 @@
 ! package org.allbinary.image
 module AnimationFactoryImageScaleUtil_m
   use JR_m
+  use Image_m
   use AnimationFactoryInitializationVisitor_m
   use BaseImageAnimationFactory_m
   use ScaleProperties_m
@@ -113,8 +114,13 @@ contains
     class(AnimationFactoryInitializationVisitor), pointer :: j_animationFactoryInitializationVisitor
     real(4) :: j_scaleX
     real(4) :: j_scaleY
+    logical :: jsc_N68422
         j_scaleProperties => j_baseImageAnimationFactory%jm_getScalePropertiesP_0()
-        if (((j_scaleProperties%f_scaleWidth /= 0) .and. (j_scaleProperties%f_scaleHeight /= 0))) then
+        jsc_N68422 = (j_scaleProperties%f_scaleWidth /= 0)
+        if (jsc_N68422) then
+            jsc_N68422 = (j_scaleProperties%f_scaleHeight /= 0)
+        end if
+        if (jsc_N68422) then
             j_animationFactoryInitializationVisitor => j_baseImageAnimationFactory%jm_getAnimationFactoryInitializationVisitorP_0()
             j_scaleX = ((real(j_scaleProperties%f_scaleWidth, 4)) / (real(j_animationFactoryInitializationVisitor%f_width, 4)))
             j_scaleY = ((real(j_scaleProperties%f_scaleHeight, 4)) / (real(j_animationFactoryInitializationVisitor%f_height, 4)))

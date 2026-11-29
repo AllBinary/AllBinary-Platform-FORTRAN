@@ -108,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_byteArrayOutputStream => ByteArrayOutputStream_jnew_0()
         j_outputStream => DataOutputStream_jnew_1(j_byteArrayOutputStream)
         call j_outputStream%jm_writeUTF_1(this%jm_getName_0())

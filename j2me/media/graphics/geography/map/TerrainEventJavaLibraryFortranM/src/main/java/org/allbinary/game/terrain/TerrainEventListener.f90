@@ -51,6 +51,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -65,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
         jdiscardBoolean = this%f_list%jm_add_1(j_trackingEvent)
   end subroutine

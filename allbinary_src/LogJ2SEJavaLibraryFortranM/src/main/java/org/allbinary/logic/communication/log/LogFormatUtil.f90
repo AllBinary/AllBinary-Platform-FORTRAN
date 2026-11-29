@@ -130,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => this%jm_getF_2(j_className, j_functionName)
         jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getO_1(j_exception))
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPECIAL_MESSAGE)
@@ -153,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => this%jm_getF_2(j_className, j_functionName)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPECIAL_MESSAGE)
         jdiscardRef => j_stringBuffer%jm_append_1(j_specialMessage)
@@ -174,6 +176,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_TIME)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_timeStampUtil%jm_getAsString_0())
@@ -199,6 +202,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. JR_same(j_exception, this%f_nullUtil%f_NULL_OBJECT))) then
             j_stringBuffer => StringMaker_jnew_0()
             jdiscardRef => j_stringBuffer%jm_append_1(this%f_LOG_ERROR)

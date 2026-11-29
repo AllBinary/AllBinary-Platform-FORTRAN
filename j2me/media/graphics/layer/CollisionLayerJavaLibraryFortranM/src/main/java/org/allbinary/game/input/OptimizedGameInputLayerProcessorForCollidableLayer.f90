@@ -23,8 +23,8 @@ module OptimizedGameInputLayerProcessorForCollidableLayer_m
 
   type, extends(LayerProcessor) :: OptimizedGameInputLayerProcessorForCollidableLayer
   contains
-    procedure :: jm_processAt_3 => OptimizedGameInputLayerProcessorForCollidableLayer_jm_processAt_3
-    procedure :: jm_isProcessorLayer_1 => OptimizedGameInputLayerProcessorForCollidableLayer_jm_isProcessorLayer_1
+    procedure :: jm_processAt_3 => OptimizedGameInputLayerProcessorForCollidableLayer_jm__f39cb960
+    procedure :: jm_isProcessorLayer_1 => OptimizedGameInputLayerProcessorForCollidableLayer_jm__6b2d4eb1
   end type
 
 
@@ -48,7 +48,7 @@ contains
         continue ! super()
   end function
 
-  recursive subroutine OptimizedGameInputLayerProcessorForCollidableLayer_jm_processAt_3(this, j_allBinaryLayerManager, j_layerInterface, j_index)
+  recursive subroutine OptimizedGameInputLayerProcessorForCollidableLayer_jm__f39cb960(this, j_allBinaryLayerManager, j_layerInterface, j_index)
     class(OptimizedGameInputLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayerManager), target, optional :: j_allBinaryLayerManager
     class(AllBinaryLayer), target, optional :: j_layerInterface
@@ -61,11 +61,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameInputInterface => AllBinaryGameLayer_jcast(j_layerInterface)
         call j_gameInputInterface%jm_processInput_1(j_allBinaryLayerManager)
   end subroutine
 
-  recursive function OptimizedGameInputLayerProcessorForCollidableLayer_jm_isProcessorLayer_1(this, j_layerInterface) result(jresult)
+  recursive function OptimizedGameInputLayerProcessorForCollidableLayer_jm__6b2d4eb1(this, j_layerInterface) result(jresult)
     class(OptimizedGameInputLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayer), target, optional :: j_layerInterface
     logical :: jresult

@@ -2,6 +2,7 @@
 ! package org.allbinary.layer
 module ABLayerManager_m
   use JR_m
+  use Graphics_m
   use TsUtil_m
   use LogUtil_m
   use CommonStrings_m
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ABLayerManager'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -94,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_had = this%f_list%jm_remove_1(j_layerInterface)
         if (j_had) then
             continue
@@ -124,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         j_size = this%f_list%jm_size_0()
         j_index = 0
@@ -148,6 +152,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_layerManagerLogging%jm_append_1(j_layerInterface)
         jdiscardBoolean = this%f_list%jm_add_1(j_layerInterface)
   end subroutine
@@ -163,6 +168,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_layerManagerLogging%jm_appendAt_2(j_layerInterface, j_index)
         call this%f_list%jm_addAt_2(j_index, j_layerInterface)
   end subroutine
@@ -178,6 +184,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             call this%f_layerManagerLogging%jm_remove_1(j_layerInterface)
             j_result = this%f_list%jm_remove_1(j_layerInterface)
@@ -208,6 +215,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             call this%f_list%jm_clear_0()
             call this%f_layerManagerLogging%jm_clear_0()
@@ -223,6 +231,7 @@ contains
     class(ABLayer), pointer :: j_comp
     integer(4) :: j_index
     integer(4) :: jtemp1
+    logical :: jsc_N70409
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -230,14 +239,20 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             continue
-            j_index = j_index - 1
-            jtemp1 = j_index
             j_index = this%f_list%jm_size_0()
-            do while ((jtemp1 >= 0))
+            do
+                j_index = j_index - 1
+            jtemp1 = j_index
+                if (.not. ((jtemp1 >= 0))) exit
                 j_comp => ABLayer_jcast(this%f_list%f_objectArray((j_index) + 1)%v)
-                if ((associated(j_comp) .and. j_comp%jm_isVisible_0())) then
+                jsc_N70409 = associated(j_comp)
+                if (jsc_N70409) then
+                    jsc_N70409 = j_comp%jm_isVisible_0()
+                end if
+                if (jsc_N70409) then
                     call j_comp%jm_paint_1(j_g)
                 end if
             end do

@@ -1,89 +1,110 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.health
+module HealthBarAnimationInterfaceFactory_m
+  use JR_m
+  use Animation_m
+  use AnimationInterfaceFactoryInterface_m
+  use ProceduralAnimationInterfaceFactoryInterface_m
+  use AllBinaryLayer_m
+  use ScaleProperties_m
+  use HealthBarThreedAnimation_m
+  use HealthBarAnimation_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.health
-unit HealthBarAnimationInterfaceFactory;
+  type, extends(AnimationInterfaceFactoryInterface) :: HealthBarAnimationInterfaceFactory
+  contains
+    procedure :: jm_getInstanceByLocation_2 => HealthBarAnimationInterfaceFactory_jm_getInstanceByLocation_2
+    procedure :: jm_getInstance_1 => HealthBarAnimationInterfaceFactory_jm_getInstance_1
+    procedure :: jm_getInstanceAnimation_1 => HealthBarAnimationInterfaceFactory_jm_getInstanceAnimation_1
+    procedure :: jm_setInitialScale_1 => HealthBarAnimationInterfaceFactory_jm_setInitialScale_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Animation, AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface, AllBinaryLayer, ScaleProperties, HealthBarAnimation, BasicAnimationInterfaceFactoryInterface;
-
-type
-  {AB:TYPES}
-  THealthBarAnimationInterfaceFactory = class(TInterfacedObject, IAnimationInterfaceFactoryInterface, IProceduralAnimationInterfaceFactoryInterface, IBasicAnimationInterfaceFactoryInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstanceByLocation(layerInterface: TAllBinaryLayer; location: Integer): THealthBarAnimation; virtual;
-        function getInstance(instanceId: Integer): TAnimation; virtual;
-        function getInstanceAnimation(animationInterface: TAnimation): TAnimation; virtual;
-        procedure setInitialScale(scaleProperties_: TScaleProperties); virtual;
-  end;
-
-implementation
-uses
-  HealthBarThreedAnimation;
+  ! HealthBarAnimationInterfaceFactory used as a ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_f8fd0a65
+    class(HealthBarAnimationInterfaceFactory), pointer :: jtarget => null()
+  contains
+    procedure :: jm_getInstanceAnimation_1 => HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_322d9c4d
+  end type
 
 
-{AB:CODE}
+contains
 
-function THealthBarAnimationInterfaceFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function HealthBarAnimationInterfaceFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(HealthBarAnimationInterfaceFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (HealthBarAnimationInterfaceFactory)
+      jresult => object
+    class is (HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_f8fd0a65)
+      jresult => object%jtarget
+    end select
+  end function
 
-constructor THealthBarAnimationInterfaceFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_df5f3e90(object) result(jresult)
+    class(HealthBarAnimationInterfaceFactory), target :: object
+    class(HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_f8fd0a65), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'HealthBarAnimationInterfaceFactory'
+    jresult%jtarget => object
+  end function
 
-// throws Exception
-function THealthBarAnimationInterfaceFactory.getInstanceByLocation(layerInterface: TAllBinaryLayer; location: Integer): THealthBarAnimation;
-begin
-        Exit(THealthBarThreedAnimation.Create(layerInterface, location));
-end;
-    
+  recursive function HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_322d9c4d(this, j_animationInterface) result(jresult)
+    class(HealthBarAnimationInterfaceFactory_jas_ProceduralAnima_f8fd0a65), target :: this
+    class(Animation), target, optional :: j_animationInterface
+    class(Animation), pointer :: jresult
+    jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
+  end function
 
-// throws Exception
-function THealthBarAnimationInterfaceFactory.getInstance(instanceId: Integer): TAnimation;
-begin
-        Exit(nil);
-end;
-    
+  recursive function HealthBarAnimationInterfaceFactory_jnew_0() result(this)
+    class(HealthBarAnimationInterfaceFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'HealthBarAnimationInterfaceFactory'
+        continue
+  end function
 
-// throws Exception
-function THealthBarAnimationInterfaceFactory.getInstanceAnimation(animationInterface: TAnimation): TAnimation;
-begin
-        Exit(nil);
-end;
-    
+  recursive function HealthBarAnimationInterfaceFactory_jm_getInstanceByLocation_2(this, j_layerInterface, j_location) result(jresult)
+    class(HealthBarAnimationInterfaceFactory), target :: this
+    class(AllBinaryLayer), target, optional :: j_layerInterface
+    integer(4), value :: j_location
+    class(HealthBarAnimation), pointer :: jresult
+        jresult => HealthBarThreedAnimation_jnew_2(j_layerInterface, j_location)
+        return
+  end function
 
-procedure THealthBarAnimationInterfaceFactory.setInitialScale(scaleProperties_: TScaleProperties);
-begin
-end;
+  recursive function HealthBarAnimationInterfaceFactory_jm_getInstance_1(this, j_instanceId) result(jresult)
+    class(HealthBarAnimationInterfaceFactory), target :: this
+    integer(4), value :: j_instanceId
+    class(Animation), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function HealthBarAnimationInterfaceFactory_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
+    class(HealthBarAnimationInterfaceFactory), target :: this
+    class(Animation), target, optional :: j_animationInterface
+    class(Animation), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-end.
+  recursive subroutine HealthBarAnimationInterfaceFactory_jm_setInitialScale_1(this, j_scaleProperties)
+    class(HealthBarAnimationInterfaceFactory), target :: this
+    class(ScaleProperties), target, optional :: j_scaleProperties
+    continue
+  end subroutine
+end module HealthBarAnimationInterfaceFactory_m
 

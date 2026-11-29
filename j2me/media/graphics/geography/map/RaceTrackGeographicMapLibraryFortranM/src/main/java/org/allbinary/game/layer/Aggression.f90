@@ -1,110 +1,116 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module Aggression_m
+  use JR_m
+  use SmallIntegerSingletonFactory_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit Aggression;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TAggression = class(TObject)
-  public
-    ram: Integer;
-    projectile: Integer;
-    drops: Integer;
-    procedure InitFields;
-        constructor Create(ram: Integer; projectile: Integer; drops: Integer);
-        function getRam: Integer; virtual;
-        procedure setRam(ram: Integer); virtual;
-        function getProjectile: Integer; virtual;
-        procedure setProjectile(projectile: Integer); virtual;
-        function getDrops: Integer; virtual;
-        procedure setDrops(drops: Integer); virtual;
-  end;
-
-implementation
-uses
-  SmallIntegerSingletonFactory;
+  type, extends(JObject) :: Aggression
+    integer(4) :: f_ram = 0
+    integer(4) :: f_projectile = 0
+    integer(4) :: f_drops = 0
+  contains
+    procedure :: jm_getRam_0 => Aggression_jm_getRam_0
+    procedure :: jm_setRam_1 => Aggression_jm_setRam_1
+    procedure :: jm_getProjectile_0 => Aggression_jm_getProjectile_0
+    procedure :: jm_setProjectile_1 => Aggression_jm_setProjectile_1
+    procedure :: jm_getDrops_0 => Aggression_jm_getDrops_0
+    procedure :: jm_setDrops_1 => Aggression_jm_setDrops_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAggression.InitFields;
-begin
-  Self.ram := TSmallIntegerSingletonFactory.getInstance().getAt(0);
-  Self.projectile := TSmallIntegerSingletonFactory.getInstance().getAt(0);
-  Self.drops := TSmallIntegerSingletonFactory.getInstance().getAt(0);
-end;
-    
+  function Aggression_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Aggression), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Aggression)
+      jresult => object
+    end select
+  end function
 
-constructor TAggression.Create(ram: Integer; projectile: Integer; drops: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.setRam(ram);
-        Self.setProjectile(projectile);
-        Self.setDrops(drops);
-end;
-    
+  recursive function Aggression_jnew_3(j_ram, j_projectile, j_drops) result(this)
+    integer(4), value :: j_ram
+    integer(4), value :: j_projectile
+    integer(4), value :: j_drops
+    class(Aggression), pointer :: this
+    class(SmallIntegerSingletonFactory), pointer :: jtemp1
+    class(SmallIntegerSingletonFactory), pointer :: jtemp2
+    class(SmallIntegerSingletonFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Aggression'
+    jtemp1 => SmallIntegerSingletonFactory_jm_getInstance_0()
+    this%f_ram = jtemp1%jm_getAt_1(0)
+    jtemp2 => SmallIntegerSingletonFactory_jm_getInstance_0()
+    this%f_projectile = jtemp2%jm_getAt_1(0)
+    jtemp3 => SmallIntegerSingletonFactory_jm_getInstance_0()
+    this%f_drops = jtemp3%jm_getAt_1(0)
+        call this%jm_setRam_1(j_ram)
+        call this%jm_setProjectile_1(j_projectile)
+        call this%jm_setDrops_1(j_drops)
+  end function
 
-function TAggression.getRam: Integer;
-begin
-        Exit(Self.ram);
-end;
-    
+  recursive function Aggression_jm_getRam_0(this) result(jresult)
+    class(Aggression), target :: this
+    integer(4) :: jresult
+        jresult = this%f_ram
+        return
+  end function
 
-procedure TAggression.setRam(ram: Integer);
-begin
-        Self.ram := ram;
-end;
-    
+  recursive subroutine Aggression_jm_setRam_1(this, j_ram)
+    class(Aggression), target :: this
+    integer(4), value :: j_ram
+        this%f_ram = j_ram
+  end subroutine
 
-function TAggression.getProjectile: Integer;
-begin
-        Exit(Self.projectile);
-end;
-    
+  recursive function Aggression_jm_getProjectile_0(this) result(jresult)
+    class(Aggression), target :: this
+    integer(4) :: jresult
+        jresult = this%f_projectile
+        return
+  end function
 
-procedure TAggression.setProjectile(projectile: Integer);
-begin
-        Self.projectile := projectile;
-end;
-    
+  recursive subroutine Aggression_jm_setProjectile_1(this, j_projectile)
+    class(Aggression), target :: this
+    integer(4), value :: j_projectile
+        this%f_projectile = j_projectile
+  end subroutine
 
-function TAggression.getDrops: Integer;
-begin
-        Exit(Self.drops);
-end;
-    
+  recursive function Aggression_jm_getDrops_0(this) result(jresult)
+    class(Aggression), target :: this
+    integer(4) :: jresult
+        jresult = this%f_drops
+        return
+  end function
 
-procedure TAggression.setDrops(drops: Integer);
-begin
-        Self.drops := drops;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine Aggression_jm_setDrops_1(this, j_drops)
+    class(Aggression), target :: this
+    integer(4), value :: j_drops
+        this%f_drops = j_drops
+  end subroutine
+end module Aggression_m
 

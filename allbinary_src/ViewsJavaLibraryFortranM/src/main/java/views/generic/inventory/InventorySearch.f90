@@ -1,161 +1,188 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.generic.inventory
+module InventorySearch_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use StoreFrontInterface_m
+  use BasicItemData_m
+  use StaticPagesEntity_m
+  use LogUtil_m
+  use SearchParams_m
+  use SearchRequest_m
+  use InputOutputTypeData_m
+  use AbPathData_m
+  use StringMaker_m
+  use StringValidationUtil_m
+  use Replace_m
+  use AbeClientInformationInterface_m
+  use ServiceClientInformationInterfaceFactory_m
+  use CommonSeps_m
+  use CommonStrings_m
+  use InventoryViewSearchInterface_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use InventorySearchUtil_m
+  use InventorySearchProductUtil_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.generic.inventory
-unit InventorySearch;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicItemData, LogUtil, SearchRequest, CommonStrings, InventoryViewSearchInterface;
-
-type
-  {AB:TYPES}
-  TInventorySearch = class(TInterfacedObject, IInventoryViewSearchInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    basicItemData: TBasicItemData;
-    searchRequest: TSearchRequest;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(searchRequest_: TSearchRequest);
-        function searchSingleStaticPage: string; virtual;
-        function searchSingleDynamicPage: string; virtual;
-        function search: TArray<string>; virtual;
-        function getProduct(product: string): string; virtual;
-  end;
-
-implementation
-uses
-  InventorySearchUtil, InventorySearchProductUtil, BasicArrayList, BasicArrayListD, StoreFrontInterface, StaticPagesEntity, SearchParams, InputOutputTypeData, AbPathData, StringMaker, Replace, AbeClientInformationInterface, ServiceClientInformationInterfaceFactory, CommonSeps;
+  type, extends(InventoryViewSearchInterface) :: InventorySearch
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(BasicItemData), pointer :: f_basicItemData => null()
+    class(SearchRequest), pointer :: f_searchRequest => null()
+  contains
+    procedure :: jm_searchSingleStaticPage_0 => InventorySearch_jm_searchSingleStaticPage_0
+    procedure :: jm_searchSingleDynamicPage_0 => InventorySearch_jm_searchSingleDynamicPage_0
+    procedure :: jm_search_0 => InventorySearch_jm_search_0
+    procedure :: jm_getProduct_1 => InventorySearch_jm_getProduct_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInventorySearch.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.basicItemData := TBasicItemData.getInstance();
-  
-end;
+  function InventorySearch_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InventorySearch), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InventorySearch)
+      jresult => object
+    end select
+  end function
 
-function TInventorySearch.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function InventorySearch_jnew_1(j_searchRequest) result(this)
+    class(SearchRequest), target, optional :: j_searchRequest
+    class(InventorySearch), pointer :: this
+    allocate(this)
+    this%jclass = 'InventorySearch'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_basicItemData => BasicItemData_jm_getInstance_0()
     
+        continue ! super()
+        this%f_searchRequest => j_searchRequest
+  end function
 
-constructor TInventorySearch.Create(searchRequest_: TSearchRequest);
-begin
-        inherited Create();
-        InitFields;
-        Self.searchRequest := searchRequest_;
-end;
-    
+  recursive function InventorySearch_jm_searchSingleStaticPage_0(this) result(jresult)
+    class(InventorySearch), target :: this
+    character(len=:), allocatable :: jresult
+    class(StoreFrontInterface), pointer :: j_storeFront
+    class(SearchParams), pointer :: j_searchParams
+    class(HashMap), pointer :: j_columnValueHashMap
+    character(len=:), allocatable :: j_file
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_filePath
+    class(StaticPagesEntity), pointer :: jtemp1
+    class(Replace), pointer :: jtemp2
+    class(CommonSeps), pointer :: jtemp3
+    class(StringValidationUtil), pointer :: jtemp4
+    class(SearchParams), pointer :: jtemp5
+    class(AbPathData), pointer :: jtemp6
+    class(InputOutputTypeData), pointer :: jtemp7
+    class(Replace), pointer :: jtemp8
+    class(CommonSeps), pointer :: jtemp9
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_storeFront => this%f_searchRequest%jm_getStoreFront_0()
+            j_searchParams => this%f_searchRequest%jm_getParams_0()
+            j_columnValueHashMap => j_searchParams%jm_get_0()
+            jtemp3 => CommonSeps_jm_getInstance_0()
+            jtemp2 => Replace_jnew_2('-', jtemp3%f_SPACE)
+            jtemp1 => StaticPagesEntity_jnew_0()
+            j_file = jtemp1%jm_getFile_2(j_storeFront%jm_getName_0(), jtemp2%jm_all_1(JR_toString(j_columnValueHashMap%jm_get_1(this%f_basicItemData%f_KEYWORDS))))
+            jtemp4 => StringValidationUtil_jm_getInstance_0()
+            if (jtemp4%jm_isEmpty_1(j_file)) then
+                jresult = null()
+                return
+            else
+                j_stringBuffer => StringMaker_jnew_0()
+                jdiscardRef => j_stringBuffer%jm_append_1(j_storeFront%jm_getCurrentHostName_0())
+                jdiscardRef => j_stringBuffer%jm_append_1(j_storeFront%jm_getCurrentHostNamePath_0())
+                jdiscardRef => j_stringBuffer%jm_append_1(j_storeFront%jm_getStaticPath_0())
+                jdiscardRef => j_stringBuffer%jm_append_1(j_file)
+                jtemp5 => this%f_searchRequest%jm_getParams_0()
+                jdiscardRef => j_stringBuffer%jm_append_1(jtemp5%jm_getEndPage_0())
+                jtemp6 => AbPathData_jm_getInstance_0()
+                jdiscardRef => j_stringBuffer%jm_append_1(jtemp6%f_EXTENSION_SEP)
+                jtemp7 => InputOutputTypeData_jm_getInstance_0()
+                jdiscardRef => j_stringBuffer%jm_append_1(jtemp7%f_DEFAULT)
+                jtemp9 => CommonSeps_jm_getInstance_0()
+                jtemp8 => Replace_jnew_2(jtemp9%f_SPACE, '%20')
+                j_filePath = jtemp8%jm_all_1(j_stringBuffer%jm_toString_0())
+                jresult = j_filePath
+                return
+            end if
+  end function
 
-// throws Exception
-function TInventorySearch.searchSingleStaticPage: string;
-var
-  storeFront: IStoreFrontInterface;
-  searchParams_: TSearchParams;
-  columnValueHashMap: TJavaHashMap<TObject, TObject>;
-  file_: string;
-  stringBuffer: TStringMaker;
-  filePath: string;
-begin
-        try
-            storeFront := Self.searchRequest.getStoreFront();
-            searchParams_ := Self.searchRequest.getParams();
-            columnValueHashMap := searchParams_.get();
-            file_ := TStaticPagesEntity.Create().getFile(storeFront.getName(), TReplace.Create('-', TCommonSeps.getInstance().SPACE).all(TJava.UnboxString(TJava.ToObject(columnValueHashMap.get(TJava.Box(Self.basicItemData.KEYWORDS))))));
-            if (file_ = '') then begin
-                Exit(nil);
-            end else begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append(storeFront.getCurrentHostName());
-                stringBuffer.append(storeFront.getCurrentHostNamePath());
-                stringBuffer.append(storeFront.getStaticPath());
-                stringBuffer.append(file_);
-                stringBuffer.append(Self.searchRequest.getParams().getEndPage());
-                stringBuffer.append(TAbPathData.getInstance().EXTENSION_SEP);
-                stringBuffer.append(TInputOutputTypeData.getInstance().DEFAULT);
-                filePath := TReplace.Create(TCommonSeps.getInstance().SPACE, '%20').all(stringBuffer.toString());
-                Exit(filePath);
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING) then begin
-                Self.logUtil.put(Self.commonStrings.FAILURE, TJava.Box(Self), 'searchSingleStaticPage', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create('Failed retrieve Single Product Page Static');
-            end;
-        end;
-end;
-    
+  recursive function InventorySearch_jm_searchSingleDynamicPage_0(this) result(jresult)
+    class(InventorySearch), target :: this
+    character(len=:), allocatable :: jresult
+    type(JString), allocatable :: j_str(:)
+    integer(4) :: jtemp11
+    class(SearchParams), pointer :: jtemp12
+    class(LogConfigTypeFactory), pointer :: jtemp13
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_str = this%jm_search_0()
+            jtemp12 => this%f_searchRequest%jm_getParams_0()
+            jtemp11 = jtemp12%jm_getStartPageInt_0()
+            jresult = j_str((int(jtemp11, 4)) + 1)%v
+            return
+  end function
 
-// throws Exception
-function TInventorySearch.searchSingleDynamicPage: string;
-var
-  str: TArray<string>;
-begin
-        try
-            str := Self.search();
-            Exit(str[Self.searchRequest.getParams().getStartPageInt().intValue()]);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR) then begin
-                Self.logUtil.put(Self.commonStrings.FAILURE, TJava.Box(Self), 'searchSingleDynamicPage', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create('Failed retrieve Single Product Page Dynamically');
-            end;
-        end;
-end;
-    
+  recursive function InventorySearch_jm_search_0(this) result(jresult)
+    class(InventorySearch), target :: this
+    type(JString), allocatable :: jresult(:)
+    class(AbeClientInformationInterface), pointer :: j_abeClientInformation
+    class(InventorySearchUtil), pointer :: j_inventorySearchUtil
+    class(BasicArrayList), pointer :: j_vector
+        j_abeClientInformation => ServiceClientInformationInterfaceFactory_jm_getInstance_0()
+        j_inventorySearchUtil => InventorySearchUtil_jm_getInstance_0()
+        j_vector => j_inventorySearchUtil%jm_getBasicItemIdColumn_1(this%f_searchRequest)
+        jresult = j_inventorySearchUtil%jm_search_3(j_abeClientInformation, this%f_searchRequest, j_vector)
+        return
+  end function
 
-// throws Exception
-function TInventorySearch.search: TArray<string>;
-var
-  abeClientInformation: IAbeClientInformationInterface;
-  inventorySearchUtil_: TInventorySearchUtil;
-  vector: TBasicArrayList;
-begin
-        abeClientInformation := TServiceClientInformationInterfaceFactory.getInstance();
-        inventorySearchUtil_ := TInventorySearchUtil.getInstance();
-        vector := inventorySearchUtil_.getBasicItemIdColumn(Self.searchRequest);
-        Exit(inventorySearchUtil_.search(abeClientInformation, Self.searchRequest, vector));
-end;
-    
-
-// throws Exception
-function TInventorySearch.getProduct(product: string): string;
-var
-  abeClientInformation: IAbeClientInformationInterface;
-begin
-        abeClientInformation := TServiceClientInformationInterfaceFactory.getInstance();
-        Exit(TInventorySearchProductUtil.getInstance().getProduct(abeClientInformation, Self.searchRequest, product));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InventorySearch_jm_getProduct_1(this, j_product) result(jresult)
+    class(InventorySearch), target :: this
+    character(len=*), intent(in) :: j_product
+    character(len=:), allocatable :: jresult
+    class(AbeClientInformationInterface), pointer :: j_abeClientInformation
+    class(InventorySearchProductUtil), pointer :: jtemp14
+        j_abeClientInformation => ServiceClientInformationInterfaceFactory_jm_getInstance_0()
+        jtemp14 => InventorySearchProductUtil_jm_getInstance_0()
+        jresult = jtemp14%jm_getProduct_3(j_abeClientInformation, this%f_searchRequest, j_product)
+        return
+  end function
+end module InventorySearch_m
 

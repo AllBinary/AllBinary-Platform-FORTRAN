@@ -14,6 +14,9 @@
 ! package org.allbinary.graphics.canvas.transition.progress
 module ProgressCanvas_m
   use JR_m
+  use CommandListener_m
+  use Font_m
+  use Graphics_m
   use NullCanvas_m
   use NullCommandListener_m
   use Processor_m
@@ -115,6 +118,10 @@ contains
     select type (object)
     class is (ProgressCanvas)
       jresult => object
+    class is (ProgressCanvas_jas_PaintableInterface)
+      jresult => object%jtarget
+    class is (ProgressCanvas_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -173,7 +180,7 @@ contains
     this%f_maxValue = 100.0
     
     this%f_TEXT_u4 = this%f_commonStrings%f_LOADING
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(ProgressCanvas_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     this%f_allbinaryMidlet => AllBinaryMidlet_jm_getNullInstance_0()
     
@@ -206,6 +213,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         call this%f_gauge%jm_setHeight_1((j_font%jm_getHeight_0() + 2))
         this%f_myFontProcessor => MyFontProcessor_jm_getInstance_0()
@@ -245,6 +253,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_START_METHOD_NAME)
         call this%jm_setBackground_1(.true.)
         call this%f_gauge%jm_setHeight_1(30)
@@ -266,6 +275,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_START_BACKGROUND)
         call this%jm_setBackground_1(j_background)
         this%f_myFontProcessor => this%f_updateMyFontProcessor
@@ -286,6 +296,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => GameCommandsFactory_jm_getInstance_0()
         call this%f_allbinaryMidlet%jm_commandAction_2(jtemp3%f_SHOW_GAME_CANVAS, NullCanvas_jstatic_NULL_CANVAS())
         this%f_inProgress = .false.
@@ -301,6 +312,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_progressEndListener%jm_onEndEvent_0()
         this%f_inGameProcessor => this%f_IN_GAME_PROCESSOR
   end subroutine
@@ -314,6 +326,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_END_METHOD_NAME)
         call this%f_gauge%jm_setValue_1(this%jm_getMaxValue_0())
         call this%jm_endActual_0()
@@ -329,6 +342,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_progressEndListener%jm_onEndEvent_0()
         call this%f_gauge%jm_setValue_1(this%jm_getMaxValue_0())
         this%f_inGameProcessor => this%f_IN_GAME_PROCESSOR
@@ -358,7 +372,7 @@ contains
     class(StringMaker), pointer :: jtemp4
     class(StringMaker), pointer :: jtemp5
     class(StringMaker), pointer :: jtemp6
-    class(Integer), pointer :: jtemp7
+    integer(4) :: jtemp7
     class(SmallIntegerSingletonFactory), pointer :: jtemp8
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -367,11 +381,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp8 => SmallIntegerSingletonFactory_jm_getInstance_0()
-        jtemp7 => jtemp8%jm_getAt_1(j_index)
+        jtemp7 = jtemp8%jm_getAt_1(j_index)
         jtemp6 => StringMaker_jnew_0()
         jtemp5 => jtemp6%jm_append_1(j_text)
-        jtemp4 => jtemp5%jm_append_1(jtemp7%jm_toString_0())
+        jtemp4 => jtemp5%jm_append_1(JR_toString(jtemp7))
         call this%jm_setText_1(jtemp4%jm_toString_0())
         call this%f_gauge%jm_setValue_1((this%f_gauge%jm_getValue_0() + (this%jm_getMaxValue_0() / real(j_value, 4))))
   end subroutine
@@ -384,7 +399,7 @@ contains
     class(StringMaker), pointer :: jtemp9
     class(StringMaker), pointer :: jtemp10
     class(StringMaker), pointer :: jtemp11
-    class(Integer), pointer :: jtemp12
+    integer(4) :: jtemp12
     class(SmallIntegerSingletonFactory), pointer :: jtemp13
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -393,11 +408,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp13 => SmallIntegerSingletonFactory_jm_getInstance_0()
-        jtemp12 => jtemp13%jm_getAt_1(j_index)
+        jtemp12 = jtemp13%jm_getAt_1(j_index)
         jtemp11 => StringMaker_jnew_0()
         jtemp10 => jtemp11%jm_append_1(j_text)
-        jtemp9 => jtemp10%jm_append_1(jtemp12%jm_toString_0())
+        jtemp9 => jtemp10%jm_append_1(JR_toString(jtemp12))
         call this%jm_setText_1(jtemp9%jm_toString_0())
         call PreLogUtil_jm_put_3(this%f_text_u0, this, this%f_ADD_PORTION)
         call this%f_gauge%jm_setValue_1((this%f_gauge%jm_getValue_0() + (this%jm_getMaxValue_0() / real(j_value, 4))))
@@ -414,6 +430,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. JR_strEquals(this%f_text_u0, j_text))) then
             call PreLogUtil_jm_put_3(j_text, this, this%f_ADD_PORTION)
         end if
@@ -431,13 +448,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_value = real(j_value, 4)
         call this%f_gauge%jm_setValue_1(real(j_value, 4))
   end subroutine
 
-  recursive subroutine ProgressCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine ProgressCanvas_jm_paint_1(this, j_g)
     class(ProgressCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -445,7 +463,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_paintable%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_paintable%jm_paint_1(j_g)
   end subroutine
 
   recursive subroutine ProgressCanvas_jm_paint2_1(this, j_graphics)
@@ -458,6 +477,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call j_graphics%jm_setColor_1(this%f_backgroundBasicColor%jm_intValue_0())
         call j_graphics%jm_fillRect_4(0, 0, this%f_displayInfo%jm_getLastWidth_0(), this%f_displayInfo%jm_getLastHeight_0())

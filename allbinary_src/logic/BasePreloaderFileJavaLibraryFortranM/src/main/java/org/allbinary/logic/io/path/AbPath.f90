@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AbPath'
     this%f_EMPTY_STRING = ''
@@ -140,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_schema = this%f_EMPTY_STRING
         call this%jm_setPath_1(this%f_abPathData%f_SEPARATOR)
         this%f_nameP = this%f_EMPTY_STRING
@@ -175,6 +177,7 @@ contains
     class(FilePathData), pointer :: j_filePathData
     character(len=:), allocatable :: j_tempPath
     integer(4) :: j_beginIndex
+    logical :: jsc_N68394
         j_filePathData => FilePathData_jm_getInstance_0()
         j_tempPath = j_aPath
         if ((.not. this%jm_hasSchema_0())) then
@@ -183,7 +186,12 @@ contains
             j_beginIndex = JR_indexOf(j_tempPath, this%f_commonSeps%f_COLON)
             if ((j_beginIndex >= 0)) then
                 j_beginIndex = j_beginIndex + 1
-                do while (((JR_charAt(j_tempPath, j_beginIndex) == this%f_abPathData%f_SEPARATORCHAR) .or. (JR_charAt(j_tempPath, j_beginIndex) == j_filePathData%f_SEPARATORCHAR)))
+                do
+                    jsc_N68394 = (JR_charAt(j_tempPath, j_beginIndex) == this%f_abPathData%f_SEPARATORCHAR)
+                    if (.not. jsc_N68394) then
+                        jsc_N68394 = (JR_charAt(j_tempPath, j_beginIndex) == j_filePathData%f_SEPARATORCHAR)
+                    end if
+                    if (.not. (jsc_N68394)) exit
                     j_beginIndex = j_beginIndex + 1
                     this%f_numberOfSeps = this%f_numberOfSeps + 1
                     if ((this%f_numberOfSeps > 2)) then
@@ -221,6 +229,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         if (this%jm_hasSchema_0()) then
             jdiscardRef => j_stringBuffer%jm_append_1(this%f_schema)
@@ -244,6 +253,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%jm_hasSchema_0()) then
             j_filePathData => FilePathData_jm_getInstance_0()
             j_stringBuffer => StringMaker_jnew_0()

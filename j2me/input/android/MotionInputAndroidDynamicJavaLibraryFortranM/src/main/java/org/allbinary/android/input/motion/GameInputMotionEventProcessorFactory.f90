@@ -1,66 +1,61 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2009 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.motion
+module GameInputMotionEventProcessorFactory_m
+  use JR_m
+  use AndroidInfoFactory_m
+  use GameInputMotionEventProcessorAPI1_m
+  use GameInputMotionEventProcessorAPI5_m
+  use BaseGameInputMotionEventProcessor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2009 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.motion
-unit GameInputMotionEventProcessorFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BaseGameInputMotionEventProcessor;
-
-type
-  {AB:TYPES}
-  TGameInputMotionEventProcessorFactory = class(TObject)
-  public
-    constructor Create;
-        class function getInstance: TBaseGameInputMotionEventProcessor; static;
-  end;
-
-implementation
-uses
-  AndroidInfoFactory, GameInputMotionEventProcessorAPI1, GameInputMotionEventProcessorAPI5;
+  type, extends(JObject) :: GameInputMotionEventProcessorFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TGameInputMotionEventProcessorFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function GameInputMotionEventProcessorFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GameInputMotionEventProcessorFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GameInputMotionEventProcessorFactory)
+      jresult => object
+    end select
+  end function
 
-class function TGameInputMotionEventProcessorFactory.getInstance: TBaseGameInputMotionEventProcessor;
-var
-  SDK_VERSION: Integer;
-begin
-        SDK_VERSION := TAndroidInfoFactory.getInstance().getVersion();
-        if (SDK_VERSION) <= (4) then begin
-            Exit(TGameInputMotionEventProcessorAPI1.getInstance());
-        end else begin
-            Exit(TGameInputMotionEventProcessorAPI5.getInstance());
-        end;
-end;
+  function GameInputMotionEventProcessorFactory_jnew_0() result(this)
+    class(GameInputMotionEventProcessorFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'GameInputMotionEventProcessorFactory'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function GameInputMotionEventProcessorFactory_jm_getInstance_0() result(jresult)
+    class(BaseGameInputMotionEventProcessor), pointer :: jresult
+    integer(4) :: j_SDK_VERSION
+    class(AndroidInfoFactory), pointer :: jtemp1
+        jtemp1 => AndroidInfoFactory_jm_getInstance_0()
+        j_SDK_VERSION = jtemp1%jm_getVersion_0()
+        if ((j_SDK_VERSION <= 4)) then
+            jresult => GameInputMotionEventProcessorAPI1_jm_getInstance_0()
+            return
+        else
+            jresult => GameInputMotionEventProcessorAPI5_jm_getInstance_0()
+            return
+        end if
+  end function
+end module GameInputMotionEventProcessorFactory_m
 

@@ -99,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => TerrainEventHandler_jstatic_hashtable())
         j_eventHandlerCanBeNull => jstaticref1%jm_get_1(j_anyType)
         end associate
@@ -122,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_list%jm_contains_1(j_terrainEventListener))) then
             jdiscardBoolean = this%f_list%jm_add_1(j_terrainEventListener)
         end if
@@ -136,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
         call this%BasicEventHandler%jm_removeAllListeners_0()
   end subroutine
@@ -150,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_remove_1(j_eventListenerInterface)
         call this%BasicEventHandler%jm_removeListener_1(j_eventListenerInterface)
   end subroutine
@@ -168,10 +172,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp4 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_list%jm_size_0()
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             continue ! try
                 j_terrainEventListener => TerrainEventListener_jcast(this%f_list%jm_get_1(j_index))
                 call j_terrainEventListener%jm_onTerrainEvent_1(TerrainEvent_jcast(j_eventObject))
@@ -191,6 +197,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_terrainEventListenerInterface => TerrainEventListenerInterface_jcast(j_eventListenerInterface)
         call j_terrainEventListenerInterface%jm_onTerrainEvent_1(TerrainEvent_jcast(j_eventObject))
   end subroutine

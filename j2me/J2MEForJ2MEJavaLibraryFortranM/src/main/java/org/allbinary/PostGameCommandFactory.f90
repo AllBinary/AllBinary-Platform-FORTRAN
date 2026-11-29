@@ -81,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => MultiPlayerGameFeatureFactory_jm_getInstance_0()
         call jtemp1%jm_addCommands_1(j_canvas)
   end subroutine

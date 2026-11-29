@@ -15,6 +15,7 @@
 module TrueTypeFontUtil_m
   use JR_m
   use GL10_m
+  use Image_m
   use BasicColor_m
   use OpenGLESImage_m
   use TrueTypeFontUtilBase_m

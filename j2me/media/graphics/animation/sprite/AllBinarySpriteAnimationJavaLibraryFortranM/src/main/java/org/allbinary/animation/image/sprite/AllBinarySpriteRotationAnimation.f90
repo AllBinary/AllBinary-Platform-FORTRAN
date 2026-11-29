@@ -14,12 +14,15 @@
 ! package org.allbinary.animation.image.sprite
 module AllBinarySpriteRotationAnimation_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use Direction_m
   use Angle_m
   use AngleFactory_m
   use AngleInfo_m
   use HackRotationSpriteIndexedAnimation_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(HackRotationSpriteIndexedAnimation) :: AllBinarySpriteRotationAnimation
@@ -60,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AllBinarySpriteRotationAnimation'
         jtemp1 => AngleFactory_jm_getInstance_0()
@@ -76,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_nextFrame_0()
         call this%f_angleInfo%jm_adjustAngle_1(this%f_sprite%jm_getFrame_0())
   end subroutine
@@ -89,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_prevFrame_0()
         call this%f_angleInfo%jm_adjustAngle_1(this%f_sprite%jm_getFrame_0())
   end subroutine
@@ -104,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getFrameAngle_1(j_direction)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
@@ -118,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
 
@@ -131,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setFrame_1(j_index)
         call this%f_angleInfo%jm_adjustAngle_1(this%jm_getFrame_0())
   end subroutine
@@ -145,13 +154,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrame_1(j_angle%jm_getValue_0())
   end subroutine
 
   recursive subroutine AllBinarySpriteRotationAnimation_jm_adjustFrame_1(this, j_angle)
     class(AllBinarySpriteRotationAnimation), target :: this
     integer(4), value :: j_angle
-    class(JObject), pointer :: jtemp2
+    class(AngleIncrementInfo), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -159,6 +169,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => this%f_angleInfo%jm_getAngleIncrementInfo_0()
         call this%jm_setFrame_1(this%f_frameUtil%jm_getFrameForAngle_2(j_angle, jtemp2%jm_getAngleIncrement_0()))
   end subroutine

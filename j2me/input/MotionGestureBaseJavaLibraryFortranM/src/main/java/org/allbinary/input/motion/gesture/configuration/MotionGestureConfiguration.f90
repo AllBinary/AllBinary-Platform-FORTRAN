@@ -97,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_activeCommands%jm_add_1(MotionGestureToMotionGestureActionAssociation_jnew_2(j_list, j_commandAction))
   end subroutine
 
@@ -109,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_activeCommands%jm_clear_0()
   end subroutine
 

@@ -1,54 +1,59 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform
+module StoreTransformer_m
+  use JR_m
+  use BasicUriResolver_m
+  use StoreUriResolver_m
+  use AbeClientInformationInterface_m
+  use TransformInfoInterface_m
+  use BasicTransformer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform
-unit StoreTransformer;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbeClientInformationInterface, TransformInfoInterface, BasicTransformer;
-
-type
-  {AB:TYPES}
-  TStoreTransformer = class(TBasicTransformer)
-  public
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface);
-  end;
-
-implementation
-uses
-  BasicUriResolver, StoreUriResolver;
+  type, extends(BasicTransformer) :: StoreTransformer
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TStoreTransformer.Create(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(abeClientInformation, transformInfoInterface_);
-        Self.setURIResolver(TURIResolver(TJava.ToObject(TStoreUriResolver.Create(Self.getTransformInfoInterface(), TBasicUriResolver(TJava.ToObject(Self.getURIResolver()))))));
-end;
+  function StoreTransformer_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreTransformer), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreTransformer)
+      jresult => object
+    end select
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreTransformer_jnew_2(j_abeClientInformation, j_transformInfoInterface) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(StoreTransformer), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'StoreTransformer'
+        continue ! super()
+        call this%jm_setURIResolver_1(URIResolver_jcast(StoreUriResolver_jnew_2(this%jm_getTransformInfoInterface_0(), BasicUriResolver_jcast(this%jm_getURIResolver_0()))))
+  end function
+end module StoreTransformer_m
 

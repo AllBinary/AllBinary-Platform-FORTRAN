@@ -1,199 +1,292 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer.geographic.map
+module MiniMapLayer_m
+  use JR_m
+  use Graphics_m
+  use StringUtil_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use ForcedLogUtil_m
+  use CircleFilledAnimation_m
+  use AllBinaryTiledLayer_m
+  use GPoint_m
+  use PointFactory_m
+  use Rectangle_m
+  use BasicColor_m
+  use BasicColorFactory_m
+  use ColorCompositeInterface_m
+  use AllBinaryLayer_m
+  use AllBinaryEventObject_m
+  use EventStrings_m
+  use BasicGeographicMap_m
+  use BasicGeographicMapCellPositionFactory_m
+  use GeographicMapCellPosition_m
+  use GeographicMapCellPositionEvent_m
+  use GeographicMapCellPositionEventHandler_m
+  use GeographicMapCellPositionEventListenerInterface_m
+  use ViewPositionBase_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
+  type, extends(AllBinaryLayer) :: MiniMapLayer
+    class(AllBinaryTiledLayer), pointer :: f_allBinaryTiledLayer => null()
+    class(BasicGeographicMapCellPositionFactory), pointer :: f_geographicMapCellPositionFactory => null()
+    class(BasicArrayList), pointer :: f_list => null()
+    class(BasicArrayList), pointer :: f_basicColorList => null()
+    class(BasicArrayList), pointer :: f_positionList => null()
+    class(CircleFilledAnimation), pointer :: f_animationInterface => null()
+  contains
+    procedure :: jm_init_0 => MiniMapLayer_jm_init_0
+    procedure :: jm_onEvent_1 => MiniMapLayer_jm_onEvent_1
+    procedure :: jm_onRemoveGeographicMapCellPositionEvent_1 => MiniMapLayer_jm_onRemoveGeographicMapCellPositionEvent_1
+    procedure :: jm_onGeographicMapCellPositionEvent_1 => MiniMapLayer_jm_onGeographicMapCellPositionEvent_1
+    procedure :: jm_paintDots_1 => MiniMapLayer_jm_paintDots_1
+    procedure :: jm_paint_1 => MiniMapLayer_jm_paint_1
+  end type
+
+  ! MiniMapLayer used as a GeographicMapCellPositionEventListenerInterface
+  type, extends(GeographicMapCellPositionEventListenerInterface) :: MiniMapLayer_jas_GeographicMapCellPositionEventListene_9a1fde25
+    class(MiniMapLayer), pointer :: jtarget => null()
+  contains
+    procedure :: jm_onRemoveGeographicMapCellPositionEvent_1 => MiniMapLayer_jas_GeographicMapCellPositionEventListene_0f4dc4c1
+    procedure :: jm_onGeographicMapCellPositionEvent_1 => MiniMapLayer_jas_GeographicMapCellPositionEventListene_fe1804dd
+  end type
+
+
+contains
+
+  function MiniMapLayer_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MiniMapLayer), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MiniMapLayer)
+      jresult => object
+    class is (MiniMapLayer_jas_GeographicMapCellPositionEventListene_9a1fde25)
+      jresult => object%jtarget
+    end select
+  end function
+
+  function MiniMapLayer_jas_GeographicMapCellPositionEventListene_f9aac2d0(object) result(jresult)
+    class(MiniMapLayer), target :: object
+    class(MiniMapLayer_jas_GeographicMapCellPositionEventListene_9a1fde25), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'MiniMapLayer'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine MiniMapLayer_jas_GeographicMapCellPositionEventListene_0f4dc4c1(this, j_geographicMapCellPositionEvent)
+    class(MiniMapLayer_jas_GeographicMapCellPositionEventListene_9a1fde25), target :: this
+    class(GeographicMapCellPositionEvent), target, optional :: j_geographicMapCellPositionEvent
+    call this%jtarget%jm_onRemoveGeographicMapCellPositionEvent_1(j_geographicMapCellPositionEvent)
+  end subroutine
+
+  recursive subroutine MiniMapLayer_jas_GeographicMapCellPositionEventListene_fe1804dd(this, j_geographicMapCellPositionEvent)
+    class(MiniMapLayer_jas_GeographicMapCellPositionEventListene_9a1fde25), target :: this
+    class(GeographicMapCellPositionEvent), target, optional :: j_geographicMapCellPositionEvent
+    call this%jtarget%jm_onGeographicMapCellPositionEvent_1(j_geographicMapCellPositionEvent)
+  end subroutine
+
+  recursive function MiniMapLayer_jnew_2(j_geographicMapInterface, j_viewPosition) result(this)
+    class(BasicGeographicMap), target, optional :: j_geographicMapInterface
+    class(ViewPositionBase), target, optional :: j_viewPosition
+    class(MiniMapLayer), pointer :: this
+    class(StringUtil), pointer :: jtemp1
+    class(PointFactory), pointer :: jtemp2
+    class(AllBinaryTiledLayer), pointer :: jtemp3
+    class(AllBinaryTiledLayer), pointer :: jtemp4
+    class(BasicColorFactory), pointer :: jtemp5
+    class(GeographicMapCellPositionEventHandler), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'MiniMapLayer'
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer.geographic.map
-unit MiniMapLayer;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, BasicArrayList, CircleFilledAnimation, AllBinaryTiledLayer, AllBinaryLayer, AllBinaryEventObject, BasicGeographicMap, BasicGeographicMapCellPositionFactory, GeographicMapCellPositionEvent, GeographicMapCellPositionEventListenerInterface, ViewPositionBase;
-
-type
-  {AB:TYPES}
-  TMiniMapLayer = class(TAllBinaryLayer, IGeographicMapCellPositionEventListenerInterface)
-  public
-    allBinaryTiledLayer: TAllBinaryTiledLayer;
-    geographicMapCellPositionFactory: TBasicGeographicMapCellPositionFactory;
-    list: TBasicArrayList;
-    basicColorList: TBasicArrayList;
-    positionList: TBasicArrayList;
-    animationInterface: TCircleFilledAnimation;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(geographicMapInterface: TBasicGeographicMap; viewPosition: TViewPositionBase);
-        procedure init; virtual;
-        procedure onEvent(eventObject: TAllBinaryEventObject); virtual;
-        procedure onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent_: TGeographicMapCellPositionEvent); virtual;
-        procedure onGeographicMapCellPositionEvent(geographicMapCellPositionEvent_: TGeographicMapCellPositionEvent); virtual;
-        procedure paintDots(graphics_: TGraphics); virtual;
-        procedure paint(graphics_: TGraphics); virtual;
-  end;
-
-implementation
-uses
-  StringUtil, BasicArrayListD, ForcedLogUtil, GPoint, PointFactory, Rectangle, BasicColor, BasicColorFactory, ColorCompositeInterface, EventStrings, GeographicMapCellPosition, GeographicMapCellPositionEventHandler;
-
-
-{AB:CODE}
-
-procedure TMiniMapLayer.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-end;
-
-function TMiniMapLayer.JavaObject: TObject;
-begin
-  Result := Self;
-end;
     
-
-constructor TMiniMapLayer.Create(geographicMapInterface: TBasicGeographicMap; viewPosition: TViewPositionBase);
-begin
-        inherited Create(TStringUtil.getInstance().EMPTY_STRING, TRectangle.Create(TPointFactory.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight()), viewPosition);
-        InitFields;
-        Self.allBinaryTiledLayer := geographicMapInterface.getAllBinaryTiledLayer();
-        Self.geographicMapCellPositionFactory := geographicMapInterface.getGeographicMapCellPositionFactory();
-        Self.animationInterface := TCircleFilledAnimation.Create(Self.allBinaryTiledLayer.getCellWidth(), Self.allBinaryTiledLayer.getCellHeight(), TBasicColorFactory.getInstance().WHITE);
-        Self.list := TBasicArrayListD.Create();
-        Self.basicColorList := TBasicArrayListD.Create();
-        Self.positionList := TBasicArrayListD.Create();
-        TGeographicMapCellPositionEventHandler.getInstance().addListener(Self);
-        Self.init();
-end;
     
-
-// throws Exception
-procedure TMiniMapLayer.init;
-begin
-        Self.allBinaryTiledLayer.setPosition(Self.x, Self.y, Self.z);
-end;
     
-
-procedure TMiniMapLayer.onEvent(eventObject: TAllBinaryEventObject);
-begin
-        TForcedLogUtil.log(TEventStrings.getInstance().PERFORMANCE_MESSAGE, TJava.Box(Self));
-end;
     
-
-// throws Exception
-procedure TMiniMapLayer.onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent_: TGeographicMapCellPositionEvent);
-var
-  colorCompositeInterface_: IColorCompositeInterface;
-  index: Integer;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        colorCompositeInterface_ := (TJava.ToObject(geographicMapCellPositionEvent_.getSource()) as IColorCompositeInterface);
-        index := Self.list.indexOf(TJava.Box(colorCompositeInterface_));
-        if (index) >= (0) then begin
-            Self.list.removeAt(index);
-            Self.basicColorList.removeAt(index);
-            Self.positionList.removeAt(index);
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
     
+        jtemp2 => PointFactory_jm_getInstance_0()
+        jtemp3 => j_geographicMapInterface%jm_getAllBinaryTiledLayer_0()
+        jtemp4 => j_geographicMapInterface%jm_getAllBinaryTiledLayer_0()
+        jtemp1 => StringUtil_jm_getInstance_0()
+        continue ! super()
+        this%f_allBinaryTiledLayer => j_geographicMapInterface%jm_getAllBinaryTiledLayer_0()
+        this%f_geographicMapCellPositionFactory => j_geographicMapInterface%jm_getGeographicMapCellPositionFactory_0()
+        jtemp5 => BasicColorFactory_jm_getInstance_0()
+        this%f_animationInterface => CircleFilledAnimation_jnew_3(this%f_allBinaryTiledLayer%jm_getCellWidth_0(), this%f_allBinaryTiledLayer%jm_getCellHeight_0(), jtemp5%f_WHITE)
+        this%f_list => BasicArrayListD_jnew_0()
+        this%f_basicColorList => BasicArrayListD_jnew_0()
+        this%f_positionList => BasicArrayListD_jnew_0()
+        jtemp6 => GeographicMapCellPositionEventHandler_jm_getInstance_0()
+        call jtemp6%jm_addListener_1(this)
+        call this%jm_init_0()
+  end function
 
-// throws Exception
-procedure TMiniMapLayer.onGeographicMapCellPositionEvent(geographicMapCellPositionEvent_: TGeographicMapCellPositionEvent);
-var
-  colorCompositeInterface_: IColorCompositeInterface;
-  layerIndex: Integer;
-  size: Integer;
-  nextColorCompositeInterface: IColorCompositeInterface;
-  index: Integer;
-  geographicMapCellPosition_: TGeographicMapCellPosition;
-  point: TGPoint;
-  basicColor_: TBasicColor;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        colorCompositeInterface_ := (TJava.ToObject(geographicMapCellPositionEvent_.getSource()) as IColorCompositeInterface);
-        layerIndex := -1;
-        size := Self.list.size();
-        
-        for index := 0 to size - 1 do begin
-            nextColorCompositeInterface := (TJava.ToObject(Self.list.get(index)) as IColorCompositeInterface);
-            if TJava.ToObject(nextColorCompositeInterface) = TJava.ToObject(colorCompositeInterface_) then begin
-                layerIndex := index;
-                Break;
-            end;
-        end;
-        geographicMapCellPosition_ := Self.geographicMapCellPositionFactory.getInstance(geographicMapCellPositionEvent_.getGeographicMapCellPosition());
-        point := geographicMapCellPosition_.getPoint();
-        if (layerIndex) = (-1) then begin
-            Self.list.add(TJava.Box(colorCompositeInterface_));
-            basicColor_ := colorCompositeInterface_.getBasicColorP();
-            Self.basicColorList.add(TJava.Box(basicColor_));
-            Self.positionList.add(TJava.Box(point));
-            layerIndex := (Self.basicColorList.size()) - (1);
-        end else begin
-            Self.positionList.set_(layerIndex, TJava.Box(point));
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive subroutine MiniMapLayer_jm_init_0(this)
+    class(MiniMapLayer), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_allBinaryTiledLayer%jm_setPosition_3(this%f_x, this%f_y, this%f_z)
+  end subroutine
 
-procedure TMiniMapLayer.paintDots(graphics_: TGraphics);
-var
-  localPositionList: TBasicArrayList;
-  localBasicColorList: TBasicArrayList;
-  length: Integer;
-  point: TGPoint;
-  basicColor_: TBasicColor;
-  index: Integer;
-begin
-        localPositionList := Self.positionList;
-        localBasicColorList := Self.basicColorList;
-        length := localPositionList.size();
-        
-        
-        index := length;
-        while (TJava.PreDec(index)) >= (0) do begin
-            point := TGPoint(TJava.ToObject(localPositionList.get(index)));
-            basicColor_ := TBasicColor(TJava.ToObject(localBasicColorList.get(index)));
-            graphics_.setColor(basicColor_.intValue());
-            Self.animationInterface.setBasicColorP(basicColor_);
-            Self.animationInterface.paintXY(graphics_, (point.getX()) + (Self.x), (point.getY()) + (Self.y));
-        end;
-end;
-    
+  recursive subroutine MiniMapLayer_jm_onEvent_1(this, j_eventObject)
+    class(MiniMapLayer), target :: this
+    class(AllBinaryEventObject), target, optional :: j_eventObject
+    class(EventStrings), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp7 => EventStrings_jm_getInstance_0()
+        call ForcedLogUtil_jm_log_2(jtemp7%f_PERFORMANCE_MESSAGE, this)
+  end subroutine
 
-procedure TMiniMapLayer.paint(graphics_: TGraphics);
-begin
-        Self.allBinaryTiledLayer.paint(graphics_);
-        Self.paintDots(graphics_);
-end;
+  recursive subroutine MiniMapLayer_jm_onRemoveGeographicMapCellPositionEvent_1(this, j_geographicMapCellPositionEvent)
+    class(MiniMapLayer), target :: this
+    class(GeographicMapCellPositionEvent), target, optional :: j_geographicMapCellPositionEvent
+    class(ColorCompositeInterface), pointer :: j_colorCompositeInterface
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_colorCompositeInterface => ColorCompositeInterface_jcast(j_geographicMapCellPositionEvent%jm_getSource_0())
+        j_index = this%f_list%jm_indexOf_1(j_colorCompositeInterface)
+        if ((j_index >= 0)) then
+            jdiscardRef => this%f_list%jm_removeAt_1(j_index)
+            jdiscardRef => this%f_basicColorList%jm_removeAt_1(j_index)
+            jdiscardRef => this%f_positionList%jm_removeAt_1(j_index)
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine MiniMapLayer_jm_onGeographicMapCellPositionEvent_1(this, j_geographicMapCellPositionEvent)
+    class(MiniMapLayer), target :: this
+    class(GeographicMapCellPositionEvent), target, optional :: j_geographicMapCellPositionEvent
+    class(ColorCompositeInterface), pointer :: j_colorCompositeInterface
+    integer(4) :: j_layerIndex
+    integer(4) :: j_size
+    class(ColorCompositeInterface), pointer :: j_nextColorCompositeInterface
+    integer(4) :: j_index
+    class(GeographicMapCellPosition), pointer :: j_geographicMapCellPosition
+    class(GPoint), pointer :: j_point
+    class(BasicColor), pointer :: j_basicColor
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_colorCompositeInterface => ColorCompositeInterface_jcast(j_geographicMapCellPositionEvent%jm_getSource_0())
+        j_layerIndex = (-1)
+        j_size = this%f_list%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_nextColorCompositeInterface => ColorCompositeInterface_jcast(this%f_list%jm_get_1(j_index))
+            if (JR_same(j_nextColorCompositeInterface, j_colorCompositeInterface)) then
+                j_layerIndex = j_index
+                exit
+            end if
+            j_index = j_index + 1
+        end do
+        j_geographicMapCellPosition => this%f_geographicMapCellPositionFactory%jm_getInstance_1(j_geographicMapCellPositionEvent%jm_getGeographicMapCellPosition_0())
+        j_point => j_geographicMapCellPosition%jm_getPoint_0()
+        if ((j_layerIndex == (-1))) then
+            jdiscardBoolean = this%f_list%jm_add_1(j_colorCompositeInterface)
+            j_basicColor => j_colorCompositeInterface%jm_getBasicColorP_0()
+            jdiscardBoolean = this%f_basicColorList%jm_add_1(j_basicColor)
+            jdiscardBoolean = this%f_positionList%jm_add_1(j_point)
+            j_layerIndex = (this%f_basicColorList%jm_size_0() - 1)
+        else
+            jdiscardRef => this%f_positionList%jm_set_2(j_layerIndex, j_point)
+        end if
+  end subroutine
 
-end.
+  recursive subroutine MiniMapLayer_jm_paintDots_1(this, j_graphics)
+    class(MiniMapLayer), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(BasicArrayList), pointer :: j_localPositionList
+    class(BasicArrayList), pointer :: j_localBasicColorList
+    integer(4) :: j_length
+    class(GPoint), pointer :: j_point
+    class(BasicColor), pointer :: j_basicColor
+    integer(4) :: j_index
+    integer(4) :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_localPositionList => this%f_positionList
+        j_localBasicColorList => this%f_basicColorList
+        j_length = j_localPositionList%jm_size_0()
+        continue
+        continue
+        j_index = j_length
+        do
+            j_index = j_index - 1
+        jtemp8 = j_index
+            if (.not. ((jtemp8 >= 0))) exit
+            j_point => GPoint_jcast(j_localPositionList%jm_get_1(j_index))
+            j_basicColor => BasicColor_jcast(j_localBasicColorList%jm_get_1(j_index))
+            call j_graphics%jm_setColor_1(j_basicColor%jm_intValue_0())
+            call this%f_animationInterface%jm_setBasicColorP_1(j_basicColor)
+            call this%f_animationInterface%jm_paintXY_3(j_graphics, (j_point%jm_getX_0() + this%f_x), (j_point%jm_getY_0() + this%f_y))
+        end do
+  end subroutine
+
+  recursive subroutine MiniMapLayer_jm_paint_1(this, j_graphics)
+    class(MiniMapLayer), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_allBinaryTiledLayer%jm_paint_1(j_graphics)
+        call this%jm_paintDots_1(j_graphics)
+  end subroutine
+end module MiniMapLayer_m
 

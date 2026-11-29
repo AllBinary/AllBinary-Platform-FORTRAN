@@ -56,10 +56,11 @@ contains
     integer(4) :: jtemp1
         j_rectangleCollisionUtil => RectangleCollisionUtil_jm_getInstance_0()
         continue
-        j_index = j_index - 1
-        jtemp1 = j_index
         j_index = j_list%jm_size_0()
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             j_point => GPoint_jcast(j_list%f_objectArray((j_index) + 1)%v)
             if ((.not. j_rectangleCollisionUtil%jm_isInside_6(j_rectX1, j_rectY1, j_rectX2, j_rectY2, j_point%jm_getX_0(), j_point%jm_getY_0()))) then
                 jresult = .false.
@@ -85,10 +86,11 @@ contains
     integer(4) :: jtemp2
         j_rectangleCollisionUtil => RectangleCollisionUtil_jm_getInstance_0()
         continue
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = j_list%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_point => GPoint_jcast(j_list%f_objectArray((j_index) + 1)%v)
             if ((.not. j_rectangleCollisionUtil%jm_isInside_6(j_rectX1, j_rectY1, j_rectX2, j_rectY2, (j_point%jm_getX_0() * j_xCellSize), (j_point%jm_getY_0() * j_yCellSize)))) then
                 jresult = .false.

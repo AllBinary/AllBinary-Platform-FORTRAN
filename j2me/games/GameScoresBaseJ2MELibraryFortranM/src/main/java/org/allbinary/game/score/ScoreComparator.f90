@@ -18,6 +18,7 @@ module ScoreComparator_m
   use DataInputStream_m
   use EOFException_m
   use IOException_m
+  use RecordComparator_m
   use LogUtil_m
   use CommonStrings_m
   use Long_m
@@ -60,14 +61,14 @@ contains
   recursive function ScoreComparator_jm_getBestScore_0(this) result(jresult)
     class(ScoreComparator), target :: this
     integer(8) :: jresult
-        jresult = merge(Long_jstatic_MAX_VALUE(), 0, this%f_isHighestBest)
+        jresult = merge(Long_jstatic_MAX_VALUE(), int(0, 8), this%f_isHighestBest)
         return
   end function
 
-  recursive function ScoreComparator_jm_compare_2(this, j_recordOne, j_recordTwo) result(jresult)
+  recursive function ScoreComparator_jm_compare_2(this, j_rec1, j_rec2) result(jresult)
     class(ScoreComparator), target :: this
-    integer(4) :: j_recordOne(:)
-    integer(4) :: j_recordTwo(:)
+    integer(4) :: j_rec1(:)
+    integer(4) :: j_rec2(:)
     integer(4) :: jresult
     class(ByteArrayInputStream), pointer :: j_byteArrayInputStreamOne
     class(DataInputStream), pointer :: j_inputStreamOne
@@ -83,15 +84,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_byteArrayInputStreamOne => ByteArrayInputStream_jnew_1(j_recordOne)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_byteArrayInputStreamOne => ByteArrayInputStream_jnew_1(j_rec1)
         j_inputStreamOne => DataInputStream_jnew_1(j_byteArrayInputStreamOne)
-        j_byteArrayInputStreamTwo => ByteArrayInputStream_jnew_1(j_recordTwo)
+        j_byteArrayInputStreamTwo => ByteArrayInputStream_jnew_1(j_rec2)
         j_inputStreamTwo => DataInputStream_jnew_1(j_byteArrayInputStreamTwo)
         j_scoreOne = 0_8
         j_scoreTwo = 0_8
         continue ! try
-            call j_inputStreamOne%jm_readUTF_0()
-            call j_inputStreamTwo%jm_readUTF_0()
+            jdiscardString = j_inputStreamOne%jm_readUTF_0()
+            jdiscardString = j_inputStreamTwo%jm_readUTF_0()
             j_scoreOne = j_inputStreamOne%jm_readLong_0()
             j_scoreTwo = j_inputStreamTwo%jm_readLong_0()
         if (this%f_isHighestBest) then

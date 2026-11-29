@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module AdjustedImageArrayRotationAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use AnimationBehavior_m
   use AngleInfo_m
   use ImageArrayRotationAnimation_m
@@ -61,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AdjustedImageArrayRotationAnimation'
     
@@ -69,7 +72,7 @@ contains
         call this%jm_init_2(j_dx, j_dy)
   end function
 
-  recursive function AdjustedImageArrayRotationAnimation_jm_createAdjustedImageArrayRotationAnimationInfo_2(j_anyType, j_animationBehavior) result(jresult)
+  recursive function AdjustedImageArrayRotationAnimation_jm_createAdjustedI_da08fd68(j_anyType, j_animationBehavior) result(jresult)
     class(JObject), target, optional :: j_anyType
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(AdjustedImageArrayRotationAnimation), pointer :: jresult
@@ -102,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setDx_1(j_dx)
         call this%jm_setDy_1(j_dy)
   end subroutine
@@ -118,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageArrayRotationAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
   end subroutine
 

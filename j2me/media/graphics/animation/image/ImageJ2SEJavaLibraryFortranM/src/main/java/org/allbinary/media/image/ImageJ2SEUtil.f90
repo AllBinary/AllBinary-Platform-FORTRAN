@@ -1,66 +1,72 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageJ2SEUtil;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageJ2SEUtil_m
+  use JR_m
+  use Color_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ImageJ2SEUtil
+    class(Color), pointer :: f_TRANSPARENT_COLOR => null()
+  end type
 
-interface
+  class(ImageJ2SEUtil), pointer, save :: ImageJ2SEUtil_jcell_instance => null()
+  logical, save :: ImageJ2SEUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TImageJ2SEUtil = class(TObject)
-  public
-    TRANSPARENT_COLOR: TColor;
-    class var instance: TImageJ2SEUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TImageJ2SEUtil; static;
-  end;
+  function ImageJ2SEUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageJ2SEUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageJ2SEUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ImageJ2SEUtil_jstatic_instance() result(jresult)
+    class(ImageJ2SEUtil), pointer :: jresult
+    if (.not. ImageJ2SEUtil_jset_instance) then
+      ImageJ2SEUtil_jset_instance = .true.
+      ImageJ2SEUtil_jcell_instance => ImageJ2SEUtil_jnew_0()
+    end if
+    jresult => ImageJ2SEUtil_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine ImageJ2SEUtil_jsetstatic_instance(jvalue)
+    class(ImageJ2SEUtil), target, optional :: jvalue
+    ImageJ2SEUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageJ2SEUtil_jcell_instance => jvalue
+    else
+      ImageJ2SEUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TImageJ2SEUtil.InitFields;
-begin
-  Self.TRANSPARENT_COLOR := TColor.Create(0, 0, 0, 0);
-end;
+  function ImageJ2SEUtil_jnew_0() result(this)
+    class(ImageJ2SEUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageJ2SEUtil'
+    this%f_TRANSPARENT_COLOR => Color_jnew_4(0, 0, 0, 0)
+  end function
 
-constructor TImageJ2SEUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TImageJ2SEUtil.getInstance: TImageJ2SEUtil;
-begin
-        Exit(TImageJ2SEUtil.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageJ2SEUtil.instance := TImageJ2SEUtil.Create();
-  {AB:END}
-
-end.
+  recursive function ImageJ2SEUtil_jm_getInstance_0() result(jresult)
+    class(ImageJ2SEUtil), pointer :: jresult
+        jresult => ImageJ2SEUtil_jstatic_instance()
+        return
+  end function
+end module ImageJ2SEUtil_m
 

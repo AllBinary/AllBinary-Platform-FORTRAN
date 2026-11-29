@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%HighScoresHelperBase%jm_setHighScoresArray_1(j_highScoresArrayP)
         call this%f_circularIndexUtil%jm_setSize_1(size(this%f_highScoresArrayP, 1))
         call this%jm_selectHighScores_0()
@@ -84,6 +85,7 @@ contains
     class(HighScoresHelper2), target :: this
     class(HighScores), pointer :: j_highScores
     integer(4) :: j_index
+    logical :: jsc_N66921
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -91,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((size(this%f_highScoresArrayP, 1) == 0)) then
             call this%jm_setSelectedHighScores_1(NullHighScoresSingletonFactory_jm_getInstance_0())
             return
@@ -98,7 +101,12 @@ contains
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
         j_highScores => HighScores_jcast(this%f_highScoresArrayP((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v)
         j_index = 0
-        do while (((j_highScores%jm_getTotal_0() < 1) .and. (j_index < size(this%f_highScoresArrayP, 1))))
+        do
+            jsc_N66921 = (j_highScores%jm_getTotal_0() < 1)
+            if (jsc_N66921) then
+                jsc_N66921 = (j_index < size(this%f_highScoresArrayP, 1))
+            end if
+            if (.not. (jsc_N66921)) exit
             j_highScores => HighScores_jcast(this%f_highScoresArrayP((this%f_circularIndexUtil%jm_next_0()) + 1)%v)
             j_index = j_index + 1
         end do

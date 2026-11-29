@@ -85,6 +85,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => NullUtil_jm_getInstance_0()
         j_primitiveLongUtil => PrimitiveLongUtil_jnew_2(j_powerOfTen, jtemp1%f_NULL_OBJECT)
         if ((mod(j_powerOfTen, 10) /= 0)) then
@@ -112,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_value < 10)) then
             call this%jm_setCurrentTotalDigits_1(1)
             jresult = this%f_primitiveLongSingleton%f_NUMBER_CHAR_ARRAYS((j_value) + 1, :)

@@ -14,6 +14,7 @@
 ! package org.allbinary.input.motion.button
 module TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m
   use JR_m
+  use Image_m
   use AnimationBehaviorFactory_m
   use NullAnimationFactory_m
   use OneRowSpriteIndexedAnimationFactory_m
@@ -39,20 +40,21 @@ module TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m
   use TouchButtonTurnRightResource_m
   use TouchButtonStrafeLeftResource_m
   use TouchButtonStrafeRightResource_m
+  use GenericOperatingSystem_m
   implicit none
 
   type, extends(BaseResourceAnimationInterfaceFactoryInterfaceFactory) :: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
   contains
-    procedure :: jm_init_1 => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_init_1
-    procedure :: jm_initImageCache_2 => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_initImageCache_2
-    procedure :: jm_isLoadingLevel_1 => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_isLoadingLevel_1
-    procedure :: jm_isFeature_0 => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0
+    procedure :: jm_init_1 => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_c49a0e46
+    procedure :: jm_initImageCache_2 => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_775dd28e
+    procedure :: jm_isLoadingLevel_1 => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_da7805a8
+    procedure :: jm_isFeature_0 => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_b39b9419
   end type
 
 
 contains
 
-  function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jcast(object) result(jresult)
+  function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_231e8db1(object) result(jresult)
     class(JObject), pointer, intent(in) :: object
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), pointer :: jresult
     jresult => null()
@@ -63,7 +65,7 @@ contains
     end select
   end function
 
-  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jnew_1(j_name) result(this)
+  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_41500920(j_name) result(this)
     character(len=*), intent(in) :: j_name
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), pointer :: this
     class(StdUtil), pointer :: jtemp1
@@ -77,13 +79,13 @@ contains
         continue ! super()
   end function
 
-  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_createFactory_0() result(jresult)
+  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_b704cf9b() result(jresult)
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), pointer :: jresult
-        jresult => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jnew_1('TouchButton Animations')
+        jresult => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_41500920('TouchButton Animations')
         return
   end function
 
-  recursive subroutine TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_init_1(this, j_level)
+  recursive subroutine TouchButtonResourceAnimationInterfaceFactoryInterfaceF_c49a0e46(this, j_level)
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     integer(4), value :: j_level
     class(JObject), pointer :: jdiscardRef
@@ -93,10 +95,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_initImageCache_2(ImageCacheFactory_jm_getInstance_0(), j_level)
   end subroutine
 
-  recursive subroutine TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_initImageCache_2(this, j_imageCache, j_level)
+  recursive subroutine TouchButtonResourceAnimationInterfaceFactoryInterfaceF_775dd28e(this, j_imageCache, j_level)
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     class(ImageCache), target, optional :: j_imageCache
     integer(4), value :: j_level
@@ -131,7 +134,7 @@ contains
     integer(4) :: jtemp7
     class(GenericOperatingSystem), pointer :: jtemp8
     class(OperatingSystemFactory), pointer :: jtemp9
-    class(TouchButtonStartResource), pointer :: jtemp10
+    class(TouchButtonResource), pointer :: jtemp10
     integer(4) :: jtemp11
     integer(4) :: jtemp12
     integer(4) :: jtemp13
@@ -144,7 +147,7 @@ contains
     integer(4) :: jtemp20
     class(GenericOperatingSystem), pointer :: jtemp21
     class(OperatingSystemFactory), pointer :: jtemp22
-    class(TouchButtonStartResource), pointer :: jtemp23
+    class(TouchButtonResource), pointer :: jtemp23
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -152,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%jm_isInitialized_0()) then
             return
         end if
@@ -259,7 +263,7 @@ contains
         call this%BaseResourceAnimationInterfaceFactoryInterfaceFactory%jm_init_1(j_level)
   end subroutine
 
-  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_isLoadingLevel_1(this, j_level) result(jresult)
+  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_da7805a8(this, j_level) result(jresult)
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     integer(4), value :: j_level
     logical :: jresult
@@ -274,7 +278,7 @@ contains
         end if
   end function
 
-  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jm_isFeature_0(this) result(jresult)
+  recursive function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_b39b9419(this) result(jresult)
     class(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory), target :: this
     logical :: jresult
     class(Features), pointer :: jtemp24
@@ -291,11 +295,11 @@ contains
   end function
 end module TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m
 
-function TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jnew_1_jext(p1) result(this)
-  use TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m, only: JObject, TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jnew_1
+function TouchButtonResourceAnimationInterfaceFactoryInterfaceF_a8551d36(p1) result(this)
+  use TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m, only: JObject, TouchButtonResourceAnimationInterfaceFactoryInterfaceF_41500920
   implicit none
       character(len=*), intent(in) :: p1
   class(JObject), pointer :: this
-  this => TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_jnew_1(p1)
+  this => TouchButtonResourceAnimationInterfaceFactoryInterfaceF_41500920(p1)
 end function
 

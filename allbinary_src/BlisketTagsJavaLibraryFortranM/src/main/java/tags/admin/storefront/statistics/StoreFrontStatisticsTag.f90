@@ -1,81 +1,84 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package tags.admin.storefront.statistics
+module StoreFrontStatisticsTag_m
+  use JR_m
+  use AbResponseHandler_m
+  use LicensingException_m
+  use StoreValidationTransformTag_m
+  use GLOBALS2_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package tags.admin.storefront.statistics
-unit StoreFrontStatisticsTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreValidationTransformTag;
-
-type
-  {AB:TYPES}
-  TStoreFrontStatisticsTag = class(TStoreValidationTransformTag)
-  public
-        constructor Create;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  AbResponseHandler, LicensingException;
+  type, extends(StoreValidationTransformTag) :: StoreFrontStatisticsTag
+  contains
+    procedure :: jm_doStartTag_0 => StoreFrontStatisticsTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TStoreFrontStatisticsTag.Create;
-begin
-    inherited Create;
-end;
-    
+  function StoreFrontStatisticsTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontStatisticsTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontStatisticsTag)
+      jresult => object
+    end select
+  end function
 
-// throws JspTagException
-function TStoreFrontStatisticsTag.doStartTag: Integer;
-begin
-        try
-            if not TJava.IsNull(Self.getCommand()) then begin
-                if (Self.getCommand().compareTo(Torg.allbinary.globals.GLOBALS2.VIEW)) = (0) then begin
-                    Self.setName('Validation StoreFrontStatistics View');
-                    Self.setObjectFile('views.admin.storefront.statistics.ValidationStoreFrontStatisticsView');
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Command: ' + TJava.ToString(Self.getCommand()));
-                end;
-                Exit(inherited doStartTag());
-            end;
-            raise SysUtils.Exception.Create('Command Null');
-        except
-            on e: TLicensingException do begin
-            TAbResponseHandler.sendJspTagLicensingRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
+  recursive function StoreFrontStatisticsTag_jnew_0() result(this)
+    class(StoreFrontStatisticsTag), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontStatisticsTag'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function StoreFrontStatisticsTag_jm_doStartTag_0(this) result(jresult)
+    class(StoreFrontStatisticsTag), target :: this
+    integer(4) :: jresult
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            if (associated(this%jm_getCommand_0())) then
+                jtemp1 = this%jm_getCommand_0()
+                if ((JR_compareTo(jtemp1, GLOBALS2_jstatic_VIEW()) == 0)) then
+                    call this%jm_setName_1('Validation StoreFrontStatistics View')
+                    call this%jm_setObjectFile_1('views.admin.storefront.statistics.ValidationStoreFrontStatisticsView')
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+                jresult = this%StoreValidationTransformTag%jm_doStartTag_0()
+                return
+            end if
+            error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module StoreFrontStatisticsTag_m
 
-end.
+function StoreFrontStatisticsTag_jnew_0_jext() result(this)
+  use StoreFrontStatisticsTag_m, only: JObject, StoreFrontStatisticsTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => StoreFrontStatisticsTag_jnew_0()
+end function
 

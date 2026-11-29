@@ -1,105 +1,98 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront.statistics
+module RealTimeStoreFrontStatistics_m
+  use JR_m
+  use StoreFrontInterface_m
+  use StoreFrontAdvertisementsStatistics_m
+  use StoreFrontAdvertisementsStatisticsInterface_m
+  use StoreFrontInventoryStatistics_m
+  use StoreFrontInventoryStatisticsInterface_m
+  use StoreFrontOrdersHistoryStatistics_m
+  use StoreFrontOrdersHistoryStatisticsInterface_m
+  use StoreFrontUsersStatistics_m
+  use StoreFrontUsersStatisticsInterface_m
+  use StoreFrontStatisticsInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront.statistics
-unit RealTimeStoreFrontStatistics;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreFrontInterface, StoreFrontAdvertisementsStatisticsInterface, StoreFrontInventoryStatisticsInterface, StoreFrontOrdersHistoryStatisticsInterface, StoreFrontUsersStatisticsInterface, StoreFrontStatisticsInterface;
-
-type
-  {AB:TYPES}
-  TRealTimeStoreFrontStatistics = class(TInterfacedObject, IStoreFrontStatisticsInterface)
-  public
-    storeFrontAdvertisementsStatisticsInterface: IStoreFrontAdvertisementsStatisticsInterface;
-    storeFrontUsersStatisticsInterface: IStoreFrontUsersStatisticsInterface;
-    storeFrontInventoryStatisticsInterface: IStoreFrontInventoryStatisticsInterface;
-    storeFrontOrderHistoryStatisticsInterface: IStoreFrontOrdersHistoryStatisticsInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(storeFrontInterface_: IStoreFrontInterface);
-        function getAdvertisements: IStoreFrontAdvertisementsStatisticsInterface; virtual;
-        function getUsers: IStoreFrontUsersStatisticsInterface; virtual;
-        function getInventory: IStoreFrontInventoryStatisticsInterface; virtual;
-        function getOrders: IStoreFrontOrdersHistoryStatisticsInterface; virtual;
-  end;
-
-implementation
-uses
-  StoreFrontAdvertisementsStatistics, StoreFrontInventoryStatistics, StoreFrontOrdersHistoryStatistics, StoreFrontUsersStatistics;
+  type, extends(StoreFrontStatisticsInterface) :: RealTimeStoreFrontStatistics
+    class(StoreFrontAdvertisementsStatisticsInterface), pointer :: f_storeFrontAdvertisementsStatisticsInterface => null()
+    class(StoreFrontUsersStatisticsInterface), pointer :: f_storeFrontUsersStatisticsInterface => null()
+    class(StoreFrontInventoryStatisticsInterface), pointer :: f_storeFrontInventoryStatisticsInterface => null()
+    class(StoreFrontOrdersHistoryStatisticsInterface), pointer :: f_storeFrontOrderHistoryStatisticsInterface => null()
+  contains
+    procedure :: jm_getAdvertisements_0 => RealTimeStoreFrontStatistics_jm_getAdvertisements_0
+    procedure :: jm_getUsers_0 => RealTimeStoreFrontStatistics_jm_getUsers_0
+    procedure :: jm_getInventory_0 => RealTimeStoreFrontStatistics_jm_getInventory_0
+    procedure :: jm_getOrders_0 => RealTimeStoreFrontStatistics_jm_getOrders_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TRealTimeStoreFrontStatistics.InitFields;
-begin
-  
-  
-  
-  
-end;
+  function RealTimeStoreFrontStatistics_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RealTimeStoreFrontStatistics), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RealTimeStoreFrontStatistics)
+      jresult => object
+    end select
+  end function
 
-function TRealTimeStoreFrontStatistics.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function RealTimeStoreFrontStatistics_jnew_1(j_storeFrontInterface) result(this)
+    class(StoreFrontInterface), target, optional :: j_storeFrontInterface
+    class(RealTimeStoreFrontStatistics), pointer :: this
+    allocate(this)
+    this%jclass = 'RealTimeStoreFrontStatistics'
     
-
-constructor TRealTimeStoreFrontStatistics.Create(storeFrontInterface_: IStoreFrontInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.storeFrontAdvertisementsStatisticsInterface := (TJava.ToObject(TStoreFrontAdvertisementsStatistics.Create(storeFrontInterface_)) as IStoreFrontAdvertisementsStatisticsInterface);
-        Self.storeFrontUsersStatisticsInterface := (TJava.ToObject(TStoreFrontUsersStatistics.Create(storeFrontInterface_)) as IStoreFrontUsersStatisticsInterface);
-        Self.storeFrontInventoryStatisticsInterface := (TJava.ToObject(TStoreFrontInventoryStatistics.Create(storeFrontInterface_)) as IStoreFrontInventoryStatisticsInterface);
-        Self.storeFrontOrderHistoryStatisticsInterface := (TJava.ToObject(TStoreFrontOrdersHistoryStatistics.Create(storeFrontInterface_)) as IStoreFrontOrdersHistoryStatisticsInterface);
-end;
     
-
-function TRealTimeStoreFrontStatistics.getAdvertisements: IStoreFrontAdvertisementsStatisticsInterface;
-begin
-        Exit(Self.storeFrontAdvertisementsStatisticsInterface);
-end;
     
-
-function TRealTimeStoreFrontStatistics.getUsers: IStoreFrontUsersStatisticsInterface;
-begin
-        Exit(Self.storeFrontUsersStatisticsInterface);
-end;
     
+        this%f_storeFrontAdvertisementsStatisticsInterface => StoreFrontAdvertisementsStatisticsInterface_jcast(StoreFrontAdvertisementsStatistics_jnew_1(j_storeFrontInterface))
+        this%f_storeFrontUsersStatisticsInterface => StoreFrontUsersStatisticsInterface_jcast(StoreFrontUsersStatistics_jnew_1(j_storeFrontInterface))
+        this%f_storeFrontInventoryStatisticsInterface => StoreFrontInventoryStatisticsInterface_jcast(StoreFrontInventoryStatistics_jnew_1(j_storeFrontInterface))
+        this%f_storeFrontOrderHistoryStatisticsInterface => StoreFrontOrdersHistoryStatisticsInterface_jcast(StoreFrontOrdersHistoryStatistics_jnew_1(j_storeFrontInterface))
+  end function
 
-function TRealTimeStoreFrontStatistics.getInventory: IStoreFrontInventoryStatisticsInterface;
-begin
-        Exit(Self.storeFrontInventoryStatisticsInterface);
-end;
-    
+  recursive function RealTimeStoreFrontStatistics_jm_getAdvertisements_0(this) result(jresult)
+    class(RealTimeStoreFrontStatistics), target :: this
+    class(StoreFrontAdvertisementsStatisticsInterface), pointer :: jresult
+        jresult => this%f_storeFrontAdvertisementsStatisticsInterface
+        return
+  end function
 
-function TRealTimeStoreFrontStatistics.getOrders: IStoreFrontOrdersHistoryStatisticsInterface;
-begin
-        Exit(Self.storeFrontOrderHistoryStatisticsInterface);
-end;
+  recursive function RealTimeStoreFrontStatistics_jm_getUsers_0(this) result(jresult)
+    class(RealTimeStoreFrontStatistics), target :: this
+    class(StoreFrontUsersStatisticsInterface), pointer :: jresult
+        jresult => this%f_storeFrontUsersStatisticsInterface
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function RealTimeStoreFrontStatistics_jm_getInventory_0(this) result(jresult)
+    class(RealTimeStoreFrontStatistics), target :: this
+    class(StoreFrontInventoryStatisticsInterface), pointer :: jresult
+        jresult => this%f_storeFrontInventoryStatisticsInterface
+        return
+  end function
 
-end.
+  recursive function RealTimeStoreFrontStatistics_jm_getOrders_0(this) result(jresult)
+    class(RealTimeStoreFrontStatistics), target :: this
+    class(StoreFrontOrdersHistoryStatisticsInterface), pointer :: jresult
+        jresult => this%f_storeFrontOrderHistoryStatisticsInterface
+        return
+  end function
+end module RealTimeStoreFrontStatistics_m
 

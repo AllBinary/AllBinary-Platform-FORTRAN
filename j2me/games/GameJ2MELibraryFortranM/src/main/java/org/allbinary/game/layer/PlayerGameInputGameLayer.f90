@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer
 module PlayerGameInputGameLayer_m
   use JR_m
+  use Graphics_m
   use PlayerGameInput_m
   use PlayerGameInputCompositeInterface_m
   use PointFactory_m
@@ -39,7 +40,7 @@ module PlayerGameInputGameLayer_m
   type, extends(PlayerGameInputCompositeInterface) :: PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface
     class(PlayerGameInputGameLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_getPlayerGameInput_0 => PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface_jm_getPlayerGameInput_0
+    procedure :: jm_getPlayerGameInput_0 => PlayerGameInputGameLayer_jas_PlayerGameInputCompositeI_9085243e
   end type
 
 
@@ -53,10 +54,12 @@ contains
     select type (object)
     class is (PlayerGameInputGameLayer)
       jresult => object
+    class is (PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
-  function PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface_jnew(object) result(jresult)
+  function PlayerGameInputGameLayer_jas_PlayerGameInputCompositeI_b528ce86(object) result(jresult)
     class(PlayerGameInputGameLayer), target :: object
     class(PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface), pointer :: jresult
     allocate(jresult)
@@ -64,7 +67,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface_jm_getPlayerGameInput_0(this) result(jresult)
+  recursive function PlayerGameInputGameLayer_jas_PlayerGameInputCompositeI_9085243e(this) result(jresult)
     class(PlayerGameInputGameLayer_jas_PlayerGameInputCompositeInterface), target :: this
     class(PlayerGameInput), pointer :: jresult
     jresult => this%jtarget%jm_getPlayerGameInput_0()
@@ -83,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PlayerGameInputGameLayer'
     

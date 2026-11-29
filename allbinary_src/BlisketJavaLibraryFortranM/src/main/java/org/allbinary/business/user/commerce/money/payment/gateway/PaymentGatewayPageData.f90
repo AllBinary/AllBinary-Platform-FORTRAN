@@ -1,136 +1,216 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.money.payment.gateway
+module PaymentGatewayPageData_m
+  use JR_m
+  use StringMaker_m
+  use StringUtil_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.money.payment.gateway
-unit PaymentGatewayPageData;
+  type, extends(JObject) :: PaymentGatewayPageData
+    character(len=:), allocatable :: f_MAKEPAYMENT
+    character(len=:), allocatable :: f_CHECKOUT
+    character(len=:), allocatable :: f_SHIPPING
+    character(len=:), allocatable :: f_SHIPPINGADDRESS
+    character(len=:), allocatable :: f_SHIPPINGADDRESSACTION
+    character(len=:), allocatable :: f_BILLINGADDRESS
+    character(len=:), allocatable :: f_PAYMENT
+    character(len=:), allocatable :: f_AUTHORIZE
+    character(len=:), allocatable :: f_FINISH
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: PaymentGatewayPageData_jcell_EXTENSION
+  logical, save :: PaymentGatewayPageData_jset_EXTENSION = .false.
+  character(len=:), allocatable, save :: PaymentGatewayPageData_jcell_NAME
+  logical, save :: PaymentGatewayPageData_jset_NAME = .false.
+  character(len=:), allocatable, save :: PaymentGatewayPageData_jcell_FORWARDMAKEPAYMENT
+  logical, save :: PaymentGatewayPageData_jset_FORWARDMAKEPAYMENT = .false.
+  character(len=:), allocatable, save :: PaymentGatewayPageData_jcell_PAYMENTOPTIONS
+  logical, save :: PaymentGatewayPageData_jset_PAYMENTOPTIONS = .false.
+  character(len=:), allocatable, save :: PaymentGatewayPageData_jcell_STARTCHECKOUT
+  logical, save :: PaymentGatewayPageData_jset_STARTCHECKOUT = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function PaymentGatewayPageData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PaymentGatewayPageData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PaymentGatewayPageData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TPaymentGatewayPageData = class(TObject)
-  public
-    MAKEPAYMENT: string;
-    CHECKOUT: string;
-    SHIPPING: string;
-    SHIPPINGADDRESS: string;
-    SHIPPINGADDRESSACTION: string;
-    BILLINGADDRESS: string;
-    PAYMENT: string;
-    AUTHORIZE: string;
-    FINISH: string;
-    class var EXTENSION: string;
-    class var NAME: string;
-    class var FORWARDMAKEPAYMENT: string;
-    class var PAYMENTOPTIONS: string;
-    class var STARTCHECKOUT: string;
-    procedure InitFields;
-        constructor Create(location: string; paymentMethod: string);
-  end;
+  function PaymentGatewayPageData_jstatic_EXTENSION() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. PaymentGatewayPageData_jset_EXTENSION) then
+      PaymentGatewayPageData_jset_EXTENSION = .true.
+      PaymentGatewayPageData_jcell_EXTENSION = '.jsp'
+    end if
+    jresult = PaymentGatewayPageData_jcell_EXTENSION
+  end function
 
-implementation
-uses
-  StringMaker, StringUtil;
+  subroutine PaymentGatewayPageData_jsetstatic_EXTENSION(jvalue)
+    character(len=*), intent(in) :: jvalue
+    PaymentGatewayPageData_jset_EXTENSION = .true.
+    PaymentGatewayPageData_jcell_EXTENSION = jvalue
+  end subroutine
 
+  function PaymentGatewayPageData_jstatic_NAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    class(StringUtil), pointer :: jtemp1
+    if (.not. PaymentGatewayPageData_jset_NAME) then
+      PaymentGatewayPageData_jset_NAME = .true.
+      jtemp1 => StringUtil_jm_getInstance_0()
+    PaymentGatewayPageData_jcell_NAME = jtemp1%f_EMPTY_STRING
+    end if
+    jresult = PaymentGatewayPageData_jcell_NAME
+  end function
 
-{AB:CODE}
+  subroutine PaymentGatewayPageData_jsetstatic_NAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    PaymentGatewayPageData_jset_NAME = .true.
+    PaymentGatewayPageData_jcell_NAME = jvalue
+  end subroutine
 
-procedure TPaymentGatewayPageData.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-  
-  
-  
-end;
+  function PaymentGatewayPageData_jstatic_FORWARDMAKEPAYMENT() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. PaymentGatewayPageData_jset_FORWARDMAKEPAYMENT) then
+      PaymentGatewayPageData_jset_FORWARDMAKEPAYMENT = .true.
+      PaymentGatewayPageData_jcell_FORWARDMAKEPAYMENT = 'MakePayment.jsp'
+    end if
+    jresult = PaymentGatewayPageData_jcell_FORWARDMAKEPAYMENT
+  end function
+
+  subroutine PaymentGatewayPageData_jsetstatic_FORWARDMAKEPAYMENT(jvalue)
+    character(len=*), intent(in) :: jvalue
+    PaymentGatewayPageData_jset_FORWARDMAKEPAYMENT = .true.
+    PaymentGatewayPageData_jcell_FORWARDMAKEPAYMENT = jvalue
+  end subroutine
+
+  function PaymentGatewayPageData_jstatic_PAYMENTOPTIONS() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. PaymentGatewayPageData_jset_PAYMENTOPTIONS) then
+      PaymentGatewayPageData_jset_PAYMENTOPTIONS = .true.
+      PaymentGatewayPageData_jcell_PAYMENTOPTIONS = ('PaymentOptions' // PaymentGatewayPageData_jstatic_EXTENSION())
+    end if
+    jresult = PaymentGatewayPageData_jcell_PAYMENTOPTIONS
+  end function
+
+  subroutine PaymentGatewayPageData_jsetstatic_PAYMENTOPTIONS(jvalue)
+    character(len=*), intent(in) :: jvalue
+    PaymentGatewayPageData_jset_PAYMENTOPTIONS = .true.
+    PaymentGatewayPageData_jcell_PAYMENTOPTIONS = jvalue
+  end subroutine
+
+  function PaymentGatewayPageData_jstatic_STARTCHECKOUT() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. PaymentGatewayPageData_jset_STARTCHECKOUT) then
+      PaymentGatewayPageData_jset_STARTCHECKOUT = .true.
+      PaymentGatewayPageData_jcell_STARTCHECKOUT = ('StartCheckout' // PaymentGatewayPageData_jstatic_EXTENSION())
+    end if
+    jresult = PaymentGatewayPageData_jcell_STARTCHECKOUT
+  end function
+
+  subroutine PaymentGatewayPageData_jsetstatic_STARTCHECKOUT(jvalue)
+    character(len=*), intent(in) :: jvalue
+    PaymentGatewayPageData_jset_STARTCHECKOUT = .true.
+    PaymentGatewayPageData_jcell_STARTCHECKOUT = jvalue
+  end subroutine
+
+  recursive function PaymentGatewayPageData_jnew_2(j_location, j_paymentMethod) result(this)
+    character(len=*), intent(in) :: j_location
+    character(len=*), intent(in) :: j_paymentMethod
+    class(PaymentGatewayPageData), pointer :: this
+    character(len=:), allocatable :: j_paymentMethodString
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'PaymentGatewayPageData'
+    this%f_MAKEPAYMENT = ''
+    this%f_CHECKOUT = ''
+    this%f_SHIPPING = ''
+    this%f_SHIPPINGADDRESS = ''
+    this%f_SHIPPINGADDRESSACTION = ''
+    this%f_BILLINGADDRESS = ''
+    this%f_PAYMENT = ''
+    this%f_AUTHORIZE = ''
+    this%f_FINISH = ''
     
-
-constructor TPaymentGatewayPageData.Create(location: string; paymentMethod: string);
-var
-  paymentMethodString: string;
-  stringBuffer: TStringMaker;
-begin
-    inherited Create;
-    InitFields;
-        paymentMethodString := TJava.ToString(TPaymentGatewayPageData.NAME) + paymentMethod;
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(location);
-        stringBuffer.append('MakePayment');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.MAKEPAYMENT := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('Checkout');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.CHECKOUT := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('Shipping');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.SHIPPING := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('ShippingAddress');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.SHIPPINGADDRESS := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('ShippingAddressAction');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.SHIPPINGADDRESSACTION := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('BillingAddress');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.BILLINGADDRESS := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('Payment');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.PAYMENT := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('Authorize');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.AUTHORIZE := stringBuffer.toString();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(paymentMethodString);
-        stringBuffer.append('PaymentFinish');
-        stringBuffer.append(TPaymentGatewayPageData.EXTENSION);
-        Self.FINISH := stringBuffer.toString();
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TPaymentGatewayPageData.EXTENSION := '.jsp';
-  TPaymentGatewayPageData.NAME := TStringUtil.getInstance().EMPTY_STRING;
-  TPaymentGatewayPageData.FORWARDMAKEPAYMENT := 'MakePayment.jsp';
-  TPaymentGatewayPageData.PAYMENTOPTIONS := 'PaymentOptions' + TJava.ToString(TPaymentGatewayPageData.EXTENSION);
-  TPaymentGatewayPageData.STARTCHECKOUT := 'StartCheckout' + TJava.ToString(TPaymentGatewayPageData.EXTENSION);
-  {AB:END}
-
-end.
+    
+    
+    
+    
+    
+    
+    
+    
+        j_paymentMethodString = (PaymentGatewayPageData_jstatic_NAME() // j_paymentMethod)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(j_location)
+        jdiscardRef => j_stringBuffer%jm_append_1('MakePayment')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_MAKEPAYMENT = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('Checkout')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_CHECKOUT = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('Shipping')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_SHIPPING = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('ShippingAddress')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_SHIPPINGADDRESS = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('ShippingAddressAction')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_SHIPPINGADDRESSACTION = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('BillingAddress')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_BILLINGADDRESS = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('Payment')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_PAYMENT = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('Authorize')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_AUTHORIZE = j_stringBuffer%jm_toString_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_paymentMethodString)
+        jdiscardRef => j_stringBuffer%jm_append_1('PaymentFinish')
+        jdiscardRef => j_stringBuffer%jm_append_1(PaymentGatewayPageData_jstatic_EXTENSION())
+        this%f_FINISH = j_stringBuffer%jm_toString_0()
+  end function
+end module PaymentGatewayPageData_m
 

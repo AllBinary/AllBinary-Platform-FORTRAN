@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module CanvasUtil_m
   use JR_m
+  use Canvas_m
   use CommonPhoneStrings_m
   implicit none
 

@@ -1,124 +1,129 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.j2me.workarea.canvas
+module Grid_m
+  use JR_m
+  use GPoint_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.j2me.workarea.canvas
-unit Grid;
+  type, extends(JObject) :: Grid
+    class(GPoint), pointer :: f_grid => null()
+    logical :: f_isGridOn = .false.
+    logical :: f_isGridPossible = .false.
+    integer(4) :: f_zoom = 0
+    logical :: f_isChanged = .false.
+  contains
+    procedure :: jm_isGridOn_0 => Grid_jm_isGridOn_0
+    procedure :: jm_isGridPossible_0 => Grid_jm_isGridPossible_0
+    procedure :: jm_getGrid_0 => Grid_jm_getGrid_0
+    procedure :: jm_getZoom_0 => Grid_jm_getZoom_0
+    procedure :: jm_showGrid_1 => Grid_jm_showGrid_1
+    procedure :: jm_setZoom_1 => Grid_jm_setZoom_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GPoint;
+  function Grid_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Grid), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Grid)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGrid = class(TObject)
-  public
-    grid: TGPoint;
-    isGridOn_: Boolean;
-    isGridPossible_: Boolean;
-    zoom: Integer;
-    isChanged: Boolean;
-    procedure InitFields;
-        constructor Create; overload;
-        constructor Create(grid_: TGrid); overload;
-        function isGridOn: Boolean; virtual;
-        function isGridPossible: Boolean; virtual;
-        function getGrid: TGPoint; virtual;
-        function getZoom: Integer; virtual;
-        procedure showGrid(value: Boolean); virtual;
-        procedure setZoom(zoom: Integer); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TGrid.InitFields;
-begin
-  
-  Self.isGridOn_ := True;
-  Self.isGridPossible_ := False;
-  Self.zoom := 3;
-  Self.isChanged := True;
-end;
+  recursive function Grid_jnew_0() result(this)
+    class(Grid), pointer :: this
+    allocate(this)
+    this%jclass = 'Grid'
     
+    this%f_isGridOn = .true.
+    this%f_isGridPossible = .false.
+    this%f_zoom = 3
+    this%f_isChanged = .true.
+        continue
+  end function
 
-constructor TGrid.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
+  recursive function Grid_jnew_1(j_grid) result(this)
+    class(Grid), target, optional :: j_grid
+    class(Grid), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Grid'
     
+    this%f_isGridOn = .true.
+    this%f_isGridPossible = .false.
+    this%f_zoom = 3
+    this%f_isChanged = .true.
+        this%f_grid => j_grid%f_grid
+        call this%jm_showGrid_1(j_grid%f_isGridOn)
+        this%f_isGridPossible = j_grid%f_isGridPossible
+        call this%jm_setZoom_1(j_grid%jm_getZoom_0())
+  end function
 
-constructor TGrid.Create(grid_: TGrid);
-begin
-    inherited Create;
-    InitFields;
-        Self.grid := grid_.grid;
-        Self.showGrid(grid_.isGridOn_);
-        Self.isGridPossible_ := grid_.isGridPossible_;
-        Self.setZoom(grid_.getZoom());
-end;
-    
+  recursive function Grid_jm_isGridOn_0(this) result(jresult)
+    class(Grid), target :: this
+    logical :: jresult
+        jresult = this%f_isGridOn
+        return
+  end function
 
-function TGrid.isGridOn: Boolean;
-begin
-        Exit(Self.isGridOn_);
-end;
-    
+  recursive function Grid_jm_isGridPossible_0(this) result(jresult)
+    class(Grid), target :: this
+    logical :: jresult
+        jresult = this%f_isGridPossible
+        return
+  end function
 
-function TGrid.isGridPossible: Boolean;
-begin
-        Exit(Self.isGridPossible_);
-end;
-    
+  recursive function Grid_jm_getGrid_0(this) result(jresult)
+    class(Grid), target :: this
+    class(GPoint), pointer :: jresult
+        jresult => this%f_grid
+        return
+  end function
 
-function TGrid.getGrid: TGPoint;
-begin
-        Exit(Self.grid);
-end;
-    
+  recursive function Grid_jm_getZoom_0(this) result(jresult)
+    class(Grid), target :: this
+    integer(4) :: jresult
+        jresult = this%f_zoom
+        return
+  end function
 
-function TGrid.getZoom: Integer;
-begin
-        Exit(Self.zoom);
-end;
-    
+  recursive subroutine Grid_jm_showGrid_1(this, j_value)
+    class(Grid), target :: this
+    logical, value :: j_value
+        this%f_isGridOn = j_value
+  end subroutine
 
-procedure TGrid.showGrid(value: Boolean);
-begin
-        Self.isGridOn_ := value;
-end;
-    
-
-procedure TGrid.setZoom(zoom: Integer);
-begin
-        Self.zoom := zoom;
-        if (Self.zoom) < (1) then begin
-            zoom := 1;
-        end;
-        Self.isChanged := True;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine Grid_jm_setZoom_1(this, j_zoom)
+    class(Grid), target :: this
+    integer(4), value :: j_zoom
+        this%f_zoom = j_zoom
+        if ((this%f_zoom < 1)) then
+            j_zoom = 1
+        end if
+        this%f_isChanged = .true.
+  end subroutine
+end module Grid_m
 

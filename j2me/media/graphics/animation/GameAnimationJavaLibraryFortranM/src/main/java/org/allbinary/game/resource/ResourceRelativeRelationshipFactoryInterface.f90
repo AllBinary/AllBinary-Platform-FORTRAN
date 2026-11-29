@@ -21,8 +21,8 @@ module ResourceRelativeRelationshipFactoryInterface_m
 
   type, extends(GameFeatureControlledInterface) :: ResourceRelativeRelationshipFactoryInterface
   contains
-    procedure :: jm_getResourceRelativeRelationshipList_1 => ResourceRelativeRelationshipFactoryInterface_jm_getResourceRelativeRelationshipList_1
-    procedure :: jm_addResourceRelativeRelationship_2 => ResourceRelativeRelationshipFactoryInterface_jm_addResourceRelativeRelationship_2
+    procedure :: jm_getResourceRelativeRelationshipList_1 => ResourceRelativeRelationshipFactoryInterface_jm_getRes_09e6b65a
+    procedure :: jm_addResourceRelativeRelationship_2 => ResourceRelativeRelationshipFactoryInterface_jm_addRes_d068e228
   end type
 
 
@@ -45,14 +45,14 @@ contains
     this%jclass = 'ResourceRelativeRelationshipFactoryInterface'
   end function
 
-  recursive function ResourceRelativeRelationshipFactoryInterface_jm_getResourceRelativeRelationshipList_1(this, j_resource) result(jresult)
+  recursive function ResourceRelativeRelationshipFactoryInterface_jm_getRes_09e6b65a(this, j_resource) result(jresult)
     class(ResourceRelativeRelationshipFactoryInterface), target :: this
     character(len=*), intent(in) :: j_resource
     class(BasicArrayList), pointer :: jresult
     error stop 'AbstractMethodError: ResourceRelativeRelationshipFactoryInterface.getResourceRelativeRelationshipList'
   end function
 
-  recursive subroutine ResourceRelativeRelationshipFactoryInterface_jm_addResourceRelativeRelationship_2(this, j_resource, j_relativeRelationship)
+  recursive subroutine ResourceRelativeRelationshipFactoryInterface_jm_addRes_d068e228(this, j_resource, j_relativeRelationship)
     class(ResourceRelativeRelationshipFactoryInterface), target :: this
     character(len=*), intent(in) :: j_resource
     class(RelativeRelationship), target, optional :: j_relativeRelationship

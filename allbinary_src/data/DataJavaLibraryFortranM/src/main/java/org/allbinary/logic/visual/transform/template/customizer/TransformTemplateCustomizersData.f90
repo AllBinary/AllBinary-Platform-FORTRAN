@@ -1,52 +1,60 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.template.customizer
+module TransformTemplateCustomizersData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.template.customizer
-unit TransformTemplateCustomizersData;
+  type, extends(JObject) :: TransformTemplateCustomizersData
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: TransformTemplateCustomizersData_jcell_NAME
+  logical, save :: TransformTemplateCustomizersData_jset_NAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function TransformTemplateCustomizersData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformTemplateCustomizersData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformTemplateCustomizersData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformTemplateCustomizersData = class(TObject)
-  public
-    class var NAME: string;
-        constructor Create;
-  end;
+  function TransformTemplateCustomizersData_jstatic_NAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. TransformTemplateCustomizersData_jset_NAME) then
+      TransformTemplateCustomizersData_jset_NAME = .true.
+      TransformTemplateCustomizersData_jcell_NAME = 'TEMPLATE_CUSTOMIZERS_NAME'
+    end if
+    jresult = TransformTemplateCustomizersData_jcell_NAME
+  end function
 
-implementation
+  subroutine TransformTemplateCustomizersData_jsetstatic_NAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    TransformTemplateCustomizersData_jset_NAME = .true.
+    TransformTemplateCustomizersData_jcell_NAME = jvalue
+  end subroutine
 
-{AB:CODE}
-    
-
-constructor TTransformTemplateCustomizersData.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTransformTemplateCustomizersData.NAME := 'TEMPLATE_CUSTOMIZERS_NAME';
-  {AB:END}
-
-end.
+  recursive function TransformTemplateCustomizersData_jnew_0() result(this)
+    class(TransformTemplateCustomizersData), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformTemplateCustomizersData'
+        continue
+  end function
+end module TransformTemplateCustomizersData_m
 

@@ -1,264 +1,270 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement
+module Advertisement_m
+  use JR_m
+  use AdvertisementImageInterface_m
+  use AdvertisementProductInterface_m
+  use AdvertisementThumbnailInterface_m
+  use Money_m
+  use DisplayInBrowserContraintsInterface_m
+  use AdvertisementInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement
-unit Advertisement;
+  type, extends(AdvertisementInterface) :: Advertisement
+    character(len=:), allocatable :: f_artist
+    character(len=:), allocatable :: f_artistLink
+    character(len=:), allocatable :: f_title
+    character(len=:), allocatable :: f_dateAdded
+    character(len=:), allocatable :: f_directory
+    character(len=:), allocatable :: f_framedLink
+    integer(4) :: f_rank = 0
+    class(Money), pointer :: f_listPrice => null()
+    class(Money), pointer :: f_ourPrice => null()
+    class(AdvertisementImageInterface), pointer :: f_image => null()
+    class(AdvertisementProductInterface), pointer :: f_product => null()
+    class(AdvertisementThumbnailInterface), pointer :: f_thumbnail => null()
+    class(DisplayInBrowserContraintsInterface), pointer :: f_displayInBrowserContraintsInterface => null()
+  contains
+    procedure :: jm_getArtist_0 => Advertisement_jm_getArtist_0
+    procedure :: jm_setArtist_1 => Advertisement_jm_setArtist_1
+    procedure :: jm_getArtistLink_0 => Advertisement_jm_getArtistLink_0
+    procedure :: jm_setArtistLink_1 => Advertisement_jm_setArtistLink_1
+    procedure :: jm_getTitle_0 => Advertisement_jm_getTitle_0
+    procedure :: jm_setTitle_1 => Advertisement_jm_setTitle_1
+    procedure :: jm_getDateAdded_0 => Advertisement_jm_getDateAdded_0
+    procedure :: jm_setDateAdded_1 => Advertisement_jm_setDateAdded_1
+    procedure :: jm_getDirectory_0 => Advertisement_jm_getDirectory_0
+    procedure :: jm_setDirectory_1 => Advertisement_jm_setDirectory_1
+    procedure :: jm_getFramedLink_0 => Advertisement_jm_getFramedLink_0
+    procedure :: jm_setFramedLink_1 => Advertisement_jm_setFramedLink_1
+    procedure :: jm_getListPrice_0 => Advertisement_jm_getListPrice_0
+    procedure :: jm_setListPrice_1 => Advertisement_jm_setListPrice_1
+    procedure :: jm_getOurPrice_0 => Advertisement_jm_getOurPrice_0
+    procedure :: jm_setOurPrice_1 => Advertisement_jm_setOurPrice_1
+    procedure :: jm_getRank_0 => Advertisement_jm_getRank_0
+    procedure :: jm_setRank_1 => Advertisement_jm_setRank_1
+    procedure :: jm_getImage_0 => Advertisement_jm_getImage_0
+    procedure :: jm_setImage_1 => Advertisement_jm_setImage_1
+    procedure :: jm_getProduct_0 => Advertisement_jm_getProduct_0
+    procedure :: jm_setProduct_1 => Advertisement_jm_setProduct_1
+    procedure :: jm_getThumbnail_0 => Advertisement_jm_getThumbnail_0
+    procedure :: jm_setThumbnail_1 => Advertisement_jm_setThumbnail_1
+    procedure :: jm_getDisplayInBrowserContraintsInterface_0 => Advertisement_jm_getDisplayInBrowserContraintsInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AdvertisementImageInterface, AdvertisementProductInterface, AdvertisementThumbnailInterface, Money, DisplayInBrowserContraintsInterface, AdvertisementInterface;
+  function Advertisement_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Advertisement), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Advertisement)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisement = class(TInterfacedObject, IAdvertisementInterface)
-  public
-    artist: string;
-    artistLink: string;
-    title: string;
-    dateAdded: string;
-    directory: string;
-    framedLink: string;
-    rank: Integer;
-    listPrice: TMoney;
-    ourPrice: TMoney;
-    image: IAdvertisementImageInterface;
-    product: IAdvertisementProductInterface;
-    thumbnail: IAdvertisementThumbnailInterface;
-    displayInBrowserContraintsInterface: IDisplayInBrowserContraintsInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getArtist: string; virtual;
-        procedure setArtist(artist: string); virtual;
-        function getArtistLink: string; virtual;
-        procedure setArtistLink(artistLink: string); virtual;
-        function getTitle: string; virtual;
-        procedure setTitle(title: string); virtual;
-        function getDateAdded: string; virtual;
-        procedure setDateAdded(dateAdded: string); virtual;
-        function getDirectory: string; virtual;
-        procedure setDirectory(directory: string); virtual;
-        function getFramedLink: string; virtual;
-        procedure setFramedLink(framedLink: string); virtual;
-        function getListPrice: TMoney; virtual;
-        procedure setListPrice(listPrice: TMoney); virtual;
-        function getOurPrice: TMoney; virtual;
-        procedure setOurPrice(ourPrice: TMoney); virtual;
-        function getRank: Integer; virtual;
-        procedure setRank(rank: Integer); virtual;
-        function getImage: IAdvertisementImageInterface; virtual;
-        procedure setImage(image: IAdvertisementImageInterface); virtual;
-        function getProduct: IAdvertisementProductInterface; virtual;
-        procedure setProduct(product: IAdvertisementProductInterface); virtual;
-        function getThumbnail: IAdvertisementThumbnailInterface; virtual;
-        procedure setThumbnail(thumbnail: IAdvertisementThumbnailInterface); virtual;
-        function getDisplayInBrowserContraintsInterface: IDisplayInBrowserContraintsInterface; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TAdvertisement.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-end;
-
-function TAdvertisement.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function Advertisement_jnew_0() result(this)
+    class(Advertisement), pointer :: this
+    allocate(this)
+    this%jclass = 'Advertisement'
+    this%f_artist = ''
+    this%f_artistLink = ''
+    this%f_title = ''
+    this%f_dateAdded = ''
+    this%f_directory = ''
+    this%f_framedLink = ''
     
-
-constructor TAdvertisement.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.displayInBrowserContraintsInterface := nil;
-end;
     
-
-function TAdvertisement.getArtist: string;
-begin
-        Exit(Self.artist);
-end;
     
-
-procedure TAdvertisement.setArtist(artist: string);
-begin
-        Self.artist := artist;
-end;
     
-
-function TAdvertisement.getArtistLink: string;
-begin
-        Exit(Self.artistLink);
-end;
     
-
-procedure TAdvertisement.setArtistLink(artistLink: string);
-begin
-        Self.artistLink := artistLink;
-end;
     
-
-function TAdvertisement.getTitle: string;
-begin
-        Exit(Self.title);
-end;
     
-
-procedure TAdvertisement.setTitle(title: string);
-begin
-        Self.title := title;
-end;
     
-
-function TAdvertisement.getDateAdded: string;
-begin
-        Exit(Self.dateAdded);
-end;
     
-
-procedure TAdvertisement.setDateAdded(dateAdded: string);
-begin
-        Self.dateAdded := dateAdded;
-end;
     
-
-function TAdvertisement.getDirectory: string;
-begin
-        Exit(Self.directory);
-end;
     
-
-procedure TAdvertisement.setDirectory(directory: string);
-begin
-        Self.directory := directory;
-end;
     
-
-function TAdvertisement.getFramedLink: string;
-begin
-        Exit(Self.framedLink);
-end;
     
+        this%f_displayInBrowserContraintsInterface => null()
+  end function
 
-procedure TAdvertisement.setFramedLink(framedLink: string);
-begin
-        Self.framedLink := framedLink;
-end;
-    
+  recursive function Advertisement_jm_getArtist_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_artist
+        return
+  end function
 
-function TAdvertisement.getListPrice: TMoney;
-begin
-        Exit(Self.listPrice);
-end;
-    
+  recursive subroutine Advertisement_jm_setArtist_1(this, j_artist)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_artist
+        this%f_artist = j_artist
+  end subroutine
 
-procedure TAdvertisement.setListPrice(listPrice: TMoney);
-begin
-        Self.listPrice := listPrice;
-end;
-    
+  recursive function Advertisement_jm_getArtistLink_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_artistLink
+        return
+  end function
 
-function TAdvertisement.getOurPrice: TMoney;
-begin
-        Exit(Self.ourPrice);
-end;
-    
+  recursive subroutine Advertisement_jm_setArtistLink_1(this, j_artistLink)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_artistLink
+        this%f_artistLink = j_artistLink
+  end subroutine
 
-procedure TAdvertisement.setOurPrice(ourPrice: TMoney);
-begin
-        Self.ourPrice := ourPrice;
-end;
-    
+  recursive function Advertisement_jm_getTitle_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_title
+        return
+  end function
 
-function TAdvertisement.getRank: Integer;
-begin
-        Exit(Self.rank);
-end;
-    
+  recursive subroutine Advertisement_jm_setTitle_1(this, j_title)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_title
+        this%f_title = j_title
+  end subroutine
 
-procedure TAdvertisement.setRank(rank: Integer);
-begin
-        Self.rank := rank;
-end;
-    
+  recursive function Advertisement_jm_getDateAdded_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_dateAdded
+        return
+  end function
 
-function TAdvertisement.getImage: IAdvertisementImageInterface;
-begin
-        Exit(Self.image);
-end;
-    
+  recursive subroutine Advertisement_jm_setDateAdded_1(this, j_dateAdded)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_dateAdded
+        this%f_dateAdded = j_dateAdded
+  end subroutine
 
-procedure TAdvertisement.setImage(image: IAdvertisementImageInterface);
-begin
-        Self.image := image;
-end;
-    
+  recursive function Advertisement_jm_getDirectory_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_directory
+        return
+  end function
 
-function TAdvertisement.getProduct: IAdvertisementProductInterface;
-begin
-        Exit(Self.product);
-end;
-    
+  recursive subroutine Advertisement_jm_setDirectory_1(this, j_directory)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_directory
+        this%f_directory = j_directory
+  end subroutine
 
-procedure TAdvertisement.setProduct(product: IAdvertisementProductInterface);
-begin
-        Self.product := product;
-end;
-    
+  recursive function Advertisement_jm_getFramedLink_0(this) result(jresult)
+    class(Advertisement), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_framedLink
+        return
+  end function
 
-function TAdvertisement.getThumbnail: IAdvertisementThumbnailInterface;
-begin
-        Exit(Self.thumbnail);
-end;
-    
+  recursive subroutine Advertisement_jm_setFramedLink_1(this, j_framedLink)
+    class(Advertisement), target :: this
+    character(len=*), intent(in) :: j_framedLink
+        this%f_framedLink = j_framedLink
+  end subroutine
 
-procedure TAdvertisement.setThumbnail(thumbnail: IAdvertisementThumbnailInterface);
-begin
-        Self.thumbnail := thumbnail;
-end;
-    
+  recursive function Advertisement_jm_getListPrice_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(Money), pointer :: jresult
+        jresult => this%f_listPrice
+        return
+  end function
 
-function TAdvertisement.getDisplayInBrowserContraintsInterface: IDisplayInBrowserContraintsInterface;
-begin
-        Exit(Self.displayInBrowserContraintsInterface);
-end;
+  recursive subroutine Advertisement_jm_setListPrice_1(this, j_listPrice)
+    class(Advertisement), target :: this
+    class(Money), target, optional :: j_listPrice
+        this%f_listPrice => j_listPrice
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function Advertisement_jm_getOurPrice_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(Money), pointer :: jresult
+        jresult => this%f_ourPrice
+        return
+  end function
 
-end.
+  recursive subroutine Advertisement_jm_setOurPrice_1(this, j_ourPrice)
+    class(Advertisement), target :: this
+    class(Money), target, optional :: j_ourPrice
+        this%f_ourPrice => j_ourPrice
+  end subroutine
+
+  recursive function Advertisement_jm_getRank_0(this) result(jresult)
+    class(Advertisement), target :: this
+    integer(4) :: jresult
+        jresult = this%f_rank
+        return
+  end function
+
+  recursive subroutine Advertisement_jm_setRank_1(this, j_rank)
+    class(Advertisement), target :: this
+    integer(4), value :: j_rank
+        this%f_rank = j_rank
+  end subroutine
+
+  recursive function Advertisement_jm_getImage_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(AdvertisementImageInterface), pointer :: jresult
+        jresult => this%f_image
+        return
+  end function
+
+  recursive subroutine Advertisement_jm_setImage_1(this, j_AdvertisementImageInterface)
+    class(Advertisement), target :: this
+    class(AdvertisementImageInterface), target, optional :: j_AdvertisementImageInterface
+        this%f_image => j_AdvertisementImageInterface
+  end subroutine
+
+  recursive function Advertisement_jm_getProduct_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(AdvertisementProductInterface), pointer :: jresult
+        jresult => this%f_product
+        return
+  end function
+
+  recursive subroutine Advertisement_jm_setProduct_1(this, j_AdvertisementProductInterface)
+    class(Advertisement), target :: this
+    class(AdvertisementProductInterface), target, optional :: j_AdvertisementProductInterface
+        this%f_product => j_AdvertisementProductInterface
+  end subroutine
+
+  recursive function Advertisement_jm_getThumbnail_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(AdvertisementThumbnailInterface), pointer :: jresult
+        jresult => this%f_thumbnail
+        return
+  end function
+
+  recursive subroutine Advertisement_jm_setThumbnail_1(this, j_AdvertisementThumbnailInterface)
+    class(Advertisement), target :: this
+    class(AdvertisementThumbnailInterface), target, optional :: j_AdvertisementThumbnailInterface
+        this%f_thumbnail => j_AdvertisementThumbnailInterface
+  end subroutine
+
+  recursive function Advertisement_jm_getDisplayInBrowserContraintsInterface_0(this) result(jresult)
+    class(Advertisement), target :: this
+    class(DisplayInBrowserContraintsInterface), pointer :: jresult
+        jresult => this%f_displayInBrowserContraintsInterface
+        return
+  end function
+end module Advertisement_m
 

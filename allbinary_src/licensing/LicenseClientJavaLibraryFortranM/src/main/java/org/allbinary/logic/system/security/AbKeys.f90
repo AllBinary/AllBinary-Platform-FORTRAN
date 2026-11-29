@@ -1,97 +1,121 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.security
+module AbKeys_m
+  use JR_m
+  use LogUtil_m
+  use AbeClientInformationInterface_m
+  use AbeLicenseInterfaceFactory_m
+  use LicensingException_m
+  use AbeLicenseInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.security
-unit AbKeys;
+  type, extends(JObject) :: AbKeys
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getKey_2 => AbKeys_jm_getKey_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AbKeys), pointer, save :: AbKeys_jcell_instance => null()
+  logical, save :: AbKeys_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface;
+  function AbKeys_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbKeys), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbKeys)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAbKeys = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TAbKeys;
-    procedure InitFields;
-        class function getInstance: TAbKeys; static;
-        constructor Create;
-        function getKey(abeClientInformation: IAbeClientInformationInterface; keyName: string): string; virtual;
-  end;
+  function AbKeys_jstatic_instance() result(jresult)
+    class(AbKeys), pointer :: jresult
+    if (.not. AbKeys_jset_instance) then
+      AbKeys_jset_instance = .true.
+      AbKeys_jcell_instance => AbKeys_jnew_0()
+    end if
+    jresult => AbKeys_jcell_instance
+  end function
 
-implementation
-uses
-  AbeLicenseInterfaceFactory, LicensingException;
+  subroutine AbKeys_jsetstatic_instance(jvalue)
+    class(AbKeys), target, optional :: jvalue
+    AbKeys_jset_instance = .true.
+    if (present(jvalue)) then
+      AbKeys_jcell_instance => jvalue
+    else
+      AbKeys_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function AbKeys_jnew_0() result(this)
+    class(AbKeys), pointer :: this
+    allocate(this)
+    this%jclass = 'AbKeys'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function AbKeys_jm_getInstance_0() result(jresult)
+    class(AbKeys), pointer :: jresult
+        jresult => AbKeys_jstatic_instance()
+        return
+  end function
 
-procedure TAbKeys.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TAbKeys.getInstance: TAbKeys;
-begin
-        Exit(TAbKeys.instance);
-end;
-    
-
-constructor TAbKeys.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws LicensingException
-function TAbKeys.getKey(abeClientInformation: IAbeClientInformationInterface; keyName: string): string;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        try
-            Self.logUtil.putF('Getting Key: ' + keyName, TJava.Box(Self), 'getKey');
-            if ((((CompareStr(keyName, 'DirectX 8')) = (0)) or ((CompareStr(keyName, 'DirectX')) = (0))) or ((CompareStr(keyName, 'Low Level')) = (0))) or ((CompareStr(keyName, 'System Drivers')) = (0)) then begin
-                Exit('Temp For Input Library');
-            end;
-            Exit(TAbeLicenseInterfaceFactory.getInstance().getLicenseInstance(abeClientInformation).getKey(TJava.Box(keyName)));
-        except
-            on e: TLicensingException do begin
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put('Licensing Failure', TJava.Box(Self), 'getKey()', TJava.Box(e));
-            raise TLicensingException.Create('Unknown License Failure');
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAbKeys.instance := TAbKeys.Create();
-  {AB:END}
-
-end.
+  recursive function AbKeys_jm_getKey_2(this, j_abeClientInformation, j_keyName) result(jresult)
+    class(AbKeys), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_keyName
+    character(len=:), allocatable :: jresult
+    class(AbeLicenseInterface), pointer :: jtemp1
+    class(AbeLicenseInterfaceFactory), pointer :: jtemp2
+    logical :: jsc_N68416
+    logical :: jsc_N68420
+    logical :: jsc_N68424
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(('Getting Key: ' // j_keyName), this, 'getKey')
+            jsc_N68424 = (JR_compareTo(j_keyName, 'DirectX 8') == 0)
+            if (.not. jsc_N68424) then
+                jsc_N68424 = (JR_compareTo(j_keyName, 'DirectX') == 0)
+            end if
+            jsc_N68420 = jsc_N68424
+            if (.not. jsc_N68420) then
+                jsc_N68420 = (JR_compareTo(j_keyName, 'Low Level') == 0)
+            end if
+            jsc_N68416 = jsc_N68420
+            if (.not. jsc_N68416) then
+                jsc_N68416 = (JR_compareTo(j_keyName, 'System Drivers') == 0)
+            end if
+            if (jsc_N68416) then
+                jresult = 'Temp For Input Library'
+                return
+            end if
+            jtemp2 => AbeLicenseInterfaceFactory_jm_getInstance_0()
+            jtemp1 => jtemp2%jm_getLicenseInstance_1(j_abeClientInformation)
+            jresult = jtemp1%jm_getKey_1(j_keyName)
+            return
+  end function
+end module AbKeys_m
 

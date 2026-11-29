@@ -41,10 +41,10 @@ module GameKeyCompleteMotionGestureInputEvent_m
   end type
 
   ! GameKeyCompleteMotionGestureInputEvent used as a GameKeyEventSourceInterface
-  type, extends(GameKeyEventSourceInterface) :: GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface
+  type, extends(GameKeyEventSourceInterface) :: GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_d008dfec
     class(GameKeyCompleteMotionGestureInputEvent), pointer :: jtarget => null()
   contains
-    procedure :: jm_getSourceId_0 => GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface_jm_getSourceId_0
+    procedure :: jm_getSourceId_0 => GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_a09312b4
   end type
 
 
@@ -58,19 +58,21 @@ contains
     select type (object)
     class is (GameKeyCompleteMotionGestureInputEvent)
       jresult => object
+    class is (GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_d008dfec)
+      jresult => object%jtarget
     end select
   end function
 
-  function GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface_jnew(object) result(jresult)
+  function GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_15cec569(object) result(jresult)
     class(GameKeyCompleteMotionGestureInputEvent), target :: object
-    class(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface), pointer :: jresult
+    class(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_d008dfec), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'GameKeyCompleteMotionGestureInputEvent'
     jresult%jtarget => object
   end function
 
-  recursive function GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface_jm_getSourceId_0(this) result(jresult)
-    class(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface), target :: this
+  recursive function GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_a09312b4(this) result(jresult)
+    class(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_d008dfec), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getSourceId_0()
   end function
@@ -88,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameKeyCompleteMotionGestureInputEvent'
     this%f_gameKeyEventFactory => GameKeyEventFactory_jm_getInstance_0()
@@ -120,10 +123,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp2 => this%jm_getMotionGestureInput_0()
             call this%jm_setGameKey_1(this%f_inputToGameKeyMapping%jm_getInstance_1(jtemp2%jm_getId_0()))
-            call this%jm_setGameKeyEvent_1(this%f_gameKeyEventFactory%jm_getInstanceForInput_2(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEventSourceInterface_jnew(this), this%jm_getGameKey_0()))
+            call this%jm_setGameKeyEvent_1(this%f_gameKeyEventFactory%jm_getInstanceForInput_2(GameKeyCompleteMotionGestureInputEvent_jas_GameKeyEven_15cec569(this), this%jm_getGameKey_0()))
   end subroutine
 
   recursive subroutine GameKeyCompleteMotionGestureInputEvent_jm_setGameKeyEvent_1(this, j_gameKeyEvent)

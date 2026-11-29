@@ -70,11 +70,11 @@ contains
     this%f_NAME = ''
     this%f_NAME = 'lru'
     this%f_MAX_TIME_THOUSAND_MAX => CachePolicy_jnew_3(this%f_NAME, Long_jstatic_MAX_VALUE(), int(1000, 8))
-    this%f_THIRTY_MINUTES_TEN_THOUSAND_MAX => CachePolicy_jnew_3(this%f_NAME, ((1000 * 60) * 30), int(10000, 8))
-    this%f_THIRTY_MINUTES_FIFTY_THOUSAND_MAX => CachePolicy_jnew_3(this%f_NAME, ((1000 * 60) * 30), int(100000, 8))
-    this%f_ONE_MINUTE_FIVE_MAX => CachePolicy_jnew_3(this%f_NAME, ((1000 * 60) * 1), int(5, 8))
-    this%f_ONE_MINUTE_TEN_MAX => CachePolicy_jnew_3(this%f_NAME, ((1000 * 60) * 1), int(10, 8))
-    this%f_ONE_MINUTE_ONE_HUNDRED_MAX => CachePolicy_jnew_3(this%f_NAME, ((1000 * 60) * 1), int(100, 8))
+    this%f_THIRTY_MINUTES_TEN_THOUSAND_MAX => CachePolicy_jnew_3(this%f_NAME, int(((1000 * 60) * 30), 8), int(10000, 8))
+    this%f_THIRTY_MINUTES_FIFTY_THOUSAND_MAX => CachePolicy_jnew_3(this%f_NAME, int(((1000 * 60) * 30), 8), int(100000, 8))
+    this%f_ONE_MINUTE_FIVE_MAX => CachePolicy_jnew_3(this%f_NAME, int(((1000 * 60) * 1), 8), int(5, 8))
+    this%f_ONE_MINUTE_TEN_MAX => CachePolicy_jnew_3(this%f_NAME, int(((1000 * 60) * 1), 8), int(10, 8))
+    this%f_ONE_MINUTE_ONE_HUNDRED_MAX => CachePolicy_jnew_3(this%f_NAME, int(((1000 * 60) * 1), 8), int(100, 8))
   end function
 
   recursive function CachePolicyFactory_jm_getInstance_0() result(jresult)

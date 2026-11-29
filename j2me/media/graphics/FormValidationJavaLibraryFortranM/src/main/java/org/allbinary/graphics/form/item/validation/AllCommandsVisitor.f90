@@ -50,7 +50,7 @@ contains
     class(JObject), pointer :: jresult
     class(BooleanFactory), pointer :: jtemp1
         jtemp1 => BooleanFactory_jm_getInstance_0()
-        jresult => jtemp1%f_TRUE
+        jresult => JR_boxBoolean(jtemp1%f_TRUE)
         return
   end function
 end module AllCommandsVisitor_m

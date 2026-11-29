@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer
 module SWTBlackPaintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use BasicColorFactory_m
   use BasicColorSetUtil_m
@@ -61,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%f_BLACK)
   end subroutine
 end module SWTBlackPaintable_m

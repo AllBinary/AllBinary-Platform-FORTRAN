@@ -97,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameAdStateFactory_jm_getInstance_0()
         j_gameAdState => jtemp1%jm_getCurrentInstance_0()
         call j_gameAdState%jm_playingAdState_0()
@@ -115,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_features => Features_jm_getInstance_0()
         jtemp2 => OpenGLFeatureFactory_jm_getInstance_0()
         if (j_features%jm_isDefault_1(jtemp2%f_OPENGL_AS_GAME_THREAD)) then
@@ -136,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => OpenGLFeatureFactory_jm_getInstance_0()
         jtemp3 => Features_jm_getInstance_0()
         if (jtemp3%jm_isDefault_1(jtemp4%f_OPENGL_AS_GAME_THREAD)) then
@@ -155,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_updateTouch2_0()
   end subroutine
 
@@ -168,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_updateScreenButtonPaintable2_0()
   end subroutine
 
@@ -181,6 +186,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_updateGameState_0()
   end subroutine
 
@@ -194,6 +200,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_removeAllGameKeyInputListeners2_0()
   end subroutine
 
@@ -207,6 +214,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_updateEndGameProcessor2_0()
   end subroutine
 
@@ -220,6 +228,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_buildGame2_0()
   end subroutine
 
@@ -233,6 +242,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_run2_0()
   end subroutine
 
@@ -251,6 +261,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_setHighScore2_5(j_abeClientInformation, j_name, j_score, j_autoSubmit, j_isLast)
   end subroutine
 end module BaseGameBehavior_m

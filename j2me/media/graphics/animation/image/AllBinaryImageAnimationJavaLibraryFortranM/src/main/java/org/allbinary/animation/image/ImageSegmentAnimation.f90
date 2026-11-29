@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module ImageSegmentAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use AnimationBehavior_m
   use CircularIndexUtil_m
   use ImageAnimation_m
@@ -94,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
   end subroutine
 
@@ -106,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
   end subroutine
 
@@ -119,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
   end subroutine
 

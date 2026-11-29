@@ -12,25 +12,26 @@
 !  
 ! Generated Code Do Not Modify
 ! package org.allbinary.ai
-module OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_m
+module OptimizedArtificialIntelligenceLayerProcessorForCollid_2a797f16
   use JR_m
   use CollidableCompositeLayer_m
   use AllBinaryLayer_m
   use AllBinaryLayerManager_m
   use LayerProcessor_m
   use OptimizedArtificialIntelligenceLayerManager_m
+  use ArtificialIntelligenceInterface_m
   implicit none
 
   type, extends(LayerProcessor) :: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
   contains
-    procedure :: jm_processAt_3 => OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jm_processAt_3
-    procedure :: jm_isProcessorLayer_1 => OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jm_isProcessorLayer_1
+    procedure :: jm_processAt_3 => OptimizedArtificialIntelligenceLayerProcessorForCollid_a1629531
+    procedure :: jm_isProcessorLayer_1 => OptimizedArtificialIntelligenceLayerProcessorForCollid_1600b5c0
   end type
 
 
 contains
 
-  function OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jcast(object) result(jresult)
+  function OptimizedArtificialIntelligenceLayerProcessorForCollid_44dc38d2(object) result(jresult)
     class(JObject), pointer, intent(in) :: object
     class(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer), pointer :: jresult
     jresult => null()
@@ -41,14 +42,14 @@ contains
     end select
   end function
 
-  recursive function OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jnew_0() result(this)
+  recursive function OptimizedArtificialIntelligenceLayerProcessorForCollid_5747c21e() result(this)
     class(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer), pointer :: this
     allocate(this)
     this%jclass = 'OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer'
         continue ! super()
   end function
 
-  recursive subroutine OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jm_processAt_3(this, j_allBinaryLayerManager, j_layerInterface, j_index)
+  recursive subroutine OptimizedArtificialIntelligenceLayerProcessorForCollid_a1629531(this, j_allBinaryLayerManager, j_layerInterface, j_index)
     class(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayerManager), target, optional :: j_allBinaryLayerManager
     class(AllBinaryLayer), target, optional :: j_layerInterface
@@ -62,12 +63,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_artificialIntelligenceCompositeInterface => CollidableCompositeLayer_jcast(j_layerInterface)
         jtemp1 => j_artificialIntelligenceCompositeInterface%jm_getArtificialIntelligenceInterface_0()
         call jtemp1%jm_processAI_1(j_allBinaryLayerManager)
   end subroutine
 
-  recursive function OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jm_isProcessorLayer_1(this, j_layerInterface) result(jresult)
+  recursive function OptimizedArtificialIntelligenceLayerProcessorForCollid_1600b5c0(this, j_layerInterface) result(jresult)
     class(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayer), target, optional :: j_layerInterface
     logical :: jresult
@@ -79,12 +81,12 @@ contains
             return
         end if
   end function
-end module OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_m
+end module OptimizedArtificialIntelligenceLayerProcessorForCollid_2a797f16
 
-function OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jnew_0_jext() result(this)
-  use OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_m, only: JObject, OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jnew_0
+function OptimizedArtificialIntelligenceLayerProcessorForCollid_61df52f8() result(this)
+  use OptimizedArtificialIntelligenceLayerProcessorForCollid_2a797f16, only: JObject, OptimizedArtificialIntelligenceLayerProcessorForCollid_5747c21e
   implicit none
   class(JObject), pointer :: this
-  this => OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_jnew_0()
+  this => OptimizedArtificialIntelligenceLayerProcessorForCollid_5747c21e()
 end function
 

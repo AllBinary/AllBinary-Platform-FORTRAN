@@ -14,6 +14,8 @@
 ! package org.allbinary.media.audio
 module TimeBaseInterface_m
   use JR_m
+  use MediaException_m
+  use TimeBase_m
   implicit none
 
   type, extends(JObject) :: TimeBaseInterface

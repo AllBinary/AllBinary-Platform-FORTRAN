@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module BasicMenuInputProcessor_m
   use JR_m
+  use Canvas_m
   use NullCanvas_m
   use PlayerGameInput_m
   use MyCanvas_m
@@ -38,8 +39,8 @@ module BasicMenuInputProcessor_m
   type, extends(BaseMotionGestureEventListener) :: BasicMenuInputProcessor_jas_BaseMotionGestureEventListener
     class(BasicMenuInputProcessor), pointer :: jtarget => null()
   contains
-    procedure :: jm_onMotionGestureEvent_1 => BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jm_onMotionGestureEvent_1
-    procedure :: jm_onScrolledMotionGestureEvent_1 => BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jm_onScrolledMotionGestureEvent_1
+    procedure :: jm_onMotionGestureEvent_1 => BasicMenuInputProcessor_jas_BaseMotionGestureEventList_6123804e
+    procedure :: jm_onScrolledMotionGestureEvent_1 => BasicMenuInputProcessor_jas_BaseMotionGestureEventList_be16d59a
   end type
 
 
@@ -53,6 +54,8 @@ contains
     select type (object)
     class is (BasicMenuInputProcessor)
       jresult => object
+    class is (BasicMenuInputProcessor_jas_BaseMotionGestureEventListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -64,13 +67,13 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jm_onMotionGestureEvent_1(this, j_motionGestureEvent)
+  recursive subroutine BasicMenuInputProcessor_jas_BaseMotionGestureEventList_6123804e(this, j_motionGestureEvent)
     class(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_motionGestureEvent
     call this%jtarget%jm_onMotionGestureEvent_1(j_motionGestureEvent)
   end subroutine
 
-  recursive subroutine BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jm_onScrolledMotionGestureEvent_1(this, j_motionGestureEvent)
+  recursive subroutine BasicMenuInputProcessor_jas_BaseMotionGestureEventList_be16d59a(this, j_motionGestureEvent)
     class(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_motionGestureEvent
     call this%jtarget%jm_onScrolledMotionGestureEvent_1(j_motionGestureEvent)
@@ -99,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_motionGestureEventList%jm_add_1(j_motionGestureEvent)
   end subroutine
 

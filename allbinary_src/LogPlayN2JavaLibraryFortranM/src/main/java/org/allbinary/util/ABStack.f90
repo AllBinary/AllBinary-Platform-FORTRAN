@@ -1,94 +1,102 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2026 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.util
-unit ABStack;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2026 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.util
+module ABStack_m
+  use JR_m
+  use Stack_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TABStack<E> = class(TJavaStack<E>)
-  public
-    constructor Create;
-        function push(item: E): E; override;
-        function pop: E; override;
-        function peek: E; override;
-        function empty: Boolean; override;
-        function search(obj: TObject): Integer; override;
-        function removeElement(obj: TObject): Boolean; override;
-  end;
-
-implementation
-uses
-  JsType;
+  type, extends(Stack) :: ABStack
+  contains
+    procedure :: jm_push_1 => ABStack_jm_push_1
+    procedure :: jm_pop_0 => ABStack_jm_pop_0
+    procedure :: jm_peek_0 => ABStack_jm_peek_0
+    procedure :: jm_empty_0 => ABStack_jm_empty_0
+    procedure :: jm_search_1 => ABStack_jm_search_1
+    procedure :: jm_removeElement_1 => ABStack_jm_removeElement_1
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TABStack<E>.Create;
-begin
-  inherited Create;
-end;
-    
+  function ABStack_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ABStack), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ABStack)
+      jresult => object
+    end select
+  end function
 
-function TABStack<E>.push(item: E): E;
-begin
-        Exit(inherited push(item));
-end;
-    
+  function ABStack_jnew_0() result(this)
+    class(ABStack), pointer :: this
+    allocate(this)
+    this%jclass = 'ABStack'
+  end function
 
-function TABStack<E>.pop: E;
-begin
-        Exit(inherited pop());
-end;
-    
+  recursive function ABStack_jm_push_1(this, j_item) result(jresult)
+    class(ABStack), target :: this
+    class(JObject), target, optional :: j_item
+    class(JObject), pointer :: jresult
+        jresult => this%Stack%jm_push_1(j_item)
+        return
+  end function
 
-function TABStack<E>.peek: E;
-begin
-        Exit(inherited peek());
-end;
-    
+  recursive function ABStack_jm_pop_0(this) result(jresult)
+    class(ABStack), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Stack%jm_pop_0()
+        return
+  end function
 
-function TABStack<E>.empty: Boolean;
-begin
-        Exit(inherited empty());
-end;
-    
+  recursive function ABStack_jm_peek_0(this) result(jresult)
+    class(ABStack), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Stack%jm_peek_0()
+        return
+  end function
 
-function TABStack<E>.search(obj: TObject): Integer;
-begin
-        Exit(inherited search(obj));
-end;
-    
+  recursive function ABStack_jm_empty_0(this) result(jresult)
+    class(ABStack), target :: this
+    logical :: jresult
+        jresult = this%Stack%jm_empty_0()
+        return
+  end function
 
-function TABStack<E>.removeElement(obj: TObject): Boolean;
-begin
-        Exit(inherited removeElement(obj));
-end;
+  recursive function ABStack_jm_search_1(this, j_o) result(jresult)
+    class(ABStack), target :: this
+    class(JObject), target, optional :: j_o
+    integer(4) :: jresult
+        jresult = this%Stack%jm_search_1(j_o)
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function ABStack_jm_removeElement_1(this, j_obj) result(jresult)
+    class(ABStack), target :: this
+    class(JObject), target, optional :: j_obj
+    logical :: jresult
+        jresult = this%Stack%jm_removeElement_1(j_obj)
+        return
+  end function
+end module ABStack_m
 
-end.
+function ABStack_jnew_0_jext() result(this)
+  use ABStack_m, only: JObject, ABStack_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ABStack_jnew_0()
+end function
 

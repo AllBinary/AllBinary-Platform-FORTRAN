@@ -1,146 +1,179 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map.topview
+module BasicTopViewGeographicMapCellType_m
+  use JR_m
+  use LogUtil_m
+  use StringMaker_m
+  use GeographicMapCellType_m
+  use GeographicMapCellTypeFactory_m
+  use RaceTrackGeographicMapCellType_m
+  use CommonSeps_m
+  use BasicArrayList_m
+  use BasicArrayListS_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
+  type, extends(JObject) :: BasicTopViewGeographicMapCellType
+    class(LogUtil), pointer :: f_logUtil => null()
+    character(len=:), allocatable :: f_name
+    integer(4) :: f_cost = 0
+    integer(4), allocatable :: f_types(:)
+  contains
+    procedure :: jm_isType_1 => BasicTopViewGeographicMapCellType_jm_isType_1
+    procedure :: jm_hasType_1 => BasicTopViewGeographicMapCellType_jm_hasType_1
+    procedure :: jm_getTypes_0 => BasicTopViewGeographicMapCellType_jm_getTypes_0
+    procedure :: jm_toString_0 => BasicTopViewGeographicMapCellType_jm_toString_0
+  end type
+
+
+contains
+
+  function BasicTopViewGeographicMapCellType_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicTopViewGeographicMapCellType), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicTopViewGeographicMapCellType)
+      jresult => object
+    end select
+  end function
+
+  recursive function BasicTopViewGeographicMapCellType_jnew_3(j_name, j_types, j_cost) result(this)
+    character(len=*), intent(in) :: j_name
+    class(BasicArrayList), target, optional :: j_types
+    integer(4), value :: j_cost
+    class(BasicTopViewGeographicMapCellType), pointer :: this
+    integer(4) :: j_size
+    integer(4), allocatable :: j_typeArray(:)
+    integer(4) :: j_typeAsInteger
+    integer(4) :: j_type
+    integer(4) :: j_index
+    class(GeographicMapCellTypeFactory), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'BasicTopViewGeographicMapCellType'
+    this%f_name = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.topview
-unit BasicTopViewGeographicMapCellType;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, GeographicMapCellType, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TBasicTopViewGeographicMapCellType = class(TObject)
-  public
-    logUtil: TLogUtil;
-    name: string;
-    cost: Integer;
-    types: TArray<Integer>;
-    procedure InitFields;
-        class function createType(name: string; type_: Integer; cost: Integer): TBasicTopViewGeographicMapCellType; static;
-        constructor Create(name: string; types: TBasicArrayList; cost: Integer);
-        function isType(type_: TGeographicMapCellType): Boolean; virtual;
-        function hasType(type_: Integer): Boolean; virtual;
-        function getTypes: TArray<Integer>; virtual;
-        function toString: string; virtual;
-  end;
-
-implementation
-uses
-  StringMaker, GeographicMapCellTypeFactory, RaceTrackGeographicMapCellType, CommonSeps, BasicArrayListS;
-
-
-{AB:CODE}
-
-procedure TBasicTopViewGeographicMapCellType.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  
-end;
     
-
-class function TBasicTopViewGeographicMapCellType.createType(name: string; type_: Integer; cost: Integer): TBasicTopViewGeographicMapCellType;
-var
-  types: TBasicArrayList;
-begin
-        types := TBasicArrayListS.Create(1);
-        types.add(TJava.Box(type_));
-        Exit(TBasicTopViewGeographicMapCellType.Create(name, types, cost));
-end;
     
+        j_size = j_types%jm_size_0()
+        j_typeArray = JR_newIntArray(j_size)
+        continue
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_typeAsInteger = JR_unboxInt(j_types%jm_get_1(j_index))
+            j_type = int(j_typeAsInteger, 4)
+            jtemp1 => GeographicMapCellTypeFactory_jm_getInstance_0()
+            associate (jstaticref1 => jtemp1%jm_getGeographicMapCellTypeArray_0())
+            if ((.not. associated(jstaticref1((j_type) + 1)))) then
+                RaceTrackGeographicMapCellType_jnew_4(j_name, j_type, j_cost, 0)
+            else
+                continue
+            end if
+            end associate
+            j_typeArray((j_index) + 1) = j_type
+            j_index = j_index + 1
+        end do
+        this%f_name = j_name
+        this%f_cost = j_cost
+        this%f_types = j_typeArray
+  end function
 
-constructor TBasicTopViewGeographicMapCellType.Create(name: string; types: TBasicArrayList; cost: Integer);
-var
-  size: Integer;
-  typeArray: TArray<Integer>;
-  typeAsInteger: Integer;
-  type_: Integer;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        size := types.size();
-        typeArray := TJava.NewArray<Integer>(size);
-        
-        
-        for index := 0 to size - 1 do begin
-            typeAsInteger := (Integer(types.get(index)));
-            type_ := (typeAsInteger);
-            if (TGeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type_]) = (nil) then begin
-                TRaceTrackGeographicMapCellType.Create(name, type_, cost, 0);
-            end else begin
-            end;
-            typeArray[index] := type_;
-        end;
-        Self.name := name;
-        Self.cost := cost;
-        Self.types := typeArray;
-end;
-    
+  recursive function BasicTopViewGeographicMapCellType_jm_createType_3(j_name, j_type, j_cost) result(jresult)
+    character(len=*), intent(in) :: j_name
+    integer(4), value :: j_type
+    integer(4), value :: j_cost
+    class(BasicTopViewGeographicMapCellType), pointer :: jresult
+    class(BasicArrayList), pointer :: j_types
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_types => BasicArrayListS_jnew_1(1)
+        jdiscardBoolean = j_types%jm_add_1(j_type)
+        jresult => BasicTopViewGeographicMapCellType_jnew_3(j_name, j_types, j_cost)
+        return
+  end function
 
-function TBasicTopViewGeographicMapCellType.isType(type_: TGeographicMapCellType): Boolean;
-begin
-        Exit(Self.hasType(type_.getType()));
-end;
-    
+  recursive function BasicTopViewGeographicMapCellType_jm_isType_1(this, j_type) result(jresult)
+    class(BasicTopViewGeographicMapCellType), target :: this
+    class(GeographicMapCellType), target, optional :: j_type
+    logical :: jresult
+        jresult = this%jm_hasType_1(j_type%jm_getType_0())
+        return
+  end function
 
-function TBasicTopViewGeographicMapCellType.hasType(type_: Integer): Boolean;
-var
-  size: Integer;
-  index: Integer;
-begin
-        size := System.Length(Self.types);
-        for index := 0 to size - 1 do begin
-            if (Self.types[index]) = (type_) then begin
-                Exit(True);
-            end;
-        end;
-        Exit(False);
-end;
-    
+  recursive function BasicTopViewGeographicMapCellType_jm_hasType_1(this, j_type) result(jresult)
+    class(BasicTopViewGeographicMapCellType), target :: this
+    integer(4), value :: j_type
+    logical :: jresult
+    integer(4) :: j_size
+    integer(4) :: j_index
+        j_size = size(this%f_types, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            if ((this%f_types((j_index) + 1) == j_type)) then
+                jresult = .true.
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .false.
+        return
+  end function
 
-function TBasicTopViewGeographicMapCellType.getTypes: TArray<Integer>;
-begin
-        Exit(Self.types);
-end;
-    
+  recursive function BasicTopViewGeographicMapCellType_jm_getTypes_0(this) result(jresult)
+    class(BasicTopViewGeographicMapCellType), target :: this
+    integer(4), allocatable :: jresult(:)
+        jresult = this%f_types
+        return
+  end function
 
-function TBasicTopViewGeographicMapCellType.toString: string;
-var
-  stringMaker_: TStringMaker;
-  size: Integer;
-  index: Integer;
-begin
-        stringMaker_ := TStringMaker.Create();
-        size := System.Length(Self.types);
-        for index := 0 to size - 1 do begin
-            stringMaker_.appendint(Self.types[index]).append(TCommonSeps.getInstance().COMMA);
-        end;
-        Exit(stringMaker_.toString());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicTopViewGeographicMapCellType_jm_toString_0(this) result(jresult)
+    class(BasicTopViewGeographicMapCellType), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringMaker
+    integer(4) :: j_size
+    integer(4) :: j_index
+    class(StringMaker), pointer :: jtemp2
+    class(CommonSeps), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringMaker => StringMaker_jnew_0()
+        j_size = size(this%f_types, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            jtemp3 => CommonSeps_jm_getInstance_0()
+            jtemp2 => j_stringMaker%jm_appendint_1(this%f_types((j_index) + 1))
+            jdiscardRef => jtemp2%jm_append_1(jtemp3%f_COMMA)
+            j_index = j_index + 1
+        end do
+        jresult = j_stringMaker%jm_toString_0()
+        return
+  end function
+end module BasicTopViewGeographicMapCellType_m
 

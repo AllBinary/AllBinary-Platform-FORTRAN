@@ -25,8 +25,8 @@ module SimultaneousCompoundRotationAnimationInterfaceFactory_m
 
   type, extends(CompoundAnimationInterfaceFactory) :: SimultaneousCompoundRotationAnimationInterfaceFactory
   contains
-    procedure :: jm_createArray_1 => SimultaneousCompoundRotationAnimationInterfaceFactory_jm_createArray_1
-    procedure :: jm_createAnimation_1 => SimultaneousCompoundRotationAnimationInterfaceFactory_jm_createAnimation_1
+    procedure :: jm_createArray_1 => SimultaneousCompoundRotationAnimationInterfaceFactory__312ce921
+    procedure :: jm_createAnimation_1 => SimultaneousCompoundRotationAnimationInterfaceFactory__98eb588c
   end type
 
 
@@ -54,6 +54,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'SimultaneousCompoundRotationAnimationInterfaceFactory'
         continue ! super()
@@ -62,7 +63,7 @@ contains
         end if
   end function
 
-  recursive function SimultaneousCompoundRotationAnimationInterfaceFactory_jm_createArray_1(this, j_size) result(jresult)
+  recursive function SimultaneousCompoundRotationAnimationInterfaceFactory__312ce921(this, j_size) result(jresult)
     class(SimultaneousCompoundRotationAnimationInterfaceFactory), target :: this
     integer(4), value :: j_size
     type(JRef), allocatable :: jresult(:)
@@ -70,7 +71,7 @@ contains
         return
   end function
 
-  recursive function SimultaneousCompoundRotationAnimationInterfaceFactory_jm_createAnimation_1(this, j_animationInterfaceArray) result(jresult)
+  recursive function SimultaneousCompoundRotationAnimationInterfaceFactory__98eb588c(this, j_animationInterfaceArray) result(jresult)
     class(SimultaneousCompoundRotationAnimationInterfaceFactory), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
     class(Animation), pointer :: jresult

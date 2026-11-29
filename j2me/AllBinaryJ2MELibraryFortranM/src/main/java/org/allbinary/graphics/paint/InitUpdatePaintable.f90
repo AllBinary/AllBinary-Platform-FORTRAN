@@ -40,6 +40,8 @@ contains
     select type (object)
     class is (InitUpdatePaintable)
       jresult => object
+    class is (InitUpdatePaintable_jas_InitUpdatePaintableInterface)
+      jresult => object%jtarget
     end select
   end function
 

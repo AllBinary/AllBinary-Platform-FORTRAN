@@ -60,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'DefaultGameInitializationListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -81,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -98,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ON_GAME_INITIALIZED = 'onGameInitialized'
         j_commonStrings => CommonStrings_jm_getInstance_0()
         continue ! try

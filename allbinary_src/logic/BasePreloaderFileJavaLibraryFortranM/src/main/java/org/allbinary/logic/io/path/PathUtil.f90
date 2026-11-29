@@ -155,7 +155,12 @@ contains
     class(PathUtil), target :: this
     character(len=*), intent(in) :: j_path
     logical :: jresult
-        if (((JR_charAt(j_path, 0) == this%f_abPathData%f_SEPARATORCHAR) .or. (JR_charAt(j_path, 0) == iachar('.')))) then
+    logical :: jsc_N67462
+        jsc_N67462 = (JR_charAt(j_path, 0) == this%f_abPathData%f_SEPARATORCHAR)
+        if (.not. jsc_N67462) then
+            jsc_N67462 = (JR_charAt(j_path, 0) == iachar('.'))
+        end if
+        if (jsc_N67462) then
             jresult = .true.
             return
         else
@@ -183,10 +188,12 @@ contains
         end if
   end function
 
-  recursive function PathUtil_jm_adjustStart_1(this, j_path) result(jresult)
+  recursive function PathUtil_jm_adjustStart_1(this, j_path_jin) result(jresult)
     class(PathUtil), target :: this
-    character(len=*), intent(in) :: j_path
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
     character(len=:), allocatable :: jresult
+        j_path = j_path_jin
         if ((.not. this%jm_isValidStart_1(j_path))) then
             j_path = (this%f_abPathData%f_SEPARATOR // j_path)
         end if
@@ -194,10 +201,12 @@ contains
         return
   end function
 
-  recursive function PathUtil_jm_adjustEnd_1(this, j_path) result(jresult)
+  recursive function PathUtil_jm_adjustEnd_1(this, j_path_jin) result(jresult)
     class(PathUtil), target :: this
-    character(len=*), intent(in) :: j_path
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
     character(len=:), allocatable :: jresult
+        j_path = j_path_jin
         if ((.not. this%jm_isValidEnd_1(j_path))) then
             j_path = (j_path // this%f_abPathData%f_SEPARATOR)
         end if
@@ -205,11 +214,13 @@ contains
         return
   end function
 
-  recursive function PathUtil_jm_adjust_1(this, j_path) result(jresult)
+  recursive function PathUtil_jm_adjust_1(this, j_path_jin) result(jresult)
     class(PathUtil), target :: this
-    character(len=*), intent(in) :: j_path
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
     character(len=:), allocatable :: jresult
     class(StringValidationUtil), pointer :: j_stringValidationUtil
+        j_path = j_path_jin
         j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
         if (j_stringValidationUtil%jm_isEmpty_1(j_path)) then
             jresult = this%f_abPathData%f_SEPARATOR

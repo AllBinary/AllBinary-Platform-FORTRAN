@@ -125,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => StdUtil_jm_getInstance_0()
         j_hashtable => jtemp2%jm_createHashtable_0()
         jdiscardRef => j_hashtable%jm_put_2(InputProbability_jstatic_INPUT_PROBABILITY(), this)

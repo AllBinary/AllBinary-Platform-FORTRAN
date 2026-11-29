@@ -127,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('totalColumns: ')
         jdiscardRef => j_stringBuffer%jm_appendint_1(this%f_totalColumns)

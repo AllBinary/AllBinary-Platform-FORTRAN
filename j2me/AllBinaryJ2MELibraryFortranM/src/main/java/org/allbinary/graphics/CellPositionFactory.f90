@@ -102,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Init: columns: ')
@@ -145,8 +146,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
-            jresult => this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v
+            jresult => CellPosition_jcast(this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v)
             return
   end function
 
@@ -156,10 +158,10 @@ contains
     integer(4), value :: j_i_row
     class(CellPosition), pointer :: jresult
     class(CellPosition), pointer :: j_cellPositionCanBeNull
-        j_cellPositionCanBeNull => this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v
+        j_cellPositionCanBeNull => CellPosition_jcast(this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v)
         if ((.not. associated(j_cellPositionCanBeNull))) then
             j_cellPositionCanBeNull => CellPosition_jnew_4(j_i_column, j_i_row, this%f_columns, this%f_rows)
-            this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v = j_cellPositionCanBeNull
+            this%f_cellPositionArray((j_i_column) + 1, (j_i_row) + 1)%v => j_cellPositionCanBeNull
         end if
         jresult => j_cellPositionCanBeNull
         return

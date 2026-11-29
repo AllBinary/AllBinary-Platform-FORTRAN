@@ -1,72 +1,80 @@
-{
- 
-  To change this license header, choose License Headers in Project Properties. 
-  To change this template file, choose Tools | Templates 
-  and open the template in the editor.  
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script
-unit JTreeInterfaceFactory;
+! 
+! To change this license header, choose License Headers in Project Properties. 
+! To change this template file, choose Tools | Templates 
+! and open the template in the editor.  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script
+module JTreeInterfaceFactory_m
+  use JR_m
+  use JTreeInterface_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: JTreeInterfaceFactory
+    class(JTreeInterface), pointer :: f_jTreeInterface => null()
+  contains
+    procedure :: jm_set_1 => JTreeInterfaceFactory_jm_set_1
+    procedure :: jm_getJTreeInterface_0 => JTreeInterfaceFactory_jm_getJTreeInterface_0
+  end type
 
-interface
+  class(JTreeInterfaceFactory), pointer, save :: JTreeInterfaceFactory_jcell_instance => null()
+  logical, save :: JTreeInterfaceFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, JTreeInterface;
+contains
 
-type
-  {AB:TYPES}
-  TJTreeInterfaceFactory = class(TObject)
-  public
-    jTreeInterface: IJTreeInterface;
-    class var instance: TJTreeInterfaceFactory;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TJTreeInterfaceFactory; static;
-        procedure set_(jTreeInterface_: IJTreeInterface); virtual;
-        function getJTreeInterface: IJTreeInterface; virtual;
-  end;
+  function JTreeInterfaceFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JTreeInterfaceFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JTreeInterfaceFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function JTreeInterfaceFactory_jstatic_instance() result(jresult)
+    class(JTreeInterfaceFactory), pointer :: jresult
+    if (.not. JTreeInterfaceFactory_jset_instance) then
+      JTreeInterfaceFactory_jset_instance = .true.
+      JTreeInterfaceFactory_jcell_instance => JTreeInterfaceFactory_jnew_0()
+    end if
+    jresult => JTreeInterfaceFactory_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine JTreeInterfaceFactory_jsetstatic_instance(jvalue)
+    class(JTreeInterfaceFactory), target, optional :: jvalue
+    JTreeInterfaceFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      JTreeInterfaceFactory_jcell_instance => jvalue
+    else
+      JTreeInterfaceFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TJTreeInterfaceFactory.InitFields;
-begin
-  
-end;
-
-constructor TJTreeInterfaceFactory.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
+  function JTreeInterfaceFactory_jnew_0() result(this)
+    class(JTreeInterfaceFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'JTreeInterfaceFactory'
     
+  end function
 
-class function TJTreeInterfaceFactory.getInstance: TJTreeInterfaceFactory;
-begin
-        Exit(TJTreeInterfaceFactory.instance);
-end;
-    
+  recursive function JTreeInterfaceFactory_jm_getInstance_0() result(jresult)
+    class(JTreeInterfaceFactory), pointer :: jresult
+        jresult => JTreeInterfaceFactory_jstatic_instance()
+        return
+  end function
 
-procedure TJTreeInterfaceFactory.set_(jTreeInterface_: IJTreeInterface);
-begin
-        Self.jTreeInterface := jTreeInterface_;
-end;
-    
+  recursive subroutine JTreeInterfaceFactory_jm_set_1(this, j_jTreeInterface)
+    class(JTreeInterfaceFactory), target :: this
+    class(JTreeInterface), target, optional :: j_jTreeInterface
+        this%f_jTreeInterface => j_jTreeInterface
+  end subroutine
 
-function TJTreeInterfaceFactory.getJTreeInterface: IJTreeInterface;
-begin
-        Exit(Self.jTreeInterface);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TJTreeInterfaceFactory.instance := TJTreeInterfaceFactory.Create();
-  {AB:END}
-
-end.
+  recursive function JTreeInterfaceFactory_jm_getJTreeInterface_0(this) result(jresult)
+    class(JTreeInterfaceFactory), target :: this
+    class(JTreeInterface), pointer :: jresult
+        jresult => this%f_jTreeInterface
+        return
+  end function
+end module JTreeInterfaceFactory_m
 

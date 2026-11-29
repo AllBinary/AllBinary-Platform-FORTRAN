@@ -1,58 +1,70 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.shader
-unit LoadedShaderManager;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles.shader
+module LoadedShaderManager_m
+  use JR_m
+  use ShaderManager_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: LoadedShaderManager
+  end type
 
-interface
+  class(ShaderManager), pointer, save :: LoadedShaderManager_jcell_instance => null()
+  logical, save :: LoadedShaderManager_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ShaderManager;
+contains
 
-type
-  {AB:TYPES}
-  TLoadedShaderManager = class(TObject)
-  public
-    class var instance: TShaderManager;
-    constructor Create;
-        class function getInstance: TShaderManager; static;
-  end;
+  function LoadedShaderManager_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LoadedShaderManager), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LoadedShaderManager)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function LoadedShaderManager_jstatic_instance() result(jresult)
+    class(ShaderManager), pointer :: jresult
+    if (.not. LoadedShaderManager_jset_instance) then
+      LoadedShaderManager_jset_instance = .true.
+      LoadedShaderManager_jcell_instance => ShaderManager_jnew_2((-1), (-1))
+    end if
+    jresult => LoadedShaderManager_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine LoadedShaderManager_jsetstatic_instance(jvalue)
+    class(ShaderManager), target, optional :: jvalue
+    LoadedShaderManager_jset_instance = .true.
+    if (present(jvalue)) then
+      LoadedShaderManager_jcell_instance => jvalue
+    else
+      LoadedShaderManager_jcell_instance => null()
+    end if
+  end subroutine
 
-constructor TLoadedShaderManager.Create;
-begin
-  inherited Create;
-end;
-    
+  function LoadedShaderManager_jnew_0() result(this)
+    class(LoadedShaderManager), pointer :: this
+    allocate(this)
+    this%jclass = 'LoadedShaderManager'
+  end function
 
-class function TLoadedShaderManager.getInstance: TShaderManager;
-begin
-        Exit(TLoadedShaderManager.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLoadedShaderManager.instance := TShaderManager.Create(-1, -1);
-  {AB:END}
-
-end.
+  recursive function LoadedShaderManager_jm_getInstance_0() result(jresult)
+    class(ShaderManager), pointer :: jresult
+        jresult => LoadedShaderManager_jstatic_instance()
+        return
+  end function
+end module LoadedShaderManager_m
 

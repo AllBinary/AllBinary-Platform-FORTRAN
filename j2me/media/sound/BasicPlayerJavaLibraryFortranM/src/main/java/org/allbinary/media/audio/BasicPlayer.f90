@@ -14,6 +14,10 @@
 ! package org.allbinary.media.audio
 module BasicPlayer_m
   use JR_m
+  use Control_m
+  use MediaException_m
+  use Player_m
+  use PlayerListener_m
   use StringUtil_m
   use CommonStrings_m
   use BasicArrayList_m
@@ -69,6 +73,8 @@ contains
     select type (object)
     class is (BasicPlayer)
       jresult => object
+    class is (BasicPlayer_jas_Controllable2)
+      jresult => object%jtarget
     end select
   end function
 
@@ -111,6 +117,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicPlayer'
     this%f_commonStrings => CommonStrings_jm_getInstance_0()
@@ -160,6 +167,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_listenersList%jm_contains_1(j_playerListener))) then
             jdiscardBoolean = this%f_listenersList%jm_add_1(j_playerListener)
         end if
@@ -175,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_listenersList%jm_remove_1(j_playerListener)
   end subroutine
 
@@ -250,6 +259,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setState_1(Player_jstatic_STARTED())
   end subroutine
 
@@ -262,6 +272,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setState_1(Player_jstatic_PREFETCHED())
   end subroutine
 

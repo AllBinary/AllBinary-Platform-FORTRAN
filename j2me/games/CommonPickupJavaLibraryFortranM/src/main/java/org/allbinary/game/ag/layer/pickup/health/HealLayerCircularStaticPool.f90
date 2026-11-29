@@ -52,6 +52,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HealLayerCircularStaticPool'
         call this%AllBinaryLayerCircularPool%jm_initAllBinaryLayerCircularPool_2(j_allbinaryLayerFactoryInterface, j_total)
@@ -70,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_healLayer => HealLayer_jcast(this%jm_getNextInstance_0())
         j_healthInterfaceCompositeInterface => HealthInterfaceCompositeInterface_jcast(j_sourceLayerInterface)
         j_healthInterface => j_healthInterfaceCompositeInterface%jm_getHealthInterface_0()

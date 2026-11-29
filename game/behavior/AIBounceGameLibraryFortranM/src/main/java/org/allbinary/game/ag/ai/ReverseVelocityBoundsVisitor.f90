@@ -19,6 +19,7 @@ module ReverseVelocityBoundsVisitor_m
   use VelocityInterfaceCompositeInterface_m
   use LayerInterface_m
   use LogUtil_m
+  use BasicDecimal_m
   implicit none
 
   type, extends(BoundsVisitorInterface) :: ReverseVelocityBoundsVisitor
@@ -78,8 +79,8 @@ contains
 
   recursive subroutine ReverseVelocityBoundsVisitor_jm_minX_0(this)
     class(ReverseVelocityBoundsVisitor), target :: this
-    class(JObject), pointer :: jtemp1
-    class(JObject), pointer :: jtemp2
+    class(BasicDecimal), pointer :: jtemp1
+    class(BasicDecimal), pointer :: jtemp2
         jtemp1 => this%f_velocityInterface%jm_getVelocityXBasicDecimalP_0()
         if ((jtemp1%jm_getUnscaled_0() < 0_8)) then
             jtemp2 => this%f_velocityInterface%jm_getVelocityXBasicDecimalP_0()
@@ -89,8 +90,8 @@ contains
 
   recursive subroutine ReverseVelocityBoundsVisitor_jm_maxX_0(this)
     class(ReverseVelocityBoundsVisitor), target :: this
-    class(JObject), pointer :: jtemp3
-    class(JObject), pointer :: jtemp4
+    class(BasicDecimal), pointer :: jtemp3
+    class(BasicDecimal), pointer :: jtemp4
         jtemp3 => this%f_velocityInterface%jm_getVelocityXBasicDecimalP_0()
         if ((jtemp3%jm_getUnscaled_0() > 0_8)) then
             jtemp4 => this%f_velocityInterface%jm_getVelocityXBasicDecimalP_0()
@@ -100,8 +101,8 @@ contains
 
   recursive subroutine ReverseVelocityBoundsVisitor_jm_minY_0(this)
     class(ReverseVelocityBoundsVisitor), target :: this
-    class(JObject), pointer :: jtemp5
-    class(JObject), pointer :: jtemp6
+    class(BasicDecimal), pointer :: jtemp5
+    class(BasicDecimal), pointer :: jtemp6
         jtemp5 => this%f_velocityInterface%jm_getVelocityYBasicDecimalP_0()
         if ((jtemp5%jm_getUnscaled_0() < 0_8)) then
             jtemp6 => this%f_velocityInterface%jm_getVelocityYBasicDecimalP_0()
@@ -111,8 +112,8 @@ contains
 
   recursive subroutine ReverseVelocityBoundsVisitor_jm_maxY_0(this)
     class(ReverseVelocityBoundsVisitor), target :: this
-    class(JObject), pointer :: jtemp7
-    class(JObject), pointer :: jtemp8
+    class(BasicDecimal), pointer :: jtemp7
+    class(BasicDecimal), pointer :: jtemp8
         jtemp7 => this%f_velocityInterface%jm_getVelocityYBasicDecimalP_0()
         if ((jtemp7%jm_getUnscaled_0() > 0_8)) then
             jtemp8 => this%f_velocityInterface%jm_getVelocityYBasicDecimalP_0()

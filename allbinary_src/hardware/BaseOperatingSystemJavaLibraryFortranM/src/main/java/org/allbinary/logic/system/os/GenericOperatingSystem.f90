@@ -170,6 +170,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => CommonSeps_jm_getInstance_0()
         j_NEW_LINE = jtemp2%f_NEW_LINE
         j_osBuffer => StringMaker_jnew_0()

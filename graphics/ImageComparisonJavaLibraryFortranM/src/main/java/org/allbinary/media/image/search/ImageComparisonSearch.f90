@@ -1,172 +1,192 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.search
+module ImageComparisonSearch_m
+  use JR_m
+  use BufferedImage_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use LogUtil_m
+  use ImageUtil_m
+  use PixelDelta_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.search
-unit ImageComparisonSearch;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, LogUtil, PixelDelta, CommonStrings;
-
-type
-  {AB:TYPES}
-  TImageComparisonSearch = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    isSameHeight: Boolean;
-    isSameWidth: Boolean;
-    pixelsThatMatch: Integer;
-    pixelsIgnored: Integer;
-    imageHeight: Integer;
-    imageWidth: Integer;
-    tolerance: Integer;
-    nonMatchingPixelVector: TBasicArrayList;
-    bufferedImages: TArray<TBufferedImage>;
-    matchingPercent: Single;
-    procedure InitFields;
-        constructor Create(bufferedImage_: TBufferedImage; bufferedImage2: TBufferedImage; tolerance: Integer);
-        function getMatchingPercent: Single;
-        procedure add(pixel: TPixelDelta); virtual;
-        function getNonMatchingPixelVector: TBasicArrayList; virtual;
-        function toString: string; virtual;
-        function getBufferedImages: TArray<TBufferedImage>; virtual;
-        procedure setBufferedImages(bufferedImages: TArray<TBufferedImage>);
-        function getTolerance: Integer; virtual;
-        procedure setTolerance(tolerance: Integer); virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD, StdUtil, ImageUtil;
+  type, extends(JObject) :: ImageComparisonSearch
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    logical :: f_isSameHeight = .false.
+    logical :: f_isSameWidth = .false.
+    integer(4) :: f_pixelsThatMatch = 0
+    integer(4) :: f_pixelsIgnored = 0
+    integer(4) :: f_imageHeight = 0
+    integer(4) :: f_imageWidth = 0
+    integer(4) :: f_tolerance = 0
+    class(BasicArrayList), pointer :: f_nonMatchingPixelVector => null()
+    type(JRef), allocatable :: f_bufferedImages(:)
+    real(4) :: f_matchingPercent = 0.0
+  contains
+    procedure :: jm_getMatchingPercent_0 => ImageComparisonSearch_jm_getMatchingPercent_0
+    procedure :: jm_add_1 => ImageComparisonSearch_jm_add_1
+    procedure :: jm_getNonMatchingPixelVector_0 => ImageComparisonSearch_jm_getNonMatchingPixelVector_0
+    procedure :: jm_toString_0 => ImageComparisonSearch_jm_toString_0
+    procedure :: jm_getBufferedImages_0 => ImageComparisonSearch_jm_getBufferedImages_0
+    procedure :: jm_setBufferedImages_1 => ImageComparisonSearch_jm_setBufferedImages_1
+    procedure :: jm_getTolerance_0 => ImageComparisonSearch_jm_getTolerance_0
+    procedure :: jm_setTolerance_1 => ImageComparisonSearch_jm_setTolerance_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TImageComparisonSearch.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  Self.matchingPercent := -1;
-end;
+  function ImageComparisonSearch_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageComparisonSearch), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageComparisonSearch)
+      jresult => object
+    end select
+  end function
+
+  recursive function ImageComparisonSearch_jnew_3(j_bufferedImage, j_bufferedImage2, j_tolerance) result(this)
+    class(BufferedImage), target, optional :: j_bufferedImage
+    class(BufferedImage), target, optional :: j_bufferedImage2
+    integer(4), value :: j_tolerance
+    class(ImageComparisonSearch), pointer :: this
+    class(ImageUtil), pointer :: j_imageUtil
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'ImageComparisonSearch'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TImageComparisonSearch.Create(bufferedImage_: TBufferedImage; bufferedImage2: TBufferedImage; tolerance: Integer);
-var
-  imageUtil_: TImageUtil;
-begin
-    inherited Create;
-    InitFields;
-        Self.nonMatchingPixelVector := TBasicArrayListD.Create();
-        Self.setBufferedImages(TJava.NewArray<TBufferedImage>(2));
-        Self.getBufferedImages()[0] := bufferedImage_;
-        Self.getBufferedImages()[1] := bufferedImage2;
-        Self.imageHeight := bufferedImage_.getHeight();
-        Self.imageWidth := bufferedImage_.getWidth();
-        if (bufferedImage_.getHeight()) <> (bufferedImage2.getHeight()) then begin
-            Self.isSameHeight := False;
-            if (Self.imageHeight) > (bufferedImage2.getHeight()) then begin
-                Self.imageHeight := bufferedImage2.getHeight();
-            end;
-        end else begin
-            Self.isSameHeight := True;
-        end;
-        if (bufferedImage_.getWidth()) <> (bufferedImage2.getWidth()) then begin
-            Self.isSameWidth := False;
-            if (Self.imageWidth) > (bufferedImage2.getWidth()) then begin
-                Self.imageWidth := bufferedImage2.getWidth();
-            end;
-        end else begin
-            Self.isSameWidth := True;
-        end;
-        if (not (Self.isSameWidth)) or (not (Self.isSameHeight)) then begin
-            imageUtil_ := TImageUtil.getInstance();
-            Self.logUtil.putF('Images were not the same size? Most likely a resolution change.', TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-            Self.logUtil.putF('1: ' + imageUtil_.toString(bufferedImage_), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-            Self.logUtil.putF('2: ' + imageUtil_.toString(bufferedImage2), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        end;
-end;
     
-
-function TImageComparisonSearch.getMatchingPercent: Single;
-begin
-        if (Self.matchingPercent) = (-1) then begin
-            Self.matchingPercent := (Self.pixelsThatMatch) / (((Self.imageWidth) * (Self.imageHeight)));
-        end;
-        Exit(Self.matchingPercent);
-end;
     
-
-procedure TImageComparisonSearch.add(pixel: TPixelDelta);
-begin
-        Self.nonMatchingPixelVector.add(TJava.Box(pixel));
-end;
     
-
-function TImageComparisonSearch.getNonMatchingPixelVector: TBasicArrayList;
-begin
-        Exit(Self.nonMatchingPixelVector);
-end;
     
-
-function TImageComparisonSearch.toString: string;
-begin
-        Exit('ImageComparisonInfo: ' + ' Number Of Matching Pixels: ' + IntToStr(Self.pixelsThatMatch) + ''#10'Number Of Non-Matching Pixels: ' + IntToStr(Self.getNonMatchingPixelVector().size()) + ''#10'Number Of Pixels Ignored: ' + IntToStr(Self.pixelsIgnored) + ''#10'Matching Percentage: ' + FloatToStr(Self.getMatchingPercent()));
-end;
     
-
-function TImageComparisonSearch.getBufferedImages: TArray<TBufferedImage>;
-begin
-        Exit(Self.bufferedImages);
-end;
     
-
-procedure TImageComparisonSearch.setBufferedImages(bufferedImages: TArray<TBufferedImage>);
-begin
-        Self.bufferedImages := bufferedImages;
-end;
     
-
-function TImageComparisonSearch.getTolerance: Integer;
-begin
-        Exit(Self.tolerance);
-end;
     
+    this%f_matchingPercent = real((-1), 4)
+        this%f_nonMatchingPixelVector => BasicArrayListD_jnew_0()
+        call this%jm_setBufferedImages_1(JR_newRefArray(2))
+        associate (jstaticref1 => this%jm_getBufferedImages_0())
+        jstaticref1((0) + 1) = j_bufferedImage
+        end associate
+        associate (jstaticref2 => this%jm_getBufferedImages_0())
+        jstaticref2((1) + 1) = j_bufferedImage2
+        end associate
+        this%f_imageHeight = j_bufferedImage%jm_getHeight_0()
+        this%f_imageWidth = j_bufferedImage%jm_getWidth_0()
+        if ((j_bufferedImage%jm_getHeight_0() /= j_bufferedImage2%jm_getHeight_0())) then
+            this%f_isSameHeight = .false.
+            if ((this%f_imageHeight > j_bufferedImage2%jm_getHeight_0())) then
+                this%f_imageHeight = j_bufferedImage2%jm_getHeight_0()
+            end if
+        else
+            this%f_isSameHeight = .true.
+        end if
+        if ((j_bufferedImage%jm_getWidth_0() /= j_bufferedImage2%jm_getWidth_0())) then
+            this%f_isSameWidth = .false.
+            if ((this%f_imageWidth > j_bufferedImage2%jm_getWidth_0())) then
+                this%f_imageWidth = j_bufferedImage2%jm_getWidth_0()
+            end if
+        else
+            this%f_isSameWidth = .true.
+        end if
+        if (((.not. this%f_isSameWidth) .or. (.not. this%f_isSameHeight))) then
+            j_imageUtil => ImageUtil_jm_getInstance_0()
+            call this%f_logUtil%jm_putF_3('Images were not the same size? Most likely a resolution change.', this, this%f_commonStrings%f_CONSTRUCTOR)
+            call this%f_logUtil%jm_putF_3(('1: ' // j_imageUtil%jm_toString_1(j_bufferedImage)), this, this%f_commonStrings%f_CONSTRUCTOR)
+            call this%f_logUtil%jm_putF_3(('2: ' // j_imageUtil%jm_toString_1(j_bufferedImage2)), this, this%f_commonStrings%f_CONSTRUCTOR)
+        end if
+  end function
 
-procedure TImageComparisonSearch.setTolerance(tolerance: Integer);
-begin
-        Self.tolerance := tolerance;
-end;
+  recursive function ImageComparisonSearch_jm_getMatchingPercent_0(this) result(jresult)
+    class(ImageComparisonSearch), target :: this
+    real(4) :: jresult
+        if ((this%f_matchingPercent == real((-1), 4))) then
+            this%f_matchingPercent = (real(this%f_pixelsThatMatch, 4) / real(((this%f_imageWidth * this%f_imageHeight)), 4))
+        end if
+        jresult = this%f_matchingPercent
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine ImageComparisonSearch_jm_add_1(this, j_pixel)
+    class(ImageComparisonSearch), target :: this
+    class(PixelDelta), target, optional :: j_pixel
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_nonMatchingPixelVector%jm_add_1(j_pixel)
+  end subroutine
 
-end.
+  recursive function ImageComparisonSearch_jm_getNonMatchingPixelVector_0(this) result(jresult)
+    class(ImageComparisonSearch), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_nonMatchingPixelVector
+        return
+  end function
+
+  recursive function ImageComparisonSearch_jm_toString_0(this) result(jresult)
+    class(ImageComparisonSearch), target :: this
+    character(len=:), allocatable :: jresult
+    class(BasicArrayList), pointer :: jtemp1
+        jtemp1 => this%jm_getNonMatchingPixelVector_0()
+        jresult = (((((((('ImageComparisonInfo: ' // ' Number Of Matching Pixels: ') // JR_intString(this%f_pixelsThatMatch)) // JR_unescape('\nNumber Of Non-Matching Pixels: ')) // JR_intString(jtemp1%jm_size_0())) // JR_unescape('\nNumber Of Pixels Ignored: ')) // JR_intString(this%f_pixelsIgnored)) // JR_unescape('\nMatching Percentage: ')) // JR_floatString(this%jm_getMatchingPercent_0()))
+        return
+  end function
+
+  recursive function ImageComparisonSearch_jm_getBufferedImages_0(this) result(jresult)
+    class(ImageComparisonSearch), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%f_bufferedImages
+        return
+  end function
+
+  recursive subroutine ImageComparisonSearch_jm_setBufferedImages_1(this, j_bufferedImages)
+    class(ImageComparisonSearch), target :: this
+    type(JRef) :: j_bufferedImages(:)
+        this%f_bufferedImages = j_bufferedImages
+  end subroutine
+
+  recursive function ImageComparisonSearch_jm_getTolerance_0(this) result(jresult)
+    class(ImageComparisonSearch), target :: this
+    integer(4) :: jresult
+        jresult = this%f_tolerance
+        return
+  end function
+
+  recursive subroutine ImageComparisonSearch_jm_setTolerance_1(this, j_tolerance)
+    class(ImageComparisonSearch), target :: this
+    integer(4), value :: j_tolerance
+        this%f_tolerance = j_tolerance
+  end subroutine
+end module ImageComparisonSearch_m
 

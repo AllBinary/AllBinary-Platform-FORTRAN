@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_tokenList => BasicArrayListD_jnew_0()
         j_index = 0
         j_size = len(j_string)
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         j_end = 0
         do while ((j_index < len(j_string)))
@@ -164,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => StdUtil_jm_getInstance_0()
         j_tokenHashtable => jtemp4%jm_createHashtable_0()
         jtemp5 => StringUtil_jm_getInstance_0()
@@ -172,7 +175,7 @@ contains
         j_size = j_stringVector%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
-            j_string = j_stringVector%f_objectArray((j_index) + 1)%v
+            j_string = JR_toString(j_stringVector%f_objectArray((j_index) + 1)%v)
             j_end = JR_indexOf(j_string, this%f_sep)
             if ((j_end >= 0)) then
                 jdiscardRef => j_tokenHashtable%jm_put_2(JR_substring(j_string, 0, j_end), JR_substring(j_string, (j_end + 1), len(j_string)))

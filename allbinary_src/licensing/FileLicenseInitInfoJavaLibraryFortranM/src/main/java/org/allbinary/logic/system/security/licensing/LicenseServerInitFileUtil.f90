@@ -73,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp1 => LicenseInitInfoUtil_jm_getInstance_0()
             j_filePath = jtemp1%f_INITFILENAME
@@ -106,6 +107,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_fileOutputStream => this%f_NULL_OUTPUT_STREAM
         continue ! try
             j_resourceUtil => ResourceUtil_jm_getInstance_0()

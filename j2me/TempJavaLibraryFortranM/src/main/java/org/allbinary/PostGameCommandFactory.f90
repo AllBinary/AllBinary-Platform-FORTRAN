@@ -14,6 +14,7 @@
 ! package org.allbinary
 module PostGameCommandFactory_m
   use JR_m
+  use Canvas_m
   implicit none
 
   type, extends(JObject) :: PostGameCommandFactory

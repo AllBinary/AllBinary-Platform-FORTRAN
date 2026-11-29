@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module SoundInterface_m
   use JR_m
+  use Player_m
   implicit none
 
   type, extends(JObject) :: SoundInterface

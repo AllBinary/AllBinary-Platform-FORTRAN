@@ -21,6 +21,7 @@ module CollidableInterfaceLayerProcessor_m
   use LayerProcessor_m
   use CollidableInterfaceLayerManager_m
   use AllBinaryCollisionManager_m
+  use CollidableBaseBehavior_m
   implicit none
 
   type, extends(LayerProcessor) :: CollidableInterfaceLayerProcessor
@@ -65,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collidableInterfaceCompositeInterface => CollidableInterfaceCompositeInterface_jcast(j_layerInterface)
         jtemp1 => j_collidableInterfaceCompositeInterface%jm_getCollidableInferface_0()
         if (jtemp1%jm_isCollidable_1(CollidableCompositeLayer_jcast(j_collidableInterfaceCompositeInterface))) then

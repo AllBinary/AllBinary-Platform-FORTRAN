@@ -1,50 +1,43 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.search
+module StatisticalMatchConstraints_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.search
-unit StatisticalMatchConstraints;
+  type, extends(JObject) :: StatisticalMatchConstraints
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function StatisticalMatchConstraints_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StatisticalMatchConstraints), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StatisticalMatchConstraints)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStatisticalMatchConstraints = class(TObject)
-  public
-        constructor Create;
-  end;
-
-implementation
-
-{AB:CODE}
-    
-
-constructor TStatisticalMatchConstraints.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StatisticalMatchConstraints_jnew_0() result(this)
+    class(StatisticalMatchConstraints), pointer :: this
+    allocate(this)
+    this%jclass = 'StatisticalMatchConstraints'
+        continue
+  end function
+end module StatisticalMatchConstraints_m
 

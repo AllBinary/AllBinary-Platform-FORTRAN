@@ -14,6 +14,7 @@
 ! package org.allbinary.media.image
 module ImageModifierUtil_m
   use JR_m
+  use Image_m
   use BasicColor_m
   implicit none
 

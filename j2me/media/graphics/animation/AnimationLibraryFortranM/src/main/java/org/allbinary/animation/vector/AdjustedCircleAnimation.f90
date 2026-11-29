@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.vector
 module AdjustedCircleAnimation_m
   use JR_m
+  use Graphics_m
   use AndroidUtil_m
   use BasicColor_m
   use CircleAnimation_m
@@ -69,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_adjustedCircleAnimation => AdjustedCircleAnimation_jnew_3(j_width, j_height, j_basicColor)
         call j_adjustedCircleAnimation%jm_initXY_2(j_xAdjustment, j_yAdjustment)
         jresult => j_adjustedCircleAnimation
@@ -89,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_adjustedCircleAnimation => AdjustedCircleAnimation_jnew_3(j_width, j_height, j_basicColor)
         call j_adjustedCircleAnimation%jm_init_1(j_innerWidth)
         jresult => j_adjustedCircleAnimation
@@ -129,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         call j_graphics%jm_drawArc_6((j_x + this%f_xAdjustment), (j_y + this%f_yAdjustment), this%f_width, this%f_height, 0, this%f_TOTAL_ANGLE)
   end subroutine

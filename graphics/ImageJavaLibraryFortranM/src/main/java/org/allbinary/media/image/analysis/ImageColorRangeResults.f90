@@ -1,129 +1,125 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.analysis
+module ImageColorRangeResults_m
+  use JR_m
+  use ColorRangeInterface_m
+  use ColorRange_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.analysis
-unit ImageColorRangeResults;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ColorRangeInterface;
-
-type
-  {AB:TYPES}
-  TImageColorRangeResults = class(TObject)
-  public
-    colorRangeInterface: IColorRangeInterface;
-    matchingPixelsChecked: Int64;
-    totalPixelsChecked: Int64;
-    procedure InitFields;
-        constructor Create;
-        function getColorRangeInterface: IColorRangeInterface; virtual;
-        procedure setColorRangeInterface(colorRangeInterface_: IColorRangeInterface); virtual;
-        function getMatchingPixelsChecked: Int64; virtual;
-        procedure setMatchingPixelsChecked(matchingPixelsChecked: Int64); virtual;
-        procedure addMatchingPixelsChecked; virtual;
-        function getTotalPixelsChecked: Int64; virtual;
-        procedure addTotalPixelsChecked; virtual;
-        procedure setTotalPixelsChecked(totalPixelsChecked: Int64); virtual;
-        function getPercent: Single; virtual;
-  end;
-
-implementation
-uses
-  ColorRange;
+  type, extends(JObject) :: ImageColorRangeResults
+    class(ColorRangeInterface), pointer :: f_colorRangeInterface => null()
+    integer(8) :: f_matchingPixelsChecked = 0_8
+    integer(8) :: f_totalPixelsChecked = 0_8
+  contains
+    procedure :: jm_getColorRangeInterface_0 => ImageColorRangeResults_jm_getColorRangeInterface_0
+    procedure :: jm_setColorRangeInterface_1 => ImageColorRangeResults_jm_setColorRangeInterface_1
+    procedure :: jm_getMatchingPixelsChecked_0 => ImageColorRangeResults_jm_getMatchingPixelsChecked_0
+    procedure :: jm_setMatchingPixelsChecked_1 => ImageColorRangeResults_jm_setMatchingPixelsChecked_1
+    procedure :: jm_addMatchingPixelsChecked_0 => ImageColorRangeResults_jm_addMatchingPixelsChecked_0
+    procedure :: jm_getTotalPixelsChecked_0 => ImageColorRangeResults_jm_getTotalPixelsChecked_0
+    procedure :: jm_addTotalPixelsChecked_0 => ImageColorRangeResults_jm_addTotalPixelsChecked_0
+    procedure :: jm_setTotalPixelsChecked_1 => ImageColorRangeResults_jm_setTotalPixelsChecked_1
+    procedure :: jm_getPercent_0 => ImageColorRangeResults_jm_getPercent_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TImageColorRangeResults.InitFields;
-begin
-  
-  
-  
-end;
+  function ImageColorRangeResults_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageColorRangeResults), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageColorRangeResults)
+      jresult => object
+    end select
+  end function
+
+  recursive function ImageColorRangeResults_jnew_0() result(this)
+    class(ImageColorRangeResults), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'ImageColorRangeResults'
     
-
-constructor TImageColorRangeResults.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.setColorRangeInterface((TJava.ToObject(TColorRange.Create()) as IColorRangeInterface));
-end;
     
-
-function TImageColorRangeResults.getColorRangeInterface: IColorRangeInterface;
-begin
-        Exit(Self.colorRangeInterface);
-end;
     
+        call this%jm_setColorRangeInterface_1(ColorRangeInterface_jcast(ColorRange_jnew_0()))
+  end function
 
-procedure TImageColorRangeResults.setColorRangeInterface(colorRangeInterface_: IColorRangeInterface);
-begin
-        Self.colorRangeInterface := colorRangeInterface_;
-end;
-    
+  recursive function ImageColorRangeResults_jm_getColorRangeInterface_0(this) result(jresult)
+    class(ImageColorRangeResults), target :: this
+    class(ColorRangeInterface), pointer :: jresult
+        jresult => this%f_colorRangeInterface
+        return
+  end function
 
-function TImageColorRangeResults.getMatchingPixelsChecked: Int64;
-begin
-        Exit(Self.matchingPixelsChecked);
-end;
-    
+  recursive subroutine ImageColorRangeResults_jm_setColorRangeInterface_1(this, j_colorRangeInterface)
+    class(ImageColorRangeResults), target :: this
+    class(ColorRangeInterface), target, optional :: j_colorRangeInterface
+        this%f_colorRangeInterface => j_colorRangeInterface
+  end subroutine
 
-procedure TImageColorRangeResults.setMatchingPixelsChecked(matchingPixelsChecked: Int64);
-begin
-        Self.matchingPixelsChecked := matchingPixelsChecked;
-end;
-    
+  recursive function ImageColorRangeResults_jm_getMatchingPixelsChecked_0(this) result(jresult)
+    class(ImageColorRangeResults), target :: this
+    integer(8) :: jresult
+        jresult = this%f_matchingPixelsChecked
+        return
+  end function
 
-procedure TImageColorRangeResults.addMatchingPixelsChecked;
-begin
-        Inc(Self.matchingPixelsChecked);
-end;
-    
+  recursive subroutine ImageColorRangeResults_jm_setMatchingPixelsChecked_1(this, j_matchingPixelsChecked)
+    class(ImageColorRangeResults), target :: this
+    integer(8), value :: j_matchingPixelsChecked
+        this%f_matchingPixelsChecked = j_matchingPixelsChecked
+  end subroutine
 
-function TImageColorRangeResults.getTotalPixelsChecked: Int64;
-begin
-        Exit(Self.totalPixelsChecked);
-end;
-    
+  recursive subroutine ImageColorRangeResults_jm_addMatchingPixelsChecked_0(this)
+    class(ImageColorRangeResults), target :: this
+        this%f_matchingPixelsChecked = this%f_matchingPixelsChecked + 1
+  end subroutine
 
-procedure TImageColorRangeResults.addTotalPixelsChecked;
-begin
-        Inc(Self.totalPixelsChecked);
-end;
-    
+  recursive function ImageColorRangeResults_jm_getTotalPixelsChecked_0(this) result(jresult)
+    class(ImageColorRangeResults), target :: this
+    integer(8) :: jresult
+        jresult = this%f_totalPixelsChecked
+        return
+  end function
 
-procedure TImageColorRangeResults.setTotalPixelsChecked(totalPixelsChecked: Int64);
-begin
-        Self.totalPixelsChecked := totalPixelsChecked;
-end;
-    
+  recursive subroutine ImageColorRangeResults_jm_addTotalPixelsChecked_0(this)
+    class(ImageColorRangeResults), target :: this
+        this%f_totalPixelsChecked = this%f_totalPixelsChecked + 1
+  end subroutine
 
-function TImageColorRangeResults.getPercent: Single;
-begin
-        Exit(((Self.getMatchingPixelsChecked()) / (Self.getTotalPixelsChecked())));
-end;
+  recursive subroutine ImageColorRangeResults_jm_setTotalPixelsChecked_1(this, j_totalPixelsChecked)
+    class(ImageColorRangeResults), target :: this
+    integer(8), value :: j_totalPixelsChecked
+        this%f_totalPixelsChecked = j_totalPixelsChecked
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ImageColorRangeResults_jm_getPercent_0(this) result(jresult)
+    class(ImageColorRangeResults), target :: this
+    real(4) :: jresult
+        jresult = ((real(this%jm_getMatchingPixelsChecked_0(), 4) / real(this%jm_getTotalPixelsChecked_0(), 4)))
+        return
+  end function
+end module ImageColorRangeResults_m
 

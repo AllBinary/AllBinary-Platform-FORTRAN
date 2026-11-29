@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable
 module DisplayInfoSingleton_m
   use JR_m
+  use Displayable_m
   use AndroidUtil_m
   use Features_m
   use DisplayChangeEvent_m
@@ -266,6 +267,7 @@ contains
     integer(4), value :: j_aLastWidth
     integer(4), value :: j_aLastHeight
     character(len=*), intent(in) :: j_reason
+    logical :: jsc_N71223
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -273,7 +275,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if (((this%f_full_u0((this%f_WIDTH) + 1) /= j_aLastWidth) .or. (this%f_full_u0((this%f_HEIGHT) + 1) /= j_aLastHeight))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N71223 = (this%f_full_u0((this%f_WIDTH) + 1) /= j_aLastWidth)
+        if (.not. jsc_N71223) then
+            jsc_N71223 = (this%f_full_u0((this%f_HEIGHT) + 1) /= j_aLastHeight)
+        end if
+        if (jsc_N71223) then
             call this%jm_setLastSizeForce_3(j_aLastWidth, j_aLastHeight, j_reason)
         end if
   end subroutine
@@ -312,6 +319,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         jtemp3 => CommonLabels_jm_getInstance_0()
         jtemp2 => j_stringMaker%jm_append_1(jtemp3%f_START_LABEL)
@@ -420,6 +428,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         jtemp20 => j_stringMaker%jm_append_1(this%f_REASON)
         jtemp19 => jtemp20%jm_append_1(j_reason)
@@ -438,6 +447,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if ((this%f_list%jm_size_0() > 0)) then
                 call this%jm_processForced_0()
@@ -457,6 +467,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_swtJOGLProcessor => SWTJOGLProcessor_jm_getInstance_0()
             call j_swtJOGLProcessor%jm_clear_0()
@@ -500,6 +511,8 @@ contains
     class(StringMaker), pointer :: jtemp41
     class(StringMaker), pointer :: jtemp42
     class(SWTJOGLProcessor), pointer :: jtemp43
+    logical :: jsc_N75898
+    logical :: jsc_N75902
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -507,6 +520,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_aLastWidth = j_displayable%jm_getWidth_0()
         j_aLastHeight = j_displayable%jm_getHeight_0()
         j_aFullWidth = j_aLastWidth
@@ -525,7 +539,15 @@ contains
         if (((j_aLastWidth > 0) .and. (j_aLastHeight > 0))) then
             j_features => Features_jm_getInstance_0()
             j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
-            if ((((.not. j_features%jm_isDefault_1(j_openGLFeatureFactory%f_OPENGL)) .or. (this%f_last_u0((this%f_WIDTH) + 1) /= j_aLastWidth)) .or. (this%f_last_u0((this%f_HEIGHT) + 1) /= j_aLastHeight))) then
+            jsc_N75902 = (.not. j_features%jm_isDefault_1(j_openGLFeatureFactory%f_OPENGL))
+            if (.not. jsc_N75902) then
+                jsc_N75902 = (this%f_last_u0((this%f_WIDTH) + 1) /= j_aLastWidth)
+            end if
+            jsc_N75898 = jsc_N75902
+            if (.not. jsc_N75898) then
+                jsc_N75898 = (this%f_last_u0((this%f_HEIGHT) + 1) /= j_aLastHeight)
+            end if
+            if (jsc_N75898) then
                 jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                 jtemp32 => j_stringMaker%jm_append_1(this%f_UPDATE_FROM_ORIENTATION_CHANGE)
                 call this%f_logUtil%jm_putF_3(jtemp32%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
@@ -612,6 +634,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_DISPLAY_INFO)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_FULL_u4)
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_commonLabels%f_WIDTH_LABEL)

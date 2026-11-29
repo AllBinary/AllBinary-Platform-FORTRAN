@@ -1,52 +1,60 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info
+module GeneratorTransformInfoData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info
-unit GeneratorTransformInfoData;
+  type, extends(JObject) :: GeneratorTransformInfoData
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: GeneratorTransformInfoData_jcell_NAME
+  logical, save :: GeneratorTransformInfoData_jset_NAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function GeneratorTransformInfoData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GeneratorTransformInfoData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GeneratorTransformInfoData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGeneratorTransformInfoData = class(TObject)
-  public
-    class var NAME: string;
-        constructor Create;
-  end;
+  function GeneratorTransformInfoData_jstatic_NAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. GeneratorTransformInfoData_jset_NAME) then
+      GeneratorTransformInfoData_jset_NAME = .true.
+      GeneratorTransformInfoData_jcell_NAME = 'GENERATOR_TRANSFORM_INFO_NAME'
+    end if
+    jresult = GeneratorTransformInfoData_jcell_NAME
+  end function
 
-implementation
+  subroutine GeneratorTransformInfoData_jsetstatic_NAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    GeneratorTransformInfoData_jset_NAME = .true.
+    GeneratorTransformInfoData_jcell_NAME = jvalue
+  end subroutine
 
-{AB:CODE}
-    
-
-constructor TGeneratorTransformInfoData.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TGeneratorTransformInfoData.NAME := 'GENERATOR_TRANSFORM_INFO_NAME';
-  {AB:END}
-
-end.
+  recursive function GeneratorTransformInfoData_jnew_0() result(this)
+    class(GeneratorTransformInfoData), pointer :: this
+    allocate(this)
+    this%jclass = 'GeneratorTransformInfoData'
+        continue
+  end function
+end module GeneratorTransformInfoData_m
 

@@ -2,6 +2,8 @@
 ! package org.allbinary.graphics.form.item
 module ABTextFieldItem_m
   use JR_m
+  use Canvas_m
+  use Font_m
   use BasicColor_m
   use StringUtil_m
   use Visitor_m

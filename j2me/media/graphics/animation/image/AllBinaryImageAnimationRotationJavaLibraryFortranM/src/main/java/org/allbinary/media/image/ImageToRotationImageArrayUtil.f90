@@ -14,6 +14,7 @@
 ! package org.allbinary.media.image
 module ImageToRotationImageArrayUtil_m
   use JR_m
+  use Image_m
   use ImageRotationUtil_m
   implicit none
 

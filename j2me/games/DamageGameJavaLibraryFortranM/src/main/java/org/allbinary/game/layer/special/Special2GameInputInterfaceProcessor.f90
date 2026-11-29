@@ -58,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_specialGameInputInterface%jm_special2_2(j_allbinaryLayerManager, j_gameKeyEvent)
   end subroutine
 end module Special2GameInputInterfaceProcessor_m

@@ -14,6 +14,7 @@
 ! package org.allbinary.input.motion.button
 module TouchButtonsPaintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use BasicColorSetUtil_m
   use Paintable_m
@@ -73,20 +74,23 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%f_touchButtonFactory%jm_getList_0()
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%f_foregroundBasicColor, this%f_foregroundColor)
         continue
-        j_index = j_index - 1
-        jtemp1 = j_index
         j_index = j_list%jm_size_0()
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             j_touchButton => TouchButton_jcast(j_list%f_objectArray((j_index) + 1)%v)
             call j_touchButton%jm_paint_1(j_graphics)
         end do
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = j_list%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_touchButton => TouchButton_jcast(j_list%f_objectArray((j_index) + 1)%v)
             call j_touchButton%jm_paintHint_1(j_graphics)
         end do

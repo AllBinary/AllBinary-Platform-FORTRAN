@@ -14,6 +14,7 @@
 ! package org.allbinary.image.opengles
 module OpenGLESImageExclusionUtil_m
   use JR_m
+  use Image_m
   use BasicArrayList_m
   use BasicArrayListD_m
   implicit none

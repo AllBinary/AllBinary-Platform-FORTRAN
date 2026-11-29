@@ -55,11 +55,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ImageCacheFactory_jm_init_0()
   end subroutine
 
   recursive subroutine GameFeatureImageCacheFactory_jm_releaseAll_0()
-    class(ImageCacheFactory), pointer :: jtemp1
+    class(ImageCache), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -67,6 +68,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => ImageCacheFactory_jm_getInstance_0()
         call jtemp1%jm_releaseAll_0()
   end subroutine

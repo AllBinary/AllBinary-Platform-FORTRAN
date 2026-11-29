@@ -15,6 +15,7 @@
 module WebappClassLoaderInfo_m
   use JR_m
   use NullUtil_m
+  use ClassLoader_m
   implicit none
 
   type, extends(JObject) :: WebappClassLoaderInfo

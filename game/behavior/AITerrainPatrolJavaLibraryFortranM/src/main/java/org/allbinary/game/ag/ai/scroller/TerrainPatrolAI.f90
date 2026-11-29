@@ -66,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TerrainPatrolAI'
     this%f_terrainEventListener => TerrainEventListener_jnew_0()
@@ -88,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%PacePatrolAI%jm_update_0()
         call this%jm_changeDirectionIfCliffReached_0()
   end subroutine
@@ -107,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%f_terrainEventListener%jm_getList_0()
         j_size = j_list%jm_size_0()
         j_index = 0

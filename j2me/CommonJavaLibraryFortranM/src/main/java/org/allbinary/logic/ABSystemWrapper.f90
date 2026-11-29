@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call JR_arraycopy(j_src, j_srcPos, j_dest, j_destPos, j_length)
   end subroutine
 

@@ -25,10 +25,10 @@ module MotionGestureEventListener_m
     procedure :: jm_onDownMotionGestureEvent_1 => MotionGestureEventListener_jm_onDownMotionGestureEvent_1
     procedure :: jm_onLeftMotionGestureEvent_1 => MotionGestureEventListener_jm_onLeftMotionGestureEvent_1
     procedure :: jm_onRightMotionGestureEvent_1 => MotionGestureEventListener_jm_onRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalDownRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalDownLeftMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalUpRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalUpLeftMotionGestureEvent_1
+    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalDownRightMotio_0bfcfaa7
+    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalDownLeftMotion_77ef352e
+    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalUpRightMotionG_11a44fce
+    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => MotionGestureEventListener_jm_onDiagonalUpLeftMotionGe_15051f27
     procedure :: jm_released_1 => MotionGestureEventListener_jm_released_1
   end type
 
@@ -82,25 +82,25 @@ contains
     error stop 'AbstractMethodError: MotionGestureEventListener.onRightMotionGestureEvent'
   end subroutine
 
-  recursive subroutine MotionGestureEventListener_jm_onDiagonalDownRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine MotionGestureEventListener_jm_onDiagonalDownRightMotio_0bfcfaa7(this, j_ev)
     class(MotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     error stop 'AbstractMethodError: MotionGestureEventListener.onDiagonalDownRightMotionGestureEvent'
   end subroutine
 
-  recursive subroutine MotionGestureEventListener_jm_onDiagonalDownLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine MotionGestureEventListener_jm_onDiagonalDownLeftMotion_77ef352e(this, j_ev)
     class(MotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     error stop 'AbstractMethodError: MotionGestureEventListener.onDiagonalDownLeftMotionGestureEvent'
   end subroutine
 
-  recursive subroutine MotionGestureEventListener_jm_onDiagonalUpRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine MotionGestureEventListener_jm_onDiagonalUpRightMotionG_11a44fce(this, j_ev)
     class(MotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     error stop 'AbstractMethodError: MotionGestureEventListener.onDiagonalUpRightMotionGestureEvent'
   end subroutine
 
-  recursive subroutine MotionGestureEventListener_jm_onDiagonalUpLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine MotionGestureEventListener_jm_onDiagonalUpLeftMotionGe_15051f27(this, j_ev)
     class(MotionGestureEventListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     error stop 'AbstractMethodError: MotionGestureEventListener.onDiagonalUpLeftMotionGestureEvent'

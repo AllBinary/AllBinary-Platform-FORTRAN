@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.text
 module CustomTextBoxIndexedAnimationFactory_m
   use JR_m
+  use Font_m
+  use TextField_m
   use CustomTextBox_m
   use Animation_m
   use AnimationInterfaceFactoryInterface_m
@@ -24,6 +26,7 @@ module CustomTextBoxIndexedAnimationFactory_m
   use ScaleProperties_m
   use CustomTextBox2_m
   use CustomTextBoxIndexedAnimation_m
+  use AllBinaryGameLayerManager_m
   implicit none
 
   type, extends(AnimationInterfaceFactoryInterface) :: CustomTextBoxIndexedAnimationFactory

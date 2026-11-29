@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_newBasicArrayList => BasicArrayListD_jnew_0()
         j_size = this%f_pointBasicArrayList%jm_size_0()
         j_pointFactory => PointFactory_jm_getInstance_0()
@@ -113,6 +114,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_rotate_1(j_angle%jm_getValue_0())
   end subroutine
 
@@ -137,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_newBasicArrayList => BasicArrayListD_jnew_0()
         continue
         continue
@@ -184,6 +187,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_pointFactory => PointFactory_jm_getInstance_0()
         j_halfWidth = (shifta(j_width, iand(1, 31)))
         j_newBasicArrayList => BasicArrayListD_jnew_0()

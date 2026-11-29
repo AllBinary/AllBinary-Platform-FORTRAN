@@ -14,6 +14,9 @@
 ! package org.allbinary.game.configuration.feature
 module GameFeatureItemCommandListener_m
   use JR_m
+  use Command_m
+  use Item_m
+  use ItemCommandListener_m
   use GameConfigurationGauge_m
   use GameConfigurationUtil_m
   use GameOptionsForm_m
@@ -55,9 +58,9 @@ contains
         this%f_gameOptionsForm => j_gameOptionsForm
   end function
 
-  recursive subroutine GameFeatureItemCommandListener_jm_commandAction_2(this, j_command, j_item)
+  recursive subroutine GameFeatureItemCommandListener_jm_commandAction_2(this, j_c, j_item)
     class(GameFeatureItemCommandListener), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_c
     class(Item), target, optional :: j_item
     character(len=:), allocatable :: j_itemLabel
     class(CommonStrings), pointer :: j_commonStrings
@@ -75,6 +78,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_itemLabel = j_item%jm_getLabel_0()
             jtemp4 => CommonLabels_jm_getInstance_0()

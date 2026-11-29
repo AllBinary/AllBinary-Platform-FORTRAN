@@ -32,7 +32,7 @@ module GameKeyFromMotionGestureEventListener_m
     class(GameKeyEvent), pointer :: f_previousGameKeyEvent => null()
   contains
     procedure :: jm_onEvent_1 => GameKeyFromMotionGestureEventListener_jm_onEvent_1
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => GameKeyFromMotionGestureEventListener_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => GameKeyFromMotionGestureEventListener_jm_onCompleteMot_c9491c6e
   end type
 
 
@@ -68,11 +68,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
   end subroutine
 
-  recursive subroutine GameKeyFromMotionGestureEventListener_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine GameKeyFromMotionGestureEventListener_jm_onCompleteMot_c9491c6e(this, j_completeMotionGestureInputEvent)
     class(GameKeyFromMotionGestureEventListener), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     class(GameKeyCompleteMotionGestureInputEvent), pointer :: j_gameKeyCompleteMotionGestureInputEvent
@@ -80,6 +81,7 @@ contains
     class(CommonStrings), pointer :: j_commonStrings
     class(UpGameKeyEventHandler), pointer :: jtemp2
     class(DownGameKeyEventHandler), pointer :: jtemp3
+    logical :: jsc_N68337
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -87,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKeyCompleteMotionGestureInputEvent => GameKeyCompleteMotionGestureInputEvent_jcast(j_completeMotionGestureInputEvent)
             j_gameKeyEvent => j_gameKeyCompleteMotionGestureInputEvent%jm_getGameKeyEvent_0()
@@ -96,7 +99,11 @@ contains
                     call jtemp2%jm_fireEvent_1(this%f_previousGameKeyEvent)
                 end if
                 this%f_previousGameKeyEvent => j_gameKeyEvent
-                if ((associated(j_gameKeyEvent) .and. (.not. JR_same(j_gameKeyEvent, GameKeyEvent_jstatic_NONE())))) then
+                jsc_N68337 = associated(j_gameKeyEvent)
+                if (jsc_N68337) then
+                    jsc_N68337 = (.not. JR_same(j_gameKeyEvent, GameKeyEvent_jstatic_NONE()))
+                end if
+                if (jsc_N68337) then
                     jtemp3 => DownGameKeyEventHandler_jm_getInstance_0()
                     call jtemp3%jm_fireEvent_1(j_gameKeyEvent)
                 end if

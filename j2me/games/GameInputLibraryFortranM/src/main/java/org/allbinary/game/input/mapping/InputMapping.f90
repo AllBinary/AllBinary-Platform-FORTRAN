@@ -102,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_hashtable%jm_clear_0()
         call this%f_mappedList%jm_clear_0()
   end subroutine
@@ -121,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_stringUtil => StringUtil_jm_getInstance_0()
         jtemp2 => CommonLabels_jm_getInstance_0()
@@ -167,6 +169,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getMappedInput_1(j_input)
         if ((.not. j_list%jm_contains_1(j_mappedToInput))) then
             jdiscardBoolean = j_list%jm_add_1(j_mappedToInput)
@@ -195,6 +198,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mappingInputCanBeNullList => this%f_hashtable%jm_get_1(j_id)
         if ((.not. associated(j_mappingInputCanBeNullList))) then
             j_list => BasicArrayListD_jnew_0()

@@ -15,6 +15,8 @@
 module PreResourceImageUtil_m
   use JR_m
   use GL_m
+  use Graphics_m
+  use Image_m
   implicit none
 
   type, extends(JObject) :: PreResourceImageUtil

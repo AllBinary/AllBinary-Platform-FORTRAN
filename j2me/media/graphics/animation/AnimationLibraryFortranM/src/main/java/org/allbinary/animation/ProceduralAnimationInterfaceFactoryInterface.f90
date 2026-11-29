@@ -20,7 +20,7 @@ module ProceduralAnimationInterfaceFactoryInterface_m
 
   type, extends(BasicAnimationInterfaceFactoryInterface) :: ProceduralAnimationInterfaceFactoryInterface
   contains
-    procedure :: jm_getInstanceAnimation_1 => ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => ProceduralAnimationInterfaceFactoryInterface_jm_getIns_346f16e9
   end type
 
 
@@ -43,7 +43,7 @@ contains
     this%jclass = 'ProceduralAnimationInterfaceFactoryInterface'
   end function
 
-  recursive function ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
+  recursive function ProceduralAnimationInterfaceFactoryInterface_jm_getIns_346f16e9(this, j_animationInterface) result(jresult)
     class(ProceduralAnimationInterfaceFactoryInterface), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult

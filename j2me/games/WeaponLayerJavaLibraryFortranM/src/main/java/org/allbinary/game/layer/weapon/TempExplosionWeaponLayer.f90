@@ -12,9 +12,12 @@ module TempExplosionWeaponLayer_m
   use TimeDelayHelper_m
   use ViewPositionBase_m
   use SimpleWeaponLayer_m
+  use GameTickTimeDelayHelper_m
+  use CollidableBaseBehavior_m
   implicit none
 
   type, extends(SimpleWeaponLayer) :: TempExplosionWeaponLayer
+    class(WeaponProperties), pointer :: f_weaponProperties_jc => null()
     class(TimeDelayHelper), pointer :: f_timeDelayHelper => null()
   contains
     procedure :: jm_processTick_1 => TempExplosionWeaponLayer_jm_processTick_1
@@ -44,7 +47,7 @@ contains
     class(TempExplosionWeaponLayer), pointer :: this
     allocate(this)
     this%jclass = 'TempExplosionWeaponLayer'
-    this%f_weaponProperties => WeaponProperties_jnew_5((-1_8), (-1_8), int(0, 8), 1000, JR_i16(0))
+    this%f_weaponProperties_jc => WeaponProperties_jnew_5((-1_8), (-1_8), int(0, 8), 1000, JR_i16(0))
     this%f_timeDelayHelper => TimeDelayHelper_jnew_1(0)
         continue ! super()
         this%f_timeDelayHelper%f_delay = j_timeDelay
@@ -53,7 +56,7 @@ contains
   recursive subroutine TempExplosionWeaponLayer_jm_processTick_1(this, j_allBinaryLayerManager)
     class(TempExplosionWeaponLayer), target :: this
     class(AllBinaryLayerManager), target, optional :: j_allBinaryLayerManager
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp1
+    class(GameTickTimeDelayHelper), pointer :: jtemp1
     class(CollidableBaseBehavior), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -62,6 +65,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         if (this%f_timeDelayHelper%jm_isTime_1(jtemp1%f_startTime)) then
             jtemp2 => this%jm_getCollidableInferface_0()

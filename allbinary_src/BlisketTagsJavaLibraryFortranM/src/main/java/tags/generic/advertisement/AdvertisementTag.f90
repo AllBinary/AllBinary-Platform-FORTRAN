@@ -1,77 +1,84 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package tags.generic.advertisement
+module AdvertisementTag_m
+  use JR_m
+  use AbResponseHandler_m
+  use StoreValidationTransformTag_m
+  use GLOBALS2_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package tags.generic.advertisement
-unit AdvertisementTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreValidationTransformTag;
-
-type
-  {AB:TYPES}
-  TAdvertisementTag = class(TStoreValidationTransformTag)
-  public
-        constructor Create;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  AbResponseHandler;
+  type, extends(StoreValidationTransformTag) :: AdvertisementTag
+  contains
+    procedure :: jm_doStartTag_0 => AdvertisementTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TAdvertisementTag.Create;
-begin
-    inherited Create;
-end;
-    
+  function AdvertisementTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementTag)
+      jresult => object
+    end select
+  end function
 
-// throws JspTagException
-function TAdvertisementTag.doStartTag: Integer;
-begin
-        try
-            Self.setName('Basic Ad View');
-            Self.setObjectFile('views.generic.advertisement.ValidationView');
-            if not TJava.IsNull(Self.getCommand()) then begin
-                if (Self.getCommand().compareTo(Torg.allbinary.globals.GLOBALS2.VIEW)) = (0) then begin
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Command: ' + TJava.ToString(Self.getCommand()));
-                end;
-                Exit(inherited doStartTag());
-            end;
-            raise SysUtils.Exception.Create('Command Null');
-        except
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
+  recursive function AdvertisementTag_jnew_0() result(this)
+    class(AdvertisementTag), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementTag'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function AdvertisementTag_jm_doStartTag_0(this) result(jresult)
+    class(AdvertisementTag), target :: this
+    integer(4) :: jresult
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_setName_1('Basic Ad View')
+            call this%jm_setObjectFile_1('views.generic.advertisement.ValidationView')
+            if (associated(this%jm_getCommand_0())) then
+                jtemp1 = this%jm_getCommand_0()
+                if ((JR_compareTo(jtemp1, GLOBALS2_jstatic_VIEW()) == 0)) then
+                    continue
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+                jresult = this%StoreValidationTransformTag%jm_doStartTag_0()
+                return
+            end if
+            error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module AdvertisementTag_m
 
-end.
+function AdvertisementTag_jnew_0_jext() result(this)
+  use AdvertisementTag_m, only: JObject, AdvertisementTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => AdvertisementTag_jnew_0()
+end function
 

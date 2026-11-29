@@ -18,6 +18,7 @@ module OscillateVelocityMovement_m
   use VelocityProperties_m
   use BasicDecimal_m
   use BasicConstantVelocityMovement_m
+  use BasicVelocityProperties_m
   implicit none
 
   type, extends(BasicConstantVelocityMovement) :: OscillateVelocityMovement
@@ -73,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicConstantVelocityMovement%jm_process_1(j_layer)
         if ((this%f_oscillate < this%f_oscillateMin)) then
             this%f_oscillatePositive = .true.

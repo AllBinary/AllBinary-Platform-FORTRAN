@@ -58,6 +58,8 @@ contains
     select type (object)
     class is (PlayerGameInput)
       jresult => object
+    class is (PlayerGameInput_jas_GameKeyEventListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -92,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_add_1(j_gameKeyEvent)
         call this%jm_addForRemoval_1(j_gameKeyEvent)
   end subroutine
@@ -106,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_add_1(j_gameKeyEvent)
   end subroutine
 
@@ -119,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_add_1(j_gameKeyEvent)
         call this%jm_addForRemoval_1(j_gameKeyEvent)
   end subroutine
@@ -137,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => CommonLabels_jm_getInstance_0()
         jtemp3 => StringMaker_jnew_0()
         jtemp2 => jtemp3%jm_append_1(jtemp4%f_START_LABEL)
@@ -154,6 +160,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_addForRemoval_1(j_gameKeyEvent)
   end subroutine
 
@@ -174,6 +181,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp5 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp5%f_PERFORMANCE_MESSAGE, this)
   end subroutine

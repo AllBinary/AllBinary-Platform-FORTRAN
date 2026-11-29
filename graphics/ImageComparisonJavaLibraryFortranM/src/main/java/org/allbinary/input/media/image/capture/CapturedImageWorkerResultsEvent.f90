@@ -1,83 +1,87 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.media.image.capture
+module CapturedImageWorkerResultsEvent_m
+  use JR_m
+  use BufferedImage_m
+  use AllBinaryEventObject_m
+  use Long_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.media.image.capture
-unit CapturedImageWorkerResultsEvent;
+  type, extends(AllBinaryEventObject) :: CapturedImageWorkerResultsEvent
+    integer(8) :: f_frame = 0_8
+    class(BufferedImage), pointer :: f_bufferedImage => null()
+  contains
+    procedure :: jm_getBufferedImage_0 => CapturedImageWorkerResultsEvent_jm_getBufferedImage_0
+    procedure :: jm_setBufferedImage_1 => CapturedImageWorkerResultsEvent_jm_setBufferedImage_1
+    procedure :: jm_getFrame_0 => CapturedImageWorkerResultsEvent_jm_getFrame_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AllBinaryEventObject;
+  function CapturedImageWorkerResultsEvent_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CapturedImageWorkerResultsEvent), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CapturedImageWorkerResultsEvent)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCapturedImageWorkerResultsEvent = class(TAllBinaryEventObject)
-  public
-    frame: Int64;
-    bufferedImage: TBufferedImage;
-    procedure InitFields;
-        constructor Create(anyType: TObject; frame: Int64; bufferedImage_: TBufferedImage);
-        function getBufferedImage: TBufferedImage; virtual;
-        procedure setBufferedImage(bufferedImage_: TBufferedImage);
-        function getFrame: Int64; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TCapturedImageWorkerResultsEvent.InitFields;
-begin
-  
-  
-end;
+  recursive function CapturedImageWorkerResultsEvent_jnew_3(j_anyType, j_frame, j_bufferedImage) result(this)
+    class(JObject), target, optional :: j_anyType
+    integer(8), value :: j_frame
+    class(BufferedImage), target, optional :: j_bufferedImage
+    class(CapturedImageWorkerResultsEvent), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CapturedImageWorkerResultsEvent'
     
-
-constructor TCapturedImageWorkerResultsEvent.Create(anyType: TObject; frame: Int64; bufferedImage_: TBufferedImage);
-begin
-        inherited Create(anyType);
-        InitFields;
-        Self.frame := frame;
-        Self.setBufferedImage(bufferedImage_);
-end;
     
+        continue ! super()
+        this%f_frame = j_frame
+        call this%jm_setBufferedImage_1(j_bufferedImage)
+  end function
 
-function TCapturedImageWorkerResultsEvent.getBufferedImage: TBufferedImage;
-begin
-        Exit(Self.bufferedImage);
-end;
-    
+  recursive function CapturedImageWorkerResultsEvent_jm_getBufferedImage_0(this) result(jresult)
+    class(CapturedImageWorkerResultsEvent), target :: this
+    class(BufferedImage), pointer :: jresult
+        jresult => this%f_bufferedImage
+        return
+  end function
 
-procedure TCapturedImageWorkerResultsEvent.setBufferedImage(bufferedImage_: TBufferedImage);
-begin
-        Self.bufferedImage := bufferedImage_;
-end;
-    
+  recursive subroutine CapturedImageWorkerResultsEvent_jm_setBufferedImage_1(this, j_bufferedImage)
+    class(CapturedImageWorkerResultsEvent), target :: this
+    class(BufferedImage), target, optional :: j_bufferedImage
+        this%f_bufferedImage => j_bufferedImage
+  end subroutine
 
-function TCapturedImageWorkerResultsEvent.getFrame: Int64;
-begin
-        Exit(Self.frame);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function CapturedImageWorkerResultsEvent_jm_getFrame_0(this) result(jresult)
+    class(CapturedImageWorkerResultsEvent), target :: this
+    integer(8) :: jresult
+        jresult = this%f_frame
+        return
+  end function
+end module CapturedImageWorkerResultsEvent_m
 

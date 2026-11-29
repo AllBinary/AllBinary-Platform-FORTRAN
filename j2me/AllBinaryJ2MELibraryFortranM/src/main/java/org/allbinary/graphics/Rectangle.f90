@@ -134,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jtemp1 => this%jm_getPoint_0()
         jdiscardRef => j_stringBuffer%jm_append_1(jtemp1%jm_toString_0())

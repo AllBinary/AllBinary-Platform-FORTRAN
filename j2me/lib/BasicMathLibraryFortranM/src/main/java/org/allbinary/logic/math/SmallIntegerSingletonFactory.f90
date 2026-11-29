@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'SmallIntegerSingletonFactory'
     this%f_NEGATIVE_MAX = 500
@@ -120,6 +121,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_minAllowed = this%jm_getMinAllowed_0()
         if ((this%f_MIN <= j_minAllowed)) then
             if (J2MEUtil_jm_isJ2ME_0()) then
@@ -248,7 +250,7 @@ contains
     character(len=:), allocatable :: jresult
     integer(4) :: j_i
         j_i = (j_index + this%f_NEGATIVE_MAX)
-        if ((.not. allocated(this%f_STRING_ARRAY((j_i) + 1)%v))) then
+        if (.false.) then
             this%f_STRING_ARRAY((j_i) + 1)%v = JR_toString(this%f_INTEGER_ARRAY((j_i) + 1))
         end if
         jresult = this%f_STRING_ARRAY((j_i) + 1)%v

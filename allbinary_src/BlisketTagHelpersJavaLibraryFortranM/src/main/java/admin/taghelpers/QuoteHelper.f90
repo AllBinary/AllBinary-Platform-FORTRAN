@@ -1,285 +1,359 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module QuoteHelper_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use StoreFront_m
+  use StoreFrontData_m
+  use StoreFrontFactory_m
+  use StoreFrontInterface_m
+  use Portion_m
+  use UserInterface_m
+  use QuoteRequest_m
+  use UserEntityFactory_m
+  use QuoteRequestEntity_m
+  use QuoteRequestEntityFactory_m
+  use WeblisketSession_m
+  use LogUtil_m
+  use UserEmailEventNameData_m
+  use UserEmailEventHandler_m
+  use AdminUserEmailEventHandlerSingletons_m
+  use StoreAdminUserEmailEventHandlerSingletons_m
+  use UserEmailEventHandlerSingletons_m
+  use BasicEmailInfo_m
+  use EmailInfo_m
+  use StoreEmailInfo_m
+  use AbSqlTableUtil_m
+  use StringMaker_m
+  use AbeClientInformationInterface_m
+  use ServiceClientInformationInterfaceFactory_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Integer_m
+  use BasicTable_m
+  use UserEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit QuoteHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreFrontInterface, Portion, QuoteRequest, WeblisketSession, LogUtil, AbeClientInformationInterface, BasicTable;
-
-type
-  {AB:TYPES}
-  TQuoteHelper = class(TBasicTable)
-  public
-    logUtil: TLogUtil;
-    abeClientInformation: IAbeClientInformationInterface;
-    weblisketSession: TWeblisketSession;
-    storeFrontInterface: IStoreFrontInterface;
-    portion: TPortion;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        procedure emailUser(quoteRequest_: TQuoteRequest);
-        procedure emailAdmins(quoteRequest_: TQuoteRequest);
-        function email: string; virtual;
-        function drop: string; virtual;
-        function create_: string; virtual;
-        function restore: string; virtual;
-        function backup: string; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayList, BasicArrayListD, StoreFront, StoreFrontData, StoreFrontFactory, UserInterface, UserEntityFactory, QuoteRequestEntity, QuoteRequestEntityFactory, UserEmailEventNameData, UserEmailEventHandler, AdminUserEmailEventHandlerSingletons, StoreAdminUserEmailEventHandlerSingletons, UserEmailEventHandlerSingletons, BasicEmailInfo, EmailInfo, StoreEmailInfo, AbSqlTableUtil, StringMaker, ServiceClientInformationInterfaceFactory;
+  type, extends(BasicTable) :: QuoteHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(AbeClientInformationInterface), pointer :: f_abeClientInformation => null()
+    class(WeblisketSession), pointer :: f_weblisketSession => null()
+    class(StoreFrontInterface), pointer :: f_storeFrontInterface => null()
+    class(Portion), pointer :: f_portion => null()
+  contains
+    procedure :: jm_emailUser_1 => QuoteHelper_jm_emailUser_1
+    procedure :: jm_emailAdmins_1 => QuoteHelper_jm_emailAdmins_1
+    procedure :: jm_email_0 => QuoteHelper_jm_email_0
+    procedure :: jm_drop_0 => QuoteHelper_jm_drop_0
+    procedure :: jm_create_0 => QuoteHelper_jm_create_0
+    procedure :: jm_restore_0 => QuoteHelper_jm_restore_0
+    procedure :: jm_backup_0 => QuoteHelper_jm_backup_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TQuoteHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.abeClientInformation := TServiceClientInformationInterfaceFactory.getInstance();
-  
-  
-  
-end;
+  function QuoteHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(QuoteHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (QuoteHelper)
+      jresult => object
+    end select
+  end function
+
+  recursive function QuoteHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(QuoteHelper), pointer :: this
+    character(len=:), allocatable :: j_storeName
+    class(StoreFrontData), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'QuoteHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_abeClientInformation => ServiceClientInformationInterfaceFactory_jm_getInstance_0()
     
-
-constructor TQuoteHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-var
-  storeName: string;
-begin
-    inherited Create;
-    InitFields;
-        storeName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TStoreFrontData.getInstance().NAME))));
-        if (storeName) <> ('') then begin
-            Self.storeFrontInterface := TStoreFrontFactory.getInstance(storeName);
-        end else begin
-            Self.storeFrontInterface := TStoreFront.Create();
-        end;
-        Self.weblisketSession := TWeblisketSession.Create(hashMap_, pageContext_);
-        Self.portion := TPortion.Create(hashMap_);
-end;
     
-
-// throws Exception
-procedure TQuoteHelper.emailUser(quoteRequest_: TQuoteRequest);
-var
-  user: IUserInterface;
-  userEmailSubject: string;
-  stringBuffer: TStringMaker;
-  userEmailTextBody: string;
-  basicEmailInfo_: TBasicEmailInfo;
-  emailInfo_: TEmailInfo;
-  userEmailEventHandler_: TUserEmailEventHandler;
-begin
-        user := TUserEntityFactory.getInstance().getUser(quoteRequest_.getUserName());
-        userEmailSubject := 'Quote Request Receipt';
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append('This is just a verification email. ');
-        stringBuffer.append('We usually respond to quote request within 24 hours.');
-        stringBuffer.append(''#10''#10'Thank You For Your Business.');
-        userEmailTextBody := stringBuffer.toString();
-        basicEmailInfo_ := TBasicEmailInfo(TJava.ToObject(TStoreEmailInfo.Create(Self.storeFrontInterface, userEmailSubject, userEmailTextBody)));
-        emailInfo_ := TEmailInfo.Create(basicEmailInfo_);
-        userEmailEventHandler_ := TUserEmailEventHandlerSingletons.getInstance().getInstance(Self.abeClientInformation, TUserEmailEventNameData.QUOTEREQUEST, user);
-        userEmailEventHandler_.receiveEmailInfo(TUserEmailEventNameData.QUOTEREQUEST, emailInfo_);
-end;
     
+        jtemp1 => StoreFrontData_jm_getInstance_0()
+        j_storeName = JR_toString(j_hashMap%jm_get_1(jtemp1%f_NAME))
+        if (.true.) then
+            this%f_storeFrontInterface => StoreFrontFactory_jm_getInstance_1(j_storeName)
+        else
+            this%f_storeFrontInterface => StoreFront_jnew_0()
+        end if
+        this%f_weblisketSession => WeblisketSession_jnew_2(j_hashMap, j_pageContext)
+        this%f_portion => Portion_jnew_1(j_hashMap)
+  end function
 
-// throws Exception
-procedure TQuoteHelper.emailAdmins(quoteRequest_: TQuoteRequest);
-var
-  adminEmailSubject: string;
-  stringBuffer: TStringMaker;
-  adminEmailTextBody: string;
-  basicEmailInfo_: TBasicEmailInfo;
-  emailInfo_: TEmailInfo;
-  storeAdminUserEmailEventHandler: TUserEmailEventHandler;
-  adminUserEmailEventHandler: TUserEmailEventHandler;
-begin
-        adminEmailSubject := 'Quote Request';
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(''#10'UserName: ');
-        stringBuffer.append(quoteRequest_.getUserName());
-        stringBuffer.append(''#10'Project Info: '#10'');
-        stringBuffer.append(quoteRequest_.getProjectInfo());
-        stringBuffer.append(''#10'User Comments: '#10'');
-        stringBuffer.append(quoteRequest_.getUserComments());
-        stringBuffer.append(''#10'Budget: '#10'');
-        stringBuffer.append(quoteRequest_.getBudget());
-        stringBuffer.append(''#10'Time Frame: '#10'');
-        stringBuffer.append(quoteRequest_.getTimeFrame());
-        stringBuffer.append(''#10'Comments: '#10'');
-        stringBuffer.append(quoteRequest_.getComments());
-        adminEmailTextBody := stringBuffer.toString();
-        basicEmailInfo_ := TBasicEmailInfo(TJava.ToObject(TStoreEmailInfo.Create(Self.storeFrontInterface, adminEmailSubject, adminEmailTextBody)));
-        emailInfo_ := TEmailInfo.Create(basicEmailInfo_);
-        storeAdminUserEmailEventHandler := TAdminUserEmailEventHandlerSingletons.getInstance().getInstance(Self.abeClientInformation, TUserEmailEventNameData.QUOTEREQUEST);
-        adminUserEmailEventHandler := TStoreAdminUserEmailEventHandlerSingletons.getInstance().getInstance(TUserEmailEventNameData.QUOTEREQUEST, Self.abeClientInformation, Self.storeFrontInterface);
-        storeAdminUserEmailEventHandler.receiveEmailInfo(TUserEmailEventNameData.QUOTEREQUEST, emailInfo_);
-        adminUserEmailEventHandler.receiveEmailInfo(TUserEmailEventNameData.QUOTEREQUEST, emailInfo_);
-end;
-    
+  recursive subroutine QuoteHelper_jm_emailUser_1(this, j_quoteRequest)
+    class(QuoteHelper), target :: this
+    class(QuoteRequest), target, optional :: j_quoteRequest
+    class(UserInterface), pointer :: j_user
+    character(len=:), allocatable :: j_userEmailSubject
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_userEmailTextBody
+    class(BasicEmailInfo), pointer :: j_basicEmailInfo
+    class(EmailInfo), pointer :: j_emailInfo
+    class(UserEmailEventHandler), pointer :: j_userEmailEventHandler
+    class(UserEntity), pointer :: jtemp2
+    class(UserEmailEventHandlerSingletons), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp2 => UserEntityFactory_jm_getInstance_0()
+        j_user => jtemp2%jm_getUser_1(j_quoteRequest%jm_getUserName_0())
+        j_userEmailSubject = 'Quote Request Receipt'
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1('This is just a verification email. ')
+        jdiscardRef => j_stringBuffer%jm_append_1('We usually respond to quote request within 24 hours.')
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\n\nThank You For Your Business.'))
+        j_userEmailTextBody = j_stringBuffer%jm_toString_0()
+        j_basicEmailInfo => BasicEmailInfo_jcast(StoreEmailInfo_jnew_3(this%f_storeFrontInterface, j_userEmailSubject, j_userEmailTextBody))
+        j_emailInfo => EmailInfo_jnew_1(j_basicEmailInfo)
+        jtemp3 => UserEmailEventHandlerSingletons_jm_getInstance_0()
+        j_userEmailEventHandler => jtemp3%jm_getInstance_3(this%f_abeClientInformation, UserEmailEventNameData_jstatic_QUOTEREQUEST(), j_user)
+        call j_userEmailEventHandler%jm_receiveEmailInfo_2(UserEmailEventNameData_jstatic_QUOTEREQUEST(), j_emailInfo)
+  end subroutine
 
-// throws Exception
-function TQuoteHelper.email: string;
-var
-  quoteRequestEntity_: TQuoteRequestEntity;
-  userName: string;
-  vector: TBasicArrayList;
-  id: Integer;
-  size: Integer;
-  nextId: Integer;
-  index: Integer;
-  quoteRequest_: TQuoteRequest;
-begin
-        try
-            quoteRequestEntity_ := TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance();
-            userName := Self.weblisketSession.getUserName();
-            vector := quoteRequestEntity_.getIds(userName);
-            id := 0;
-            size := vector.size();
-            for index := 0 to size - 1 do begin
-                nextId := (Integer(vector.get(index))).intValue();
-                if (id) < (nextId) then begin
-                    id := nextId;
-                end;
-            end;
-            quoteRequest_ := quoteRequestEntity_.get(userName, id);
-            if (quoteRequest_) <> (nil) then begin
-                Self.emailUser(quoteRequest_);
-                Self.emailAdmins(quoteRequest_);
-                Exit('Thank You For Your Business.<p/>');
-            end else begin
-                raise SysUtils.Exception.Create('No Quote Request');
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR) then begin
-                Self.logUtil.put(Self.commonStrings.FAILURE, TJava.Box(Self), 'email', TJava.Box(e));
-            end;
-            Exit('Thank You For Your Business.<p>');
-            end;
-        end;
-end;
-    
+  recursive subroutine QuoteHelper_jm_emailAdmins_1(this, j_quoteRequest)
+    class(QuoteHelper), target :: this
+    class(QuoteRequest), target, optional :: j_quoteRequest
+    character(len=:), allocatable :: j_adminEmailSubject
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_adminEmailTextBody
+    class(BasicEmailInfo), pointer :: j_basicEmailInfo
+    class(EmailInfo), pointer :: j_emailInfo
+    class(UserEmailEventHandler), pointer :: j_storeAdminUserEmailEventHandler
+    class(UserEmailEventHandler), pointer :: j_adminUserEmailEventHandler
+    class(AdminUserEmailEventHandlerSingletons), pointer :: jtemp4
+    class(StoreAdminUserEmailEventHandlerSingletons), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_adminEmailSubject = 'Quote Request'
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nUserName: '))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getUserName_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nProject Info: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getProjectInfo_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nUser Comments: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getUserComments_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nBudget: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getBudget_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nTime Frame: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getTimeFrame_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nComments: \n'))
+        jdiscardRef => j_stringBuffer%jm_append_1(j_quoteRequest%jm_getComments_0())
+        j_adminEmailTextBody = j_stringBuffer%jm_toString_0()
+        j_basicEmailInfo => BasicEmailInfo_jcast(StoreEmailInfo_jnew_3(this%f_storeFrontInterface, j_adminEmailSubject, j_adminEmailTextBody))
+        j_emailInfo => EmailInfo_jnew_1(j_basicEmailInfo)
+        jtemp4 => AdminUserEmailEventHandlerSingletons_jm_getInstance_0()
+        j_storeAdminUserEmailEventHandler => jtemp4%jm_getInstance_2(this%f_abeClientInformation, UserEmailEventNameData_jstatic_QUOTEREQUEST())
+        jtemp5 => StoreAdminUserEmailEventHandlerSingletons_jm_getInstance_0()
+        j_adminUserEmailEventHandler => jtemp5%jm_getInstance_3(UserEmailEventNameData_jstatic_QUOTEREQUEST(), this%f_abeClientInformation, this%f_storeFrontInterface)
+        call j_storeAdminUserEmailEventHandler%jm_receiveEmailInfo_2(UserEmailEventNameData_jstatic_QUOTEREQUEST(), j_emailInfo)
+        call j_adminUserEmailEventHandler%jm_receiveEmailInfo_2(UserEmailEventNameData_jstatic_QUOTEREQUEST(), j_emailInfo)
+  end subroutine
 
-function TQuoteHelper.drop: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().dropTable();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), Self.commonStrings.DROP);
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to drop QuoteRequest table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.DROP, TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function QuoteHelper_jm_email_0(this) result(jresult)
+    class(QuoteHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(QuoteRequestEntity), pointer :: j_quoteRequestEntity
+    character(len=:), allocatable :: j_userName
+    class(BasicArrayList), pointer :: j_vector
+    integer(4) :: j_id
+    integer(4) :: j_size
+    integer(4) :: j_nextId
+    integer(4) :: j_index
+    class(QuoteRequest), pointer :: j_quoteRequest
+    class(QuoteRequestEntityFactory), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp6 => QuoteRequestEntityFactory_jm_getInstance_0()
+            j_quoteRequestEntity => jtemp6%jm_getQuoteRequestEntityInstance_0()
+            j_userName = this%f_weblisketSession%jm_getUserName_0()
+            j_vector => j_quoteRequestEntity%jm_getIds_1(j_userName)
+            j_id = 0
+            j_size = j_vector%jm_size_0()
+            j_index = 0
+            do while ((j_index < j_size))
+                j_nextId = JR_unboxInt(j_vector%jm_get_1(j_index))%jm_intValue_0()
+                if ((j_id < j_nextId)) then
+                    j_id = j_nextId
+                end if
+                j_index = j_index + 1
+            end do
+            j_quoteRequest => j_quoteRequestEntity%jm_get_2(j_userName, j_id)
+            if (associated(j_quoteRequest)) then
+                call this%jm_emailUser_1(j_quoteRequest)
+                call this%jm_emailAdmins_1(j_quoteRequest)
+                jresult = 'Thank You For Your Business.<p/>'
+                return
+            else
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+  end function
 
-function TQuoteHelper.create_: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().createTable();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'create()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to create new QuoteRequest table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'create()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function QuoteHelper_jm_drop_0(this) result(jresult)
+    class(QuoteHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(QuoteRequestEntity), pointer :: jtemp8
+    class(QuoteRequestEntityFactory), pointer :: jtemp9
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(LogConfigTypeFactory), pointer :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp9 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp8 => jtemp9%jm_getQuoteRequestEntityInstance_0()
+            j_success = jtemp8%jm_dropTable_0()
+            associate (jstatic_N80184 => LogConfigTypes_jstatic_LOGGING())
+            jtemp10 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N80184%jm_contains_1(jtemp10%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, this%f_commonStrings%f_DROP)
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TQuoteHelper.restore: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := TAbSqlTableUtil.getInstance().restoreTable(TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance(), Self.portion);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'restore()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to restore backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'restore()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function QuoteHelper_jm_create_0(this) result(jresult)
+    class(QuoteHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(QuoteRequestEntity), pointer :: jtemp12
+    class(QuoteRequestEntityFactory), pointer :: jtemp13
+    class(LogConfigTypeFactory), pointer :: jtemp14
+    class(LogConfigTypeFactory), pointer :: jtemp15
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp13 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp12 => jtemp13%jm_getQuoteRequestEntityInstance_0()
+            j_success = jtemp12%jm_createTable_0()
+            associate (jstatic_N80625 => LogConfigTypes_jstatic_LOGGING())
+            jtemp14 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N80625%jm_contains_1(jtemp14%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'create()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TQuoteHelper.backup: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := TAbSqlTableUtil.getInstance().backupTable(TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance());
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'backup()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to make backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'backup()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
+  recursive function QuoteHelper_jm_restore_0(this) result(jresult)
+    class(QuoteHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(AbSqlTableUtil), pointer :: jtemp16
+    class(QuoteRequestEntityFactory), pointer :: jtemp17
+    class(LogConfigTypeFactory), pointer :: jtemp18
+    class(LogConfigTypeFactory), pointer :: jtemp19
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            jtemp17 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp16 => AbSqlTableUtil_jm_getInstance_0()
+            j_result = jtemp16%jm_restoreTable_2(jtemp17%jm_getQuoteRequestEntityInstance_0(), this%f_portion)
+            associate (jstatic_N81108 => LogConfigTypes_jstatic_LOGGING())
+            jtemp18 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N81108%jm_contains_1(jtemp18%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'restore()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function QuoteHelper_jm_backup_0(this) result(jresult)
+    class(QuoteHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(AbSqlTableUtil), pointer :: jtemp20
+    class(QuoteRequestEntityFactory), pointer :: jtemp21
+    class(LogConfigTypeFactory), pointer :: jtemp22
+    class(LogConfigTypeFactory), pointer :: jtemp23
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            jtemp21 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp20 => AbSqlTableUtil_jm_getInstance_0()
+            j_result = jtemp20%jm_backupTable_1(jtemp21%jm_getQuoteRequestEntityInstance_0())
+            associate (jstatic_N81583 => LogConfigTypes_jstatic_LOGGING())
+            jtemp22 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N81583%jm_contains_1(jtemp22%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'backup()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
+end module QuoteHelper_m
 

@@ -14,6 +14,8 @@
 ! package org.allbinary.game.paint
 module OwnershipPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use BasicColor_m
   use BasicColorFactory_m
@@ -46,7 +48,7 @@ module OwnershipPaintable_m
   type, extends(UpdateMyFontInterface) :: OwnershipPaintable_jas_UpdateMyFontInterface
     class(OwnershipPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => OwnershipPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => OwnershipPaintable_jas_UpdateMyFontInterface_jm_update_20eecc0c
   end type
 
 
@@ -60,6 +62,8 @@ contains
     select type (object)
     class is (OwnershipPaintable)
       jresult => object
+    class is (OwnershipPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -71,7 +75,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine OwnershipPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine OwnershipPaintable_jas_UpdateMyFontInterface_jm_update_20eecc0c(this, j_graphics)
     class(OwnershipPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -85,7 +89,7 @@ contains
     this%f_COPYRIGHT = ''
     this%f_logUtil => LogUtil_jm_getInstance_0()
     this%f_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(OwnershipPaintable_jas_UpdateMyFontInterface_jnew(this))
     this%f_COPYRIGHT = 'AllBinary Copyright (c) 2011'
     jtemp1 => BasicColorFactory_jm_getInstance_0()
     this%f_basicColor => jtemp1%f_WHITE
@@ -138,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call j_graphics%jm_setColor_1(this%f_color)
         j_halfWidth = this%f_displayInfo%jm_getLastHalfWidth_0()

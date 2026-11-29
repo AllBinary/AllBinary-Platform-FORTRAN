@@ -126,6 +126,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameInfo'
     this%f_NEW_LEVEL = ''
@@ -202,6 +203,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_currentLevel = j_currentLevel
         jtemp5 => StringMaker_jnew_0()
         jtemp4 => jtemp5%jm_append_1(this%f_NEW_LEVEL)
@@ -225,6 +227,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%jm_getCurrentLevel_0() < this%jm_getHighestLevel_0())) then
             this%f_currentLevel = this%f_currentLevel + 1
         end if
@@ -270,6 +273,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp13 => StdUtil_jm_getInstance_0()
         j_hashtable => jtemp13%jm_createHashtable_0()
         jtemp14 => this%jm_getGameType_0()
@@ -296,6 +300,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_gameInfoData%f_GAME_TYPE)

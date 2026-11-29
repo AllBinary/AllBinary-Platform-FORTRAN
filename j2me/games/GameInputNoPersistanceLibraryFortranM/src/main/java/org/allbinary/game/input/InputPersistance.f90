@@ -14,6 +14,8 @@
 ! package org.allbinary.game.input
 module InputPersistance_m
   use JR_m
+  use RecordEnumeration_m
+  use RecordStore_m
   use BasicPersitance_m
   use NullRecordComparator_m
   use NullRecordFilter_m
@@ -78,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(j_abeClientInformation), .true.)
         j_recordEnum => j_recordStore%jm_enumerateRecords_3(NullRecordFilter_jstatic_NULL_RECORD_FILTER(), NullRecordComparator_jstatic_NULL_RECORD_COMPARATOR(), .true.)
         continue
@@ -93,7 +96,7 @@ contains
             jtemp3 => StdUtil_jm_getInstance_0()
             j_hashtable => jtemp3%jm_createHashtable_0()
             jdiscardBoolean = this%f_valueList%jm_add_1(j_hashtable)
-            jdiscardBoolean = this%f_idList%jm_add_1(j_smallIntegerSingletonFactory%jm_getAt_1(j_id))
+            jdiscardBoolean = this%f_idList%jm_add_1(JR_boxInt(j_smallIntegerSingletonFactory%jm_getAt_1(j_id)))
         end do
         call j_recordStore%jm_closeRecordStore_0()
   end subroutine
@@ -121,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp7 => StringUtil_jm_getInstance_0()
         jtemp6 => StringMaker_jnew_0()
         jtemp5 => jtemp6%jm_append_1(this%f_persistanceStrings%f_NOT_SAVING)

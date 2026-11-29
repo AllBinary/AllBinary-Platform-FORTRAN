@@ -17,6 +17,7 @@ module DestroyableSimpleBehavior_m
   use CollidableCompositeLayer_m
   use DestroyableBaseBehavior_m
   use DestroyedLayerProcessor_m
+  use BasicLayerProcessor_m
   implicit none
 
   type, extends(DestroyableBaseBehavior) :: DestroyableSimpleBehavior
@@ -61,7 +62,7 @@ contains
   recursive subroutine DestroyableSimpleBehavior_jm_setDestroyed_1(this, j_destroyed)
     class(DestroyableSimpleBehavior), target :: this
     logical, value :: j_destroyed
-    class(DestroyedLayerProcessor), pointer :: jtemp1
+    class(BasicLayerProcessor), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -69,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_destroyed = j_destroyed
         if (this%jm_isDestroyed_0()) then
             jtemp1 => DestroyedLayerProcessor_jm_getInstance_0()

@@ -1,118 +1,134 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.payment.gateways
+module SelectNewValidationView_m
+  use JR_m
+  use ValidationComponentInterface_m
+  use TransformInfoInterface_m
+  use Document_m
+  use Node_m
+  use HttpStoreComponentView_m
+  use Boolean_m
+  use SelectNewView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.payment.gateways
-unit SelectNewValidationView;
+  type, extends(HttpStoreComponentView) :: SelectNewValidationView
+  contains
+    procedure :: jm_isValid_0 => SelectNewValidationView_jm_isValid_0
+    procedure :: jm_toValidationInfoDoc_0 => SelectNewValidationView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => SelectNewValidationView_jm_toValidationInfoNode_1
+    procedure :: jm_validationInfo_0 => SelectNewValidationView_jm_validationInfo_0
+    procedure :: jm_toXmlDoc_0 => SelectNewValidationView_jm_toXmlDoc_0
+    procedure :: jm_toXmlNode_1 => SelectNewValidationView_jm_toXmlNode_1
+    procedure :: jm_view_0 => SelectNewValidationView_jm_view_0
+    procedure :: jm_getTransformInfoInterface_0 => SelectNewValidationView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ValidationComponentInterface, TransformInfoInterface, Document, Node, HttpStoreComponentView;
-
-type
-  {AB:TYPES}
-  TSelectNewValidationView = class(THttpStoreComponentView, IValidationComponentInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function isValid: Boolean; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function validationInfo: string; virtual;
-        function toXmlDoc: TDocument; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function view: string; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  SelectNewView;
+  ! SelectNewValidationView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: SelectNewValidationView_jas_ValidationComponentInterface
+    class(SelectNewValidationView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-function TSelectNewValidationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function SelectNewValidationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectNewValidationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectNewValidationView)
+      jresult => object
+    class is (SelectNewValidationView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-constructor TSelectNewValidationView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-end;
-    
+  function SelectNewValidationView_jas_ValidationComponentInterface_jnew(object) result(jresult)
+    class(SelectNewValidationView), target :: object
+    class(SelectNewValidationView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'SelectNewValidationView'
+    jresult%jtarget => object
+  end function
 
-function TSelectNewValidationView.isValid: Boolean;
-begin
-        Exit(True);
-end;
-    
+  recursive function SelectNewValidationView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(SelectNewValidationView), pointer :: this
+    allocate(this)
+    this%jclass = 'SelectNewValidationView'
+        continue ! super()
+  end function
 
-function TSelectNewValidationView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function SelectNewValidationView_jm_isValid_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    logical :: jresult
+        jresult = .true.
+        return
+  end function
 
-function TSelectNewValidationView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function SelectNewValidationView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TSelectNewValidationView.validationInfo: string;
-begin
-        raise SysUtils.Exception.Create('validationInfo');
-end;
-    
+  recursive function SelectNewValidationView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(SelectNewValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TSelectNewValidationView.toXmlDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function SelectNewValidationView_jm_validationInfo_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
 
-function TSelectNewValidationView.toXmlNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function SelectNewValidationView_jm_toXmlDoc_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TSelectNewValidationView.view: string;
-begin
-        Exit(TSelectNewView.Create(Self.getTransformInfoInterface()).view());
-end;
-    
+  recursive function SelectNewValidationView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(SelectNewValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TSelectNewValidationView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
+  recursive function SelectNewValidationView_jm_view_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    character(len=:), allocatable :: jresult
+    class(SelectNewView), pointer :: jtemp1
+        jtemp1 => SelectNewView_jnew_1(this%jm_getTransformInfoInterface_0())
+        jresult = jtemp1%jm_view_0()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function SelectNewValidationView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(SelectNewValidationView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%HttpStoreComponentView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module SelectNewValidationView_m
 

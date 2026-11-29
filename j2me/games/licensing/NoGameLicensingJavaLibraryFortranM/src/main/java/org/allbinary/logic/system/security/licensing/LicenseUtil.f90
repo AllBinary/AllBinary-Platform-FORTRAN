@@ -14,6 +14,7 @@
 ! package org.allbinary.logic.system.security.licensing
 module LicenseUtil_m
   use JR_m
+  use CommandListener_m
   implicit none
 
   type, extends(JObject) :: LicenseUtil

@@ -62,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'MultiKeyPressesAI'
     this%f_toggleTimeHelper => TimeDelayHelper_jnew_1(600)
@@ -90,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameInput => this%jm_getGameInput_0()
         j_keys = this%f_keys
         j_size = size(j_keys, 1)
@@ -98,7 +100,7 @@ contains
             do while ((j_index < j_size))
                 j_key = int(j_keys((j_index) + 1), 4)
                 if ((j_key /= (-1))) then
-                    call j_gameInput%jm_add_1(this%f_gameKeyEventFactory%jm_getInstanceForKey_2(this, j_key))
+                    call j_gameInput%jm_add_1(this%f_gameKeyEventFactory%jm_getInstanceForKey_2(BasicAI_jas_GameKeyEventSourceInterface_jnew(this), j_key))
                 end if
                 j_index = j_index + 1
             end do
@@ -107,7 +109,7 @@ contains
             do while ((j_index < j_size))
                 j_key = int(j_keys((j_index) + 1), 4)
                 if ((j_key /= (-1))) then
-                    call j_gameInput%jm_addForRemoval_1(this%f_gameKeyEventFactory%jm_getInstanceForKey_2(this, j_key))
+                    call j_gameInput%jm_addForRemoval_1(this%f_gameKeyEventFactory%jm_getInstanceForKey_2(BasicAI_jas_GameKeyEventSourceInterface_jnew(this), j_key))
                 end if
                 j_index = j_index + 1
             end do
@@ -123,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_toggleTimeHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
             call this%KeyPressesAI%jm_toggle_0()
             call this%jm_update_0()
@@ -138,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_toggleTimeHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
             call this%KeyPressesAI%jm_disable_0()
             call this%jm_update_0()
@@ -153,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_toggleTimeHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
             call this%KeyPressesAI%jm_enable_0()
             call this%jm_update_0()

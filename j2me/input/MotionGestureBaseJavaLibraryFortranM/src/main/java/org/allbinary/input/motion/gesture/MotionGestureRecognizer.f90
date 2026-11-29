@@ -81,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'MotionGestureRecognizer'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -122,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_intermediate => this%f_origin
         this%f_previous => this%f_origin
         jtemp2 => TouchMotionGestureFactory_jm_getInstance_0()
@@ -148,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => TouchMotionGestureFactory_jm_getInstance_0()
         j_event => this%f_motionEventCircularPool%jm_getInstance_1(jtemp3%f_RELEASED)
         call j_event%jm_setPreviousPoint_1(this%f_previous)
@@ -171,7 +174,8 @@ contains
     real(8) :: j_diagonalToleranceHigher
     real(8) :: j_diagonalToleranceLower
     class(MotionGestureEvent), pointer :: j_event
-    class(MotionGestureConfigurationFactory), pointer :: jtemp4
+    class(MotionGestureConfiguration), pointer :: jtemp4
+    logical :: jsc_N70008
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -179,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((JR_same(this%f_previous, this%f_origin) .or. JR_same(this%f_intermediate, this%f_origin))) then
             this%f_previous => j_current
             this%f_intermediate => j_current
@@ -188,7 +193,11 @@ contains
         call this%f_line%jm_setP2_1(j_current)
         jtemp4 => MotionGestureConfigurationFactory_jm_getInstance_0()
         j_minimumMotionGesture = jtemp4%jm_getMinimumMotionGesture_0()
-        if (((this%f_j2seMath%jm_abs_1(real(this%f_line%jm_getDeltaX_0(), 4)) < real(j_minimumMotionGesture, 4)) .and. (this%f_j2seMath%jm_abs_1(real(this%f_line%jm_getDeltaY_0(), 4)) < real(j_minimumMotionGesture, 4)))) then
+        jsc_N70008 = (this%f_j2seMath%jm_abs_1(real(this%f_line%jm_getDeltaX_0(), 4)) < real(j_minimumMotionGesture, 4))
+        if (jsc_N70008) then
+            jsc_N70008 = (this%f_j2seMath%jm_abs_1(real(this%f_line%jm_getDeltaY_0(), 4)) < real(j_minimumMotionGesture, 4))
+        end if
+        if (jsc_N70008) then
             this%f_intermediate => j_current
             return
         end if
@@ -203,14 +212,14 @@ contains
             j_diagonalToleranceHigher = real(((90 - j_conf%jm_getDiagonalTolerance_0())), 8)
             j_diagonalToleranceLower = real(j_conf%jm_getDiagonalTolerance_0(), 8)
         end if
-        if ((j_absGradient > tan(toRadians(j_diagonalToleranceHigher)))) then
+        if ((j_absGradient > tan((real(j_diagonalToleranceHigher, 8) * 0.017453292519943295d0)))) then
             if ((this%f_line%jm_getDeltaY_0() > 0.0d0)) then
                 j_newMotionGesture => j_touchMotionGestureFactory%f_UP
             else
                 j_newMotionGesture => j_touchMotionGestureFactory%f_DOWN
             end if
         else
-            if ((j_absGradient < tan(toRadians(j_diagonalToleranceLower)))) then
+            if ((j_absGradient < tan((real(j_diagonalToleranceLower, 8) * 0.017453292519943295d0)))) then
                 if ((this%f_line%jm_getDeltaX_0() > 0.0d0)) then
                     j_newMotionGesture => j_touchMotionGestureFactory%f_LEFT
                 else
@@ -256,6 +265,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp5 => TouchMotionGestureFactory_jm_getInstance_0()
         j_event => this%f_motionEventCircularPool%jm_getInstance_1(jtemp5%f_NO_MOTION)
         call j_event%jm_setPreviousPoint_1(this%f_previous)
@@ -281,6 +291,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_touchMotionGestureFactory => TouchMotionGestureFactory_jm_getInstance_0()
         j_newMotionGesture => j_touchMotionGestureFactory%f_NO_MOTION
         if ((j_button > 0)) then

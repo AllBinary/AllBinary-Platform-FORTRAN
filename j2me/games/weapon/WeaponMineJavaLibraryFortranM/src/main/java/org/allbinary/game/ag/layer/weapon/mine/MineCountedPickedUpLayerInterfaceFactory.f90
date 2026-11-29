@@ -28,6 +28,7 @@ module MineCountedPickedUpLayerInterfaceFactory_m
   use Integer_m
   use MineLayerCircularStaticPool_m
   use MineWeaponResources_m
+  use AnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(CountedPickedUpLayerInterfaceFactory) :: MineCountedPickedUpLayerInterfaceFactory
@@ -39,8 +40,8 @@ module MineCountedPickedUpLayerInterfaceFactory_m
     procedure :: jm_getNextInstance_4 => MineCountedPickedUpLayerInterfaceFactory_jm_getNextInstance_4
   end type
 
-  class(PickedUpLayerInterfaceFactoryInterface), pointer, save :: MineCountedPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => null()
-  logical, save :: MineCountedPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .false.
+  class(PickedUpLayerInterfaceFactoryInterface), pointer, save :: MineCountedPickedUpLayerInterfaceFactory_jcell_pickedU_98c86458 => null()
+  logical, save :: MineCountedPickedUpLayerInterfaceFactory_jset_pickedUp_b306fb66 = .false.
 
 contains
 
@@ -55,22 +56,22 @@ contains
     end select
   end function
 
-  function MineCountedPickedUpLayerInterfaceFactory_jstatic_pickedUpLayerInterfaceFactoryInterface() result(jresult)
+  function MineCountedPickedUpLayerInterfaceFactory_jstatic_picke_ca99d38c() result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
-    if (.not. MineCountedPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface) then
-      MineCountedPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .true.
-      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    if (.not. MineCountedPickedUpLayerInterfaceFactory_jset_pickedUp_b306fb66) then
+      MineCountedPickedUpLayerInterfaceFactory_jset_pickedUp_b306fb66 = .true.
+      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedU_98c86458 => CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55()
     end if
-    jresult => MineCountedPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface
+    jresult => MineCountedPickedUpLayerInterfaceFactory_jcell_pickedU_98c86458
   end function
 
-  subroutine MineCountedPickedUpLayerInterfaceFactory_jsetstatic_pickedUpLayerInterfaceFactoryInterface(jvalue)
+  subroutine MineCountedPickedUpLayerInterfaceFactory_jsetstatic_pi_88c67978(jvalue)
     class(PickedUpLayerInterfaceFactoryInterface), target, optional :: jvalue
-    MineCountedPickedUpLayerInterfaceFactory_jset_pickedUpLayerInterfaceFactoryInterface = .true.
+    MineCountedPickedUpLayerInterfaceFactory_jset_pickedUp_b306fb66 = .true.
     if (present(jvalue)) then
-      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => jvalue
+      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedU_98c86458 => jvalue
     else
-      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedUpLayerInterfaceFactoryInterface => null()
+      MineCountedPickedUpLayerInterfaceFactory_jcell_pickedU_98c86458 => null()
     end if
   end subroutine
 
@@ -89,22 +90,22 @@ contains
     this%f_weaponProperties => WeaponProperties_jnew_5((-1_8), (-1_8), int(0, 8), 8000, JR_i16(10))
     this%f_smallIntegerSingletonFactory => SmallIntegerSingletonFactory_jm_getInstance_0()
         jtemp4 => MineWeaponResources_jm_getInstance_0()
-        jtemp3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp7 => MineWeaponResources_jm_getInstance_0()
         jtemp2 => jtemp3%jm_get_1(jtemp4%f_DROP_ICON_RESOURCE)
-        jtemp6 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp6 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp1 => PickedUpLayerTypeFactory_jm_getInstance_0()
         jtemp5 => jtemp6%jm_get_1(jtemp7%f_DROP_RESOURCE)
         continue ! super()
   end function
 
   recursive subroutine MineCountedPickedUpLayerInterfaceFactory_jm_init_0()
-        call MineCountedPickedUpLayerInterfaceFactory_jsetstatic_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory_jnew_0())
+        call MineCountedPickedUpLayerInterfaceFactory_jsetstatic_pi_88c67978(MineCountedPickedUpLayerInterfaceFactory_jnew_0())
   end subroutine
 
   recursive function MineCountedPickedUpLayerInterfaceFactory_jm_getInstance_0() result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
-        jresult => MineCountedPickedUpLayerInterfaceFactory_jstatic_pickedUpLayerInterfaceFactoryInterface()
+        jresult => MineCountedPickedUpLayerInterfaceFactory_jstatic_picke_ca99d38c()
         return
   end function
 

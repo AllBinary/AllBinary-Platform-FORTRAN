@@ -15,7 +15,12 @@
 module GameMidlet_m
   use JR_m
   use Enumeration_m
+  use Canvas_m
+  use Command_m
+  use CommandListener_m
+  use Displayable_m
   use NullCanvas_m
+  use MIDletStateChangeException_m
   use J2MEUtil_m
   use TsUtil_m
   use GameAdStateFactory_m
@@ -103,6 +108,8 @@ module GameMidlet_m
   use GameMidletEventHandler_m
   use DemoGameMidletEvent_m
   use DemoGameMidletStateFactory_m
+  use Advertisements_m
+  use Display_m
   implicit none
 
   type, extends(ProgressMidlet) :: GameMidlet
@@ -170,6 +177,13 @@ module GameMidlet_m
     procedure :: jm_isDemoLoading_0 => GameMidlet_jm_isDemoLoading_0
   end type
 
+  ! GameMidlet used as a CommandListener
+  type, extends(CommandListener) :: GameMidlet_jas_CommandListener
+    class(GameMidlet), pointer :: jtarget => null()
+  contains
+    procedure :: jm_commandAction_2 => GameMidlet_jas_CommandListener_jm_commandAction_2
+  end type
+
 
 contains
 
@@ -181,8 +195,25 @@ contains
     select type (object)
     class is (GameMidlet)
       jresult => object
+    class is (GameMidlet_jas_CommandListener)
+      jresult => object%jtarget
     end select
   end function
+
+  function GameMidlet_jas_CommandListener_jnew(object) result(jresult)
+    class(GameMidlet), target :: object
+    class(GameMidlet_jas_CommandListener), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'GameMidlet'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine GameMidlet_jas_CommandListener_jm_commandAction_2(this, j_c, j_d)
+    class(GameMidlet_jas_CommandListener), target :: this
+    class(Command), target, optional :: j_c
+    class(Displayable), target, optional :: j_d
+    call this%jtarget%jm_commandAction_2(j_c, j_d)
+  end subroutine
 
   recursive function GameMidlet_jnew_1(j_clientInformationFactory) result(this)
     class(ClientInformationFactory), target, optional :: j_clientInformationFactory
@@ -201,6 +232,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameMidlet'
     this%f_DISPLAYABLE = ''
@@ -291,6 +323,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_pauseAppBackground_1(.true.)
         j_gameAdState => this%f_gameAdStateFactory%jm_getCurrentInstance_0()
         jtemp7 => j_gameAdState%jm_getAdvertisements_0()
@@ -308,6 +341,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_PAUSE_APP_BACKGROUND)
         if ((.not. JR_same(this%f_allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable_jstatic_NULL_GAME_CANVAS_RUNNABLE()))) then
             call this%f_allbinaryGameCanvasRunnableInterface%jm_pause_0()
@@ -329,6 +363,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_unPauseAppBackground_1(.true.)
         j_gameAdState => this%f_gameAdStateFactory%jm_getCurrentInstance_0()
         jtemp9 => j_gameAdState%jm_getAdvertisements_0()
@@ -347,6 +382,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_UN_PAUSE_APP_BACKGROUND)
         jtemp10 => AllBinarySensorManager_jm_getInstance_0()
         call jtemp10%jm_init_0()
@@ -370,6 +406,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
         if (j_isProgress) then
             call j_progressCanvas%jm_start_0()
@@ -395,6 +432,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'GameMidlet::destroyApp'
         continue ! try
             jtemp11 => GameStatisticsFactory_jm_getInstance_0()
@@ -427,6 +465,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameAdState => this%f_gameAdStateFactory%jm_getCurrentInstance_0()
             jtemp13 => j_gameAdState%jm_getAdvertisements_0()
@@ -504,6 +543,13 @@ contains
     class(StringMaker), pointer :: jtemp38
     class(StringMaker), pointer :: jtemp39
     class(GameCommandsFactory), pointer :: jtemp40
+    logical :: jsc_N92924
+    logical :: jsc_N92928
+    logical :: jsc_N96389
+    logical :: jsc_N99241
+    logical :: jsc_N99395
+    logical :: jsc_N99617
+    logical :: jsc_N100173
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -511,6 +557,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_displayableAsString = this%f_NO_DISPLAYABLE
             if (present(j_displayable)) then
@@ -530,9 +577,13 @@ contains
             j_allbinaryGameCanvasRunnableInterface => this%f_allbinaryGameCanvasRunnableInterface
             j_gameCanvasRunnableInterface => j_allbinaryGameCanvasRunnableInterface
             if (JR_same(j_command, j_gameCommandsFactory%f_SHOW_GAME_CANVAS)) then
-                associate (jstatic_N97265 => NullGameCanvasRunnable_jstatic_NULL_GAME_CANVAS_RUNNABLE())
+                associate (jstatic_N100236 => NullGameCanvasRunnable_jstatic_NULL_GAME_CANVAS_RUNNABLE())
                 jtemp36 => this%jm_getDisplay_0()
-                if (((.not. JR_same(jtemp36%jm_getCurrent_0(), j_gameCanvasRunnableInterface)) .and. (j_allbinaryGameCanvasRunnableInterface%jm_getType_0() /= jstatic_N97265%jm_getType_0()))) then
+                jsc_N100173 = (.not. JR_same(jtemp36%jm_getCurrent_0(), j_gameCanvasRunnableInterface))
+                if (jsc_N100173) then
+                    jsc_N100173 = (j_allbinaryGameCanvasRunnableInterface%jm_getType_0() /= jstatic_N100236%jm_getType_0())
+                end if
+                if (jsc_N100173) then
                     call this%jm_setDisplay_1(Displayable_jcast(j_gameCanvasRunnableInterface))
                 end if
                 end associate
@@ -553,10 +604,27 @@ contains
                 call jtemp34%jm_fireEvent_1(DemoGameMidletEvent_jnew_2(this, jtemp35%f_NONE))
             else if (JR_same(j_command, j_gameCommandsFactory%f_EXIT_WITHOUT_PROGRESS_COMMAND)) then
                 call this%jm_exitProgress_1(.false.)
-            else if (((JR_same(j_command, j_gameCommandsFactory%f_START_COMMAND) .or. JR_same(j_command, j_gameCommandsFactory%f_RESTART_COMMAND)) .or. JR_same(j_command, j_gameCommandsFactory%f_CONTINUE_COMMAND))) then
-                if (((this%f_gameMidletStateFactory%jm_getCurrentGameState_0() /= this%f_gameStateFactory%f_PLAYING_GAME_STATE) .or. JR_same(j_command, j_gameCommandsFactory%f_RESTART_COMMAND))) then
+            else
+                jsc_N92928 = JR_same(j_command, j_gameCommandsFactory%f_START_COMMAND)
+            if (.not. jsc_N92928) then
+                jsc_N92928 = JR_same(j_command, j_gameCommandsFactory%f_RESTART_COMMAND)
+            end if
+            jsc_N92924 = jsc_N92928
+            if (.not. jsc_N92924) then
+                jsc_N92924 = JR_same(j_command, j_gameCommandsFactory%f_CONTINUE_COMMAND)
+            end if
+            if (jsc_N92924) then
+                jsc_N99395 = (.not. JR_same(this%f_gameMidletStateFactory%jm_getCurrentGameState_0(), this%f_gameStateFactory%f_PLAYING_GAME_STATE))
+                if (.not. jsc_N99395) then
+                    jsc_N99395 = JR_same(j_command, j_gameCommandsFactory%f_RESTART_COMMAND)
+                end if
+                if (jsc_N99395) then
                     if (this%f_gameStartTimeHelper%jm_isTimeTNT_0()) then
-                        if ((JR_same(j_command, j_gameCommandsFactory%f_START_COMMAND) .and. this%jm_isDemoLoading_0())) then
+                        jsc_N99617 = JR_same(j_command, j_gameCommandsFactory%f_START_COMMAND)
+                        if (jsc_N99617) then
+                            jsc_N99617 = this%jm_isDemoLoading_0()
+                        end if
+                        if (jsc_N99617) then
                             call this%f_logUtil%jm_putF_3('Trying to Start Game Before Loading Complete', this, this%f_midletStrings%f_COMMAND_ACTION)
                         else
                             this%f_startedBefore = .true.
@@ -574,7 +642,11 @@ contains
                 jtemp30 => LockableFeatureFactory_jm_getInstance_0()
                 j_list => jtemp30%jm_getList_0()
                 j_lockableFeature => LockableFeature_jcast(j_list%jm_get_1(0))
-                if (((j_list%jm_size_0() > 0) .and. (.not. j_inApplicationPurchaseFactory%jm_isPurchased_1(j_lockableFeature)))) then
+                jsc_N99241 = (j_list%jm_size_0() > 0)
+                if (jsc_N99241) then
+                    jsc_N99241 = (.not. j_inApplicationPurchaseFactory%jm_isPurchased_1(j_lockableFeature))
+                end if
+                if (jsc_N99241) then
                     call j_inApplicationPurchaseFactory%jm_purchase_1(j_lockableFeature)
                 else
                     jtemp31 => TextNotificationUtil_jm_getInstance_0()
@@ -627,13 +699,17 @@ contains
                     call j_gameInputMappingCanvas%jm_update_0()
                 end if
                 call this%jm_commandAction_2(j_gameCommandsFactory%f_SET_MENU_DISPLAYABLE, this%jm_getInputMappingInstructionsCanvas_0())
-            else if (jtemp19%jm_isHighScoreCommand_1(j_command)) then
+            else
+                jtemp19 => HighScoreCommandsFactory_jm_getInstance_0()
+            if (jtemp19%jm_isHighScoreCommand_1(j_command)) then
                 j_tempDisplayable => j_displayable
                 if ((JR_className(j_tempDisplayable) == 'HighScoresCanvas')) then
                     j_highScoresCanvas => HighScoresCanvas_jcast(j_tempDisplayable)
                     call j_highScoresCanvas%jm_updateCommand_1(j_command)
                 end if
-            else if (JR_same(j_command, jtemp20%f_DISPLAY)) then
+            else
+                jtemp20 => HighScoreCommands_jm_getInstance_0()
+            if (JR_same(j_command, jtemp20%f_DISPLAY)) then
                 call this%jm_commandAction_2(j_gameCommandsFactory%f_SET_MENU_DISPLAYABLE, this%jm_createHighScoresCanvas_0())
             else if (JR_same(j_command, GameInputMappingInstructionsCanvas_jstatic_CLOSE())) then
                 j_menuListener => MenuListener_jcast(j_displayable)
@@ -656,9 +732,9 @@ contains
                 call j_progressCanvas%jm_addNormalPortion_2(50, 'In Game Options')
                 j_layerManager => this%jm_createGameLayerManager_0()
                 j_inGameOptionsFormFactory => InGameOptionsFormFactory_jm_getInstance_0()
-                call j_inGameOptionsFormFactory%jm_init_5(this, InGameFeatures_jnew_0(), 'Options In Game', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0())
+                call j_inGameOptionsFormFactory%jm_init_5(GameMidlet_jas_CommandListener_jnew(this), InGameFeatures_jnew_0(), 'Options In Game', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0())
                 j_inGameOptionsForm_t2 => j_inGameOptionsFormFactory%jm_get_0()
-                call j_inGameOptionsForm_t2%jm_setItemStateListener_1(j_allbinaryGameCanvasRunnableInterface)
+                call j_inGameOptionsForm_t2%jm_setItemStateListener_1(GameCanvasRunnableInterface_jas_ItemStateListener_jnew(j_allbinaryGameCanvasRunnableInterface))
                 call this%jm_commandAction_2(j_gameCommandsFactory%f_SET_MENU_DISPLAYABLE, j_inGameOptionsForm_t2)
             else if (JR_same(j_command, InGameOptionsForm_jstatic_DEFAULT())) then
                 jtemp27 => InGameOptionsFormFactory_jm_getInstance_0()
@@ -685,7 +761,11 @@ contains
                 jdiscardRef => j_stringBuffer%jm_append_1(' isResized: ')
                 jdiscardRef => j_stringBuffer%jm_appendboolean_1(this%jm_isResized_0())
                 call PreLogUtil_jm_put_3(j_stringBuffer%jm_toString_0(), this, this%f_COMMAND_ACTION)
-                if ((this%jm_isResized_0() .or. this%f_fullScreenUtil%jm_isScreenChange_1(this%f_isFullScreen))) then
+                jsc_N96389 = this%jm_isResized_0()
+                if (.not. jsc_N96389) then
+                    jsc_N96389 = this%f_fullScreenUtil%jm_isScreenChange_1(this%f_isFullScreen)
+                end if
+                if (jsc_N96389) then
                     call this%jm_updateFullScreen_0()
                 end if
                 call AllBinaryMediaManager_jm_setMuted_1(.false.)
@@ -696,7 +776,7 @@ contains
                 call j_keyValuePersistance%jm_loadAll_1(this%f_abeClientInformation)
                 if (JR_same(this%jm_getLoadGameForm_0(), CommandForm_jm_getNullCommandForm_0())) then
                     j_layerManager => this%jm_createGameLayerManager_0()
-                    call this%jm_setLoadGameForm_1(LoadGameForm_jnew_4(this, 'Load Game', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0()))
+                    call this%jm_setLoadGameForm_1(LoadGameForm_jnew_4(GameMidlet_jas_CommandListener_jnew(this), 'Load Game', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0()))
                 else
                     jtemp24 => this%jm_getLoadGameForm_0()
                     call jtemp24%jm_update_0()
@@ -708,7 +788,7 @@ contains
                 if ((j_index /= (-1))) then
                     j_keyValuePersistance => GamePersistanceSingleton_jm_getInstance_0()
                     call this%jm_setStartStateHashtable_1(j_keyValuePersistance%jm_get_1(j_index))
-                    j_menuListener => this%jm_getLoadGameForm_0()
+                    j_menuListener => CommandForm_jas_MenuListener_jnew(this%jm_getLoadGameForm_0())
                     call j_menuListener%jm_close_0()
                     jtemp22 => BasicMotionGesturesHandler_jm_getInstance_0()
                     call PreLogUtil_jm_put_3(jtemp22%jm_toString_0(), this, this%f_COMMAND_ACTION)
@@ -741,9 +821,9 @@ contains
                 call j_allbinaryGameCanvasRunnableInterface%jm_setHighScoreSubmitted_1(.true.)
                 call this%jm_commandAction_2(j_gameCommandsFactory%f_CLOSE_AND_SHOW_GAME_CANVAS, j_displayable)
             else if (JR_same(j_command, j_gameCommandsFactory%f_DISPLAY_ABOUT)) then
-                call this%f_aboutCommandProcessor%jm_process_3(this, j_gameCommandsFactory%f_SET_MENU_DISPLAYABLE, this%jm_getAboutCanvas_0())
+                call this%f_aboutCommandProcessor%jm_process_3(GameMidlet_jas_CommandListener_jnew(this), j_gameCommandsFactory%f_SET_MENU_DISPLAYABLE, this%jm_getAboutCanvas_0())
             else if (JR_same(j_command, j_gameCommandsFactory%f_OPEN_WEB_URL)) then
-                call this%f_webCommandProcessor%jm_process_3(this, j_gameCommandsFactory%f_OPEN_WEB_URL, NullCanvas_jstatic_NULL_CANVAS())
+                call this%f_webCommandProcessor%jm_process_3(GameMidlet_jas_CommandListener_jnew(this), j_gameCommandsFactory%f_OPEN_WEB_URL, NullCanvas_jstatic_NULL_CANVAS())
             else if (JR_same(j_command, j_gameCommandsFactory%f_TOGGLE_KEYBOARD)) then
                 j_virtualKeyboardEventHandler => VirtualKeyboardEventHandler_jm_getInstance_0()
                 call j_virtualKeyboardEventHandler%jm_fireEvent_1(j_virtualKeyboardEventHandler%f_SHOW_EVENT)
@@ -756,6 +836,9 @@ contains
                     call this%f_features%jm_addDefault_1(j_mainFeatureFactory%f_FULL_SCREEN)
                 end if
                 call this%jm_updateFullScreen_0()
+            end if
+            end if
+            end if
             end if
   end subroutine
 
@@ -773,6 +856,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mainFeatureFactory => MainFeatureFactory_jm_getInstance_0()
         j_isFullScreen = this%f_features%jm_isFeature_1(j_mainFeatureFactory%f_FULL_SCREEN)
         jtemp41 => this%jm_getDisplay_0()
@@ -794,6 +878,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp42 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp42%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -801,14 +886,14 @@ contains
   recursive function GameMidlet_jm_getInputMappingInstructionsCanvas_0(this) result(jresult)
     class(GameMidlet), target :: this
     class(MyCanvas), pointer :: jresult
-        jresult => GameInputMappingInstructionsCanvas_jnew_2(this, this%jm_createGameLayerManager_0())
+        jresult => GameInputMappingInstructionsCanvas_jnew_2(GameMidlet_jas_CommandListener_jnew(this), this%jm_createGameLayerManager_0())
         return
   end function
 
   recursive function GameMidlet_jm_getInputMappingCanvas_0(this) result(jresult)
     class(GameMidlet), target :: this
     class(MyCanvas), pointer :: jresult
-        jresult => GameInputMappingCanvas_jnew_4(this%f_abeClientInformation, this, this%jm_createGameLayerManager_0(), this%jm_getHelpPaintable_0())
+        jresult => GameInputMappingCanvas_jnew_4(this%f_abeClientInformation, GameMidlet_jas_CommandListener_jnew(this), this%jm_createGameLayerManager_0(), this%jm_getHelpPaintable_0())
         return
   end function
 
@@ -819,7 +904,7 @@ contains
     class(AboutPaintableFactory), pointer :: jtemp44
         jtemp43 => CanvasStrings_jm_getInstance_0()
         jtemp44 => AboutPaintableFactory_jm_getInstance_0()
-        jresult => BasicPaintablesCanvas_jnew_4(this, jtemp43%f_ABOUT, this%jm_createGameLayerManager_0(), jtemp44%f_paintableArray)
+        jresult => BasicPaintablesCanvas_jnew_4(GameMidlet_jas_CommandListener_jnew(this), jtemp43%f_ABOUT, this%jm_createGameLayerManager_0(), jtemp44%f_paintableArray)
         return
   end function
 
@@ -848,6 +933,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_threadFactoryUtil => ThreadFactoryUtil_jm_getInstance_0()
         this%f_thread => j_threadFactoryUtil%jm_getInstanceGameCanvasRunnable_1(this%f_allbinaryGameCanvasRunnableInterface)
         jtemp47 => StringMaker_jnew_0()
@@ -876,6 +962,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_gameStrings%f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
         jtemp48 => GameNotificationEventHandler_jm_getInstance_0()
         call jtemp48%jm_removeAllListeners_0()
@@ -937,7 +1024,7 @@ contains
     class(GameOptionsFormFactory), pointer :: jtemp57
         j_layerManager => this%jm_createGameLayerManager_0()
         jtemp57 => GameOptionsFormFactory_jm_getInstance_0()
-        jresult => jtemp57%jm_init_4(this, 'Game Options', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0())
+        jresult => jtemp57%jm_init_4(GameMidlet_jas_CommandListener_jnew(this), 'Game Options', j_layerManager%jm_getBackgroundBasicColor_0(), j_layerManager%jm_getForegroundBasicColor_0())
         return
   end function
 
@@ -952,6 +1039,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_SAVE)
         j_hashtable => this%jm_getCurrentStateHashtable_0()
         jtemp58 => GamePersistanceSingleton_jm_getInstance_0()
@@ -973,6 +1061,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getCurrentStateHashtable')
         jtemp59 => StdUtil_jm_getInstance_0()
         j_hashtable => jtemp59%jm_createHashtable_0()

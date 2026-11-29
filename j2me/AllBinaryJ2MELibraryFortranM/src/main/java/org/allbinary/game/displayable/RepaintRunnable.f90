@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable
 module RepaintRunnable_m
   use JR_m
+  use Canvas_m
   use DisplayInfoSingleton_m
   use LogUtil_m
   use CommonStrings_m
@@ -61,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_canvas%jm_repaint_0()
             jtemp1 => DisplayInfoSingleton_jm_getInstance_0()

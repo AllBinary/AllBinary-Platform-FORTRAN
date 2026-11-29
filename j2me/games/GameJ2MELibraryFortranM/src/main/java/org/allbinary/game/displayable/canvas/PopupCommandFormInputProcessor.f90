@@ -72,6 +72,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CommandFormInputProcessor%jm_processMotionInput_1(j_motionGestureEvent)
   end subroutine
 end module PopupCommandFormInputProcessor_m

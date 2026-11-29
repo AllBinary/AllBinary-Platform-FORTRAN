@@ -1,74 +1,70 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.inventory.listings
+module ProductListingFactory_m
+  use JR_m
+  use LogUtil_m
+  use SearchRequest_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use ProductListing_m
+  use ProductListingInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.inventory.listings
-unit ProductListingFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, SearchRequest, ProductListingInterface;
-
-type
-  {AB:TYPES}
-  TProductListingFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(searchRequest_: TSearchRequest): IProductListingInterface; static;
-  end;
-
-implementation
-uses
-  ProductListing, LogUtil, CommonStrings;
+  type, extends(JObject) :: ProductListingFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TProductListingFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function ProductListingFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ProductListingFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ProductListingFactory)
+      jresult => object
+    end select
+  end function
 
-class function TProductListingFactory.getInstance(searchRequest_: TSearchRequest): IProductListingInterface;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            Exit((TJava.ToObject(TProductListing.Create(searchRequest_)) as IProductListingInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().FACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('ProductListingFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function ProductListingFactory_jnew_0() result(this)
+    class(ProductListingFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'ProductListingFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ProductListingFactory_jm_getInstance_1(j_searchRequest) result(jresult)
+    class(SearchRequest), target, optional :: j_searchRequest
+    class(ProductListingInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jresult => ProductListingInterface_jcast(ProductListing_jnew_1(j_searchRequest))
+            return
+  end function
+end module ProductListingFactory_m
 

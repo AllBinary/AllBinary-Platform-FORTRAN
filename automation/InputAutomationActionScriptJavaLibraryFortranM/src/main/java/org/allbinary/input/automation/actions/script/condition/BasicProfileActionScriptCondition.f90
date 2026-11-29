@@ -1,372 +1,646 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script.condition
+module BasicProfileActionScriptCondition_m
+  use JR_m
+  use ActionEvent_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use JTreeInterfaceFactory_m
+  use ProfileActionScriptItem_m
+  use ProfileActionScriptNodeInterface_m
+  use ProfileActionScriptProcessorInterface_m
+  use GenericProfileActionScriptInputData_m
+  use KeyboardActionScriptInput_m
+  use MouseActionScriptInput_m
+  use ProfileActionScriptInputFactory_m
+  use GenericProfileActionScriptOutputData_m
+  use ImageActionScriptOutput_m
+  use ProfileActionScriptOutputFactory_m
+  use LogUtil_m
+  use StringMaker_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use Long_m
+  use ProfileActionScriptConditionInterface_m
+  use GenericProfileActionScriptConditionData_m
+  use ProfileActionScriptConditionFactory_m
+  use JMenu_m
+  use JMenuItem_m
+  use JTreeInterface_m
+  implicit none
+  interface
+    function TimeIntervalActionScriptCondition_jnew_0_jext() result(this)
+      import :: JObject
+      class(JObject), pointer :: this
+    end function
+  end interface
+  interface
+    function AlwaysActionScriptCondition_jnew_0_jext() result(this)
+      import :: JObject
+      class(JObject), pointer :: this
+    end function
+  end interface
+  interface
+    function ColorAtActionScriptCondition_jnew_0_jext() result(this)
+      import :: JObject
+      class(JObject), pointer :: this
+    end function
+  end interface
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script.condition
-unit BasicProfileActionScriptCondition;
+  type, extends(ProfileActionScriptItem) :: BasicProfileActionScriptCondition
+    class(BasicArrayList), pointer :: f_profileActionProcessorInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_profileActionConditionInterfaceVector => null()
+  contains
+    procedure :: jm_addProcessorNodes_1 => BasicProfileActionScriptCondition_jm_addProcessorNodes_1
+    procedure :: jm_init_0 => BasicProfileActionScriptCondition_jm_init_0
+    procedure :: jm_getConditionJPopupMenu_0 => BasicProfileActionScriptCondition_jm_getConditionJPopupMenu_0
+    procedure :: jm_getInputJPopupMenu_0 => BasicProfileActionScriptCondition_jm_getInputJPopupMenu_0
+    procedure :: jm_getOutputJPopupMenu_0 => BasicProfileActionScriptCondition_jm_getOutputJPopupMenu_0
+    procedure :: jm_addProcessor_1 => BasicProfileActionScriptCondition_jm_addProcessor_1
+    procedure :: jm_removeProcessor_1 => BasicProfileActionScriptCondition_jm_removeProcessor_1
+    procedure :: jm_removeCondition_1 => BasicProfileActionScriptCondition_jm_removeCondition_1
+    procedure :: jm_addCondition_1 => BasicProfileActionScriptCondition_jm_addCondition_1
+    procedure :: jm_toXmlNode_1 => BasicProfileActionScriptCondition_jm_toXmlNode_1
+    procedure :: jm_getProfileActionConditionInterfaceVector_0 => BasicProfileActionScriptCondition_jm_getProfileActionC_f27eadd7
+    procedure :: jm_setProfileActionConditionInterfaceVector_1 => BasicProfileActionScriptCondition_jm_setProfileActionC_4b3d2b4c
+    procedure :: jm_actionPerformed_1 => BasicProfileActionScriptCondition_jm_actionPerformed_1
+    procedure :: jm_getProfileActionProcessorInterfaceVector_0 => BasicProfileActionScriptCondition_jm_getProfileActionP_40d2cb40
+    procedure :: jm_setProfileActionProcessorInterfaceVector_1 => BasicProfileActionScriptCondition_jm_setProfileActionP_999148b5
+    procedure :: jm_updateTree_0 => BasicProfileActionScriptCondition_jm_updateTree_0
+    procedure :: jm_shouldProcess_1 => BasicProfileActionScriptCondition_jm_shouldProcess_1
+    procedure :: jm_process_1 => BasicProfileActionScriptCondition_jm_process_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, ProfileActionScriptItem, ProfileActionScriptNodeInterface, ProfileActionScriptProcessorInterface, LogUtil, Document, Node, JMenu, ProfileActionScriptConditionInterface;
-
-type
-  {AB:TYPES}
-  TBasicProfileActionScriptCondition = class(TProfileActionScriptItem, IProfileActionScriptConditionInterface)
-  public
-    logUtil: TLogUtil;
-    profileActionProcessorInterfaceVector: TBasicArrayList;
-    profileActionConditionInterfaceVector: TBasicArrayList;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(label_: string; node_: TNode); overload;
-        procedure addProcessorNodes(node_: TNode); virtual;
-        constructor Create(label_: string); overload;
-        procedure init;
-        function getConditionJPopupMenu: TJMenu;
-        function getInputJPopupMenu: TJMenu;
-        function getOutputJPopupMenu: TJMenu;
-        procedure addProcessor(profileActionProcessorInterface: IProfileActionScriptProcessorInterface); virtual;
-        procedure removeProcessor(profileActionProcessorInterface: IProfileActionScriptProcessorInterface); virtual;
-        procedure removeCondition(profileActionScriptNodeInterface_: IProfileActionScriptNodeInterface); virtual;
-        procedure addCondition(profileActionScriptNodeInterface_: IProfileActionScriptNodeInterface); virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function getProfileActionConditionInterfaceVector: TBasicArrayList; virtual;
-        procedure setProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector: TBasicArrayList); virtual;
-        procedure actionPerformed(actionEvent_: TActionEvent); virtual;
-        function getProfileActionProcessorInterfaceVector: TBasicArrayList; virtual;
-        procedure setProfileActionProcessorInterfaceVector(profileActionProcessorInterfaceVector: TBasicArrayList); virtual;
-        procedure updateTree;
-        function shouldProcess(frame: Int64): Boolean; virtual;
-        procedure process(frame: Int64); virtual;
-  end;
-
-implementation
-uses
-  GenericProfileActionScriptConditionData, ProfileActionScriptConditionFactory, JMenuItem, TimeIntervalActionScriptCondition, AlwaysActionScriptCondition, ColorAtActionScriptCondition, BasicArrayListD, JTreeInterfaceFactory, GenericProfileActionScriptInputData, KeyboardActionScriptInput, MouseActionScriptInput, ProfileActionScriptInputFactory, GenericProfileActionScriptOutputData, ImageActionScriptOutput, ProfileActionScriptOutputFactory, StringMaker, NodeList;
+  ! BasicProfileActionScriptCondition used as a ProfileActionScriptConditionInterface
+  type, extends(ProfileActionScriptConditionInterface) :: BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25
+    class(BasicProfileActionScriptCondition), pointer :: jtarget => null()
+  contains
+    procedure :: jm_addProcessor_1 => BasicProfileActionScriptCondition_jas_ProfileActionScr_16513445
+    procedure :: jm_removeProcessor_1 => BasicProfileActionScriptCondition_jas_ProfileActionScr_bde4457e
+    procedure :: jm_shouldProcess_1 => BasicProfileActionScriptCondition_jas_ProfileActionScr_426c824c
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBasicProfileActionScriptCondition.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-end;
+  function BasicProfileActionScriptCondition_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicProfileActionScriptCondition), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicProfileActionScriptCondition)
+      jresult => object
+    class is (BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TBasicProfileActionScriptCondition.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function BasicProfileActionScriptCondition_jas_ProfileActionScr_446a55d0(object) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: object
+    class(BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'BasicProfileActionScriptCondition'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine BasicProfileActionScriptCondition_jas_ProfileActionScr_16513445(this, j_profileActionProcessorInterface)
+    class(BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25), target :: this
+    class(ProfileActionScriptProcessorInterface), target, optional :: j_profileActionProcessorInterface
+    call this%jtarget%jm_addProcessor_1(j_profileActionProcessorInterface)
+  end subroutine
+
+  recursive subroutine BasicProfileActionScriptCondition_jas_ProfileActionScr_bde4457e(this, j_profileActionProcessorInterface)
+    class(BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25), target :: this
+    class(ProfileActionScriptProcessorInterface), target, optional :: j_profileActionProcessorInterface
+    call this%jtarget%jm_removeProcessor_1(j_profileActionProcessorInterface)
+  end subroutine
+
+  recursive function BasicProfileActionScriptCondition_jas_ProfileActionScr_426c824c(this, j_frame) result(jresult)
+    class(BasicProfileActionScriptCondition_jas_ProfileActionScr_04b06b25), target :: this
+    integer(8), value :: j_frame
+    logical :: jresult
+    jresult = this%jtarget%jm_shouldProcess_1(j_frame)
+  end function
+
+  recursive function BasicProfileActionScriptCondition_jnew_2(j_label, j_node) result(this)
+    character(len=*), intent(in) :: j_label
+    class(Node), target, optional :: j_node
+    class(BasicProfileActionScriptCondition), pointer :: this
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_actionItemNode
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'BasicProfileActionScriptCondition'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TBasicProfileActionScriptCondition.Create(label_: string; node_: TNode);
-var
-  nodeList_: TNodeList;
-  actionItemNode: TNode;
-  index: Integer;
-begin
-        inherited Create(label_, node_);
-        InitFields;
-        Self.init();
-        nodeList_ := node_.getChildNodes();
-        for index := 0 to nodeList_.getLength() - 1 do begin
-            actionItemNode := nodeList_.item(index);
-            if (actionItemNode.getNodeType()) = (TNode.ELEMENT_NODE) then begin
-                if (actionItemNode.getNodeName().compareTo(TGenericProfileActionScriptConditionData.NAME)) = (0) then begin
-                    Self.addCondition(TProfileActionScriptConditionFactory.getInstance(actionItemNode));
-                end else if (actionItemNode.getNodeName().compareTo(TGenericProfileActionScriptInputData.NAME)) = (0) then begin
-                    Self.addProcessor(TProfileActionScriptInputFactory.getInstance(actionItemNode));
-                end else if (actionItemNode.getNodeName().compareTo(TGenericProfileActionScriptOutputData.NAME)) = (0) then begin
-                    Self.addProcessor(TProfileActionScriptOutputFactory.getInstance(actionItemNode));
-                end;
-            end;
-        end;
-end;
     
+        continue ! super()
+        call this%jm_init_0()
+        j_nodeList => j_node%jm_getChildNodes_0()
+        j_index = 0
+        do while ((j_index < j_nodeList%jm_getLength_0()))
+            j_actionItemNode => j_nodeList%jm_item_1(j_index)
+            if ((j_actionItemNode%jm_getNodeType_0() == Node_jstatic_ELEMENT_NODE())) then
+                jtemp1 => j_actionItemNode%jm_getNodeName_0()
+                if ((jtemp1%jm_compareTo_1(GenericProfileActionScriptConditionData_jstatic_NAME()) == 0)) then
+                    call this%jm_addCondition_1(ProfileActionScriptConditionFactory_jm_getInstance_1(j_actionItemNode))
+                else
+                    jtemp2 => j_actionItemNode%jm_getNodeName_0()
+                if ((jtemp2%jm_compareTo_1(GenericProfileActionScriptInputData_jstatic_NAME()) == 0)) then
+                    call this%jm_addProcessor_1(ProfileActionScriptInputFactory_jm_getInstance_1(j_actionItemNode))
+                else
+                    jtemp3 => j_actionItemNode%jm_getNodeName_0()
+                if ((jtemp3%jm_compareTo_1(GenericProfileActionScriptOutputData_jstatic_NAME()) == 0)) then
+                    call this%jm_addProcessor_1(ProfileActionScriptOutputFactory_jm_getInstance_1(j_actionItemNode))
+                end if
+                end if
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+  end function
 
-// throws Exception
-procedure TBasicProfileActionScriptCondition.addProcessorNodes(node_: TNode);
-var
-  nodeList_: TNodeList;
-  processorActionItemNode: TNode;
-  index: Integer;
-begin
-        nodeList_ := node_.getChildNodes();
-        for index := 0 to nodeList_.getLength() - 1 do begin
-            processorActionItemNode := nodeList_.item(index);
-            if (processorActionItemNode.getNodeName().compareTo(TGenericProfileActionScriptInputData.NAME)) = (0) then begin
-                Self.addProcessor(TProfileActionScriptInputFactory.getInstance(processorActionItemNode));
-            end else if (processorActionItemNode.getNodeName().compareTo(TGenericProfileActionScriptOutputData.NAME)) = (0) then begin
-                Self.addProcessor(TProfileActionScriptOutputFactory.getInstance(processorActionItemNode));
-            end;
-        end;
-end;
+  recursive function BasicProfileActionScriptCondition_jnew_1(j_label) result(this)
+    character(len=*), intent(in) :: j_label
+    class(BasicProfileActionScriptCondition), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'BasicProfileActionScriptCondition'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TBasicProfileActionScriptCondition.Create(label_: string);
-begin
-        inherited Create(label_);
-        InitFields;
-        Self.init();
-end;
     
+        continue ! super()
+        call this%jm_init_0()
+  end function
 
-procedure TBasicProfileActionScriptCondition.init;
-begin
-        Self.setProfileActionProcessorInterfaceVector(TBasicArrayListD.Create());
-        Self.setProfileActionConditionInterfaceVector(TBasicArrayListD.Create());
-        Self.getJPopupMenu().add(Self.getConditionJPopupMenu());
-        Self.getJPopupMenu().add(Self.getInputJPopupMenu());
-        Self.getJPopupMenu().add(Self.getOutputJPopupMenu());
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_addProcessorNodes_1(this, j_node)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(Node), target, optional :: j_node
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_processorActionItemNode
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp4
+    class(JObject), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_nodeList => j_node%jm_getChildNodes_0()
+        j_index = 0
+        do while ((j_index < j_nodeList%jm_getLength_0()))
+            j_processorActionItemNode => j_nodeList%jm_item_1(j_index)
+            jtemp4 => j_processorActionItemNode%jm_getNodeName_0()
+            if ((jtemp4%jm_compareTo_1(GenericProfileActionScriptInputData_jstatic_NAME()) == 0)) then
+                call this%jm_addProcessor_1(ProfileActionScriptInputFactory_jm_getInstance_1(j_processorActionItemNode))
+            else
+                jtemp5 => j_processorActionItemNode%jm_getNodeName_0()
+            if ((jtemp5%jm_compareTo_1(GenericProfileActionScriptOutputData_jstatic_NAME()) == 0)) then
+                call this%jm_addProcessor_1(ProfileActionScriptOutputFactory_jm_getInstance_1(j_processorActionItemNode))
+            end if
+            end if
+            j_index = j_index + 1
+        end do
+  end subroutine
 
-function TBasicProfileActionScriptCondition.getConditionJPopupMenu: TJMenu;
-var
-  jMenu_: TJMenu;
-  jMenuItemColorAt: TJMenuItem;
-  jMenuItemAlways: TJMenuItem;
-  jMenuItemTimeInterval: TJMenuItem;
-begin
-        jMenu_ := TJMenu.Create(NEW_CONDITION);
-        jMenuItemColorAt := TJMenuItem.Create(NEW_COLOR_AT);
-        jMenuItemAlways := TJMenuItem.Create(NEW_ALWAYS);
-        jMenuItemTimeInterval := TJMenuItem.Create(NEW_TIME_INTERVAL);
-        jMenuItemColorAt.addActionListener(Self);
-        jMenuItemAlways.addActionListener(Self);
-        jMenuItemTimeInterval.addActionListener(Self);
-        jMenu_.add(jMenuItemColorAt);
-        jMenu_.add(jMenuItemAlways);
-        jMenu_.add(jMenuItemTimeInterval);
-        Exit(jMenu_);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_init_0(this)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(JPopupMenu), pointer :: jtemp6
+    class(JPopupMenu), pointer :: jtemp7
+    class(JPopupMenu), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_setProfileActionProcessorInterfaceVector_1(BasicArrayListD_jnew_0())
+        call this%jm_setProfileActionConditionInterfaceVector_1(BasicArrayListD_jnew_0())
+        jtemp6 => this%jm_getJPopupMenu_0()
+        jdiscardBoolean = jtemp6%jm_add_1(this%jm_getConditionJPopupMenu_0())
+        jtemp7 => this%jm_getJPopupMenu_0()
+        jdiscardBoolean = jtemp7%jm_add_1(this%jm_getInputJPopupMenu_0())
+        jtemp8 => this%jm_getJPopupMenu_0()
+        jdiscardBoolean = jtemp8%jm_add_1(this%jm_getOutputJPopupMenu_0())
+  end subroutine
 
-function TBasicProfileActionScriptCondition.getInputJPopupMenu: TJMenu;
-var
-  jMenu_: TJMenu;
-  jMenuItemKey: TJMenuItem;
-  jMenuItemMouse: TJMenuItem;
-  jMenuItemJoystick: TJMenuItem;
-begin
-        jMenu_ := TJMenu.Create(NEW_INPUT);
-        jMenuItemKey := TJMenuItem.Create(NEW_KEY_INPUT);
-        jMenuItemMouse := TJMenuItem.Create(NEW_MOUSE_INPUT);
-        jMenuItemJoystick := TJMenuItem.Create(NEW_JOYSTICK_INPUT);
-        jMenuItemKey.addActionListener(Self);
-        jMenuItemMouse.addActionListener(Self);
-        jMenuItemJoystick.addActionListener(Self);
-        jMenu_.add(jMenuItemKey);
-        jMenu_.add(jMenuItemMouse);
-        jMenu_.add(jMenuItemJoystick);
-        Exit(jMenu_);
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_getConditionJPopupMenu_0(this) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(JMenu), pointer :: jresult
+    class(JMenu), pointer :: j_jMenu
+    class(JMenuItem), pointer :: j_jMenuItemColorAt
+    class(JMenuItem), pointer :: j_jMenuItemAlways
+    class(JMenuItem), pointer :: j_jMenuItemTimeInterval
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_jMenu => JMenu_jnew_1(ProfileActionScriptItem_jstatic_NEW_CONDITION())
+        j_jMenuItemColorAt => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_COLOR_AT())
+        j_jMenuItemAlways => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_ALWAYS())
+        j_jMenuItemTimeInterval => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_TIME_INTERVAL())
+        call j_jMenuItemColorAt%jm_addActionListener_1(this)
+        call j_jMenuItemAlways%jm_addActionListener_1(this)
+        call j_jMenuItemTimeInterval%jm_addActionListener_1(this)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemColorAt)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemAlways)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemTimeInterval)
+        jresult => j_jMenu
+        return
+  end function
 
-function TBasicProfileActionScriptCondition.getOutputJPopupMenu: TJMenu;
-var
-  jMenu_: TJMenu;
-  jMenuItemImage: TJMenuItem;
-begin
-        jMenu_ := TJMenu.Create(NEW_OUTPUT);
-        jMenuItemImage := TJMenuItem.Create(NEW_IMAGE_OUTPUT);
-        jMenuItemImage.addActionListener(Self);
-        jMenu_.add(jMenuItemImage);
-        Exit(jMenu_);
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_getInputJPopupMenu_0(this) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(JMenu), pointer :: jresult
+    class(JMenu), pointer :: j_jMenu
+    class(JMenuItem), pointer :: j_jMenuItemKey
+    class(JMenuItem), pointer :: j_jMenuItemMouse
+    class(JMenuItem), pointer :: j_jMenuItemJoystick
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_jMenu => JMenu_jnew_1(ProfileActionScriptItem_jstatic_NEW_INPUT())
+        j_jMenuItemKey => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_KEY_INPUT())
+        j_jMenuItemMouse => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_MOUSE_INPUT())
+        j_jMenuItemJoystick => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_JOYSTICK_INPUT())
+        call j_jMenuItemKey%jm_addActionListener_1(this)
+        call j_jMenuItemMouse%jm_addActionListener_1(this)
+        call j_jMenuItemJoystick%jm_addActionListener_1(this)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemKey)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemMouse)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemJoystick)
+        jresult => j_jMenu
+        return
+  end function
 
-procedure TBasicProfileActionScriptCondition.addProcessor(profileActionProcessorInterface: IProfileActionScriptProcessorInterface);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'addInput');
-        Self.getProfileActionProcessorInterfaceVector().add(TJava.ToObject(profileActionProcessorInterface));
-        Self.add(profileActionProcessorInterface);
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_getOutputJPopupMenu_0(this) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(JMenu), pointer :: jresult
+    class(JMenu), pointer :: j_jMenu
+    class(JMenuItem), pointer :: j_jMenuItemImage
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_jMenu => JMenu_jnew_1(ProfileActionScriptItem_jstatic_NEW_OUTPUT())
+        j_jMenuItemImage => JMenuItem_jnew_1(ProfileActionScriptItem_jstatic_NEW_IMAGE_OUTPUT())
+        call j_jMenuItemImage%jm_addActionListener_1(this)
+        jdiscardBoolean = j_jMenu%jm_add_1(j_jMenuItemImage)
+        jresult => j_jMenu
+        return
+  end function
 
-procedure TBasicProfileActionScriptCondition.removeProcessor(profileActionProcessorInterface: IProfileActionScriptProcessorInterface);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'removeInput');
-        Self.getProfileActionProcessorInterfaceVector().remove(TJava.ToObject(profileActionProcessorInterface));
-        Self.remove(profileActionProcessorInterface);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_addProcessor_1(this, j_profileActionProcessorInterface)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(ProfileActionScriptProcessorInterface), target, optional :: j_profileActionProcessorInterface
+    class(BasicArrayList), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'addInput')
+        jtemp9 => this%jm_getProfileActionProcessorInterfaceVector_0()
+        jdiscardBoolean = jtemp9%jm_add_1(j_profileActionProcessorInterface)
+        call this%jm_add_1(j_profileActionProcessorInterface)
+  end subroutine
 
-procedure TBasicProfileActionScriptCondition.removeCondition(profileActionScriptNodeInterface_: IProfileActionScriptNodeInterface);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'removeCondition');
-        Self.getProfileActionConditionInterfaceVector().remove(TJava.ToObject(profileActionScriptNodeInterface_));
-        Self.remove(profileActionScriptNodeInterface_);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_removeProcessor_1(this, j_profileActionProcessorInterface)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(ProfileActionScriptProcessorInterface), target, optional :: j_profileActionProcessorInterface
+    class(BasicArrayList), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'removeInput')
+        jtemp10 => this%jm_getProfileActionProcessorInterfaceVector_0()
+        jdiscardBoolean = jtemp10%jm_remove_1(j_profileActionProcessorInterface)
+        call this%jm_remove_1(j_profileActionProcessorInterface)
+  end subroutine
 
-procedure TBasicProfileActionScriptCondition.addCondition(profileActionScriptNodeInterface_: IProfileActionScriptNodeInterface);
-begin
-        Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'addCondition');
-        Self.getProfileActionConditionInterfaceVector().add(TJava.ToObject(profileActionScriptNodeInterface_));
-        Self.add(profileActionScriptNodeInterface_);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_removeCondition_1(this, j_profileActionScriptNodeInterface)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(ProfileActionScriptNodeInterface), target, optional :: j_profileActionScriptNodeInterface
+    class(BasicArrayList), pointer :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'removeCondition')
+        jtemp11 => this%jm_getProfileActionConditionInterfaceVector_0()
+        jdiscardBoolean = jtemp11%jm_remove_1(j_profileActionScriptNodeInterface)
+        call this%jm_remove_1(j_profileActionScriptNodeInterface)
+  end subroutine
 
-// throws Exception
-function TBasicProfileActionScriptCondition.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  profileActionConditionInterfaceVector: TBasicArrayList;
-  size: Integer;
-  profileActionConditionInterface: IProfileActionScriptConditionInterface;
-  index: Integer;
-  profileActionProcessorInterfaceVector: TBasicArrayList;
-  size2: Integer;
-  profileActionProcessorInterface: IProfileActionScriptProcessorInterface;
-begin
-        node_ := document_.createElement(TGenericProfileActionScriptConditionData.NAME);
-        profileActionConditionInterfaceVector := Self.getProfileActionConditionInterfaceVector();
-        size := profileActionConditionInterfaceVector.size();
-        for index := 0 to size - 1 do begin
-            profileActionConditionInterface := (TJava.ToObject(profileActionConditionInterfaceVector.get(index)) as IProfileActionScriptConditionInterface);
-            node_.appendChild(profileActionConditionInterface.toXmlNode(document_));
-        end;
-        profileActionProcessorInterfaceVector := Self.getProfileActionProcessorInterfaceVector();
-        size2 := profileActionProcessorInterfaceVector.size();
-        for index := 0 to size2 - 1 do begin
-            profileActionProcessorInterface := (TJava.ToObject(profileActionProcessorInterfaceVector.get(index)) as IProfileActionScriptProcessorInterface);
-            node_.appendChild(profileActionProcessorInterface.toXmlNode(document_));
-        end;
-        Exit(node_);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_addCondition_1(this, j_profileActionScriptNodeInterface)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(ProfileActionScriptNodeInterface), target, optional :: j_profileActionScriptNodeInterface
+    class(BasicArrayList), pointer :: jtemp12
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'addCondition')
+        jtemp12 => this%jm_getProfileActionConditionInterfaceVector_0()
+        jdiscardBoolean = jtemp12%jm_add_1(j_profileActionScriptNodeInterface)
+        call this%jm_add_1(j_profileActionScriptNodeInterface)
+  end subroutine
 
-function TBasicProfileActionScriptCondition.getProfileActionConditionInterfaceVector: TBasicArrayList;
-begin
-        Exit(Self.profileActionConditionInterfaceVector);
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(BasicArrayList), pointer :: j_profileActionConditionInterfaceVector
+    integer(4) :: j_size
+    class(ProfileActionScriptConditionInterface), pointer :: j_profileActionConditionInterface
+    integer(4) :: j_index
+    class(BasicArrayList), pointer :: j_profileActionProcessorInterfaceVector
+    integer(4) :: j_size2
+    class(ProfileActionScriptProcessorInterface), pointer :: j_profileActionProcessorInterface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_node => j_document%jm_createElement_1(GenericProfileActionScriptConditionData_jstatic_NAME())
+        j_profileActionConditionInterfaceVector => this%jm_getProfileActionConditionInterfaceVector_0()
+        j_size = j_profileActionConditionInterfaceVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_profileActionConditionInterface => ProfileActionScriptConditionInterface_jcast(j_profileActionConditionInterfaceVector%jm_get_1(j_index))
+            call j_node%jm_appendChild_1(j_profileActionConditionInterface%jm_toXmlNode_1(j_document))
+            j_index = j_index + 1
+        end do
+        j_profileActionProcessorInterfaceVector => this%jm_getProfileActionProcessorInterfaceVector_0()
+        j_size2 = j_profileActionProcessorInterfaceVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size2))
+            j_profileActionProcessorInterface => ProfileActionScriptProcessorInterface_jcast(j_profileActionProcessorInterfaceVector%jm_get_1(j_index))
+            call j_node%jm_appendChild_1(j_profileActionProcessorInterface%jm_toXmlNode_1(j_document))
+            j_index = j_index + 1
+        end do
+        jresult => j_node
+        return
+  end function
 
-procedure TBasicProfileActionScriptCondition.setProfileActionConditionInterfaceVector(profileActionConditionInterfaceVector: TBasicArrayList);
-begin
-        Self.profileActionConditionInterfaceVector := profileActionConditionInterfaceVector;
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_getProfileActionC_f27eadd7(this) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_profileActionConditionInterfaceVector
+        return
+  end function
 
-procedure TBasicProfileActionScriptCondition.actionPerformed(actionEvent_: TActionEvent);
-var
-  profileActionScriptNodeInterface_: IProfileActionScriptNodeInterface;
-begin
-        try
-            inherited actionPerformed(actionEvent_);
-            if (actionEvent_.getActionCommand().compareTo(DELETE_)) = (0) then begin
-                if (TJava.ToObject(Self.getParent()) is IProfileActionScriptNodeInterface) then begin
-                    profileActionScriptNodeInterface_ := (TJava.ToObject(Self.getParent()) as IProfileActionScriptNodeInterface);
-                    profileActionScriptNodeInterface_.removeCondition(Self);
-                    TJTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree();
-                end;
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_COLOR_AT)) = (0) then begin
-                Self.addCondition(TColorAtActionScriptCondition.Create());
-                Self.updateTree();
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_ALWAYS)) = (0) then begin
-                Self.addCondition(TAlwaysActionScriptCondition.Create());
-                Self.updateTree();
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_TIME_INTERVAL)) = (0) then begin
-                Self.addCondition(TTimeIntervalActionScriptCondition.Create());
-                Self.updateTree();
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_KEY_INPUT)) = (0) then begin
-                Self.addProcessor(TKeyboardActionScriptInput.Create());
-                Self.updateTree();
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_MOUSE_INPUT)) = (0) then begin
-                Self.addProcessor(TMouseActionScriptInput.Create());
-                Self.updateTree();
-            end else if (actionEvent_.getActionCommand().compareTo(NEW_IMAGE_OUTPUT)) = (0) then begin
-                Self.addProcessor(TImageActionScriptOutput.Create());
-                Self.updateTree();
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put('Error', TJava.Box(Self), 'actionPerformed', TJava.Box(e));
-            end;
-        end;
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_setProfileActionC_4b3d2b4c(this, j_profileActionConditionInterfaceVector)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(BasicArrayList), target, optional :: j_profileActionConditionInterfaceVector
+        this%f_profileActionConditionInterfaceVector => j_profileActionConditionInterfaceVector
+  end subroutine
 
-function TBasicProfileActionScriptCondition.getProfileActionProcessorInterfaceVector: TBasicArrayList;
-begin
-        Exit(Self.profileActionProcessorInterfaceVector);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_actionPerformed_1(this, j_actionEvent)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(ActionEvent), target, optional :: j_actionEvent
+    class(ProfileActionScriptNodeInterface), pointer :: j_profileActionScriptNodeInterface
+    class(JObject), pointer :: jtemp13
+    class(JObject), pointer :: jtemp14
+    class(JObject), pointer :: jtemp15
+    class(JObject), pointer :: jtemp16
+    class(JObject), pointer :: jtemp17
+    class(JObject), pointer :: jtemp18
+    class(JObject), pointer :: jtemp19
+    class(JTreeInterface), pointer :: jtemp20
+    class(JTreeInterfaceFactory), pointer :: jtemp21
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%ProfileActionScriptItem%jm_actionPerformed_1(j_actionEvent)
+            jtemp13 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp13%jm_compareTo_1(ProfileActionScriptItem_jstatic_DELETE()) == 0)) then
+                if ((JR_className(this%jm_getParent_0()) == 'ProfileActionScriptNodeInterface')) then
+                    j_profileActionScriptNodeInterface => ProfileActionScriptNodeInterface_jcast(this%jm_getParent_0())
+                    call j_profileActionScriptNodeInterface%jm_removeCondition_1(this)
+                    jtemp21 => JTreeInterfaceFactory_jm_getInstance_0()
+                    jtemp20 => jtemp21%jm_getJTreeInterface_0()
+                    call jtemp20%jm_updateJTree_0()
+                end if
+            else
+                jtemp14 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp14%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_COLOR_AT()) == 0)) then
+                call this%jm_addCondition_1(BasicProfileActionScriptCondition_jcast(ColorAtActionScriptCondition_jnew_0_jext()))
+                call this%jm_updateTree_0()
+            else
+                jtemp15 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp15%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_ALWAYS()) == 0)) then
+                call this%jm_addCondition_1(BasicProfileActionScriptCondition_jcast(AlwaysActionScriptCondition_jnew_0_jext()))
+                call this%jm_updateTree_0()
+            else
+                jtemp16 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp16%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_TIME_INTERVAL()) == 0)) then
+                call this%jm_addCondition_1(BasicProfileActionScriptCondition_jcast(TimeIntervalActionScriptCondition_jnew_0_jext()))
+                call this%jm_updateTree_0()
+            else
+                jtemp17 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp17%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_KEY_INPUT()) == 0)) then
+                call this%jm_addProcessor_1(KeyboardActionScriptInput_jnew_0())
+                call this%jm_updateTree_0()
+            else
+                jtemp18 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp18%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_MOUSE_INPUT()) == 0)) then
+                call this%jm_addProcessor_1(MouseActionScriptInput_jnew_0())
+                call this%jm_updateTree_0()
+            else
+                jtemp19 => j_actionEvent%jm_getActionCommand_0()
+            if ((jtemp19%jm_compareTo_1(ProfileActionScriptItem_jstatic_NEW_IMAGE_OUTPUT()) == 0)) then
+                call this%jm_addProcessor_1(ImageActionScriptOutput_jnew_0())
+                call this%jm_updateTree_0()
+            end if
+            end if
+            end if
+            end if
+            end if
+            end if
+            end if
+  end subroutine
 
-procedure TBasicProfileActionScriptCondition.setProfileActionProcessorInterfaceVector(profileActionProcessorInterfaceVector: TBasicArrayList);
-begin
-        Self.profileActionProcessorInterfaceVector := profileActionProcessorInterfaceVector;
-end;
-    
+  recursive function BasicProfileActionScriptCondition_jm_getProfileActionP_40d2cb40(this) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_profileActionProcessorInterfaceVector
+        return
+  end function
 
-procedure TBasicProfileActionScriptCondition.updateTree;
-var
-  treePath_: TTreePath;
-begin
-        TJTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree();
-        treePath_ := TTreePath.Create(Self);
-        TJTreeInterfaceFactory.getInstance().getJTreeInterface().getActionScriptJTree().expandPath(treePath_);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_setProfileActionP_999148b5(this, j_profileActionProcessorInterfaceVector)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(BasicArrayList), target, optional :: j_profileActionProcessorInterfaceVector
+        this%f_profileActionProcessorInterfaceVector => j_profileActionProcessorInterfaceVector
+  end subroutine
 
-// throws Exception
-function TBasicProfileActionScriptCondition.shouldProcess(frame: Int64): Boolean;
-var
-  profileActionConditionInterfaceVector: TBasicArrayList;
-  size: Integer;
-  profileActionScriptConditionInterface_: IProfileActionScriptConditionInterface;
-  index: Integer;
-begin
-        profileActionConditionInterfaceVector := Self.getProfileActionConditionInterfaceVector();
-        size := profileActionConditionInterfaceVector.size();
-        for index := 0 to size - 1 do begin
-            profileActionScriptConditionInterface_ := (TJava.ToObject(profileActionConditionInterfaceVector.get(index)) as IProfileActionScriptConditionInterface);
-            if not (profileActionScriptConditionInterface_.shouldProcess(frame)) then begin
-                Exit(False);
-            end;
-        end;
-        Exit(True);
-end;
-    
+  recursive subroutine BasicProfileActionScriptCondition_jm_updateTree_0(this)
+    class(BasicProfileActionScriptCondition), target :: this
+    class(TreePath), pointer :: j_treePath
+    class(JTreeInterface), pointer :: jtemp22
+    class(JTreeInterfaceFactory), pointer :: jtemp23
+    class(JTree), pointer :: jtemp24
+    class(JTreeInterface), pointer :: jtemp25
+    class(JTreeInterfaceFactory), pointer :: jtemp26
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp23 => JTreeInterfaceFactory_jm_getInstance_0()
+        jtemp22 => jtemp23%jm_getJTreeInterface_0()
+        call jtemp22%jm_updateJTree_0()
+        j_treePath => TreePath_jnew_1(this)
+        jtemp26 => JTreeInterfaceFactory_jm_getInstance_0()
+        jtemp25 => jtemp26%jm_getJTreeInterface_0()
+        jtemp24 => jtemp25%jm_getActionScriptJTree_0()
+        call jtemp24%jm_expandPath_1(j_treePath)
+  end subroutine
 
-// throws Exception
-procedure TBasicProfileActionScriptCondition.process(frame: Int64);
-var
-  profileActionProcessorInterfaceVector: TBasicArrayList;
-  size: Integer;
-  profileActionScriptProcessorInterface_: IProfileActionScriptProcessorInterface;
-  index: Integer;
-begin
-        Self.logUtil.putF(TStringMaker.Create().append('Start - Processing ').appendint(Self.getProfileActionProcessorInterfaceVector().size()).append(' inputs').toString(), TJava.Box(Self), Self.commonStrings.PROCESS);
-        profileActionProcessorInterfaceVector := Self.getProfileActionProcessorInterfaceVector();
-        size := profileActionProcessorInterfaceVector.size();
-        for index := 0 to size - 1 do begin
-            profileActionScriptProcessorInterface_ := (TJava.ToObject(profileActionProcessorInterfaceVector.get(index)) as IProfileActionScriptProcessorInterface);
-            profileActionScriptProcessorInterface_.process(frame);
-        end;
-end;
+  recursive function BasicProfileActionScriptCondition_jm_shouldProcess_1(this, j_frame) result(jresult)
+    class(BasicProfileActionScriptCondition), target :: this
+    integer(8), value :: j_frame
+    logical :: jresult
+    class(BasicArrayList), pointer :: j_profileActionConditionInterfaceVector
+    integer(4) :: j_size
+    class(ProfileActionScriptConditionInterface), pointer :: j_profileActionScriptConditionInterface
+    integer(4) :: j_index
+        j_profileActionConditionInterfaceVector => this%jm_getProfileActionConditionInterfaceVector_0()
+        j_size = j_profileActionConditionInterfaceVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_profileActionScriptConditionInterface => ProfileActionScriptConditionInterface_jcast(j_profileActionConditionInterfaceVector%jm_get_1(j_index))
+            if ((.not. j_profileActionScriptConditionInterface%jm_shouldProcess_1(j_frame))) then
+                jresult = .false.
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .true.
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine BasicProfileActionScriptCondition_jm_process_1(this, j_frame)
+    class(BasicProfileActionScriptCondition), target :: this
+    integer(8), value :: j_frame
+    class(BasicArrayList), pointer :: j_profileActionProcessorInterfaceVector
+    integer(4) :: j_size
+    class(ProfileActionScriptProcessorInterface), pointer :: j_profileActionScriptProcessorInterface
+    integer(4) :: j_index
+    class(StringMaker), pointer :: jtemp27
+    class(StringMaker), pointer :: jtemp28
+    class(StringMaker), pointer :: jtemp29
+    class(StringMaker), pointer :: jtemp30
+    class(BasicArrayList), pointer :: jtemp31
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp31 => this%jm_getProfileActionProcessorInterfaceVector_0()
+        jtemp30 => StringMaker_jnew_0()
+        jtemp29 => jtemp30%jm_append_1('Start - Processing ')
+        jtemp28 => jtemp29%jm_appendint_1(jtemp31%jm_size_0())
+        jtemp27 => jtemp28%jm_append_1(' inputs')
+        call this%f_logUtil%jm_putF_3(jtemp27%jm_toString_0(), this, this%f_commonStrings%f_PROCESS)
+        j_profileActionProcessorInterfaceVector => this%jm_getProfileActionProcessorInterfaceVector_0()
+        j_size = j_profileActionProcessorInterfaceVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_profileActionScriptProcessorInterface => ProfileActionScriptProcessorInterface_jcast(j_profileActionProcessorInterfaceVector%jm_get_1(j_index))
+            call j_profileActionScriptProcessorInterface%jm_process_1(j_frame)
+            j_index = j_index + 1
+        end do
+  end subroutine
+end module BasicProfileActionScriptCondition_m
 
-end.
+function BasicProfileActionScriptCondition_jnew_1_jext(p1) result(this)
+  use BasicProfileActionScriptCondition_m, only: JObject, BasicProfileActionScriptCondition_jnew_1
+  implicit none
+      character(len=*), intent(in) :: p1
+  class(JObject), pointer :: this
+  this => BasicProfileActionScriptCondition_jnew_1(p1)
+end function
 

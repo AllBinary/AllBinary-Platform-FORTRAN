@@ -1,118 +1,143 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit RTSLayer2LogHelper;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module RTSLayer2LogHelper_m
+  use JR_m
+  use PathFindingLayerInterface_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: RTSLayer2LogHelper
+  contains
+    procedure :: jm_steeringUp_1 => RTSLayer2LogHelper_jm_steeringUp_1
+    procedure :: jm_steeringFireOrStop_1 => RTSLayer2LogHelper_jm_steeringFireOrStop_1
+    procedure :: jm_buildingAbove_1 => RTSLayer2LogHelper_jm_buildingAbove_1
+    procedure :: jm_buildingChaseLeft_2 => RTSLayer2LogHelper_jm_buildingChaseLeft_2
+    procedure :: jm_buildingChaseRight_2 => RTSLayer2LogHelper_jm_buildingChaseRight_2
+    procedure :: jm_buildingDown_1 => RTSLayer2LogHelper_jm_buildingDown_1
+    procedure :: jm_buildingChaseDown_2 => RTSLayer2LogHelper_jm_buildingChaseDown_2
+    procedure :: jm_buildingChaseUp_2 => RTSLayer2LogHelper_jm_buildingChaseUp_2
+    procedure :: jm_buildingLeft_0 => RTSLayer2LogHelper_jm_buildingLeft_0
+    procedure :: jm_buildingRight_0 => RTSLayer2LogHelper_jm_buildingRight_0
+  end type
 
-interface
+  class(RTSLayer2LogHelper), pointer, save :: RTSLayer2LogHelper_jcell_instance => null()
+  logical, save :: RTSLayer2LogHelper_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PathFindingLayerInterface;
+contains
 
-type
-  {AB:TYPES}
-  TRTSLayer2LogHelper = class(TObject)
-  public
-    class var instance: TRTSLayer2LogHelper;
-    constructor Create;
-        class function getInstance: TRTSLayer2LogHelper; static;
-        procedure steeringUp(pathFindingLayerInterface_: IPathFindingLayerInterface); virtual;
-        procedure steeringFireOrStop(pathFindingLayerInterface_: IPathFindingLayerInterface); virtual;
-        procedure buildingAbove(pathFindingLayerInterface_: IPathFindingLayerInterface); virtual;
-        procedure buildingChaseLeft(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer); virtual;
-        procedure buildingChaseRight(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer); virtual;
-        procedure buildingDown(pathFindingLayerInterface_: IPathFindingLayerInterface); virtual;
-        procedure buildingChaseDown(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer); virtual;
-        procedure buildingChaseUp(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer); virtual;
-        procedure buildingLeft; virtual;
-        procedure buildingRight; virtual;
-  end;
+  function RTSLayer2LogHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RTSLayer2LogHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RTSLayer2LogHelper)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function RTSLayer2LogHelper_jstatic_instance() result(jresult)
+    class(RTSLayer2LogHelper), pointer :: jresult
+    if (.not. RTSLayer2LogHelper_jset_instance) then
+      RTSLayer2LogHelper_jset_instance = .true.
+      RTSLayer2LogHelper_jcell_instance => RTSLayer2LogHelper_jnew_0()
+    end if
+    jresult => RTSLayer2LogHelper_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine RTSLayer2LogHelper_jsetstatic_instance(jvalue)
+    class(RTSLayer2LogHelper), target, optional :: jvalue
+    RTSLayer2LogHelper_jset_instance = .true.
+    if (present(jvalue)) then
+      RTSLayer2LogHelper_jcell_instance => jvalue
+    else
+      RTSLayer2LogHelper_jcell_instance => null()
+    end if
+  end subroutine
 
-constructor TRTSLayer2LogHelper.Create;
-begin
-  inherited Create;
-end;
-    
+  function RTSLayer2LogHelper_jnew_0() result(this)
+    class(RTSLayer2LogHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'RTSLayer2LogHelper'
+  end function
 
-class function TRTSLayer2LogHelper.getInstance: TRTSLayer2LogHelper;
-begin
-        Exit(TRTSLayer2LogHelper.instance);
-end;
-    
+  recursive function RTSLayer2LogHelper_jm_getInstance_0() result(jresult)
+    class(RTSLayer2LogHelper), pointer :: jresult
+        jresult => RTSLayer2LogHelper_jstatic_instance()
+        return
+  end function
 
-procedure TRTSLayer2LogHelper.steeringUp(pathFindingLayerInterface_: IPathFindingLayerInterface);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_steeringUp_1(this, j_pathFindingLayerInterface)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.steeringFireOrStop(pathFindingLayerInterface_: IPathFindingLayerInterface);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_steeringFireOrStop_1(this, j_pathFindingLayerInterface)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingAbove(pathFindingLayerInterface_: IPathFindingLayerInterface);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingAbove_1(this, j_pathFindingLayerInterface)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingChaseLeft(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingChaseLeft_2(this, j_pathFindingLayerInterface, j_angle)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    integer(4), value :: j_angle
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingChaseRight(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingChaseRight_2(this, j_pathFindingLayerInterface, j_angle)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    integer(4), value :: j_angle
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingDown(pathFindingLayerInterface_: IPathFindingLayerInterface);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingDown_1(this, j_pathFindingLayerInterface)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingChaseDown(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingChaseDown_2(this, j_pathFindingLayerInterface, j_angle)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    integer(4), value :: j_angle
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingChaseUp(pathFindingLayerInterface_: IPathFindingLayerInterface; angle: Integer);
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingChaseUp_2(this, j_pathFindingLayerInterface, j_angle)
+    class(RTSLayer2LogHelper), target :: this
+    class(PathFindingLayerInterface), target, optional :: j_pathFindingLayerInterface
+    integer(4), value :: j_angle
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingLeft;
-begin
-end;
-    
+  recursive subroutine RTSLayer2LogHelper_jm_buildingLeft_0(this)
+    class(RTSLayer2LogHelper), target :: this
+    continue
+  end subroutine
 
-procedure TRTSLayer2LogHelper.buildingRight;
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TRTSLayer2LogHelper.instance := TRTSLayer2LogHelper.Create();
-  {AB:END}
-
-end.
+  recursive subroutine RTSLayer2LogHelper_jm_buildingRight_0(this)
+    class(RTSLayer2LogHelper), target :: this
+    continue
+  end subroutine
+end module RTSLayer2LogHelper_m
 

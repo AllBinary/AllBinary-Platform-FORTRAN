@@ -15,6 +15,7 @@
 module SimultaneousCompoundIndexAnimation_m
   use JR_m
   use GL_m
+  use Graphics_m
   use AnimationBehavior_m
   use IndexedAnimation_m
   use PrimitiveIntUtil_m
@@ -34,8 +35,8 @@ module SimultaneousCompoundIndexAnimation_m
     procedure :: jm_paintXY_3 => SimultaneousCompoundIndexAnimation_jm_paintXY_3
     procedure :: jm_paintThreedXYZ_4 => SimultaneousCompoundIndexAnimation_jm_paintThreedXYZ_4
     procedure :: jm_set_1 => SimultaneousCompoundIndexAnimation_jm_set_1
-    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundIndexAnimation_jm_getAnimationInterfaceArray_0
-    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundIndexAnimation_jm_setAnimationInterfaceArray_1
+    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundIndexAnimation_jm_getAnimationInte_95726c54
+    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundIndexAnimation_jm_setAnimationInte_df3ec4c9
   end type
 
 
@@ -66,7 +67,7 @@ contains
   recursive subroutine SimultaneousCompoundIndexAnimation_jm_setFrame_1(this, j_index)
     class(SimultaneousCompoundIndexAnimation), target :: this
     integer(4), value :: j_index
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
     integer(4) :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -75,11 +76,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp1 = j_index
-        j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp1 >= 0))
-            associate (jstaticref1 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_index_jv = size(this%f_animationInterfaceArray, 1)
+        do
+            j_index_jv = j_index_jv - 1
+        jtemp1 = j_index_jv
+            if (.not. ((jtemp1 >= 0))) exit
+            associate (jstaticref1 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index_jv) + 1)%v))
             call jstaticref1%jm_setFrame_1(j_index)
             end associate
         end do
@@ -123,10 +126,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             associate (jstaticref5 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref5%jm_previousFrame_0()
             end associate
@@ -144,10 +149,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp3 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             associate (jstaticref6 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref6%jm_nextFrame_0()
             end associate
@@ -181,10 +188,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp4 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             associate (jstaticref7 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref7%jm_paintXY_3(j_graphics, j_x, j_y)
             end associate
@@ -206,10 +215,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp5 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp5 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp5 = j_index
+            if (.not. ((jtemp5 >= 0))) exit
             associate (jstaticref8 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref8%jm_paintThreedXYZ_4(j_graphics, j_x, j_y, j_z)
             end associate
@@ -228,24 +239,26 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp6 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp6 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp6 = j_index
+            if (.not. ((jtemp6 >= 0))) exit
             associate (jstaticref9 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref9%jm_set_1(j_gl)
             end associate
         end do
   end subroutine
 
-  recursive function SimultaneousCompoundIndexAnimation_jm_getAnimationInterfaceArray_0(this) result(jresult)
+  recursive function SimultaneousCompoundIndexAnimation_jm_getAnimationInte_95726c54(this) result(jresult)
     class(SimultaneousCompoundIndexAnimation), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_animationInterfaceArray
         return
   end function
 
-  recursive subroutine SimultaneousCompoundIndexAnimation_jm_setAnimationInterfaceArray_1(this, j_animationInterfaceArray)
+  recursive subroutine SimultaneousCompoundIndexAnimation_jm_setAnimationInte_df3ec4c9(this, j_animationInterfaceArray)
     class(SimultaneousCompoundIndexAnimation), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
         this%f_animationInterfaceArray = j_animationInterfaceArray

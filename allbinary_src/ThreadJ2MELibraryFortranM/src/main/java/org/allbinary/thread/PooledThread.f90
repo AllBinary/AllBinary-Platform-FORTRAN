@@ -57,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PooledThread'
     this%f_INTERRUPT_EXCEPTION = ''
@@ -85,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_threadPool%jm_threadStarted_0()
         do while (.true.)
             j_task2 => this%f_threadObjectUtil%f_NULL_PRIORITY_RUNNABLE

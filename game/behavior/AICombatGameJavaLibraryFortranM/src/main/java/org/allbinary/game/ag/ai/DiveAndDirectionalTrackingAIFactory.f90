@@ -71,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_visitorCanBeNull => j_hashtable%jm_get_1(BasicAI_jstatic_AI_VISITOR())
         if ((.not. associated(j_visitorCanBeNull))) then
             j_visitorCanBeNull => ThrustAIVisitorFactory_jm_getInstance_0()

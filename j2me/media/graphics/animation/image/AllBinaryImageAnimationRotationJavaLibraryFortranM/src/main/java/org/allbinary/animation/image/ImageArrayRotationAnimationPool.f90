@@ -28,8 +28,8 @@ module ImageArrayRotationAnimationPool_m
     procedure :: jm_remove_1 => ImageArrayRotationAnimationPool_jm_remove_1
   end type
 
-  class(PoolInterface), pointer, save :: ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_ANIMATION_POOL => null()
-  logical, save :: ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_ANIMATION_POOL = .false.
+  class(PoolInterface), pointer, save :: ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_A_d6d3b8a6 => null()
+  logical, save :: ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_AN_ae111028 = .false.
 
 contains
 
@@ -44,22 +44,22 @@ contains
     end select
   end function
 
-  function ImageArrayRotationAnimationPool_jstatic_IMAGE_ROTATION_ANIMATION_POOL() result(jresult)
+  function ImageArrayRotationAnimationPool_jstatic_IMAGE_ROTATION_7d3028f2() result(jresult)
     class(PoolInterface), pointer :: jresult
-    if (.not. ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_ANIMATION_POOL) then
-      ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_ANIMATION_POOL = .true.
-      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_ANIMATION_POOL => ImageArrayRotationAnimationPool_jnew_1(ImageArrayRotationAnimationCacheableInterfaceFactory_jnew_0())
+    if (.not. ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_AN_ae111028) then
+      ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_AN_ae111028 = .true.
+      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_A_d6d3b8a6 => ImageArrayRotationAnimationPool_jnew_1(ImageArrayRotationAnimationCacheableInterfaceFactory_jnew_0())
     end if
-    jresult => ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_ANIMATION_POOL
+    jresult => ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_A_d6d3b8a6
   end function
 
-  subroutine ImageArrayRotationAnimationPool_jsetstatic_IMAGE_ROTATION_ANIMATION_POOL(jvalue)
+  subroutine ImageArrayRotationAnimationPool_jsetstatic_IMAGE_ROTAT_320d37d6(jvalue)
     class(PoolInterface), target, optional :: jvalue
-    ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_ANIMATION_POOL = .true.
+    ImageArrayRotationAnimationPool_jset_IMAGE_ROTATION_AN_ae111028 = .true.
     if (present(jvalue)) then
-      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_ANIMATION_POOL => jvalue
+      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_A_d6d3b8a6 => jvalue
     else
-      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_ANIMATION_POOL => null()
+      ImageArrayRotationAnimationPool_jcell_IMAGE_ROTATION_A_d6d3b8a6 => null()
     end if
   end subroutine
 
@@ -73,7 +73,7 @@ contains
 
   recursive function ImageArrayRotationAnimationPool_jm_getInstance_0() result(jresult)
     class(PoolInterface), pointer :: jresult
-        jresult => ImageArrayRotationAnimationPool_jstatic_IMAGE_ROTATION_ANIMATION_POOL()
+        jresult => ImageArrayRotationAnimationPool_jstatic_IMAGE_ROTATION_7d3028f2()
         return
   end function
 
@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_cacheableInterface => this%BasicArrayListResetablePool%jm_remove_1(j_key)
         j_allBinaryImageRotationAnimationInfo => ImageArrayRotationAnimationInfo_jcast(j_key)
         j_imageArrayRotationAnimationCacheable => ImageArrayRotationAnimationCacheable_jcast(j_cacheableInterface)

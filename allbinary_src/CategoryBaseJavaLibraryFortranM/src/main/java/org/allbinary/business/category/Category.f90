@@ -1,447 +1,599 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category
+module Category_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use CategoryHierarchy_m
+  use CategoryHierarchyInterface_m
+  use CategoryPropertiesFactoryInterface_m
+  use CategoryPropertiesInterface_m
+  use RootCategoryPropertiesInterface_m
+  use LogUtil_m
+  use AbPath_m
+  use StringMaker_m
+  use StringUtil_m
+  use CommonStrings_m
+  use Document_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Integer_m
+  use Boolean_m
+  use CategoryInterface_m
+  use String_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category
-unit Category;
+  type, extends(CategoryInterface) :: Category
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(CategoryHierarchyInterface), pointer :: f_categoryHierarchyInterface => null()
+    class(CategoryPropertiesInterface), pointer :: f_categoryPropertiesInterface => null()
+    class(BasicArrayList), pointer :: f_childCategoryVector => null()
+    class(BasicArrayList), pointer :: f_typeVector => null()
+    integer(4) :: f_PROPERTIES = 0
+    integer(4) :: f_CATEGORY = 0
+  contains
+    procedure :: jm_getKey_0 => Category_jm_getKey_0
+    procedure :: jm_getRootFilePath_0 => Category_jm_getRootFilePath_0
+    procedure :: jm_getFilePath_0 => Category_jm_getFilePath_0
+    procedure :: jm_getWebAppPath_0 => Category_jm_getWebAppPath_0
+    procedure :: jm_getPath_0 => Category_jm_getPath_0
+    procedure :: jm_addChildProperty_1 => Category_jm_addChildProperty_1
+    procedure :: jm_addChild_1 => Category_jm_addChild_1
+    procedure :: jm_getChildNodes_0 => Category_jm_getChildNodes_0
+    procedure :: jm_removeChild_1 => Category_jm_removeChild_1
+    procedure :: jm_removal_1 => Category_jm_removal_1
+    procedure :: jm_removeDuplicateChild_1 => Category_jm_removeDuplicateChild_1
+    procedure :: jm_isLeaf_0 => Category_jm_isLeaf_0
+    procedure :: jm_getProperties_0 => Category_jm_getProperties_0
+    procedure :: jm_setProperties_1 => Category_jm_setProperties_1
+    procedure :: jm_getHierarchy_0 => Category_jm_getHierarchy_0
+    procedure :: jm_setHierarchy_1 => Category_jm_setHierarchy_1
+    procedure :: jm_isValid_0 => Category_jm_isValid_0
+    procedure :: jm_toValidationInfoDoc_0 => Category_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => Category_jm_toValidationInfoNode_1
+    procedure :: jm_validationInfo_0 => Category_jm_validationInfo_0
+    procedure :: jm_toHashMap_0 => Category_jm_toHashMap_0
+    procedure :: jm_toVector_0 => Category_jm_toVector_0
+    procedure :: jm_log_0 => Category_jm_log_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: Category_jcell_NOT_ROOT
+  logical, save :: Category_jset_NOT_ROOT = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, CategoryHierarchyInterface, CategoryPropertiesFactoryInterface, CategoryPropertiesInterface, LogUtil, AbPath, CommonStrings, Document, Node, CategoryInterface;
+  function Category_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Category), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Category)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCategory = class(TInterfacedObject, ICategoryInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    categoryHierarchyInterface: ICategoryHierarchyInterface;
-    categoryPropertiesInterface: ICategoryPropertiesInterface;
-    childCategoryVector: TBasicArrayList;
-    typeVector: TBasicArrayList;
-    PROPERTIES: Integer;
-    CATEGORY: Integer;
-    class var NOT_ROOT: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface); overload;
-        constructor Create(categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer); overload;
-        constructor Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface); overload;
-        function getKey: TObject; virtual;
-        function getRootFilePath: TAbPath; virtual;
-        function getFilePath: TAbPath; virtual;
-        function getWebAppPath: TAbPath; virtual;
-        function getPath: TAbPath; virtual;
-        function addChildProperty(categoryPropertiesInterface_: ICategoryPropertiesInterface): Boolean; virtual;
-        function addChild(categoryInterface_: ICategoryInterface): Boolean; virtual;
-        function getChildNodes: TBasicArrayList; virtual;
-        function removeChild(categoryInterface_: ICategoryInterface): Boolean; virtual;
-        procedure removal(removalVector: TBasicArrayList);
-        function removeDuplicateChild(categoryInterface_: ICategoryInterface): Boolean;
-        function isLeaf: Boolean; virtual;
-        function getProperties: ICategoryPropertiesInterface; virtual;
-        procedure setProperties(categoryPropertiesInterface_: ICategoryPropertiesInterface); virtual;
-        function getHierarchy: ICategoryHierarchyInterface; virtual;
-        procedure setHierarchy(categoryHierarchyInterface_: ICategoryHierarchyInterface); virtual;
-        function isValid: Boolean; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function validationInfo: string; virtual;
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function toVector: TBasicArrayList; virtual;
-        procedure log; virtual;
-  end;
+  function Category_jstatic_NOT_ROOT() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. Category_jset_NOT_ROOT) then
+      Category_jset_NOT_ROOT = .true.
+      Category_jcell_NOT_ROOT = 'This is not the root so it has no file path.'
+    end if
+    jresult = Category_jcell_NOT_ROOT
+  end function
 
-implementation
-uses
-  BasicArrayListD, CategoryHierarchy, RootCategoryPropertiesInterface, StdUtil, StringMaker, StringUtil;
+  subroutine Category_jsetstatic_NOT_ROOT(jvalue)
+    character(len=*), intent(in) :: jvalue
+    Category_jset_NOT_ROOT = .true.
+    Category_jcell_NOT_ROOT = jvalue
+  end subroutine
 
-
-{AB:CODE}
-
-procedure TCategory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  Self.childCategoryVector := TBasicArrayListD.Create();
-  Self.typeVector := TBasicArrayListD.Create();
-  Self.PROPERTIES := 1;
-  Self.CATEGORY := 0;
-end;
-
-function TCategory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function Category_jnew_1(j_categoryPropertiesFactoryInterface) result(this)
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    class(Category), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Category'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TCategory.Create(categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY) then begin
-            Self.logUtil.putF(Self.commonStrings.CONSTRUCTOR_, TJava.Box(Self), 'Category(CategoryPropertiesFactoryInterface)');
-        end;
-        Self.categoryPropertiesInterface := categoryPropertiesFactoryInterface_.getInstance();
-        Self.categoryHierarchyInterface := (TJava.ToObject(TCategoryHierarchy.Create(Self, Self)) as ICategoryHierarchyInterface);
-        Self.log();
-end;
     
+    this%f_childCategoryVector => BasicArrayListD_jnew_0()
+    this%f_typeVector => BasicArrayListD_jnew_0()
+    this%f_PROPERTIES = 1
+    this%f_CATEGORY = 0
+        associate (jstatic_N71763 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N71763%jm_contains_1(jtemp1%f_CATEGORY)) then
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_CONSTRUCTOR, this, 'Category(CategoryPropertiesFactoryInterface)')
+        end if
+        end associate
+        this%f_categoryPropertiesInterface => j_categoryPropertiesFactoryInterface%jm_getInstance_0()
+        this%f_categoryHierarchyInterface => CategoryHierarchyInterface_jcast(CategoryHierarchy_jnew_2(this, this))
+        call this%jm_log_0()
+  end function
 
-constructor TCategory.Create(categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := categoryPropertiesFactoryInterface_.getInstance();
-        Self.categoryHierarchyInterface := (TJava.ToObject(TCategoryHierarchy.Create(Self, Self, level)) as ICategoryHierarchyInterface);
-        Self.log();
-end;
+  recursive function Category_jnew_2(j_categoryPropertiesFactoryInterface, j_level) result(this)
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    integer(4), value :: j_level
+    class(Category), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Category'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TCategory.Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := (TJava.ToObject(categoryPropertiesFactoryInterface_.getInstance()) as ICategoryPropertiesInterface);
-        Self.categoryHierarchyInterface := (TJava.ToObject(TCategoryHierarchy.Create(rootCategoryInterface, parentCategoryInterface)) as ICategoryHierarchyInterface);
-        Self.log();
-end;
     
+    this%f_childCategoryVector => BasicArrayListD_jnew_0()
+    this%f_typeVector => BasicArrayListD_jnew_0()
+    this%f_PROPERTIES = 1
+    this%f_CATEGORY = 0
+        this%f_categoryPropertiesInterface => j_categoryPropertiesFactoryInterface%jm_getInstance_0()
+        this%f_categoryHierarchyInterface => CategoryHierarchyInterface_jcast(CategoryHierarchy_jnew_3(this, this, j_level))
+        call this%jm_log_0()
+  end function
 
-// throws Exception
-function TCategory.getKey: TObject;
-begin
-        Exit(TJava.Box(Self.categoryPropertiesInterface.getKey()));
-end;
+  recursive function Category_jnew_3(j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface) result(this)
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    class(Category), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Category'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-// throws Exception
-function TCategory.getRootFilePath: TAbPath;
-var
-  rootAbPath: TAbPath;
-  categoryInterface_: ICategoryInterface;
-  rootCategoryPropertiesInterface_: IRootCategoryPropertiesInterface;
-begin
-        rootAbPath := TAbPath.Create(TCategory.NOT_ROOT, TStringUtil.getInstance().EMPTY_STRING);
-        categoryInterface_ := Self.categoryHierarchyInterface.getRoot();
-        if categoryInterface_.getProperties().isRoot() then begin
-            rootCategoryPropertiesInterface_ := (TJava.ToObject(categoryInterface_.getProperties()) as IRootCategoryPropertiesInterface);
-            rootAbPath := rootCategoryPropertiesInterface_.getRootFilePath();
-        end;
-        Exit(rootAbPath);
-end;
     
+    this%f_childCategoryVector => BasicArrayListD_jnew_0()
+    this%f_typeVector => BasicArrayListD_jnew_0()
+    this%f_PROPERTIES = 1
+    this%f_CATEGORY = 0
+        this%f_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(j_categoryPropertiesFactoryInterface%jm_getInstance_0())
+        this%f_categoryHierarchyInterface => CategoryHierarchyInterface_jcast(CategoryHierarchy_jnew_2(j_rootCategoryInterface, j_parentCategoryInterface))
+        call this%jm_log_0()
+  end function
 
-// throws Exception
-function TCategory.getFilePath: TAbPath;
-begin
-        Exit(TAbPath.Create(Self.getRootFilePath().toString() + Self.getProperties().getPath(Self.getHierarchy()).toString(), Self.getProperties().getFileName()));
-end;
-    
+  recursive function Category_jm_getKey_0(this) result(jresult)
+    class(Category), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%f_categoryPropertiesInterface%jm_getKey_0()
+        return
+  end function
 
-// throws Exception
-function TCategory.getWebAppPath: TAbPath;
-var
-  categoryInterface_: ICategoryInterface;
-begin
-        categoryInterface_ := Self.categoryHierarchyInterface.getRoot();
-        Exit(categoryInterface_.getProperties().getWebAppPath());
-end;
-    
+  recursive function Category_jm_getRootFilePath_0(this) result(jresult)
+    class(Category), target :: this
+    class(AbPath), pointer :: jresult
+    class(AbPath), pointer :: j_rootAbPath
+    class(CategoryInterface), pointer :: j_categoryInterface
+    class(RootCategoryPropertiesInterface), pointer :: j_rootCategoryPropertiesInterface
+    class(StringUtil), pointer :: jtemp2
+    class(CategoryPropertiesInterface), pointer :: jtemp3
+        jtemp2 => StringUtil_jm_getInstance_0()
+        j_rootAbPath => AbPath_jnew_2(Category_jstatic_NOT_ROOT(), jtemp2%f_EMPTY_STRING)
+        j_categoryInterface => this%f_categoryHierarchyInterface%jm_getRoot_0()
+        jtemp3 => j_categoryInterface%jm_getProperties_0()
+        if (jtemp3%jm_isRoot_0()) then
+            j_rootCategoryPropertiesInterface => RootCategoryPropertiesInterface_jcast(j_categoryInterface%jm_getProperties_0())
+            j_rootAbPath => j_rootCategoryPropertiesInterface%jm_getRootFilePath_0()
+        end if
+        jresult => j_rootAbPath
+        return
+  end function
 
-// throws Exception
-function TCategory.getPath: TAbPath;
-begin
-        Exit(Self.categoryPropertiesInterface.getPath(Self.categoryHierarchyInterface));
-end;
-    
+  recursive function Category_jm_getFilePath_0(this) result(jresult)
+    class(Category), target :: this
+    class(AbPath), pointer :: jresult
+    class(AbPath), pointer :: jtemp4
+    class(AbPath), pointer :: jtemp5
+    class(CategoryPropertiesInterface), pointer :: jtemp6
+    class(CategoryPropertiesInterface), pointer :: jtemp7
+        jtemp6 => this%jm_getProperties_0()
+        jtemp4 => this%jm_getRootFilePath_0()
+        jtemp5 => jtemp6%jm_getPath_1(this%jm_getHierarchy_0())
+        jtemp7 => this%jm_getProperties_0()
+        jresult => AbPath_jnew_2((jtemp4%jm_toString_0() // jtemp5%jm_toString_0()), jtemp7%jm_getFileName_0())
+        return
+  end function
 
-function TCategory.addChildProperty(categoryPropertiesInterface_: ICategoryPropertiesInterface): Boolean;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.typeVector.add(TJava.Box(Self.PROPERTIES));
-        Exit(Self.childCategoryVector.add(TJava.Box(categoryPropertiesInterface_)));
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function Category_jm_getWebAppPath_0(this) result(jresult)
+    class(Category), target :: this
+    class(AbPath), pointer :: jresult
+    class(CategoryInterface), pointer :: j_categoryInterface
+    class(CategoryPropertiesInterface), pointer :: jtemp8
+        j_categoryInterface => this%f_categoryHierarchyInterface%jm_getRoot_0()
+        jtemp8 => j_categoryInterface%jm_getProperties_0()
+        jresult => jtemp8%jm_getWebAppPath_0()
+        return
+  end function
 
-function TCategory.addChild(categoryInterface_: ICategoryInterface): Boolean;
-var
-  childCategoryHierarchyInterface: ICategoryHierarchyInterface;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.removeDuplicateChild(categoryInterface_);
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY) then begin
-            Self.logUtil.putF('adding', TJava.Box(Self), 'addChild');
-        end;
-        childCategoryHierarchyInterface := categoryInterface_.getHierarchy();
-        childCategoryHierarchyInterface.setParent(Self);
-        childCategoryHierarchyInterface.setRoot(Self.getHierarchy().getRoot());
-        categoryInterface_.setHierarchy(childCategoryHierarchyInterface);
-        Self.typeVector.add(TJava.Box(Self.CATEGORY));
-        Exit(Self.childCategoryVector.add(TJava.Box(categoryInterface_)));
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function Category_jm_getPath_0(this) result(jresult)
+    class(Category), target :: this
+    class(AbPath), pointer :: jresult
+        jresult => this%f_categoryPropertiesInterface%jm_getPath_1(this%f_categoryHierarchyInterface)
+        return
+  end function
 
-function TCategory.getChildNodes: TBasicArrayList;
-begin
-        Exit(Self.childCategoryVector);
-end;
-    
+  recursive function Category_jm_addChildProperty_1(this, j_categoryPropertiesInterface) result(jresult)
+    class(Category), target :: this
+    class(CategoryPropertiesInterface), target, optional :: j_categoryPropertiesInterface
+    logical :: jresult
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_typeVector%jm_add_1(this%f_PROPERTIES)
+        jresult = this%f_childCategoryVector%jm_add_1(j_categoryPropertiesInterface)
+        return
+  end function
 
-function TCategory.removeChild(categoryInterface_: ICategoryInterface): Boolean;
-var
-  removalVector: TBasicArrayList;
-  bool_return: Boolean;
-  size: Integer;
-  anyType: TObject;
-  currentCategoryInterface: ICategoryInterface;
-  index: Integer;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        removalVector := TBasicArrayListD.Create();
-        bool_return := False;
-        size := Self.childCategoryVector.size();
-        for index := 0 to size - 1 do begin
-            if (Self.CATEGORY) = (Self.typeVector.get(index)) then begin
-                anyType := TJava.Box(Self.childCategoryVector.get(index));
-                currentCategoryInterface := (TJava.ToObject(anyType) as ICategoryInterface);
-                if (currentCategoryInterface.getProperties().getValue().compareTo(categoryInterface_.getProperties().getValue())) = (0) then begin
-                    removalVector.add(TJava.Box(currentCategoryInterface));
-                    bool_return := True;
-                end;
-            end;
-        end;
-        Self.removal(removalVector);
-        Exit(bool_return);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function Category_jm_addChild_1(this, j_categoryInterface) result(jresult)
+    class(Category), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+    logical :: jresult
+    class(CategoryHierarchyInterface), pointer :: j_childCategoryHierarchyInterface
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(CategoryHierarchyInterface), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%jm_removeDuplicateChild_1(j_categoryInterface)
+        associate (jstatic_N73323 => LogConfigTypes_jstatic_LOGGING())
+        jtemp9 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N73323%jm_contains_1(jtemp9%f_CATEGORY)) then
+            call this%f_logUtil%jm_putF_3('adding', this, 'addChild')
+        end if
+        end associate
+        j_childCategoryHierarchyInterface => j_categoryInterface%jm_getHierarchy_0()
+        call j_childCategoryHierarchyInterface%jm_setParent_1(this)
+        jtemp10 => this%jm_getHierarchy_0()
+        call j_childCategoryHierarchyInterface%jm_setRoot_1(jtemp10%jm_getRoot_0())
+        call j_categoryInterface%jm_setHierarchy_1(j_childCategoryHierarchyInterface)
+        jdiscardBoolean = this%f_typeVector%jm_add_1(this%f_CATEGORY)
+        jresult = this%f_childCategoryVector%jm_add_1(j_categoryInterface)
+        return
+  end function
 
-procedure TCategory.removal(removalVector: TBasicArrayList);
-var
-  removalSize: Integer;
-  anyType: TObject;
-  objectIndex: Integer;
-  index: Integer;
-begin
-        removalSize := removalVector.size();
-        for index := 0 to removalSize - 1 do begin
-            anyType := TJava.Box(removalVector.get(index));
-            objectIndex := Self.childCategoryVector.indexOf(TJava.Box(anyType));
-            Self.typeVector.remove(objectIndex);
-            Self.childCategoryVector.remove(objectIndex);
-        end;
-end;
-    
+  recursive function Category_jm_getChildNodes_0(this) result(jresult)
+    class(Category), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_childCategoryVector
+        return
+  end function
 
-function TCategory.removeDuplicateChild(categoryInterface_: ICategoryInterface): Boolean;
-var
-  removalVector: TBasicArrayList;
-  bool_return: Boolean;
-  size: Integer;
-  anyType: TObject;
-  existingCategoryInterface: ICategoryInterface;
-  categoryPropertiesInterface_: ICategoryPropertiesInterface;
-  index: Integer;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        removalVector := TBasicArrayListD.Create();
-        bool_return := False;
-        size := Self.childCategoryVector.size();
-        for index := 0 to size - 1 do begin
-            anyType := TJava.Box(Self.childCategoryVector.get(index));
-            if (Self.PROPERTIES) = (Self.typeVector.get(index)) then begin
-                categoryPropertiesInterface_ := (TJava.ToObject(anyType) as ICategoryPropertiesInterface);
-                if (categoryInterface_.getProperties().getValue().compareTo(categoryPropertiesInterface_.getValue())) = (0) then begin
-                    removalVector.add(TJava.Box(categoryPropertiesInterface_));
-                    bool_return := True;
-                    Break;
-                end;
-            end else if (Self.CATEGORY) = (Self.typeVector.get(index)) then begin
-                existingCategoryInterface := (TJava.ToObject(anyType) as ICategoryInterface);
-                categoryPropertiesInterface_ := existingCategoryInterface.getProperties();
-                if (categoryInterface_.getProperties().getValue().compareTo(categoryPropertiesInterface_.getValue())) = (0) then begin
-                    removalVector.add(TJava.Box(existingCategoryInterface));
-                    bool_return := True;
-                    Break;
-                end;
-            end;
-        end;
-        Self.removal(removalVector);
-        Exit(bool_return);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function Category_jm_removeChild_1(this, j_categoryInterface) result(jresult)
+    class(Category), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+    logical :: jresult
+    class(BasicArrayList), pointer :: j_removalVector
+    logical :: j_bool_return
+    integer(4) :: j_size
+    class(JObject), pointer :: j_anyType
+    class(CategoryInterface), pointer :: j_currentCategoryInterface
+    integer(4) :: j_index
+    character(len=:), allocatable :: jtemp11
+    class(CategoryPropertiesInterface), pointer :: jtemp12
+    class(CategoryPropertiesInterface), pointer :: jtemp13
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_removalVector => BasicArrayListD_jnew_0()
+        j_bool_return = .false.
+        j_size = this%f_childCategoryVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            if (JR_same(this%f_CATEGORY, this%f_typeVector%jm_get_1(j_index))) then
+                j_anyType => this%f_childCategoryVector%jm_get_1(j_index)
+                j_currentCategoryInterface => CategoryInterface_jcast(j_anyType)
+                jtemp13 => j_categoryInterface%jm_getProperties_0()
+                jtemp12 => j_currentCategoryInterface%jm_getProperties_0()
+                jtemp11 = jtemp12%jm_getValue_0()
+                if ((JR_compareTo(jtemp11, jtemp13%jm_getValue_0()) == 0)) then
+                    jdiscardBoolean = j_removalVector%jm_add_1(j_currentCategoryInterface)
+                    j_bool_return = .true.
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+        call this%jm_removal_1(j_removalVector)
+        jresult = j_bool_return
+        return
+  end function
 
-// throws Exception
-function TCategory.isLeaf: Boolean;
-begin
-        if (Self.childCategoryVector) = (nil) then begin
-            raise SysUtils.Exception.Create('Category Error');
-        end;
-        if (Self.childCategoryVector.size()) = (0) then begin
-            Exit(True);
-        end else begin
-            Exit(False);
-        end;
-end;
-    
+  recursive subroutine Category_jm_removal_1(this, j_removalVector)
+    class(Category), target :: this
+    class(BasicArrayList), target, optional :: j_removalVector
+    integer(4) :: j_removalSize
+    class(JObject), pointer :: j_anyType
+    integer(4) :: j_objectIndex
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_removalSize = j_removalVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_removalSize))
+            j_anyType => j_removalVector%jm_get_1(j_index)
+            j_objectIndex = this%f_childCategoryVector%jm_indexOf_1(j_anyType)
+            jdiscardBoolean = this%f_typeVector%jm_remove_1(j_objectIndex)
+            jdiscardBoolean = this%f_childCategoryVector%jm_remove_1(j_objectIndex)
+            j_index = j_index + 1
+        end do
+  end subroutine
 
-function TCategory.getProperties: ICategoryPropertiesInterface;
-begin
-        Exit(Self.categoryPropertiesInterface);
-end;
-    
+  recursive function Category_jm_removeDuplicateChild_1(this, j_categoryInterface) result(jresult)
+    class(Category), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+    logical :: jresult
+    class(BasicArrayList), pointer :: j_removalVector
+    logical :: j_bool_return
+    integer(4) :: j_size
+    class(JObject), pointer :: j_anyType
+    class(CategoryInterface), pointer :: j_existingCategoryInterface
+    class(CategoryPropertiesInterface), pointer :: j_categoryPropertiesInterface
+    integer(4) :: j_index
+    character(len=:), allocatable :: jtemp14
+    class(CategoryPropertiesInterface), pointer :: jtemp15
+    character(len=:), allocatable :: jtemp16
+    class(CategoryPropertiesInterface), pointer :: jtemp17
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_removalVector => BasicArrayListD_jnew_0()
+        j_bool_return = .false.
+        j_size = this%f_childCategoryVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_anyType => this%f_childCategoryVector%jm_get_1(j_index)
+            if (JR_same(this%f_PROPERTIES, this%f_typeVector%jm_get_1(j_index))) then
+                j_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(j_anyType)
+                jtemp17 => j_categoryInterface%jm_getProperties_0()
+                jtemp16 = jtemp17%jm_getValue_0()
+                if ((JR_compareTo(jtemp16, j_categoryPropertiesInterface%jm_getValue_0()) == 0)) then
+                    jdiscardBoolean = j_removalVector%jm_add_1(j_categoryPropertiesInterface)
+                    j_bool_return = .true.
+                    exit
+                end if
+            else if (JR_same(this%f_CATEGORY, this%f_typeVector%jm_get_1(j_index))) then
+                j_existingCategoryInterface => CategoryInterface_jcast(j_anyType)
+                j_categoryPropertiesInterface => j_existingCategoryInterface%jm_getProperties_0()
+                jtemp15 => j_categoryInterface%jm_getProperties_0()
+                jtemp14 = jtemp15%jm_getValue_0()
+                if ((JR_compareTo(jtemp14, j_categoryPropertiesInterface%jm_getValue_0()) == 0)) then
+                    jdiscardBoolean = j_removalVector%jm_add_1(j_existingCategoryInterface)
+                    j_bool_return = .true.
+                    exit
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+        call this%jm_removal_1(j_removalVector)
+        jresult = j_bool_return
+        return
+  end function
 
-procedure TCategory.setProperties(categoryPropertiesInterface_: ICategoryPropertiesInterface);
-begin
-        Self.categoryPropertiesInterface := categoryPropertiesInterface_;
-end;
-    
+  recursive function Category_jm_isLeaf_0(this) result(jresult)
+    class(Category), target :: this
+    logical :: jresult
+        if ((.not. associated(this%f_childCategoryVector))) then
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        if ((this%f_childCategoryVector%jm_size_0() == 0)) then
+            jresult = .true.
+            return
+        else
+            jresult = .false.
+            return
+        end if
+  end function
 
-function TCategory.getHierarchy: ICategoryHierarchyInterface;
-begin
-        Exit(Self.categoryHierarchyInterface);
-end;
-    
+  recursive function Category_jm_getProperties_0(this) result(jresult)
+    class(Category), target :: this
+    class(CategoryPropertiesInterface), pointer :: jresult
+        jresult => this%f_categoryPropertiesInterface
+        return
+  end function
 
-procedure TCategory.setHierarchy(categoryHierarchyInterface_: ICategoryHierarchyInterface);
-begin
-        Self.categoryHierarchyInterface := categoryHierarchyInterface_;
-end;
-    
+  recursive subroutine Category_jm_setProperties_1(this, j_categoryPropertiesInterface)
+    class(Category), target :: this
+    class(CategoryPropertiesInterface), target, optional :: j_categoryPropertiesInterface
+        this%f_categoryPropertiesInterface => j_categoryPropertiesInterface
+  end subroutine
 
-// throws Exception
-function TCategory.isValid: Boolean;
-var
-  size: Integer;
-  anyType: TObject;
-  categoryInterface_: ICategoryInterface;
-  categoryPropertiesInterface_: ICategoryPropertiesInterface;
-  index: Integer;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        if not ((Self.categoryPropertiesInterface.isValid())) then begin
-            Exit(False);
-        end;
-        size := Self.childCategoryVector.size();
-        for index := 0 to size - 1 do begin
-            anyType := TJava.Box(Self.childCategoryVector.get(index));
-            if (Self.PROPERTIES) = (Self.typeVector.get(index)) then begin
-                categoryPropertiesInterface_ := (TJava.ToObject(anyType) as ICategoryPropertiesInterface);
-                if not ((categoryPropertiesInterface_.isValid())) then begin
-                    Exit(False);
-                end;
-            end else if (Self.CATEGORY) = (Self.typeVector.get(index)) then begin
-                categoryInterface_ := (TJava.ToObject(anyType) as ICategoryInterface);
-                if not ((categoryInterface_.isValid())) then begin
-                    Exit(False);
-                end;
-            end;
-        end;
-        Exit(True);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function Category_jm_getHierarchy_0(this) result(jresult)
+    class(Category), target :: this
+    class(CategoryHierarchyInterface), pointer :: jresult
+        jresult => this%f_categoryHierarchyInterface
+        return
+  end function
 
-// throws Exception
-function TCategory.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive subroutine Category_jm_setHierarchy_1(this, j_categoryHierarchyInterface)
+    class(Category), target :: this
+    class(CategoryHierarchyInterface), target, optional :: j_categoryHierarchyInterface
+        this%f_categoryHierarchyInterface => j_categoryHierarchyInterface
+  end subroutine
 
-// throws Exception
-function TCategory.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function Category_jm_isValid_0(this) result(jresult)
+    class(Category), target :: this
+    logical :: jresult
+    integer(4) :: j_size
+    class(JObject), pointer :: j_anyType
+    class(CategoryInterface), pointer :: j_categoryInterface
+    class(CategoryPropertiesInterface), pointer :: j_categoryPropertiesInterface
+    integer(4) :: j_index
+    logical :: jtemp18
+    logical :: jtemp19
+    logical :: jtemp20
+        jtemp18 = this%f_categoryPropertiesInterface%jm_isValid_0()
+        if ((.not. jtemp18)) then
+            jresult = .false.
+            return
+        end if
+        j_size = this%f_childCategoryVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_anyType => this%f_childCategoryVector%jm_get_1(j_index)
+            if (JR_same(this%f_PROPERTIES, this%f_typeVector%jm_get_1(j_index))) then
+                j_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(j_anyType)
+                jtemp20 = j_categoryPropertiesInterface%jm_isValid_0()
+                if ((.not. jtemp20)) then
+                    jresult = .false.
+                    return
+                end if
+            else if (JR_same(this%f_CATEGORY, this%f_typeVector%jm_get_1(j_index))) then
+                j_categoryInterface => CategoryInterface_jcast(j_anyType)
+                jtemp19 = j_categoryInterface%jm_isValid_0()
+                if ((.not. jtemp19)) then
+                    jresult = .false.
+                    return
+                end if
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .true.
+        return
+  end function
 
-// throws Exception
-function TCategory.validationInfo: string;
-begin
-        Exit(nil);
-end;
-    
+  recursive function Category_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(Category), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TCategory.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  categoryHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        categoryHashMap := Self.categoryPropertiesInterface.toHashMap();
-        Exit(categoryHashMap);
-end;
-    
+  recursive function Category_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(Category), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TCategory.toVector: TBasicArrayList;
-var
-  categoryVector: TBasicArrayList;
-begin
-        categoryVector := Self.categoryPropertiesInterface.toVector();
-        categoryVector.add(TJava.Box(Self.childCategoryVector));
-        Exit(categoryVector);
-end;
-    
+  recursive function Category_jm_validationInfo_0(this) result(jresult)
+    class(Category), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-// throws Exception
-procedure TCategory.log;
-var
-  stringBuffer: TStringMaker;
-begin
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY) then begin
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append('Category Name: ');
-            stringBuffer.append(Self.categoryPropertiesInterface.getValue());
-            stringBuffer.append(''#10'Path = ');
-            stringBuffer.append(Self.getPath().toString());
-            stringBuffer.append(''#10'File Path: ');
-            stringBuffer.append(Self.getFilePath().toString());
-            Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), 'log()');
-        end;
-end;
+  recursive function Category_jm_toHashMap_0(this) result(jresult)
+    class(Category), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_categoryHashMap
+        j_categoryHashMap => this%f_categoryPropertiesInterface%jm_toHashMap_0()
+        jresult => j_categoryHashMap
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  TCategory.NOT_ROOT := 'This is not the root so it has no file path.';
-  {AB:END}
+  recursive function Category_jm_toVector_0(this) result(jresult)
+    class(Category), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_categoryVector
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_categoryVector => this%f_categoryPropertiesInterface%jm_toVector_0()
+        jdiscardBoolean = j_categoryVector%jm_add_1(this%f_childCategoryVector)
+        jresult => j_categoryVector
+        return
+  end function
 
-end.
+  recursive subroutine Category_jm_log_0(this)
+    class(Category), target :: this
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp21
+    class(AbPath), pointer :: jtemp22
+    class(AbPath), pointer :: jtemp23
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N76922 => LogConfigTypes_jstatic_LOGGING())
+        jtemp21 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N76922%jm_contains_1(jtemp21%f_CATEGORY)) then
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1('Category Name: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_categoryPropertiesInterface%jm_getValue_0())
+            jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nPath = '))
+            jtemp22 => this%jm_getPath_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(jtemp22%jm_toString_0())
+            jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape('\nFile Path: '))
+            jtemp23 => this%jm_getFilePath_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(jtemp23%jm_toString_0())
+            call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'log()')
+        end if
+        end associate
+  end subroutine
+end module Category_m
 

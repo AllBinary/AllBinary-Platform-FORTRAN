@@ -1,66 +1,88 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.vbo
-unit VertexAttributePointerVBOOpenGLProcessor;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles.vbo
+module VertexAttributePointerVBOOpenGLProcessor_m
+  use JR_m
+  use GL10_m
+  use ObjectThreedOpenGLProcessor_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(ObjectThreedOpenGLProcessor) :: VertexAttributePointerVBOOpenGLProcessor
+  contains
+    procedure :: jm_process_2 => VertexAttributePointerVBOOpenGLProcessor_jm_process_2
+  end type
 
-interface
+  class(VertexAttributePointerVBOOpenGLProcessor), pointer, save :: VertexAttributePointerVBOOpenGLProcessor_jcell_instance => null()
+  logical, save :: VertexAttributePointerVBOOpenGLProcessor_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL10, ObjectThreedOpenGLProcessor;
+contains
 
-type
-  {AB:TYPES}
-  TVertexAttributePointerVBOOpenGLProcessor = class(TObjectThreedOpenGLProcessor)
-  public
-    class var instance: TVertexAttributePointerVBOOpenGLProcessor;
-        class function getInstance: TVertexAttributePointerVBOOpenGLProcessor; static;
-        constructor Create;
-        procedure process(gl: IGL10; anyType: TObject); override;
-  end;
+  function VertexAttributePointerVBOOpenGLProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(VertexAttributePointerVBOOpenGLProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (VertexAttributePointerVBOOpenGLProcessor)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function VertexAttributePointerVBOOpenGLProcessor_jstatic_instance() result(jresult)
+    class(VertexAttributePointerVBOOpenGLProcessor), pointer :: jresult
+    if (.not. VertexAttributePointerVBOOpenGLProcessor_jset_instance) then
+      VertexAttributePointerVBOOpenGLProcessor_jset_instance = .true.
+      VertexAttributePointerVBOOpenGLProcessor_jcell_instance => VertexAttributePointerVBOOpenGLProcessor_jnew_0()
+    end if
+    jresult => VertexAttributePointerVBOOpenGLProcessor_jcell_instance
+  end function
 
-{AB:CODE}
-    
+  subroutine VertexAttributePointerVBOOpenGLProcessor_jsetstatic_instance(jvalue)
+    class(VertexAttributePointerVBOOpenGLProcessor), target, optional :: jvalue
+    VertexAttributePointerVBOOpenGLProcessor_jset_instance = .true.
+    if (present(jvalue)) then
+      VertexAttributePointerVBOOpenGLProcessor_jcell_instance => jvalue
+    else
+      VertexAttributePointerVBOOpenGLProcessor_jcell_instance => null()
+    end if
+  end subroutine
 
-class function TVertexAttributePointerVBOOpenGLProcessor.getInstance: TVertexAttributePointerVBOOpenGLProcessor;
-begin
-        Exit(TVertexAttributePointerVBOOpenGLProcessor.instance);
-end;
-    
+  recursive function VertexAttributePointerVBOOpenGLProcessor_jnew_0() result(this)
+    class(VertexAttributePointerVBOOpenGLProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'VertexAttributePointerVBOOpenGLProcessor'
+        continue
+  end function
 
-constructor TVertexAttributePointerVBOOpenGLProcessor.Create;
-begin
-    inherited Create;
-end;
-    
+  recursive function VertexAttributePointerVBOOpenGLProcessor_jm_getInstance_0() result(jresult)
+    class(VertexAttributePointerVBOOpenGLProcessor), pointer :: jresult
+        jresult => VertexAttributePointerVBOOpenGLProcessor_jstatic_instance()
+        return
+  end function
 
-procedure TVertexAttributePointerVBOOpenGLProcessor.process(gl: IGL10; anyType: TObject);
-begin
-        raise SysUtils.Exception.Create('');
-end;
+  recursive subroutine VertexAttributePointerVBOOpenGLProcessor_jm_process_2(this, j_gl, j_object3d)
+    class(VertexAttributePointerVBOOpenGLProcessor), target :: this
+    class(GL10), target, optional :: j_gl
+    class(JObject), target, optional :: j_object3d
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
+end module VertexAttributePointerVBOOpenGLProcessor_m
 
-initialization
-  {AB:INITIALIZATION}
-  TVertexAttributePointerVBOOpenGLProcessor.instance := TVertexAttributePointerVBOOpenGLProcessor.Create();
-  {AB:END}
-
-end.
+function VertexAttributePointerVBOOpenGLProcessor_jnew_0_jext() result(this)
+  use VertexAttributePointerVBOOpenGLProcessor_m, only: JObject, VertexAttributePointerVBOOpenGLProcessor_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => VertexAttributePointerVBOOpenGLProcessor_jnew_0()
+end function
 

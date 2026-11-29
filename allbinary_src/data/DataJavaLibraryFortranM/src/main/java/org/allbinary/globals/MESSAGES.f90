@@ -1,52 +1,60 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.globals
+module MESSAGES_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.globals
-unit MESSAGES;
+  type, extends(JObject) :: MESSAGES
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: MESSAGES_jcell_CONTACTADMIN
+  logical, save :: MESSAGES_jset_CONTACTADMIN = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function MESSAGES_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MESSAGES), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MESSAGES)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TMESSAGES = class(TObject)
-  public
-    class var CONTACTADMIN: string;
-        constructor Create;
-  end;
+  function MESSAGES_jstatic_CONTACTADMIN() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. MESSAGES_jset_CONTACTADMIN) then
+      MESSAGES_jset_CONTACTADMIN = .true.
+      MESSAGES_jcell_CONTACTADMIN = 'Please contact the administrator.'
+    end if
+    jresult = MESSAGES_jcell_CONTACTADMIN
+  end function
 
-implementation
+  subroutine MESSAGES_jsetstatic_CONTACTADMIN(jvalue)
+    character(len=*), intent(in) :: jvalue
+    MESSAGES_jset_CONTACTADMIN = .true.
+    MESSAGES_jcell_CONTACTADMIN = jvalue
+  end subroutine
 
-{AB:CODE}
-    
-
-constructor TMESSAGES.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TMESSAGES.CONTACTADMIN := 'Please contact the administrator.';
-  {AB:END}
-
-end.
+  recursive function MESSAGES_jnew_0() result(this)
+    class(MESSAGES), pointer :: this
+    allocate(this)
+    this%jclass = 'MESSAGES'
+        continue
+  end function
+end module MESSAGES_m
 

@@ -1,248 +1,351 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2026 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.util
-unit ABVector;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2026 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.util
+module ABVector_m
+  use JR_m
+  use Vector_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TABVector<E> = class(TJavaVector<E>)
-  public
-    constructor Create;
-        procedure ensureCapacity(minCapacity: Integer); override;
-        function capacity: Integer; override;
-        function size: Integer; override;
-        function isEmpty: Boolean; override;
-        function contains(obj: TObject): Boolean; override;
-        function indexOf(obj: TObject): Integer; override;
-        function lastIndexOf(obj: TObject): Integer; override;
-        function elementAt(index: Integer): E; override;
-        function firstElement: E; override;
-        function lastElement: E; override;
-        procedure setElementAt(obj: E; index: Integer); override;
-        procedure removeElementAt(index: Integer); override;
-        procedure addElement(obj: E); override;
-        procedure insertElementAt(obj: E; index: Integer); override;
-        function removeElement(obj: TObject): Boolean; override;
-        procedure removeAllElements; override;
-        function clone: TObject; override;
-        function toArray: TArray<TObject>; override;
-        function set_(index: Integer; element: E): E; override;
-        function add(element: E): Boolean; overload; override;
-        function remove(obj: TObject): Boolean; overload; override;
-        procedure add(index: Integer; element: E); overload; override;
-        function remove(index: Integer): E; overload; override;
-        procedure clear; override;
-        function equals(obj: TObject): Boolean; override;
-        function hashCode: Integer; override;
-        function toString: string; override;
-        procedure removeRange(fromIndex: Integer; toIndex: Integer); override;
-  end;
-
-implementation
-uses
-  JsType;
+  type, extends(Vector) :: ABVector
+  contains
+    procedure :: jm_ensureCapacity_1 => ABVector_jm_ensureCapacity_1
+    procedure :: jm_capacity_0 => ABVector_jm_capacity_0
+    procedure :: jm_size_0 => ABVector_jm_size_0
+    procedure :: jm_isEmpty_0 => ABVector_jm_isEmpty_0
+    procedure :: jm_contains_1 => ABVector_jm_contains_1
+    procedure :: jm_indexOf_1 => ABVector_jm_indexOf_1
+    procedure :: jm_lastIndexOf_1 => ABVector_jm_lastIndexOf_1
+    procedure :: jm_elementAt_1 => ABVector_jm_elementAt_1
+    procedure :: jm_firstElement_0 => ABVector_jm_firstElement_0
+    procedure :: jm_lastElement_0 => ABVector_jm_lastElement_0
+    procedure :: jm_setElementAt_2 => ABVector_jm_setElementAt_2
+    procedure :: jm_removeElementAt_1 => ABVector_jm_removeElementAt_1
+    procedure :: jm_addElement_1 => ABVector_jm_addElement_1
+    procedure :: jm_insertElementAt_2 => ABVector_jm_insertElementAt_2
+    procedure :: jm_removeElement_1 => ABVector_jm_removeElement_1
+    procedure :: jm_removeAllElements_0 => ABVector_jm_removeAllElements_0
+    procedure :: jm_clone_0 => ABVector_jm_clone_0
+    procedure :: jm_toArray_0 => ABVector_jm_toArray_0
+    procedure :: jm_set_2 => ABVector_jm_set_2
+    procedure :: jm_add_1 => ABVector_jm_add_1
+    procedure :: jm_remove_1 => ABVector_jm_remove_1
+    procedure :: jm_add_2 => ABVector_jm_add_2
+    procedure :: jm_remove_1b => ABVector_jm_remove_1b
+    procedure :: jm_clear_0 => ABVector_jm_clear_0
+    procedure :: jm_equals_1 => ABVector_jm_equals_1
+    procedure :: jm_hashCode_0 => ABVector_jm_hashCode_0
+    procedure :: jm_toString_0 => ABVector_jm_toString_0
+    procedure :: jm_removeRange_2 => ABVector_jm_removeRange_2
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TABVector<E>.Create;
-begin
-  inherited Create;
-end;
-    
+  function ABVector_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ABVector), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ABVector)
+      jresult => object
+    end select
+  end function
 
-procedure TABVector<E>.ensureCapacity(minCapacity: Integer);
-begin
-        inherited ensureCapacity(minCapacity);
-end;
-    
+  function ABVector_jnew_0() result(this)
+    class(ABVector), pointer :: this
+    allocate(this)
+    this%jclass = 'ABVector'
+  end function
 
-function TABVector<E>.capacity: Integer;
-begin
-        Exit(inherited capacity());
-end;
-    
+  recursive subroutine ABVector_jm_ensureCapacity_1(this, j_minCapacity)
+    class(ABVector), target :: this
+    integer(4), value :: j_minCapacity
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_ensureCapacity_1(j_minCapacity)
+  end subroutine
 
-function TABVector<E>.size: Integer;
-begin
-        Exit(inherited size());
-end;
-    
+  recursive function ABVector_jm_capacity_0(this) result(jresult)
+    class(ABVector), target :: this
+    integer(4) :: jresult
+        jresult = this%Vector%jm_capacity_0()
+        return
+  end function
 
-function TABVector<E>.isEmpty: Boolean;
-begin
-        Exit(inherited isEmpty());
-end;
-    
+  recursive function ABVector_jm_size_0(this) result(jresult)
+    class(ABVector), target :: this
+    integer(4) :: jresult
+        jresult = this%Vector%jm_size_0()
+        return
+  end function
 
-function TABVector<E>.contains(obj: TObject): Boolean;
-begin
-        Exit(inherited contains(obj));
-end;
-    
+  recursive function ABVector_jm_isEmpty_0(this) result(jresult)
+    class(ABVector), target :: this
+    logical :: jresult
+        jresult = this%Vector%jm_isEmpty_0()
+        return
+  end function
 
-function TABVector<E>.indexOf(obj: TObject): Integer;
-begin
-        Exit(inherited indexOf(obj));
-end;
-    
+  recursive function ABVector_jm_contains_1(this, j_elem) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_elem
+    logical :: jresult
+        jresult = this%Vector%jm_contains_1(j_elem)
+        return
+  end function
 
-function TABVector<E>.lastIndexOf(obj: TObject): Integer;
-begin
-        Exit(inherited lastIndexOf(obj));
-end;
-    
+  recursive function ABVector_jm_indexOf_1(this, j_elem) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_elem
+    integer(4) :: jresult
+        jresult = this%Vector%jm_indexOf_1(j_elem)
+        return
+  end function
 
-function TABVector<E>.elementAt(index: Integer): E;
-begin
-        Exit(inherited elementAt(index));
-end;
-    
+  recursive function ABVector_jm_lastIndexOf_1(this, j_elem) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_elem
+    integer(4) :: jresult
+        jresult = this%Vector%jm_lastIndexOf_1(j_elem)
+        return
+  end function
 
-function TABVector<E>.firstElement: E;
-begin
-        Exit(inherited firstElement());
-end;
-    
+  recursive function ABVector_jm_elementAt_1(this, j_index) result(jresult)
+    class(ABVector), target :: this
+    integer(4), value :: j_index
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_elementAt_1(j_index)
+        return
+  end function
 
-function TABVector<E>.lastElement: E;
-begin
-        Exit(inherited lastElement());
-end;
-    
+  recursive function ABVector_jm_firstElement_0(this) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_firstElement_0()
+        return
+  end function
 
-procedure TABVector<E>.setElementAt(obj: E; index: Integer);
-begin
-        inherited setElementAt(obj, index);
-end;
-    
+  recursive function ABVector_jm_lastElement_0(this) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_lastElement_0()
+        return
+  end function
 
-procedure TABVector<E>.removeElementAt(index: Integer);
-begin
-        inherited removeElementAt(index);
-end;
-    
+  recursive subroutine ABVector_jm_setElementAt_2(this, j_obj, j_index)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    integer(4), value :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_setElementAt_2(j_obj, j_index)
+  end subroutine
 
-procedure TABVector<E>.addElement(obj: E);
-begin
-        inherited addElement(obj);
-end;
-    
+  recursive subroutine ABVector_jm_removeElementAt_1(this, j_index)
+    class(ABVector), target :: this
+    integer(4), value :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_removeElementAt_1(j_index)
+  end subroutine
 
-procedure TABVector<E>.insertElementAt(obj: E; index: Integer);
-begin
-        inherited insertElementAt(obj, index);
-end;
-    
+  recursive subroutine ABVector_jm_addElement_1(this, j_obj)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_addElement_1(j_obj)
+  end subroutine
 
-function TABVector<E>.removeElement(obj: TObject): Boolean;
-begin
-        Exit(inherited removeElement(obj));
-end;
-    
+  recursive subroutine ABVector_jm_insertElementAt_2(this, j_obj, j_index)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    integer(4), value :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_insertElementAt_2(j_obj, j_index)
+  end subroutine
 
-procedure TABVector<E>.removeAllElements;
-begin
-        inherited removeAllElements();
-end;
-    
+  recursive function ABVector_jm_removeElement_1(this, j_obj) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    logical :: jresult
+        jresult = this%Vector%jm_removeElement_1(j_obj)
+        return
+  end function
 
-function TABVector<E>.clone: TObject;
-begin
-        Exit(TJava.Box(inherited clone()));
-end;
-    
+  recursive subroutine ABVector_jm_removeAllElements_0(this)
+    class(ABVector), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_removeAllElements_0()
+  end subroutine
 
-function TABVector<E>.toArray: TArray<TObject>;
-begin
-        Exit(inherited toArray());
-end;
-    
+  recursive function ABVector_jm_clone_0(this) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_clone_0()
+        return
+  end function
 
-function TABVector<E>.set_(index: Integer; element: E): E;
-begin
-        Exit(inherited set_(index, element));
-end;
-    
+  recursive function ABVector_jm_toArray_0(this) result(jresult)
+    class(ABVector), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%Vector%jm_toArray_0()
+        return
+  end function
 
-function TABVector<E>.add(element: E): Boolean;
-begin
-        Exit(inherited add(element));
-end;
-    
+  recursive function ABVector_jm_set_2(this, j_index, j_element) result(jresult)
+    class(ABVector), target :: this
+    integer(4), value :: j_index
+    class(JObject), target, optional :: j_element
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_set_2(j_index, j_element)
+        return
+  end function
 
-function TABVector<E>.remove(obj: TObject): Boolean;
-begin
-        Exit(inherited remove(obj));
-end;
-    
+  recursive function ABVector_jm_add_1(this, j_element) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_element
+    logical :: jresult
+        jresult = this%Vector%jm_add_1(j_element)
+        return
+  end function
 
-procedure TABVector<E>.add(index: Integer; element: E);
-begin
-        inherited add(index, element);
-end;
-    
+  recursive function ABVector_jm_remove_1(this, j_obj) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    logical :: jresult
+        jresult = this%Vector%jm_remove_1(j_obj)
+        return
+  end function
 
-function TABVector<E>.remove(index: Integer): E;
-begin
-        Exit(inherited remove(index));
-end;
-    
+  recursive subroutine ABVector_jm_add_2(this, j_index, j_element)
+    class(ABVector), target :: this
+    integer(4), value :: j_index
+    class(JObject), target, optional :: j_element
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_add_2(j_index, j_element)
+  end subroutine
 
-procedure TABVector<E>.clear;
-begin
-        inherited clear();
-end;
-    
+  recursive function ABVector_jm_remove_1b(this, j_index) result(jresult)
+    class(ABVector), target :: this
+    integer(4), value :: j_index
+    class(JObject), pointer :: jresult
+        jresult => this%Vector%jm_remove_1b(j_index)
+        return
+  end function
 
-function TABVector<E>.equals(obj: TObject): Boolean;
-begin
-        Exit(inherited equals(obj));
-end;
-    
+  recursive subroutine ABVector_jm_clear_0(this)
+    class(ABVector), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_clear_0()
+  end subroutine
 
-function TABVector<E>.hashCode: Integer;
-begin
-        Exit(TJava.HashCode(inherited));
-end;
-    
+  recursive function ABVector_jm_equals_1(this, j_obj) result(jresult)
+    class(ABVector), target :: this
+    class(JObject), target, optional :: j_obj
+    logical :: jresult
+        jresult = this%Vector%jm_equals_1(j_obj)
+        return
+  end function
 
-function TABVector<E>.toString: string;
-begin
-        Exit(inherited toString());
-end;
-    
+  recursive function ABVector_jm_hashCode_0(this) result(jresult)
+    class(ABVector), target :: this
+    integer(4) :: jresult
+        jresult = this%Vector%jm_hashCode_0()
+        return
+  end function
 
-procedure TABVector<E>.removeRange(fromIndex: Integer; toIndex: Integer);
-begin
-        inherited removeRange(fromIndex, toIndex);
-end;
+  recursive function ABVector_jm_toString_0(this) result(jresult)
+    class(ABVector), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%Vector%jm_toString_0()
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine ABVector_jm_removeRange_2(this, j_fromIndex, j_toIndex)
+    class(ABVector), target :: this
+    integer(4), value :: j_fromIndex
+    integer(4), value :: j_toIndex
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%Vector%jm_removeRange_2(j_fromIndex, j_toIndex)
+  end subroutine
+end module ABVector_m
 
-end.
+function ABVector_jnew_0_jext() result(this)
+  use ABVector_m, only: JObject, ABVector_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ABVector_jnew_0()
+end function
 

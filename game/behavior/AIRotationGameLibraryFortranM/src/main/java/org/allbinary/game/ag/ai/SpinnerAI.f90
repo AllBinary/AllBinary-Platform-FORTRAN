@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module SpinnerAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use AllBinaryLayer_m
@@ -64,6 +65,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_isEven) then
             call this%BasicAI%jm_processKeyAI_1(this%f_direction((0) + 1))
             this%f_isEven = .false.

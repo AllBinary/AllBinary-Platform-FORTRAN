@@ -124,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_touchButtonRecognizer%jm_pressTouchButtonInput_3(j_x, j_y, j_deviceId)) then
             this%f_touchButtonProcessing = .true.
         end if
@@ -151,6 +152,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_touchButtonRecognizer%jm_releaseTouchButtonInput_3(j_x, j_y, j_deviceId)) then
             continue
         end if
@@ -181,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_touchButtonProcessing) then
             jdiscardBoolean = this%f_touchButtonRecognizer%jm_pressTouchButtonInput_3(j_x, j_y, j_deviceId)
         end if
@@ -208,6 +211,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (((j_x /= this%f_lastX) .or. (j_y /= this%f_lastY))) then
             this%f_lastX = j_x
             this%f_lastY = j_y
@@ -234,6 +238,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref5 => AllMotionRecognizer_jstatic_pointCircularPool())
         j_point => CustomGPoint_jcast(jstaticref5%jm_getNextInstance_0())
         end associate

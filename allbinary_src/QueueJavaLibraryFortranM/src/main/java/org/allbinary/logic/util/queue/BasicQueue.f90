@@ -1,103 +1,100 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.util.queue
+module BasicQueue_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.util.queue
-unit BasicQueue;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TBasicQueue = class(TObject)
-  public
-    queueVector: TBasicArrayList;
-    procedure InitFields;
-        constructor Create;
-        function offer(anyType: TObject): Boolean; virtual;
-        procedure remove(anyType: TObject); virtual;
-        function removeLast: TObject; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(JObject) :: BasicQueue
+    class(BasicArrayList), pointer :: f_queueVector => null()
+  contains
+    procedure :: jm_offer_1 => BasicQueue_jm_offer_1
+    procedure :: jm_remove_1 => BasicQueue_jm_remove_1
+    procedure :: jm_removeLast_0 => BasicQueue_jm_removeLast_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBasicQueue.InitFields;
-begin
-  Self.queueVector := TBasicArrayListD.Create();
-end;
-    
+  function BasicQueue_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicQueue), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicQueue)
+      jresult => object
+    end select
+  end function
 
-constructor TBasicQueue.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function BasicQueue_jnew_0() result(this)
+    class(BasicQueue), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicQueue'
+    this%f_queueVector => BasicArrayListD_jnew_0()
+        continue
+  end function
 
-// throws Exception
-function TBasicQueue.offer(anyType: TObject): Boolean;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.queueVector.add(TJava.Box(anyType));
-        Exit(True);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function BasicQueue_jm_offer_1(this, j_anyType) result(jresult)
+    class(BasicQueue), target :: this
+    class(JObject), target, optional :: j_anyType
+    logical :: jresult
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_queueVector%jm_add_1(j_anyType)
+        jresult = .true.
+        return
+  end function
 
-procedure TBasicQueue.remove(anyType: TObject);
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.queueVector.remove(anyType);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive subroutine BasicQueue_jm_remove_1(this, j_anyType)
+    class(BasicQueue), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_queueVector%jm_remove_1(j_anyType)
+  end subroutine
 
-function TBasicQueue.removeLast: TObject;
-var
-  anyType: TObject;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        anyType := TJava.Box(Self.queueVector.get((Self.queueVector.size()) - (1)));
-        Self.queueVector.remove(anyType);
-        Exit(TJava.Box(anyType));
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicQueue_jm_removeLast_0(this) result(jresult)
+    class(BasicQueue), target :: this
+    class(JObject), pointer :: jresult
+    class(JObject), pointer :: j_anyType
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_anyType => this%f_queueVector%jm_get_1((this%f_queueVector%jm_size_0() - 1))
+        jdiscardBoolean = this%f_queueVector%jm_remove_1(j_anyType)
+        jresult => j_anyType
+        return
+  end function
+end module BasicQueue_m
 

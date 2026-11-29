@@ -1,69 +1,76 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.template
+module XslData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.template
-unit XslData;
+  type, extends(JObject) :: XslData
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_ROOT_IMPORT_URI
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(XslData), pointer, save :: XslData_jcell_instance => null()
+  logical, save :: XslData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function XslData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(XslData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (XslData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TXslData = class(TObject)
-  public
-    NAME: string;
-    ROOT_IMPORT_URI: string;
-    class var instance: TXslData;
-    procedure InitFields;
-        class function getInstance: TXslData; static;
-        constructor Create;
-  end;
+  function XslData_jstatic_instance() result(jresult)
+    class(XslData), pointer :: jresult
+    if (.not. XslData_jset_instance) then
+      XslData_jset_instance = .true.
+      XslData_jcell_instance => XslData_jnew_0()
+    end if
+    jresult => XslData_jcell_instance
+  end function
 
-implementation
+  subroutine XslData_jsetstatic_instance(jvalue)
+    class(XslData), target, optional :: jvalue
+    XslData_jset_instance = .true.
+    if (present(jvalue)) then
+      XslData_jcell_instance => jvalue
+    else
+      XslData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function XslData_jnew_0() result(this)
+    class(XslData), pointer :: this
+    allocate(this)
+    this%jclass = 'XslData'
+    this%f_NAME = ''
+    this%f_ROOT_IMPORT_URI = ''
+    this%f_NAME = 'XSL_NAME'
+    this%f_ROOT_IMPORT_URI = 'ROOT_IMPORT_URI'
+        continue
+  end function
 
-procedure TXslData.InitFields;
-begin
-  Self.NAME := 'XSL_NAME';
-  Self.ROOT_IMPORT_URI := 'ROOT_IMPORT_URI';
-end;
-    
-
-class function TXslData.getInstance: TXslData;
-begin
-        Exit(TXslData.instance);
-end;
-    
-
-constructor TXslData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TXslData.instance := TXslData.Create();
-  {AB:END}
-
-end.
+  recursive function XslData_jm_getInstance_0() result(jresult)
+    class(XslData), pointer :: jresult
+        jresult => XslData_jstatic_instance()
+        return
+  end function
+end module XslData_m
 

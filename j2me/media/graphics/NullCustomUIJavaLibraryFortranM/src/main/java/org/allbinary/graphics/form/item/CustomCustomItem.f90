@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.form.item
 module CustomCustomItem_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use MyFontProcessor_m
   use UpdateMyFontInterface_m
@@ -20,7 +21,7 @@ module CustomCustomItem_m
   type, extends(UpdateMyFontInterface) :: CustomCustomItem_jas_UpdateMyFontInterface
     class(CustomCustomItem), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => CustomCustomItem_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => CustomCustomItem_jas_UpdateMyFontInterface_jm_updateMe_c6f7f120
   end type
 
 
@@ -34,6 +35,8 @@ contains
     select type (object)
     class is (CustomCustomItem)
       jresult => object
+    class is (CustomCustomItem_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -45,7 +48,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CustomCustomItem_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine CustomCustomItem_jas_UpdateMyFontInterface_jm_updateMe_c6f7f120(this, j_graphics)
     class(CustomCustomItem_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -58,7 +61,7 @@ contains
     class(CustomCustomItem), pointer :: this
     allocate(this)
     this%jclass = 'CustomCustomItem'
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(CustomCustomItem_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
         continue ! super()
   end function

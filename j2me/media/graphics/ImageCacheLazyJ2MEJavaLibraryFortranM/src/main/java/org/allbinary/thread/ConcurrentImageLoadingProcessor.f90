@@ -1,120 +1,76 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.thread
+module ConcurrentImageLoadingProcessor_m
+  use JR_m
+  use ProgressCanvas_m
+  use ProgressCanvasFactory_m
+  use ImageCache_m
+  use LogUtil_m
+  use CommonStrings_m
+  use BaseImageLoadingProcessor_m
+  use ABRunnable_m
+  use ImageThreadPool_m
+  use ThreadPool_m
+  implicit none
+
+  type, extends(BaseImageLoadingProcessor) :: ConcurrentImageLoadingProcessor
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(ABRunnable), pointer :: f_runnable => null()
+  contains
+    procedure :: jm_runTask_0 => ConcurrentImageLoadingProcessor_jm_runTask_0
+  end type
+
+
+contains
+
+  function ConcurrentImageLoadingProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ConcurrentImageLoadingProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ConcurrentImageLoadingProcessor)
+      jresult => object
+    end select
+  end function
+
+  recursive function ConcurrentImageLoadingProcessor_jnew_1(j_imageCache) result(this)
+    class(ImageCache), target, optional :: j_imageCache
+    class(ConcurrentImageLoadingProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'ConcurrentImageLoadingProcessor'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.thread
-unit ConcurrentImageLoadingProcessor;
+        this%f_runnable => ImageCacheRunnable_jnew_1(j_imageCache)
+  end function
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ImageCache, LogUtil, ABRunnable, BaseImageLoadingProcessor;
-
-type
-  {AB:TYPES}
-  TImageCacheRunnable = class(TABRunnable)
-  public
-    imageCache: TImageCache;
-    procedure InitFields;
-        constructor Create(imageCache_: TImageCache);
-        procedure run; override;
-  end;
-  TConcurrentImageLoadingProcessor = class(TBaseImageLoadingProcessor)
-  public
-    logUtil: TLogUtil;
-    runnable: TABRunnable;
-    procedure InitFields;
-        constructor Create(imageCache_: TImageCache);
-        procedure runTask; override;
-  end;
-
-implementation
-uses
-  ImageThreadPool, ProgressCanvas, ProgressCanvasFactory, CommonStrings;
-
-
-{AB:CODE}
-
-procedure TImageCacheRunnable.InitFields;
-begin
-  
-end;
-    
-
-    constructor TImageCacheRunnable.Create(imageCache_: TImageCache);
-begin
-        inherited Create;
-        InitFields;
-            Self.imageCache := imageCache_;
-end;
-    
-
-    procedure TImageCacheRunnable.run;
-var
-  logUtil_: TLogUtil;
-  progressCanvas_: TProgressCanvas;
-  commonStrings_: TCommonStrings;
-begin
-            logUtil_ := TLogUtil.getInstance();
-            try
-                Self.setRunning(True);
-                Self.imageCache.waitForLoadNow();
-                Self.imageCache.loadImages();
-                Self.imageCache.loadRemainingAnimations();
-                Self.setRunning(False);
-                progressCanvas_ := TProgressCanvasFactory.getInstance();
-                if not (progressCanvas_.inProgress) then begin
-                    progressCanvas_.endFromInitialLazyLoadingComplete();
-                end;
-            except
-                on e: SysUtils.Exception do begin
-                Self.setRunning(False);
-                commonStrings_ := TCommonStrings.getInstance();
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.RUN, TJava.Box(e));
-                end;
-            end;
-end;
-
-procedure TConcurrentImageLoadingProcessor.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
-    
-
-constructor TConcurrentImageLoadingProcessor.Create(imageCache_: TImageCache);
-begin
-    inherited Create;
-    InitFields;
-        Self.runnable := TImageCacheRunnable.Create(imageCache_);
-end;
-    
-
-procedure TConcurrentImageLoadingProcessor.runTask;
-begin
-        if not (Self.runnable.isRunning()) then begin
-            TImageThreadPool.getInstance().runTask(Self.runnable);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine ConcurrentImageLoadingProcessor_jm_runTask_0(this)
+    class(ConcurrentImageLoadingProcessor), target :: this
+    class(ThreadPool), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. this%f_runnable%jm_isRunning_0())) then
+            jtemp1 => ImageThreadPool_jm_getInstance_0()
+            call jtemp1%jm_runTask_1(this%f_runnable)
+        end if
+  end subroutine
+end module ConcurrentImageLoadingProcessor_m
 

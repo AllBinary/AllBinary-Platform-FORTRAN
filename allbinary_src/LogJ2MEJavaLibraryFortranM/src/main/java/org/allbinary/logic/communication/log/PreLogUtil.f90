@@ -73,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => NullUtil_jm_getInstance_0()
         call PreLogUtil_jm_putOE_4(j_specialMessage, j_anyType, j_functionName, jtemp1%f_NULL_OBJECT)
   end subroutine
@@ -95,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => CommonStrings_jm_getInstance_0()
         j_className = jtemp2%f_EMPTY
         jtemp3 = JR_className(j_anyType)
@@ -120,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => NullUtil_jm_getInstance_0()
         call PreLogUtil_jm_putSE_4(j_specialMessage, j_className, j_functionName, jtemp6%f_NULL_OBJECT)
   end subroutine
@@ -138,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp7 => LogFormatUtil_jm_getInstance_0()
         j_message = jtemp7%jm_get_4(j_className, j_functionName, j_specialMessage, j_exception)
         call JR_print(PreLogUtil_jstatic_LOG_SUCCESS())

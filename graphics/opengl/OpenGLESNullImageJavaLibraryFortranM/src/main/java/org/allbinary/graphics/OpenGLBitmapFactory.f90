@@ -4,6 +4,7 @@ module OpenGLBitmapFactory_m
   use JR_m
   use IOException_m
   use InputStream_m
+  use Image_m
   use NullUtil_m
   use PlatformBitmapBase_m
   use PlatformBitmapBaseFactory_m

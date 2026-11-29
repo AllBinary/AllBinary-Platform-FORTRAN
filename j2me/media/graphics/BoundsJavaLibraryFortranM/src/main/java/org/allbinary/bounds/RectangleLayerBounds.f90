@@ -17,6 +17,7 @@ module RectangleLayerBounds_m
   use Rectangle_m
   use LayerBounds_m
   use BoundsVisitorInterface_m
+  use GPoint_m
   implicit none
 
   type, extends(LayerBounds) :: RectangleLayerBounds
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_boundsVisitorInterface%jm_getX_0() > this%f_rectangle%jm_getMaxX_0())) then
             call j_boundsVisitorInterface%jm_maxX_0()
         end if

@@ -14,6 +14,7 @@
 ! package org.allbinary.input.motion.button
 module TouchButton_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use FeaturedAnimationInterfaceFactoryInterfaceFactory_m
   use CellPosition_m
@@ -28,6 +29,7 @@ module TouchButton_m
   use CommonStrings_m
   use TouchButtonInput_m
   use TouchButtonResource_m
+  use AnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(Paintable) :: TouchButton
@@ -87,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchButton'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -128,8 +131,8 @@ contains
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jtemp2
     class(AnimationInterfaceFactoryInterface), pointer :: jtemp3
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jtemp4
-        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
-        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
+        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp1 => jtemp2%jm_get_1(j_touchButtonResource%f_RESOURCE)
         jtemp3 => jtemp4%jm_get_1(j_touchButtonResource%f_HINT)
         jresult => TouchButton_jnew_7(j_touchButtonInput, jtemp1%jm_getInstance_1(0), jtemp3%jm_getInstance_1(0), j_rawRectangle, j_cellPosition, j_xBorder, j_yBorder)
@@ -146,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_hintAnimationInterface%jm_paintXY_3(j_graphics, this%f_animationX, this%f_hintAnimationY)
   end subroutine
 
@@ -159,6 +163,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, this%f_animationX, this%f_animationY)
   end subroutine
 
@@ -175,6 +180,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_pointFactory => PointFactory_jm_getInstance_0()
             j_x = (this%f_rawRectangle%jm_getWidth_0() * this%f_cellPositionP%jm_getColumn_0())
@@ -219,6 +225,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_stringUtil => StringUtil_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1('TouchButton: ')

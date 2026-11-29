@@ -14,10 +14,12 @@
 ! package org.allbinary.graphics.draw
 module KeyValueDrawCharArray_m
   use JR_m
+  use Graphics_m
   use CharArrayFactory_m
   use MyFontProcessor_m
   use UpdateMyFontInterface_m
   use UpdateMyFontProcessor_m
+  use Font_m
   implicit none
 
   type, extends(UpdateMyFontInterface) :: KeyValueDrawCharArray
@@ -70,7 +72,7 @@ contains
     class(KeyValueDrawCharArray), target :: this
     class(Graphics), target, optional :: j_graphics
     integer(4) :: j_labelWidth
-    class(JObject), pointer :: jtemp2
+    class(Font), pointer :: jtemp2
         jtemp2 => j_graphics%jm_getFont_0()
         j_labelWidth = (jtemp2%jm_stringWidth_1(this%f_LABEL) - len(this%f_LABEL))
         this%f_valueX = (j_labelWidth + this%f_labelX)
@@ -88,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call j_graphics%jm_drawString_4(this%f_LABEL, this%f_labelX, j_y, 0)
         call j_graphics%jm_drawChars_6(this%f_value, 0, this%f_len, this%f_valueX, j_y, 0)

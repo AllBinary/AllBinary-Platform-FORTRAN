@@ -1,74 +1,71 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-unit CustomMapGeneratorBase;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map.racetrack
+module CustomMapGeneratorBase_m
+  use JR_m
+  use NullUtil_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TCustomMapGeneratorBase = class(TObject)
-  public
-    constructor Create;
-        procedure copyMapIntoCustomMap; virtual;
-        function getCustomMapArray: TArray<TArray<Integer>>; virtual;
-        function getCustomType(column: Integer; row: Integer; currentType: Integer): Integer; virtual;
-  end;
-
-implementation
-uses
-  NullUtil;
+  type, extends(JObject) :: CustomMapGeneratorBase
+  contains
+    procedure :: jm_copyMapIntoCustomMap_0 => CustomMapGeneratorBase_jm_copyMapIntoCustomMap_0
+    procedure :: jm_getCustomMapArray_0 => CustomMapGeneratorBase_jm_getCustomMapArray_0
+    procedure :: jm_getCustomType_3 => CustomMapGeneratorBase_jm_getCustomType_3
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TCustomMapGeneratorBase.Create;
-begin
-  inherited Create;
-end;
-    
+  function CustomMapGeneratorBase_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CustomMapGeneratorBase), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CustomMapGeneratorBase)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-procedure TCustomMapGeneratorBase.copyMapIntoCustomMap;
-begin
-end;
-    
+  function CustomMapGeneratorBase_jnew_0() result(this)
+    class(CustomMapGeneratorBase), pointer :: this
+    allocate(this)
+    this%jclass = 'CustomMapGeneratorBase'
+  end function
 
-function TCustomMapGeneratorBase.getCustomMapArray: TArray<TArray<Integer>>;
-begin
-        Exit(TNullUtil.getInstance().NULL_INT_ARRAY_ARRAY);
-end;
-    
+  recursive subroutine CustomMapGeneratorBase_jm_copyMapIntoCustomMap_0(this)
+    class(CustomMapGeneratorBase), target :: this
+    continue
+  end subroutine
 
-// throws Exception
-function TCustomMapGeneratorBase.getCustomType(column: Integer; row: Integer; currentType: Integer): Integer;
-begin
-        Exit(-1);
-end;
+  recursive function CustomMapGeneratorBase_jm_getCustomMapArray_0(this) result(jresult)
+    class(CustomMapGeneratorBase), target :: this
+    integer(4), allocatable :: jresult(:,:)
+    class(NullUtil), pointer :: jtemp1
+        jtemp1 => NullUtil_jm_getInstance_0()
+        jresult = jtemp1%f_NULL_INT_ARRAY_ARRAY
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function CustomMapGeneratorBase_jm_getCustomType_3(this, j_column, j_row, j_currentType) result(jresult)
+    class(CustomMapGeneratorBase), target :: this
+    integer(4), value :: j_column
+    integer(4), value :: j_row
+    integer(4), value :: j_currentType
+    integer(4) :: jresult
+        jresult = (-1)
+        return
+  end function
+end module CustomMapGeneratorBase_m
 

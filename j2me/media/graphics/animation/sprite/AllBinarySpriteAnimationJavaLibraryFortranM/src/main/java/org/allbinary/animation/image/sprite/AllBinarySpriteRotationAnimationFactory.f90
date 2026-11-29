@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image.sprite
 module AllBinarySpriteRotationAnimationFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use ProceduralAnimationInterfaceFactoryInterface_m
@@ -31,14 +33,14 @@ module AllBinarySpriteRotationAnimationFactory_m
     procedure :: jm_init_2 => AllBinarySpriteRotationAnimationFactory_jm_init_2
     procedure :: jm_initWH_2 => AllBinarySpriteRotationAnimationFactory_jm_initWH_2
     procedure :: jm_getInstance_1 => AllBinarySpriteRotationAnimationFactory_jm_getInstance_1
-    procedure :: jm_getInstanceAnimation_1 => AllBinarySpriteRotationAnimationFactory_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => AllBinarySpriteRotationAnimationFactory_jm_getInstance_41b07053
   end type
 
   ! AllBinarySpriteRotationAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: AllBinarySpriteRotationAnimationFactory_jas_Procedural_0827cd18
     class(AllBinarySpriteRotationAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => AllBinarySpriteRotationAnimationFactory_jas_Procedural_c3389540
   end type
 
 
@@ -52,19 +54,21 @@ contains
     select type (object)
     class is (AllBinarySpriteRotationAnimationFactory)
       jresult => object
+    class is (AllBinarySpriteRotationAnimationFactory_jas_Procedural_0827cd18)
+      jresult => object%jtarget
     end select
   end function
 
-  function AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function AllBinarySpriteRotationAnimationFactory_jas_Procedural_f81133bd(object) result(jresult)
     class(AllBinarySpriteRotationAnimationFactory), target :: object
-    class(AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(AllBinarySpriteRotationAnimationFactory_jas_Procedural_0827cd18), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'AllBinarySpriteRotationAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(AllBinarySpriteRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function AllBinarySpriteRotationAnimationFactory_jas_Procedural_c3389540(this, j_animationInterface) result(jresult)
+    class(AllBinarySpriteRotationAnimationFactory_jas_Procedural_0827cd18), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
@@ -86,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AllBinarySpriteRotationAnimationFactory'
     this%f_animationFactorySpriteScaleUtil => AnimationFactorySpriteScaleUtil_jm_getInstance_0()
@@ -109,6 +114,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_spriteRotationAnimationFactory => AllBinarySpriteRotationAnimationFactory_jnew_7(j_image, PrimitiveIntUtil_jm_getArrayInstance_0(), (shifta(j_image%jm_getHeight_0(), iand(2, 31))), (shifta(j_image%jm_getHeight_0(), iand(2, 31))), 0, 0, j_animationBehaviorFactory)
         call j_spriteRotationAnimationFactory%jm_initWH_2(j_dx, j_dy)
         jresult => j_spriteRotationAnimationFactory
@@ -137,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_spriteRotationAnimationFactory => AllBinarySpriteRotationAnimationFactory_jnew_7(j_image, PrimitiveIntUtil_jm_getArrayInstance_0(), j_image%jm_getHeight_0(), j_image%jm_getHeight_0(), 0, 0, j_animationBehaviorFactory)
         call j_spriteRotationAnimationFactory%jm_init_2(j_dx, j_dy)
         jresult => j_spriteRotationAnimationFactory
@@ -157,6 +164,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_spriteRotationAnimationFactory => AllBinarySpriteRotationAnimationFactory_jnew_7(j_image, PrimitiveIntUtil_jm_getArrayInstance_0(), (shifta(j_image%jm_getHeight_0(), iand(2, 31))), (shifta(j_image%jm_getHeight_0(), iand(2, 31))), 0, 0, j_animationBehaviorFactory)
         call j_spriteRotationAnimationFactory%jm_init_2(j_dx, j_dy)
         jresult => j_spriteRotationAnimationFactory
@@ -198,6 +206,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_init_2(j_dx, j_dy)
         this%f_animationFactoryInitializationVisitor%f_dx = (this%f_animationFactoryInitializationVisitor%f_dx + ((-this%f_animationFactoryInitializationVisitor%f_width) / 5))
         this%f_animationFactoryInitializationVisitor%f_dy = (this%f_animationFactoryInitializationVisitor%f_dy + ((-this%f_animationFactoryInitializationVisitor%f_height) / 5))
@@ -208,8 +217,13 @@ contains
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
     class(Sprite), pointer :: j_sprite
+    logical :: jsc_N71380
         j_sprite => this%f_animationFactorySpriteScaleUtil%jm_createImage_5(this%jm_getImage_0(), this%f_animationFactoryInitializationVisitor%f_width, this%f_animationFactoryInitializationVisitor%f_height, this%f_scaleProperties%f_scaleWidth, this%f_scaleProperties%f_scaleHeight)
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+        jsc_N71380 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N71380) then
+            jsc_N71380 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N71380) then
             jresult => AllBinaryAdjustedSpriteRotationAnimation_jnew_5(j_sprite, this%jm_getImage_0(), this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
             return
         else
@@ -218,7 +232,7 @@ contains
         end if
   end function
 
-  recursive function AllBinarySpriteRotationAnimationFactory_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
+  recursive function AllBinarySpriteRotationAnimationFactory_jm_getInstance_41b07053(this, j_animationInterface) result(jresult)
     class(AllBinarySpriteRotationAnimationFactory), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult

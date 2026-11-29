@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => AnalogLocationInputFactory_jm_getInstance_0()
         j_analogLocationInput => jtemp1%jm_getInstanceForPlayer_1(this%f_playerInputId)
         call j_analogLocationInputProcessor%jm_process_2(j_allbinaryLayerManager, j_analogLocationInput)

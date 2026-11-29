@@ -2,6 +2,8 @@
 ! package org.allbinary.view
 module EmulatorViewInterface_m
   use JR_m
+  use Displayable_m
+  use MIDlet_m
   implicit none
 
   type, extends(JObject) :: EmulatorViewInterface

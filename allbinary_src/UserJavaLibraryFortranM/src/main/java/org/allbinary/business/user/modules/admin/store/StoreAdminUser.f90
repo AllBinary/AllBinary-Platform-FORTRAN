@@ -1,72 +1,93 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.admin.store
+module StoreAdminUser_m
+  use JR_m
+  use HashMap_m
+  use User_m
+  use WeblisketSessionInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.admin.store
-unit StoreAdminUser;
+  type, extends(User) :: StoreAdminUser
+  contains
+    procedure :: jm_validateSession_1 => StoreAdminUser_jm_validateSession_1
+    procedure :: jm_updateSession_1 => StoreAdminUser_jm_updateSession_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, User, WeblisketSessionInterface;
+  function StoreAdminUser_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreAdminUser), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreAdminUser)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStoreAdminUser = class(TUser)
-  public
-        constructor Create; overload;
-        constructor Create(userHashMap: TJavaHashMap<TObject, TObject>); overload;
-        procedure validateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-        procedure updateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-  end;
+  recursive function StoreAdminUser_jnew_0() result(this)
+    class(StoreAdminUser), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreAdminUser'
+        continue ! super()
+  end function
 
-implementation
+  recursive function StoreAdminUser_jnew_1(j_userHashMap) result(this)
+    class(HashMap), target, optional :: j_userHashMap
+    class(StoreAdminUser), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreAdminUser'
+        continue ! super()
+  end function
 
-{AB:CODE}
-    
+  recursive subroutine StoreAdminUser_jm_validateSession_1(this, j_weblisketSession)
+    class(StoreAdminUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%User%jm_validateSession_1(j_weblisketSession)
+        call this%jm_updateSession_1(j_weblisketSession)
+  end subroutine
 
-constructor TStoreAdminUser.Create;
-begin
-        inherited Create();
-end;
-    
+  recursive subroutine StoreAdminUser_jm_updateSession_1(this, j_weblisketSession)
+    class(StoreAdminUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_weblisketSession%jm_setStoreName_1(this%jm_getPermissions_0())
+  end subroutine
+end module StoreAdminUser_m
 
-constructor TStoreAdminUser.Create(userHashMap: TJavaHashMap<TObject, TObject>);
-begin
-        inherited Create(userHashMap);
-end;
-    
-
-procedure TStoreAdminUser.validateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        inherited validateSession(weblisketSession);
-        Self.updateSession(weblisketSession);
-end;
-    
-
-procedure TStoreAdminUser.updateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        weblisketSession.setStoreName(Self.getPermissions());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function StoreAdminUser_jnew_0_jext() result(this)
+  use StoreAdminUser_m, only: JObject, StoreAdminUser_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => StoreAdminUser_jnew_0()
+end function
 

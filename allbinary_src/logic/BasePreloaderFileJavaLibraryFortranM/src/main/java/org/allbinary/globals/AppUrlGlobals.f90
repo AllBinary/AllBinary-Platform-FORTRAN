@@ -90,8 +90,13 @@ contains
   recursive subroutine AppUrlGlobals_jm_setWebappPath_1(this, j_path)
     class(AppUrlGlobals), target :: this
     character(len=*), intent(in) :: j_path
+    logical :: jsc_N66056
         this%f_path = j_path
-        if ((.not. ((JR_endsWith(this%f_path, JR_unescape('\\')) .or. JR_endsWith(this%f_path, '/'))))) then
+        jsc_N66056 = JR_endsWith(this%f_path, JR_unescape('\\'))
+        if (.not. jsc_N66056) then
+            jsc_N66056 = JR_endsWith(this%f_path, '/')
+        end if
+        if ((.not. (jsc_N66056))) then
             this%f_path = (this%f_path // JR_unescape('\\'))
         end if
   end subroutine

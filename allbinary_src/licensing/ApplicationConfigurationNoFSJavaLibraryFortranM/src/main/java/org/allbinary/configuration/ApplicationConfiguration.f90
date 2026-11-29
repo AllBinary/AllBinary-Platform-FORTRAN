@@ -76,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ApplicationConfiguration'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -106,6 +107,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFullscreen_1(.true.)
         call this%jm_setProgressBarView_1(.false.)
         call this%jm_setShowTitleBar_1(.false.)
@@ -129,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => MainFeatureFactory_jm_getInstance_0()
         if (JR_same(j_gameFeature, jtemp3%f_FULL_SCREEN)) then
             j_features => Features_jm_getInstance_0()
@@ -196,6 +199,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('isFullscreen: ')
         jdiscardRef => j_stringBuffer%jm_appendboolean_1(this%jm_isFullscreen_0())

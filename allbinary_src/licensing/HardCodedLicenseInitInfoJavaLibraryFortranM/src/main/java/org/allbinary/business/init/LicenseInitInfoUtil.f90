@@ -116,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_licenseInitInfo => LicenseInitInfo_jnew_0()
         call j_licenseInitInfo%jm_clearServers_0()
         call j_licenseInitInfo%jm_addServer_1(this%f_OFFICIAL_ALLBINARY_SERVICES_SERVER)

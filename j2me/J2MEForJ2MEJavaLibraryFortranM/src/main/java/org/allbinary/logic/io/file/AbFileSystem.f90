@@ -140,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (present(j_closeable)) then
                 j_inputStream => InputStream_jcast(j_closeable)

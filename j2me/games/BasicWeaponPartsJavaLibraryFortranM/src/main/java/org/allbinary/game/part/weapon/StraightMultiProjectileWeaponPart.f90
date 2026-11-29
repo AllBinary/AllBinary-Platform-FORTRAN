@@ -68,7 +68,7 @@ contains
         this%f_weaponLayerCircularStaticPool => j_weaponLayerCircularStaticPool
   end function
 
-  recursive function StraightMultiProjectileWeaponPart_jm_createStraightMultiProjectileWeaponPart_2(j_animationInterface, j_weaponLayerCircularStaticPool) result(jresult)
+  recursive function StraightMultiProjectileWeaponPart_jm_createStraightMul_25e34eba(j_animationInterface, j_weaponLayerCircularStaticPool) result(jresult)
     class(Animation), target, optional :: j_animationInterface
     class(WeaponLayerCircularPool), target, optional :: j_weaponLayerCircularStaticPool
     class(StraightMultiProjectileWeaponPart), pointer :: jresult
@@ -103,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_sourceLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_reducedWidth = (((j_sourceLayerInterface%jm_getWidth_0() * 8) / 10))
         j_halfWidth = (shifta(j_reducedWidth, iand(1, 31)))

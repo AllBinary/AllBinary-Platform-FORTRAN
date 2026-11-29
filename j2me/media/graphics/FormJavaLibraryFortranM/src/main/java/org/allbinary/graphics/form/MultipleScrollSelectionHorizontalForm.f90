@@ -2,6 +2,8 @@
 ! package org.allbinary.graphics.form
 module MultipleScrollSelectionHorizontalForm_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use J2MEUtil_m
   use Rectangle_m
   use BasicColor_m
@@ -45,7 +47,7 @@ module MultipleScrollSelectionHorizontalForm_m
   type, extends(UpdateMyFontInterface) :: MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface
     class(MultipleScrollSelectionHorizontalForm), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => MultipleScrollSelectionHorizontalForm_jas_UpdateMyFont_3523301e
   end type
 
 
@@ -59,10 +61,12 @@ contains
     select type (object)
     class is (MultipleScrollSelectionHorizontalForm)
       jresult => object
+    class is (MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
-  function MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface_jnew(object) result(jresult)
+  function MultipleScrollSelectionHorizontalForm_jas_UpdateMyFont_819ec32b(object) result(jresult)
     class(MultipleScrollSelectionHorizontalForm), target :: object
     class(MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface), pointer :: jresult
     allocate(jresult)
@@ -70,7 +74,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine MultipleScrollSelectionHorizontalForm_jas_UpdateMyFont_3523301e(this, j_graphics)
     class(MultipleScrollSelectionHorizontalForm_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -84,6 +88,7 @@ contains
     class(BasicColor), target, optional :: j_backgroundBasicColor
     class(BasicColor), target, optional :: j_foregroundBasicColor
     class(MultipleScrollSelectionHorizontalForm), pointer :: this
+    logical :: jsc_N69360
     class(BasicColorFactory), pointer :: jtemp1
     allocate(this)
     this%jclass = 'MultipleScrollSelectionHorizontalForm'
@@ -91,11 +96,15 @@ contains
     this%f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable => ItemIndexPaintable_jm_getInstance_0()
     jtemp1 => BasicColorFactory_jm_getInstance_0()
     this%f_backgroundColor = jtemp1%f_TRANSPARENT_GREY%jm_intValue_0()
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(MultipleScrollSelectionHorizontalForm_jas_UpdateMyFont_819ec32b(this))
     this%f_logged = .false.
     this%f_fontHeight = 0
         continue ! super()
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N69360 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N69360) then
+            jsc_N69360 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N69360) then
             continue
         else
             this%f_rectPaintable => MultipleScrollSelectionFormRectPaintable_jnew_1(this)
@@ -119,6 +128,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scrollSelectionForm => MultipleScrollSelectionHorizontalForm_jnew_6(j_title, j_items, ItemPaintableFactory_jm_getInstance_0(), j_border, j_backgroundBasicColor, j_foregroundBasicColor)
         call j_scrollSelectionForm%jm_init_2(j_rectangle, j_formType)
         jresult => j_scrollSelectionForm
@@ -135,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setColor_1(this%f_backgroundColor)
         call j_graphics%jm_fillRect_4(this%f_x, this%f_y, this%f_rectangle%jm_getWidth_0(), this%f_rectangle%jm_getHeight_0())
   end subroutine
@@ -151,6 +162,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ScrollSelectionForm%jm_init_2(j_rectangle, j_formType)
         j_formTypeFactory => FormTypeFactory_jm_getInstance_0()
         if (JR_same(j_formType, j_formTypeFactory%f_HORIZONTAL_FORM)) then
@@ -189,6 +201,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_dx2 = (this%jm_paintItem_5(j_graphics, j_index, j_item, j_dx, j_dy) + this%f_border)
         call this%f_paintable%jm_paint_4(j_graphics, j_index, j_dx, j_dy)
         j_dx = j_dx2
@@ -211,7 +224,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%jm_paintItem_5(j_graphics, j_index, j_item, j_dx, j_dy)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardInt = this%jm_paintItem_5(j_graphics, j_index, j_item, j_dx, j_dy)
         call this%f_paintable%jm_paint_4(j_graphics, j_index, j_dx, j_dy)
         jresult = j_dx
         return
@@ -243,6 +257,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_myFontProcessor%jm_process_1(j_graphics)
             j_start = this%jm_getStartIndex_0()

@@ -1,97 +1,100 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.displayable.canvas
+module PreGameSelectorPaintable_m
+  use JR_m
+  use Graphics_m
+  use BasicColorFactory_m
+  use DisplayInfoSingleton_m
+  use CanvasDrawLineString_m
+  use InitUpdatePaintable_m
+  use PreGameScrollSelectionForm_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.displayable.canvas
-unit PreGameSelectorPaintable;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, CanvasDrawLineString, InitUpdatePaintable, PreGameScrollSelectionForm;
-
-type
-  {AB:TYPES}
-  TPreGameSelectorPaintable = class(TInitUpdatePaintable)
-  public
-    title: string;
-    canvasDrawLineString: TCanvasDrawLineString;
-    preGameScrollSelectionForm: TPreGameScrollSelectionForm;
-    procedure InitFields;
-        constructor Create(title: string; preGameScrollSelectionForm_: TPreGameScrollSelectionForm);
-        procedure update; override;
-        procedure paint(graphics_: TGraphics); override;
-        function getPreGameSelectionForm: TPreGameScrollSelectionForm; virtual;
-  end;
-
-implementation
-uses
-  BasicColorFactory, DisplayInfoSingleton;
+  type, extends(InitUpdatePaintable) :: PreGameSelectorPaintable
+    character(len=:), allocatable :: f_title
+    class(CanvasDrawLineString), pointer :: f_canvasDrawLineString => null()
+    class(PreGameScrollSelectionForm), pointer :: f_preGameScrollSelectionForm => null()
+  contains
+    procedure :: jm_update_0 => PreGameSelectorPaintable_jm_update_0
+    procedure :: jm_paint_1 => PreGameSelectorPaintable_jm_paint_1
+    procedure :: jm_getPreGameSelectionForm_0 => PreGameSelectorPaintable_jm_getPreGameSelectionForm_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPreGameSelectorPaintable.InitFields;
-begin
-  
-  
-  
-end;
+  function PreGameSelectorPaintable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PreGameSelectorPaintable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PreGameSelectorPaintable)
+      jresult => object
+    end select
+  end function
+
+  recursive function PreGameSelectorPaintable_jnew_2(j_title, j_preGameScrollSelectionForm) result(this)
+    character(len=*), intent(in) :: j_title
+    class(PreGameScrollSelectionForm), target, optional :: j_preGameScrollSelectionForm
+    class(PreGameSelectorPaintable), pointer :: this
+    class(DisplayInfoSingleton), pointer :: j_displayInfo
+    allocate(this)
+    this%jclass = 'PreGameSelectorPaintable'
+    this%f_title = ''
     
-
-constructor TPreGameSelectorPaintable.Create(title: string; preGameScrollSelectionForm_: TPreGameScrollSelectionForm);
-var
-  displayInfo: TDisplayInfoSingleton;
-begin
-    inherited Create;
-    InitFields;
-        Self.title := title;
-        displayInfo := TDisplayInfoSingleton.getInstance();
-        Self.canvasDrawLineString := TCanvasDrawLineString.Create(displayInfo.getLastHalfWidth(), 0);
-        Self.preGameScrollSelectionForm := preGameScrollSelectionForm_;
-end;
     
-
-procedure TPreGameSelectorPaintable.update;
-var
-  displayInfo: TDisplayInfoSingleton;
-begin
-        displayInfo := TDisplayInfoSingleton.getInstance();
-        Self.canvasDrawLineString := TCanvasDrawLineString.Create(displayInfo.getLastHalfWidth(), 0);
-end;
     
+        this%f_title = j_title
+        j_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
+        this%f_canvasDrawLineString => CanvasDrawLineString_jnew_2(j_displayInfo%jm_getLastHalfWidth_0(), 0)
+        this%f_preGameScrollSelectionForm => j_preGameScrollSelectionForm
+  end function
 
-procedure TPreGameSelectorPaintable.paint(graphics_: TGraphics);
-begin
-        graphics_.setColor(TBasicColorFactory.getInstance().WHITE.intValue());
-        Self.canvasDrawLineString.paint(graphics_, Self.title, 0);
-        Self.getPreGameSelectionForm().paint(graphics_);
-end;
-    
+  recursive subroutine PreGameSelectorPaintable_jm_update_0(this)
+    class(PreGameSelectorPaintable), target :: this
+    class(DisplayInfoSingleton), pointer :: j_displayInfo
+        j_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
+        this%f_canvasDrawLineString => CanvasDrawLineString_jnew_2(j_displayInfo%jm_getLastHalfWidth_0(), 0)
+  end subroutine
 
-function TPreGameSelectorPaintable.getPreGameSelectionForm: TPreGameScrollSelectionForm;
-begin
-        Exit(Self.preGameScrollSelectionForm);
-end;
+  recursive subroutine PreGameSelectorPaintable_jm_paint_1(this, j_graphics)
+    class(PreGameSelectorPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(BasicColorFactory), pointer :: jtemp1
+    class(PreGameScrollSelectionForm), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => BasicColorFactory_jm_getInstance_0()
+        call j_graphics%jm_setColor_1(jtemp1%f_WHITE%jm_intValue_0())
+        call this%f_canvasDrawLineString%jm_paint_3(j_graphics, this%f_title, 0)
+        jtemp2 => this%jm_getPreGameSelectionForm_0()
+        call jtemp2%jm_paint_1(j_graphics)
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PreGameSelectorPaintable_jm_getPreGameSelectionForm_0(this) result(jresult)
+    class(PreGameSelectorPaintable), target :: this
+    class(PreGameScrollSelectionForm), pointer :: jresult
+        jresult => this%f_preGameScrollSelectionForm
+        return
+  end function
+end module PreGameSelectorPaintable_m
 

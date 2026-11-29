@@ -21,6 +21,7 @@ module MenuListener_m
   contains
     procedure :: jm_open_0 => MenuListener_jm_open_0
     procedure :: jm_close_0 => MenuListener_jm_close_0
+    procedure :: jm_getSourceId_0 => MenuListener_jm_getSourceId_0
   end type
 
 
@@ -52,5 +53,11 @@ contains
     class(MenuListener), target :: this
     error stop 'AbstractMethodError: MenuListener.close'
   end subroutine
+
+  recursive function MenuListener_jm_getSourceId_0(this) result(jresult)
+    class(MenuListener), target :: this
+    integer(4) :: jresult
+    error stop 'AbstractMethodError: MenuListener.getSourceId'
+  end function
 end module MenuListener_m
 

@@ -1,204 +1,201 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log.config
+module LoggingInitInfo_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use LogConfig_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log.config
-unit LoggingInitInfo;
+  type, extends(JObject) :: LoggingInitInfo
+  contains
+    procedure :: jm_isValid_0 => LoggingInitInfo_jm_isValid_0
+    procedure :: jm_getNumberOfLogConfigs_0 => LoggingInitInfo_jm_getNumberOfLogConfigs_0
+    procedure :: jm_toString_0 => LoggingInitInfo_jm_toString_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(BasicArrayList), pointer, save :: LoggingInitInfo_jcell_logConfigInfoList => null()
+  logical, save :: LoggingInitInfo_jset_logConfigInfoList = .false.
+  logical, save :: LoggingInitInfo_jcell_hasRead
+  logical, save :: LoggingInitInfo_jset_hasRead = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
+  function LoggingInitInfo_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LoggingInitInfo), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LoggingInitInfo)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TLoggingInitInfo = class(TObject)
-  public
-    class var logConfigInfoList: TBasicArrayList;
-    class var hasRead: Boolean;
-        constructor Create;
-        class procedure write; static;
-        class procedure read; static;
-        class procedure setHasRead(value: Boolean); static;
-        class procedure updateIfNeeded; static;
-        function isValid: Boolean; virtual;
-        class procedure set_(logConfigInfoList: TBasicArrayList); static;
-        class function get: TBasicArrayList; static;
-        class function getTypeList: TBasicArrayList; static;
-        function getNumberOfLogConfigs: Integer; virtual;
-        function toString: string; virtual;
-  end;
+  function LoggingInitInfo_jstatic_logConfigInfoList() result(jresult)
+    class(BasicArrayList), pointer :: jresult
+    if (.not. LoggingInitInfo_jset_logConfigInfoList) then
+      LoggingInitInfo_jset_logConfigInfoList = .true.
+      LoggingInitInfo_jcell_logConfigInfoList => null()
+    end if
+    jresult => LoggingInitInfo_jcell_logConfigInfoList
+  end function
 
-implementation
-uses
-  LogConfig, BasicArrayListD;
+  subroutine LoggingInitInfo_jsetstatic_logConfigInfoList(jvalue)
+    class(BasicArrayList), target, optional :: jvalue
+    LoggingInitInfo_jset_logConfigInfoList = .true.
+    if (present(jvalue)) then
+      LoggingInitInfo_jcell_logConfigInfoList => jvalue
+    else
+      LoggingInitInfo_jcell_logConfigInfoList => null()
+    end if
+  end subroutine
 
+  function LoggingInitInfo_jstatic_hasRead() result(jresult)
+    logical :: jresult
+    if (.not. LoggingInitInfo_jset_hasRead) then
+      LoggingInitInfo_jset_hasRead = .true.
+      LoggingInitInfo_jcell_hasRead = .false.
+    end if
+    jresult = LoggingInitInfo_jcell_hasRead
+  end function
 
-{AB:CODE}
-    
+  subroutine LoggingInitInfo_jsetstatic_hasRead(jvalue)
+    logical, value :: jvalue
+    LoggingInitInfo_jset_hasRead = .true.
+    LoggingInitInfo_jcell_hasRead = jvalue
+  end subroutine
 
-constructor TLoggingInitInfo.Create;
-begin
-    inherited Create;
-end;
-    
+  recursive function LoggingInitInfo_jnew_0() result(this)
+    class(LoggingInitInfo), pointer :: this
+    allocate(this)
+    this%jclass = 'LoggingInitInfo'
+        continue
+  end function
 
-// throws Exception
-class procedure TLoggingInitInfo.write;
-begin
-    TJava.MonitorEnter(nil);
-    try
-        try
-            TLoggingInitInfo.hasRead := False;
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-    finally
-    TJava.MonitorExit(nil);
-    end;
-end;
-    
+  recursive subroutine LoggingInitInfo_jm_write_0()
+        continue ! try
+            call LoggingInitInfo_jsetstatic_hasRead(.false.)
+  end subroutine
 
-// throws Exception
-class procedure TLoggingInitInfo.read;
-begin
-    TJava.MonitorEnter(nil);
-    try
-        try
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-    finally
-    TJava.MonitorExit(nil);
-    end;
-end;
-    
+  recursive subroutine LoggingInitInfo_jm_read_0()
+        continue ! try
+            continue
+  end subroutine
 
-class procedure TLoggingInitInfo.setHasRead(value: Boolean);
-begin
-    TJava.MonitorEnter(nil);
-    try
-        TLoggingInitInfo.hasRead := value;
-    finally
-    TJava.MonitorExit(nil);
-    end;
-end;
-    
+  recursive subroutine LoggingInitInfo_jm_setHasRead_1(j_value)
+    logical, value :: j_value
+        call LoggingInitInfo_jsetstatic_hasRead(j_value)
+  end subroutine
 
-// throws Exception
-class procedure TLoggingInitInfo.updateIfNeeded;
-begin
-    TJava.MonitorEnter(nil);
-    try
-        if not (TLoggingInitInfo.hasRead) then begin
-            TLoggingInitInfo.read();
-            TLoggingInitInfo.hasRead := True;
-            if (TLoggingInitInfo.logConfigInfoList) = (nil) then begin
-                raise SysUtils.Exception.Create('Read Failed');
-            end;
-        end;
-    finally
-    TJava.MonitorExit(nil);
-    end;
-end;
-    
+  recursive subroutine LoggingInitInfo_jm_updateIfNeeded_0()
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. LoggingInitInfo_jstatic_hasRead())) then
+            call LoggingInitInfo_jm_read_0()
+            call LoggingInitInfo_jsetstatic_hasRead(.true.)
+            if ((.not. associated(LoggingInitInfo_jstatic_logConfigInfoList()))) then
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+        end if
+  end subroutine
 
-function TLoggingInitInfo.isValid: Boolean;
-begin
-        try
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function LoggingInitInfo_jm_isValid_0(this) result(jresult)
+    class(LoggingInitInfo), target :: this
+    logical :: jresult
+        continue ! try
+            jresult = .true.
+            return
+  end function
 
-class procedure TLoggingInitInfo.set_(logConfigInfoList: TBasicArrayList);
-begin
-    TJava.MonitorEnter(nil);
-    try
-        TLoggingInitInfo.logConfigInfoList := logConfigInfoList;
-    finally
-    TJava.MonitorExit(nil);
-    end;
-end;
-    
+  recursive subroutine LoggingInitInfo_jm_set_1(j_logConfigInfoList)
+    class(BasicArrayList), target, optional :: j_logConfigInfoList
+        call LoggingInitInfo_jsetstatic_logConfigInfoList(j_logConfigInfoList)
+  end subroutine
 
-// throws Exception
-class function TLoggingInitInfo.get: TBasicArrayList;
-begin
-        TLoggingInitInfo.updateIfNeeded();
-        Exit(TLoggingInitInfo.logConfigInfoList);
-end;
-    
+  recursive function LoggingInitInfo_jm_get_0() result(jresult)
+    class(BasicArrayList), pointer :: jresult
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call LoggingInitInfo_jm_updateIfNeeded_0()
+        jresult => LoggingInitInfo_jstatic_logConfigInfoList()
+        return
+  end function
 
-// throws Exception
-class function TLoggingInitInfo.getTypeList: TBasicArrayList;
-var
-  allLogTypeVector: TBasicArrayList;
-  size: Integer;
-  logConfigInfo: TLogConfig;
-  logTypeVector: TBasicArrayList;
-  index: Integer;
-begin
-        TLoggingInitInfo.updateIfNeeded();
-        allLogTypeVector := TBasicArrayListD.Create();
-        size := TLoggingInitInfo.logConfigInfoList.size();
-        for index := 0 to size - 1 do begin
-            logConfigInfo := TLogConfig(TJava.ToObject(TLoggingInitInfo.logConfigInfoList.objectArray[index]));
-            logTypeVector := logConfigInfo.getTypeVector();
-            if logConfigInfo.isEnabled() then begin
-                allLogTypeVector.addAllList(logTypeVector);
-            end;
-        end;
-        Exit(allLogTypeVector);
-end;
-    
+  recursive function LoggingInitInfo_jm_getTypeList_0() result(jresult)
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_allLogTypeVector
+    integer(4) :: j_size
+    class(LogConfig), pointer :: j_logConfigInfo
+    class(BasicArrayList), pointer :: j_logTypeVector
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call LoggingInitInfo_jm_updateIfNeeded_0()
+        j_allLogTypeVector => BasicArrayListD_jnew_0()
+        associate (jstaticref1 => LoggingInitInfo_jstatic_logConfigInfoList())
+        j_size = jstaticref1%jm_size_0()
+        end associate
+        j_index = 0
+        do while ((j_index < j_size))
+            associate (jstaticref2 => LoggingInitInfo_jstatic_logConfigInfoList())
+            j_logConfigInfo => LogConfig_jcast(jstaticref2%f_objectArray((j_index) + 1)%v)
+            end associate
+            j_logTypeVector => j_logConfigInfo%jm_getTypeVector_0()
+            if (j_logConfigInfo%jm_isEnabled_0()) then
+                jdiscardBoolean = j_allLogTypeVector%jm_addAllList_1(j_logTypeVector)
+            end if
+            j_index = j_index + 1
+        end do
+        jresult => j_allLogTypeVector
+        return
+  end function
 
-// throws Exception
-function TLoggingInitInfo.getNumberOfLogConfigs: Integer;
-begin
-        Exit(TLoggingInitInfo.logConfigInfoList.size());
-end;
-    
+  recursive function LoggingInitInfo_jm_getNumberOfLogConfigs_0(this) result(jresult)
+    class(LoggingInitInfo), target :: this
+    integer(4) :: jresult
+        associate (jstaticref3 => LoggingInitInfo_jstatic_logConfigInfoList())
+        jresult = jstaticref3%jm_size_0()
+        end associate
+        return
+  end function
 
-function TLoggingInitInfo.toString: string;
-begin
-        try
-            Exit(nil);
-        except
-            on e: SysUtils.Exception do begin
-            Exit('Error');
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLoggingInitInfo.logConfigInfoList := nil;
-  TLoggingInitInfo.hasRead := False;
-  {AB:END}
-
-end.
+  recursive function LoggingInitInfo_jm_toString_0(this) result(jresult)
+    class(LoggingInitInfo), target :: this
+    character(len=:), allocatable :: jresult
+        continue ! try
+            jresult = null()
+            return
+  end function
+end module LoggingInitInfo_m
 

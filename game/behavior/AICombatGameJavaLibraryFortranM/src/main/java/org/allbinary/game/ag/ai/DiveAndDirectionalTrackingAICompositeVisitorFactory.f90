@@ -20,7 +20,7 @@ module DiveAndDirectionalTrackingAICompositeVisitorFactory_m
 
   type, extends(JObject) :: DiveAndDirectionalTrackingAICompositeVisitorFactory
   contains
-    procedure :: jm_getInstance_1 => DiveAndDirectionalTrackingAICompositeVisitorFactory_jm_getInstance_1
+    procedure :: jm_getInstance_1 => DiveAndDirectionalTrackingAICompositeVisitorFactory_jm_26808603
   end type
 
 
@@ -43,7 +43,7 @@ contains
     this%jclass = 'DiveAndDirectionalTrackingAICompositeVisitorFactory'
   end function
 
-  recursive function DiveAndDirectionalTrackingAICompositeVisitorFactory_jm_getInstance_1(this, j_diveBombAI) result(jresult)
+  recursive function DiveAndDirectionalTrackingAICompositeVisitorFactory_jm_26808603(this, j_diveBombAI) result(jresult)
     class(DiveAndDirectionalTrackingAICompositeVisitorFactory), target :: this
     class(DiveAndDirectionalTrackingAI), target, optional :: j_diveBombAI
     class(Visitor), pointer :: jresult

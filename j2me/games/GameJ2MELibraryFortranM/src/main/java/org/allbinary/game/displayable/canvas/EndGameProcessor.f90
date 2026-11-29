@@ -21,6 +21,8 @@ module EndGameProcessor_m
   use GameStateFactory_m
   use NullPaintable_m
   use AllBinaryGameCanvas_m
+  use TimeDelayHelper_m
+  use HighScoresPaintable_m
   implicit none
 
   type, extends(Processor) :: EndGameProcessor
@@ -69,10 +71,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_gameCanvas%jm_isHighScoreSubmitted_0()) then
             jtemp1 => this%f_gameCanvas%jm_getGameStateTimeHelper_0()
             if (jtemp1%jm_isElapsedTNT_1(this%f_WAIT)) then
-                if ((this%f_gameCanvas%jm_getGameState_0() == this%f_gameStateFactory%f_SHOW_END_RESULT_GAME_STATE)) then
+                if (JR_same(this%f_gameCanvas%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_END_RESULT_GAME_STATE)) then
                     j_highScoresBase => HighScoresHelperBase_jcast(this%f_gameCanvas%f_highScoresHelper)
                     j_highScores => j_highScoresBase%jm_getSelectedHighScores_0()
                     if ((.not. JR_same(j_highScores, NullHighScoresSingletonFactory_jm_getInstance_0()))) then
@@ -82,7 +85,7 @@ contains
                         call this%f_gameCanvas%jm_setGameState_1(this%f_gameStateFactory%f_SHOW_HIGH_SCORE_GAME_STATE)
                         call this%f_gameCanvas%jm_setHighScoresPaintable_1(this%f_gameCanvas%jm_getRealHighScoresPaintable_0())
                     end if
-                else if ((this%f_gameCanvas%jm_getGameState_0() == this%f_gameStateFactory%f_SHOW_HIGH_SCORE_GAME_STATE)) then
+                else if (JR_same(this%f_gameCanvas%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_HIGH_SCORE_GAME_STATE)) then
                     call this%f_gameCanvas%jm_setGameState_1(this%f_gameStateFactory%f_SHOW_END_RESULT_GAME_STATE)
                     call this%f_gameCanvas%jm_setHighScoresPaintable_1(NullPaintable_jm_getInstance_0())
                 end if

@@ -14,6 +14,7 @@
 ! package org.allbinary.media.image
 module ImageJ2MEScaleUtil_m
   use JR_m
+  use Image_m
   implicit none
 
   type, extends(JObject) :: ImageJ2MEScaleUtil
@@ -80,10 +81,11 @@ contains
     integer(4) :: j_index
     integer(4) :: jtemp1
         j_scaledImages = JR_newRefArray(size(j_images, 1))
-        j_index = j_index - 1
-        jtemp1 = j_index
         j_index = size(j_images, 1)
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             j_scaledImages((j_index) + 1)%v => this%jm_scale_3(Image_jcast(j_images((j_index) + 1)%v), j_width, j_height)
         end do
         jresult = j_scaledImages
@@ -118,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_sourceWidth = j_image%jm_getWidth_0()
         j_sourceHeight = j_image%jm_getHeight_0()
         j_originalData = JR_newIntArray((j_image%jm_getWidth_0() * j_image%jm_getHeight_0()))
@@ -128,15 +131,17 @@ contains
         j_scaledIndex = (size(j_scaledData, 1) - 1)
         continue
         continue
-        j_index = j_index - 1
-        jtemp4 = j_index
         j_index = j_height
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             j_dy = shifta(((j_index * j_heightRatioFactor)), iand(3, 31))
-            j_index2 = j_index2 - 1
-            jtemp3 = j_index2
             j_index2 = j_width
-            do while ((jtemp3 >= 0))
+            do
+                j_index2 = j_index2 - 1
+            jtemp3 = j_index2
+                if (.not. ((jtemp3 >= 0))) exit
                 j_dx = shifta(((j_index2 * j_widthRatioFactor)), iand(3, 31))
                 jtemp2 = j_scaledIndex
                 j_scaledIndex = j_scaledIndex - 1

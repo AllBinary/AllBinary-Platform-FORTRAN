@@ -1,97 +1,86 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.configuration
+module ContextConfigurationTableMapping_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use TableMappingInterface_m
+  use StdUtil_m
+  use ContextConfigurationInterface_m
+  use ContextConfigurationData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.configuration
-unit ContextConfigurationTableMapping;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, TableMappingInterface, ContextConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TContextConfigurationTableMapping = class(TInterfacedObject, ITableMappingInterface)
-  public
-    contextConfigurationInterface: IContextConfigurationInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(contextConfigurationInterface_: IContextConfigurationInterface);
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function getKey: TObject; virtual;
-        function toVector: TBasicArrayList; virtual;
-  end;
-
-implementation
-uses
-  ContextConfigurationData, BasicArrayListD, StdUtil;
+  type, extends(TableMappingInterface) :: ContextConfigurationTableMapping
+    class(ContextConfigurationInterface), pointer :: f_contextConfigurationInterface => null()
+  contains
+    procedure :: jm_toHashMap_0 => ContextConfigurationTableMapping_jm_toHashMap_0
+    procedure :: jm_getKey_0 => ContextConfigurationTableMapping_jm_getKey_0
+    procedure :: jm_toVector_0 => ContextConfigurationTableMapping_jm_toVector_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TContextConfigurationTableMapping.InitFields;
-begin
-  
-end;
+  function ContextConfigurationTableMapping_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ContextConfigurationTableMapping), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ContextConfigurationTableMapping)
+      jresult => object
+    end select
+  end function
 
-function TContextConfigurationTableMapping.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function ContextConfigurationTableMapping_jnew_1(j_contextConfigurationInterface) result(this)
+    class(ContextConfigurationInterface), target, optional :: j_contextConfigurationInterface
+    class(ContextConfigurationTableMapping), pointer :: this
+    allocate(this)
+    this%jclass = 'ContextConfigurationTableMapping'
     
+        this%f_contextConfigurationInterface => j_contextConfigurationInterface
+  end function
 
-constructor TContextConfigurationTableMapping.Create(contextConfigurationInterface_: IContextConfigurationInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.contextConfigurationInterface := contextConfigurationInterface_;
-end;
-    
+  recursive function ContextConfigurationTableMapping_jm_toHashMap_0(this) result(jresult)
+    class(ContextConfigurationTableMapping), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_hashMap
+    class(StdUtil), pointer :: jtemp1
+        jtemp1 => StdUtil_jm_getInstance_0()
+        j_hashMap => jtemp1%jm_createHashMap_0()
+        jresult => j_hashMap
+        return
+  end function
 
-function TContextConfigurationTableMapping.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  hashMap_: TJavaHashMap<TObject, TObject>;
-begin
-        hashMap_ := TStdUtil.getInstance().createHashMap();
-        Exit(hashMap_);
-end;
-    
+  recursive function ContextConfigurationTableMapping_jm_getKey_0(this) result(jresult)
+    class(ContextConfigurationTableMapping), target :: this
+    class(JObject), pointer :: jresult
+    class(ContextConfigurationData), pointer :: jtemp2
+        jtemp2 => ContextConfigurationData_jm_getInstance_0()
+        jresult => JR_boxString(jtemp2%f_NAME)
+        return
+  end function
 
-// throws Exception
-function TContextConfigurationTableMapping.getKey: TObject;
-begin
-        Exit(TJava.Box(TContextConfigurationData.getInstance().NAME));
-end;
-    
-
-// throws Exception
-function TContextConfigurationTableMapping.toVector: TBasicArrayList;
-var
-  vector: TBasicArrayList;
-begin
-        vector := TBasicArrayListD.Create();
-        Exit(vector);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ContextConfigurationTableMapping_jm_toVector_0(this) result(jresult)
+    class(ContextConfigurationTableMapping), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+        j_vector => BasicArrayListD_jnew_0()
+        jresult => j_vector
+        return
+  end function
+end module ContextConfigurationTableMapping_m
 

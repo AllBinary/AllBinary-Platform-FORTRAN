@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module Sound_m
   use JR_m
+  use Player_m
   use PreLogUtil_m
   use CommonStrings_m
   use SoundInterface_m
@@ -99,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_player%jm_start_0()
   end subroutine

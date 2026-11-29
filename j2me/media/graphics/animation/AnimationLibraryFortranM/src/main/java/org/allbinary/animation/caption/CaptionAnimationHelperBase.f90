@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.caption
 module CaptionAnimationHelperBase_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use BasicColor_m
   implicit none

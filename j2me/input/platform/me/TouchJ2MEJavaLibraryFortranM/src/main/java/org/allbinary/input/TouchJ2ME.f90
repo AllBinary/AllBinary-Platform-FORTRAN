@@ -20,6 +20,7 @@ module TouchJ2ME_m
   use MotionGestureReceiveInterfaceFactory_m
   use LogUtil_m
   use CommonStrings_m
+  use MotionGestureRecognizer_m
   implicit none
 
   type, extends(JObject) :: TouchJ2ME
@@ -57,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchJ2ME'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -79,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_motionRecognizer%jm_processDraggedMotionEvent_4(j_x, j_y, this%f_DEVICE_ID, 0)
   end subroutine
@@ -95,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_motionRecognizer%jm_processStartMotionEvent_4(j_x, j_y, this%f_DEVICE_ID, 0)
   end subroutine
@@ -111,6 +115,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_motionRecognizer%jm_processEndMotionEvent_4(j_x, j_y, this%f_DEVICE_ID, 0)
   end subroutine

@@ -1,163 +1,162 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package bundle.input.automation
+module ServiceReferenceMap_m
+  use JR_m
+  use Collection_m
+  use Map_m
+  use Set_m
+  use ServiceReference_m
+  use StringMaker_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package bundle.input.automation
-unit ServiceReferenceMap;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ServiceReference;
-
-type
-  {AB:TYPES}
-  TServiceReferenceMap = class(TInterfacedObject, IMap)
-  public
-    serviceReference: TServiceReference;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(serviceReference_: TServiceReference);
-        function size: Integer; virtual;
-        function isEmpty: Boolean; virtual;
-        function containsKey(key: TObject): Boolean; virtual;
-        function containsValue(value: TObject): Boolean; virtual;
-        function get(key: TObject): TObject; virtual;
-        function put(key: TObject; value: TObject): TObject; virtual;
-        function remove(key: TObject): TObject; virtual;
-        procedure putAll(m: IMap); virtual;
-        procedure clear; virtual;
-        function keySet: ISet; virtual;
-        function values: ICollection<TObject>; virtual;
-        function entrySet: ISet; virtual;
-        class function toString(map: IMap): string; static;
-  end;
-
-implementation
-uses
-  StringMaker;
+  type, extends(JObject) :: ServiceReferenceMap
+    class(ServiceReference), pointer :: f_serviceReference => null()
+  contains
+    procedure :: jm_size_0 => ServiceReferenceMap_jm_size_0
+    procedure :: jm_isEmpty_0 => ServiceReferenceMap_jm_isEmpty_0
+    procedure :: jm_containsKey_1 => ServiceReferenceMap_jm_containsKey_1
+    procedure :: jm_containsValue_1 => ServiceReferenceMap_jm_containsValue_1
+    procedure :: jm_get_1 => ServiceReferenceMap_jm_get_1
+    procedure :: jm_put_2 => ServiceReferenceMap_jm_put_2
+    procedure :: jm_remove_1 => ServiceReferenceMap_jm_remove_1
+    procedure :: jm_putAll_1 => ServiceReferenceMap_jm_putAll_1
+    procedure :: jm_clear_0 => ServiceReferenceMap_jm_clear_0
+    procedure :: jm_keySet_0 => ServiceReferenceMap_jm_keySet_0
+    procedure :: jm_values_0 => ServiceReferenceMap_jm_values_0
+    procedure :: jm_entrySet_0 => ServiceReferenceMap_jm_entrySet_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TServiceReferenceMap.InitFields;
-begin
-  
-end;
+  function ServiceReferenceMap_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ServiceReferenceMap), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ServiceReferenceMap)
+      jresult => object
+    end select
+  end function
 
-function TServiceReferenceMap.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function ServiceReferenceMap_jnew_1(j_serviceReference) result(this)
+    class(ServiceReference), target, optional :: j_serviceReference
+    class(ServiceReferenceMap), pointer :: this
+    allocate(this)
+    this%jclass = 'ServiceReferenceMap'
     
+        this%f_serviceReference => j_serviceReference
+  end function
 
-constructor TServiceReferenceMap.Create(serviceReference_: TServiceReference);
-begin
-    inherited Create;
-    InitFields;
-        Self.serviceReference := serviceReference_;
-end;
-    
+  recursive function ServiceReferenceMap_jm_size_0(this) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    integer(4) :: jresult
+        jresult = (-1)
+        return
+  end function
 
-function TServiceReferenceMap.size: Integer;
-begin
-        Exit(-1);
-end;
-    
+  recursive function ServiceReferenceMap_jm_isEmpty_0(this) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TServiceReferenceMap.isEmpty: Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function ServiceReferenceMap_jm_containsKey_1(this, j_key) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_key
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TServiceReferenceMap.containsKey(key: TObject): Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function ServiceReferenceMap_jm_containsValue_1(this, j_value) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_value
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TServiceReferenceMap.containsValue(value: TObject): Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function ServiceReferenceMap_jm_get_1(this, j_key) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_key
+    class(JObject), pointer :: jresult
+        jresult => this%f_serviceReference%jm_getProperty_1(j_key)
+        return
+  end function
 
-function TServiceReferenceMap.get(key: TObject): TObject;
-begin
-        Exit(TJava.Box(Self.serviceReference.getProperty(TJava.UnboxString(TJava.ToObject(key)))));
-end;
-    
+  recursive function ServiceReferenceMap_jm_put_2(this, j_key, j_value) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_key
+    class(JObject), target, optional :: j_value
+    class(JObject), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TServiceReferenceMap.put(key: TObject; value: TObject): TObject;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ServiceReferenceMap_jm_remove_1(this, j_key) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_key
+    class(JObject), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TServiceReferenceMap.remove(key: TObject): TObject;
-begin
-        Exit(nil);
-end;
-    
+  recursive subroutine ServiceReferenceMap_jm_putAll_1(this, j_m)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), target, optional :: j_m
+    continue
+  end subroutine
 
-procedure TServiceReferenceMap.putAll(m: IMap);
-begin
-end;
-    
+  recursive subroutine ServiceReferenceMap_jm_clear_0(this)
+    class(ServiceReferenceMap), target :: this
+    continue
+  end subroutine
 
-procedure TServiceReferenceMap.clear;
-begin
-end;
-    
+  recursive function ServiceReferenceMap_jm_keySet_0(this) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), pointer :: jresult
+    type(JString), allocatable :: j_keyStringArray(:)
+        j_keyStringArray = this%f_serviceReference%jm_getPropertyKeys_0()
+        jresult => null()
+        return
+  end function
 
-function TServiceReferenceMap.keySet: ISet;
-var
-  keyStringArray: TArray<string>;
-begin
-        keyStringArray := Self.serviceReference.getPropertyKeys();
-        Exit(nil);
-end;
-    
+  recursive function ServiceReferenceMap_jm_values_0(this) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TServiceReferenceMap.values: ICollection<TObject>;
-begin
-        Exit(nil);
-end;
-    
+  recursive function ServiceReferenceMap_jm_entrySet_0(this) result(jresult)
+    class(ServiceReferenceMap), target :: this
+    class(JObject), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TServiceReferenceMap.entrySet: ISet;
-begin
-        Exit(nil);
-end;
-    
-
-class function TServiceReferenceMap.toString(map: IMap): string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        Exit(stringBuffer.toString());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ServiceReferenceMap_jm_toString_1(j_map) result(jresult)
+    class(JObject), target, optional :: j_map
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+        j_stringBuffer => StringMaker_jnew_0()
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
+end module ServiceReferenceMap_m
 

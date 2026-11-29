@@ -97,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (JR_same(this%f_inputToGameKeyMapping, InputToGameKeyMapping_jm_getNullInstance_0())) then
                 j_inputToGameKeyMapping => InputToGameKeyMapping_jnew_0()

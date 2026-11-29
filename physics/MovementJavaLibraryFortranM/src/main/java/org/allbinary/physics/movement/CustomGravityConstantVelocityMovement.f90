@@ -65,6 +65,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicConstantVelocityMovement%jm_process_1(j_layer)
         call this%f_gravityUtil%jm_process_2(this%jm_getVelocityProperties_0(), this%f_customGravity)
         j_velocityProperties => VelocityProperties_jcast(this%jm_getVelocityProperties_0())

@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.vector
 module CircleAnimation_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use BasicColor_m
   use ColorCompositeInterface_m
@@ -49,6 +50,8 @@ contains
     select type (object)
     class is (CircleAnimation)
       jresult => object
+    class is (CircleAnimation_jas_ColorCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -79,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CircleAnimation'
     jtemp1 => AngleFactory_jm_getInstance_0()
@@ -107,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         call j_graphics%jm_drawArc_6(j_x, j_y, this%f_width, this%f_height, 0, this%f_TOTAL_ANGLE)
   end subroutine
@@ -128,6 +133,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%Animation%jm_setBasicColorP_1(j_basicColor)
   end subroutine
 end module CircleAnimation_m

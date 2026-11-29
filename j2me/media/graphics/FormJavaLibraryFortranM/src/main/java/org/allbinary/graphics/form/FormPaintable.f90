@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module FormPaintable_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   use PaintableForm_m
   implicit none
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_form%jm_paint_1(j_graphics)
   end subroutine
 

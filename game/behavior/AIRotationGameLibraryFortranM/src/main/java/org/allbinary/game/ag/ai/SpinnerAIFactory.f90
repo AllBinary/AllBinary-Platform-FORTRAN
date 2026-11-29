@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module SpinnerAIFactory_m
   use JR_m
+  use Canvas_m
   use ArtificialIntelligenceInterface_m
   use ArtificialIntelligenceInterfaceFactoryInterface_m
   use GameInput_m

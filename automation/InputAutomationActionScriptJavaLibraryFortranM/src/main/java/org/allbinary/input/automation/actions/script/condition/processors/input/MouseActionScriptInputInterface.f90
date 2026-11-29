@@ -1,48 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script.condition.processors.input
+module MouseActionScriptInputInterface_m
+  use JR_m
+  use ProfileActionScriptInputInterface_m
+  use Point_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script.condition.processors.input
-unit MouseActionScriptInputInterface;
+  type, extends(ProfileActionScriptInputInterface) :: MouseActionScriptInputInterface
+  contains
+    procedure :: jm_setPoint_1 => MouseActionScriptInputInterface_jm_setPoint_1
+    procedure :: jm_getPoint_0 => MouseActionScriptInputInterface_jm_getPoint_0
+    procedure :: jm_getButtonClicks_0 => MouseActionScriptInputInterface_jm_getButtonClicks_0
+    procedure :: jm_setButtonClicks_1 => MouseActionScriptInputInterface_jm_setButtonClicks_1
+    procedure :: jm_log_0 => MouseActionScriptInputInterface_jm_log_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Point, ProfileActionScriptInputInterface;
+  function MouseActionScriptInputInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MouseActionScriptInputInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MouseActionScriptInputInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IMouseActionScriptInputInterface = interface(IProfileActionScriptInputInterface) ['IMouseActionScriptInputInterface']
-        procedure setPoint(point_: TPoint);
-        function getPoint: TPoint;
-        function getButtonClicks: Integer;
-        procedure setButtonClicks(buttons: Integer);
-        procedure log;
-  end;
-  TMouseActionScriptInputInterface = IMouseActionScriptInputInterface;
+  function MouseActionScriptInputInterface_jnew_0() result(this)
+    class(MouseActionScriptInputInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'MouseActionScriptInputInterface'
+  end function
 
-implementation
+  recursive subroutine MouseActionScriptInputInterface_jm_setPoint_1(this, j_point)
+    class(MouseActionScriptInputInterface), target :: this
+    class(Point), target, optional :: j_point
+    error stop 'AbstractMethodError: MouseActionScriptInputInterface.setPoint'
+  end subroutine
 
-{AB:CODE}
+  recursive function MouseActionScriptInputInterface_jm_getPoint_0(this) result(jresult)
+    class(MouseActionScriptInputInterface), target :: this
+    class(Point), pointer :: jresult
+    error stop 'AbstractMethodError: MouseActionScriptInputInterface.getPoint'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function MouseActionScriptInputInterface_jm_getButtonClicks_0(this) result(jresult)
+    class(MouseActionScriptInputInterface), target :: this
+    integer(4) :: jresult
+    error stop 'AbstractMethodError: MouseActionScriptInputInterface.getButtonClicks'
+  end function
 
-end.
+  recursive subroutine MouseActionScriptInputInterface_jm_setButtonClicks_1(this, j_buttons)
+    class(MouseActionScriptInputInterface), target :: this
+    integer(4), value :: j_buttons
+    error stop 'AbstractMethodError: MouseActionScriptInputInterface.setButtonClicks'
+  end subroutine
+
+  recursive subroutine MouseActionScriptInputInterface_jm_log_0(this)
+    class(MouseActionScriptInputInterface), target :: this
+    error stop 'AbstractMethodError: MouseActionScriptInputInterface.log'
+  end subroutine
+end module MouseActionScriptInputInterface_m
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module VectorBaseRotationAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use NullUtil_m
   use PrimitiveIntUtil_m
@@ -22,10 +23,11 @@ module VectorBaseRotationAnimation_m
   use RotationAnimation_m
   use VectorAnimationInterface_m
   use AnimationBehavior_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(RotationAnimation) :: VectorBaseRotationAnimation
-    integer(4), allocatable :: f_currentPoints(:,:,:)
+    type(JIntArray2), allocatable :: f_currentPoints(:)
   contains
     procedure :: jm_getAnimationSize_0 => VectorBaseRotationAnimation_jm_getAnimationSize_0
     procedure :: jm_getFrame_0 => VectorBaseRotationAnimation_jm_getFrame_0
@@ -46,7 +48,7 @@ module VectorBaseRotationAnimation_m
   type, extends(VectorAnimationInterface) :: VectorBaseRotationAnimation_jas_VectorAnimationInterface
     class(VectorBaseRotationAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getPoints_1 => VectorBaseRotationAnimation_jas_VectorAnimationInterface_jm_getPoints_1
+    procedure :: jm_getPoints_1 => VectorBaseRotationAnimation_jas_VectorAnimationInterfa_a0b5e3e6
   end type
 
 
@@ -60,6 +62,8 @@ contains
     select type (object)
     class is (VectorBaseRotationAnimation)
       jresult => object
+    class is (VectorBaseRotationAnimation_jas_VectorAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -71,7 +75,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function VectorBaseRotationAnimation_jas_VectorAnimationInterface_jm_getPoints_1(this, j_frame) result(jresult)
+  recursive function VectorBaseRotationAnimation_jas_VectorAnimationInterfa_a0b5e3e6(this, j_frame) result(jresult)
     class(VectorBaseRotationAnimation_jas_VectorAnimationInterface), target :: this
     integer(4), value :: j_frame
     integer(4), allocatable :: jresult(:,:)
@@ -80,7 +84,7 @@ contains
 
   recursive function VectorBaseRotationAnimation_jnew_4(j_angleInfo, j_currentPoints, j_basicColor, j_animationBehavior) result(this)
     class(AngleInfo), target, optional :: j_angleInfo
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(VectorBaseRotationAnimation), pointer :: this
@@ -93,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorBaseRotationAnimation'
     jtemp1 => NullUtil_jm_getInstance_0()
@@ -127,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
   end subroutine
 
@@ -139,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
   end subroutine
 
@@ -151,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
   end subroutine
 
@@ -194,18 +202,20 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%f_basicColor)
         continue ! try
             j_nextPointX = 0
             j_nextPointY = 0
             continue
             continue
-            j_currentPointsFrame = this%f_currentPoints((this%f_circularIndexUtil%jm_getIndex_0()) + 1, :)
+            j_currentPointsFrame = this%f_currentPoints((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v
             j_size = size(j_currentPointsFrame, 1)
             j_index = (j_size - 2)
-            j_index = j_index - 1
+            do
+                j_index = j_index - 1
             jtemp3 = j_index
-            do while ((jtemp3 >= 0))
+                if (.not. ((jtemp3 >= 0))) exit
                 j_nextPoint = j_currentPointsFrame((j_index) + 1, :)
                 j_point = j_currentPointsFrame(((j_index + 1)) + 1, :)
                 j_nextPointX = j_nextPoint((0) + 1)
@@ -222,13 +232,13 @@ contains
     class(VectorBaseRotationAnimation), target :: this
     integer(4), value :: j_frame
     integer(4), allocatable :: jresult(:,:)
-        jresult = this%f_currentPoints((j_frame) + 1, :)
+        jresult = this%f_currentPoints((j_frame) + 1)%v
         return
   end function
 
   recursive subroutine VectorBaseRotationAnimation_jm_setPoints_1(this, j_currentPoints)
     class(VectorBaseRotationAnimation), target :: this
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
         this%f_currentPoints = j_currentPoints
         this%f_circularIndexUtil => CircularIndexUtil_jm_createInstance_1(size(this%f_currentPoints, 1))
   end subroutine
@@ -250,6 +260,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RotationAnimation%jm_setBasicColorP_1(j_basicColor)
   end subroutine
 end module VectorBaseRotationAnimation_m

@@ -1,72 +1,85 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.time
+module TimeStampUtil_m
+  use JR_m
+  use Calendar_m
+  use Date_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.time
-unit TimeStampUtil;
+  type, extends(JObject) :: TimeStampUtil
+  contains
+    procedure :: jm_getAsString_0 => TimeStampUtil_jm_getAsString_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(TimeStampUtil), pointer, save :: TimeStampUtil_jcell_instance => null()
+  logical, save :: TimeStampUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function TimeStampUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TimeStampUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TimeStampUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // ActualPlatform
-  TTimeStampUtil = class(TObject)
-  public
-    class var instance: TTimeStampUtil;
-        class function getInstance: TTimeStampUtil; static;
-        constructor Create;
-        function getAsString: string; virtual;
-  end;
+  function TimeStampUtil_jstatic_instance() result(jresult)
+    class(TimeStampUtil), pointer :: jresult
+    if (.not. TimeStampUtil_jset_instance) then
+      TimeStampUtil_jset_instance = .true.
+      TimeStampUtil_jcell_instance => TimeStampUtil_jnew_0()
+    end if
+    jresult => TimeStampUtil_jcell_instance
+  end function
 
-implementation
+  subroutine TimeStampUtil_jsetstatic_instance(jvalue)
+    class(TimeStampUtil), target, optional :: jvalue
+    TimeStampUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      TimeStampUtil_jcell_instance => jvalue
+    else
+      TimeStampUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
-    
+  recursive function TimeStampUtil_jnew_0() result(this)
+    class(TimeStampUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'TimeStampUtil'
+        continue
+  end function
 
-class function TTimeStampUtil.getInstance: TTimeStampUtil;
-begin
-        Exit(TTimeStampUtil.instance);
-end;
-    
+  recursive function TimeStampUtil_jm_getInstance_0() result(jresult)
+    class(TimeStampUtil), pointer :: jresult
+        jresult => TimeStampUtil_jstatic_instance()
+        return
+  end function
 
-constructor TTimeStampUtil.Create;
-begin
-    inherited Create;
-end;
-    
-
-function TTimeStampUtil.getAsString: string;
-var
-  calendar: TCalendar;
-  date: TDateTime;
-begin
-        calendar := TCalendar.getInstance();
-        date := calendar.getTime();
-        Exit(DateTimeToStr(date));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTimeStampUtil.instance := TTimeStampUtil.Create();
-  {AB:END}
-
-end.
+  recursive function TimeStampUtil_jm_getAsString_0(this) result(jresult)
+    class(TimeStampUtil), target :: this
+    character(len=:), allocatable :: jresult
+    class(Calendar), pointer :: j_calendar
+    class(Date), pointer :: j_date
+        j_calendar => Calendar_jm_getInstance_0()
+        j_date => j_calendar%jm_getTime_0()
+        jresult = j_date%jm_toString_0()
+        return
+  end function
+end module TimeStampUtil_m
 

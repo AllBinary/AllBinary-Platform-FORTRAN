@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module ScrollSelectionFormVerticalPaintable_m
   use JR_m
+  use Graphics_m
   use ABCustomItem_m
   use ItemIndexPaintable_m
   use ScrollSelectionForm_m

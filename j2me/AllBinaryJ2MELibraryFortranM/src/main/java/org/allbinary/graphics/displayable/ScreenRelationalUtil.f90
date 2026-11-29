@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.displayable
 module ScreenRelationalUtil_m
   use JR_m
+  use Image_m
   use DisplayInfoSingleton_m
   implicit none
 

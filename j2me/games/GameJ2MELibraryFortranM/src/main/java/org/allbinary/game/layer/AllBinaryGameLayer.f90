@@ -15,6 +15,7 @@
 module AllBinaryGameLayer_m
   use JR_m
   use GL_m
+  use Graphics_m
   use Rectangle_m
   use BasicColor_m
   use BasicColorFactory_m
@@ -63,7 +64,7 @@ module AllBinaryGameLayer_m
   type, extends(ViewPositionEventListenerInterface) :: AllBinaryGameLayer_jas_ViewPositionEventListenerInterface
     class(AllBinaryGameLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_onChangeEvent_1 => AllBinaryGameLayer_jas_ViewPositionEventListenerInterface_jm_onChangeEvent_1
+    procedure :: jm_onChangeEvent_1 => AllBinaryGameLayer_jas_ViewPositionEventListenerInterf_23811b62
   end type
 
   ! AllBinaryGameLayer used as a OpenGLSurfaceChangedInterface
@@ -84,6 +85,10 @@ contains
     select type (object)
     class is (AllBinaryGameLayer)
       jresult => object
+    class is (AllBinaryGameLayer_jas_ViewPositionEventListenerInterface)
+      jresult => object%jtarget
+    class is (AllBinaryGameLayer_jas_OpenGLSurfaceChangedInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -95,7 +100,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine AllBinaryGameLayer_jas_ViewPositionEventListenerInterface_jm_onChangeEvent_1(this, j_layerManagerEvent)
+  recursive subroutine AllBinaryGameLayer_jas_ViewPositionEventListenerInterf_23811b62(this, j_layerManagerEvent)
     class(AllBinaryGameLayer_jas_ViewPositionEventListenerInterface), target :: this
     class(ViewPositionEvent), target, optional :: j_layerManagerEvent
     call this%jtarget%jm_onChangeEvent_1(j_layerManagerEvent)
@@ -183,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp2%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -196,6 +202,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onChangeEvent_1(this%f_viewPositionEvent)
   end subroutine
 
@@ -209,6 +216,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (GameLayerUtil_jm_isOnScreen_1(this)) then
             call this%jm_setVisible_1(.true.)
         else
@@ -226,6 +234,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_paintable%jm_paint_1(j_graphics)
   end subroutine
 
@@ -242,6 +251,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%jm_getViewPosition_0()
         j_viewX = j_viewPosition%jm_getX_0()
         j_viewY = j_viewPosition%jm_getY_0()
@@ -259,6 +269,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%AllBinaryLayer%jm_setLayerWidth_1(j_width)
         call this%jm_setHalfWidth_1(shifta(j_width, iand(1, 31)))
   end subroutine
@@ -273,6 +284,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%AllBinaryLayer%jm_setLayerHeight_1(j_height)
         call this%jm_setHalfHeight_1(shifta(j_height, iand(1, 31)))
   end subroutine

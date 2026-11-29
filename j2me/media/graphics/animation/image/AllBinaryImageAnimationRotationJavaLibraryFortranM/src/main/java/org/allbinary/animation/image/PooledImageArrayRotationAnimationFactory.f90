@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module PooledImageArrayRotationAnimationFactory_m
   use JR_m
+  use Image_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use AnimationInterfaceFactoryInterface_m
@@ -113,7 +114,7 @@ contains
     class(PooledImageArrayRotationAnimationFactory), target :: this
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
-        jresult => AdjustedImageArrayRotationAnimation_jm_createAdjustedImageArrayRotationAnimationInfo_2(this%f_allBinaryImageRotationAnimationInfo, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
+        jresult => AdjustedImageArrayRotationAnimation_jm_createAdjustedI_da08fd68(this%f_allBinaryImageRotationAnimationInfo, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
         return
   end function
 

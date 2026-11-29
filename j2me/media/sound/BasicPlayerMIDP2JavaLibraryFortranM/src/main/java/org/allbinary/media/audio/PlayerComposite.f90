@@ -14,6 +14,12 @@
 ! package org.allbinary.media.audio
 module PlayerComposite_m
   use JR_m
+  use Control_m
+  use Controllable_m
+  use MediaException_m
+  use Player_m
+  use PlayerListener_m
+  use TimeBase_m
   use LogUtil_m
   use CommonStrings_m
   use GameTickTimeDelayHelper_m
@@ -52,6 +58,26 @@ module PlayerComposite_m
     procedure :: jm_getPlayerP_0 => PlayerComposite_jm_getPlayerP_0
   end type
 
+  ! PlayerComposite used as a Player
+  type, extends(Player) :: PlayerComposite_jas_Player
+    class(PlayerComposite), pointer :: jtarget => null()
+  contains
+    procedure :: jm_addPlayerListener_1 => PlayerComposite_jas_Player_jm_addPlayerListener_1
+    procedure :: jm_removePlayerListener_1 => PlayerComposite_jas_Player_jm_removePlayerListener_1
+    procedure :: jm_close_0 => PlayerComposite_jas_Player_jm_close_0
+    procedure :: jm_deallocate_0 => PlayerComposite_jas_Player_jm_deallocate_0
+    procedure :: jm_getContentType_0 => PlayerComposite_jas_Player_jm_getContentType_0
+    procedure :: jm_getDuration_0 => PlayerComposite_jas_Player_jm_getDuration_0
+    procedure :: jm_getMediaTime_0 => PlayerComposite_jas_Player_jm_getMediaTime_0
+    procedure :: jm_prefetch_0 => PlayerComposite_jas_Player_jm_prefetch_0
+    procedure :: jm_realize_0 => PlayerComposite_jas_Player_jm_realize_0
+    procedure :: jm_getState_0 => PlayerComposite_jas_Player_jm_getState_0
+    procedure :: jm_setLoopCount_1 => PlayerComposite_jas_Player_jm_setLoopCount_1
+    procedure :: jm_setMediaTime_1 => PlayerComposite_jas_Player_jm_setMediaTime_1
+    procedure :: jm_start_0 => PlayerComposite_jas_Player_jm_start_0
+    procedure :: jm_stop_0 => PlayerComposite_jas_Player_jm_stop_0
+  end type
+
 
 contains
 
@@ -63,8 +89,97 @@ contains
     select type (object)
     class is (PlayerComposite)
       jresult => object
+    class is (PlayerComposite_jas_Player)
+      jresult => object%jtarget
     end select
   end function
+
+  function PlayerComposite_jas_Player_jnew(object) result(jresult)
+    class(PlayerComposite), target :: object
+    class(PlayerComposite_jas_Player), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'PlayerComposite'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine PlayerComposite_jas_Player_jm_addPlayerListener_1(this, j_playerListener)
+    class(PlayerComposite_jas_Player), target :: this
+    class(PlayerListener), target, optional :: j_playerListener
+    call this%jtarget%jm_addPlayerListener_1(j_playerListener)
+  end subroutine
+
+  recursive subroutine PlayerComposite_jas_Player_jm_removePlayerListener_1(this, j_playerListener)
+    class(PlayerComposite_jas_Player), target :: this
+    class(PlayerListener), target, optional :: j_playerListener
+    call this%jtarget%jm_removePlayerListener_1(j_playerListener)
+  end subroutine
+
+  recursive subroutine PlayerComposite_jas_Player_jm_close_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_close_0()
+  end subroutine
+
+  recursive subroutine PlayerComposite_jas_Player_jm_deallocate_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_deallocate_0()
+  end subroutine
+
+  recursive function PlayerComposite_jas_Player_jm_getContentType_0(this) result(jresult)
+    class(PlayerComposite_jas_Player), target :: this
+    character(len=:), allocatable :: jresult
+    jresult = this%jtarget%jm_getContentType_0()
+  end function
+
+  recursive function PlayerComposite_jas_Player_jm_getDuration_0(this) result(jresult)
+    class(PlayerComposite_jas_Player), target :: this
+    integer(8) :: jresult
+    jresult = this%jtarget%jm_getDuration_0()
+  end function
+
+  recursive function PlayerComposite_jas_Player_jm_getMediaTime_0(this) result(jresult)
+    class(PlayerComposite_jas_Player), target :: this
+    integer(8) :: jresult
+    jresult = this%jtarget%jm_getMediaTime_0()
+  end function
+
+  recursive subroutine PlayerComposite_jas_Player_jm_prefetch_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_prefetch_0()
+  end subroutine
+
+  recursive subroutine PlayerComposite_jas_Player_jm_realize_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_realize_0()
+  end subroutine
+
+  recursive function PlayerComposite_jas_Player_jm_getState_0(this) result(jresult)
+    class(PlayerComposite_jas_Player), target :: this
+    integer(4) :: jresult
+    jresult = this%jtarget%jm_getState_0()
+  end function
+
+  recursive subroutine PlayerComposite_jas_Player_jm_setLoopCount_1(this, j_count)
+    class(PlayerComposite_jas_Player), target :: this
+    integer(4), value :: j_count
+    call this%jtarget%jm_setLoopCount_1(j_count)
+  end subroutine
+
+  recursive function PlayerComposite_jas_Player_jm_setMediaTime_1(this, j_now) result(jresult)
+    class(PlayerComposite_jas_Player), target :: this
+    integer(8), value :: j_now
+    integer(8) :: jresult
+    jresult = this%jtarget%jm_setMediaTime_1(j_now)
+  end function
+
+  recursive subroutine PlayerComposite_jas_Player_jm_start_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_start_0()
+  end subroutine
+
+  recursive subroutine PlayerComposite_jas_Player_jm_stop_0(this)
+    class(PlayerComposite_jas_Player), target :: this
+    call this%jtarget%jm_stop_0()
+  end subroutine
 
   recursive function PlayerComposite_jnew_2(j_player, j_repeatTime) result(this)
     class(Player), target, optional :: j_player
@@ -91,6 +206,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_player%jm_addPlayerListener_1(j_playerListener)
   end subroutine
 
@@ -104,6 +220,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_player%jm_removePlayerListener_1(j_playerListener)
   end subroutine
 
@@ -116,6 +233,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_player%jm_close_0()
   end subroutine
 
@@ -128,6 +246,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_player%jm_deallocate_0()
   end subroutine
 
@@ -155,10 +274,10 @@ contains
   recursive function PlayerComposite_jm_getTimeBase_0(this) result(jresult)
     class(PlayerComposite), target :: this
     class(TimeBase), pointer :: jresult
-        associate (jstaticref1 => TimeBaseInterface_jcast(this%f_player))
-        jresult => jstaticref1%jm_getTimeBase_0()
-        end associate
+        associate (jstatic_N67813 => TimeBaseInterface_jcast(this%f_player))
+        jresult => jstatic_N67813%jm_getTimeBase_0()
         return
+        end associate
   end function
 
   recursive subroutine PlayerComposite_jm_setTimeBase_1(this, j_timeBase)
@@ -171,8 +290,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        associate (jstaticref2 => TimeBaseInterface_jcast(this%f_player))
-        call jstaticref2%jm_setTimeBase_1(j_timeBase)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N67882 => TimeBaseInterface_jcast(this%f_player))
+        call jstatic_N67882%jm_setTimeBase_1(j_timeBase)
         end associate
   end subroutine
 
@@ -185,6 +305,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_player%jm_prefetch_0()
   end subroutine
@@ -198,6 +319,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_player%jm_realize_0()
   end subroutine
@@ -219,6 +341,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_player%jm_setLoopCount_1(j_count)
   end subroutine
 
@@ -233,6 +356,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult = this%f_player%jm_setMediaTime_1(j_now)
             return
@@ -247,6 +371,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (this%f_timeElapsedHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
                 call this%f_player%jm_start_0()
@@ -262,6 +387,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_player%jm_stop_0()
   end subroutine
@@ -292,6 +418,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_controllable2 => Controllable2_jcast(this%f_player)
         call j_controllable2%jm_setVolume_2(j_leftVolume, j_rightVolume)
   end subroutine

@@ -1,61 +1,83 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2011 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.content
-unit NotificationBuilder;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2011 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.content
+module NotificationBuilder_m
+  use JR_m
+  use NullParcelable_m
+  use Command_m
+  use PendingIntent_m
+  use Context_m
+  use Parcelable_m
+  use Integer_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: NotificationBuilder
+  contains
+    procedure :: jm_build_5 => NotificationBuilder_jm_build_5
+  end type
 
-interface
+  class(NotificationBuilder), pointer, save :: NotificationBuilder_jcell_NULL_NOTIFICATION_BUILDER => null()
+  logical, save :: NotificationBuilder_jset_NULL_NOTIFICATION_BUILDER = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Command, PendingIntent, Context, Parcelable;
+contains
 
-type
-  {AB:TYPES}
-  TNotificationBuilder = class(TObject)
-  public
-    class var NULL_NOTIFICATION_BUILDER: TNotificationBuilder;
-    constructor Create;
-        function build(context_: TContext; command_: TCommand; message: string; integer_: Integer; pendingIntent_: TPendingIntent): TParcelable; virtual;
-  end;
+  function NotificationBuilder_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NotificationBuilder), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NotificationBuilder)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  NullParcelable;
+  function NotificationBuilder_jstatic_NULL_NOTIFICATION_BUILDER() result(jresult)
+    class(NotificationBuilder), pointer :: jresult
+    if (.not. NotificationBuilder_jset_NULL_NOTIFICATION_BUILDER) then
+      NotificationBuilder_jset_NULL_NOTIFICATION_BUILDER = .true.
+      NotificationBuilder_jcell_NULL_NOTIFICATION_BUILDER => NotificationBuilder_jnew_0()
+    end if
+    jresult => NotificationBuilder_jcell_NULL_NOTIFICATION_BUILDER
+  end function
 
+  subroutine NotificationBuilder_jsetstatic_NULL_NOTIFICATION_BUILDER(jvalue)
+    class(NotificationBuilder), target, optional :: jvalue
+    NotificationBuilder_jset_NULL_NOTIFICATION_BUILDER = .true.
+    if (present(jvalue)) then
+      NotificationBuilder_jcell_NULL_NOTIFICATION_BUILDER => jvalue
+    else
+      NotificationBuilder_jcell_NULL_NOTIFICATION_BUILDER => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function NotificationBuilder_jnew_0() result(this)
+    class(NotificationBuilder), pointer :: this
+    allocate(this)
+    this%jclass = 'NotificationBuilder'
+  end function
 
-constructor TNotificationBuilder.Create;
-begin
-  inherited Create;
-end;
-    
-
-function TNotificationBuilder.build(context_: TContext; command_: TCommand; message: string; integer_: Integer; pendingIntent_: TPendingIntent): TParcelable;
-begin
-        Exit(TNullParcelable.NULL_PARCELABLE);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TNotificationBuilder.NULL_NOTIFICATION_BUILDER := TNotificationBuilder.Create();
-  {AB:END}
-
-end.
+  recursive function NotificationBuilder_jm_build_5(this, j_context, j_command, j_message, j_integer, j_pendingIntent) result(jresult)
+    class(NotificationBuilder), target :: this
+    class(Context), target, optional :: j_context
+    class(Command), target, optional :: j_command
+    character(len=*), intent(in) :: j_message
+    integer(4), value :: j_integer
+    class(PendingIntent), target, optional :: j_pendingIntent
+    class(Parcelable), pointer :: jresult
+        jresult => NullParcelable_jstatic_NULL_PARCELABLE()
+        return
+  end function
+end module NotificationBuilder_m
 

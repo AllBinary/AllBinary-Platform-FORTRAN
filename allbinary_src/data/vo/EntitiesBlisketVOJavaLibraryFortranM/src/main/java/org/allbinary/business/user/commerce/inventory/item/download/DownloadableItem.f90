@@ -1,283 +1,377 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.inventory.item.download
+module DownloadableItem_m
+  use JR_m
+  use Calendar_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use EntryData_m
+  use BasicItemData_m
+  use ProductIdGenerator_m
+  use StdUtil_m
+  use StringUtil_m
+  use StringValidationUtil_m
+  use TimeUtil_m
+  use Long_m
+  use DownloadItemData_m
+  use Long_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.inventory.item.download
-unit DownloadableItem;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TDownloadableItem = class(TObject)
-  public
-    id: string;
-    basicItemId: string;
-    enabled: string;
-    system: string;
-    platform: string;
-    specialName: string;
-    version: string;
-    changes: string;
-    licenseFile: string;
-    file_: string;
-    size: Int64;
-    validTime: Int64;
-    retries: string;
-    procedure InitFields;
-        constructor Create(id: string); overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        function toVector: TBasicArrayList; virtual;
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function getId: string; virtual;
-        function getSystem: string; virtual;
-        function getPlatform: string; virtual;
-        function getSpecialName: string; virtual;
-        function getVersion: string; virtual;
-        function getChanges: string; virtual;
-        function getLicenseFile: string; virtual;
-        function getFile: string; virtual;
-        function getSize: Int64; virtual;
-        function getValidTime: Int64; virtual;
-        function getRetries: string; virtual;
-  end;
-
-implementation
-uses
-  DownloadItemData, BasicArrayListD, EntryData, BasicItemData, ProductIdGenerator, StdUtil, StringUtil, TimeUtil;
+  type, extends(JObject) :: DownloadableItem
+    character(len=:), allocatable :: f_id
+    character(len=:), allocatable :: f_basicItemId
+    character(len=:), allocatable :: f_enabled
+    character(len=:), allocatable :: f_system
+    character(len=:), allocatable :: f_platform
+    character(len=:), allocatable :: f_specialName
+    character(len=:), allocatable :: f_version
+    character(len=:), allocatable :: f_changes
+    character(len=:), allocatable :: f_licenseFile
+    character(len=:), allocatable :: f_file
+    integer(8) :: f_size = 0_8
+    integer(8) :: f_validTime = 0_8
+    character(len=:), allocatable :: f_retries
+  contains
+    procedure :: jm_toVector_0 => DownloadableItem_jm_toVector_0
+    procedure :: jm_toHashMap_0 => DownloadableItem_jm_toHashMap_0
+    procedure :: jm_getId_0 => DownloadableItem_jm_getId_0
+    procedure :: jm_getSystem_0 => DownloadableItem_jm_getSystem_0
+    procedure :: jm_getPlatform_0 => DownloadableItem_jm_getPlatform_0
+    procedure :: jm_getSpecialName_0 => DownloadableItem_jm_getSpecialName_0
+    procedure :: jm_getVersion_0 => DownloadableItem_jm_getVersion_0
+    procedure :: jm_getChanges_0 => DownloadableItem_jm_getChanges_0
+    procedure :: jm_getLicenseFile_0 => DownloadableItem_jm_getLicenseFile_0
+    procedure :: jm_getFile_0 => DownloadableItem_jm_getFile_0
+    procedure :: jm_getSize_0 => DownloadableItem_jm_getSize_0
+    procedure :: jm_getValidTime_0 => DownloadableItem_jm_getValidTime_0
+    procedure :: jm_getRetries_0 => DownloadableItem_jm_getRetries_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TDownloadableItem.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-end;
+  function DownloadableItem_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DownloadableItem), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DownloadableItem)
+      jresult => object
+    end select
+  end function
+
+  recursive function DownloadableItem_jnew_1(j_id) result(this)
+    character(len=*), intent(in) :: j_id
+    class(DownloadableItem), pointer :: this
+    character(len=:), allocatable :: j_EMPTY_STRING
+    class(StringUtil), pointer :: jtemp1
+    class(ProductIdGenerator), pointer :: jtemp2
+    class(EntryData), pointer :: jtemp3
+    allocate(this)
+    this%jclass = 'DownloadableItem'
+    this%f_id = ''
+    this%f_basicItemId = ''
+    this%f_enabled = ''
+    this%f_system = ''
+    this%f_platform = ''
+    this%f_specialName = ''
+    this%f_version = ''
+    this%f_changes = ''
+    this%f_licenseFile = ''
+    this%f_file = ''
+    this%f_retries = ''
     
-
-constructor TDownloadableItem.Create(id: string);
-var
-  EMPTY_STRING: string;
-begin
-    inherited Create;
-    InitFields;
-        EMPTY_STRING := TStringUtil.getInstance().EMPTY_STRING;
-        Self.id := TProductIdGenerator.Create().getNext();
-        Self.basicItemId := id;
-        Self.enabled := TEntryData.getInstance().YES;
-        Self.system := 'Java';
-        Self.platform := 'Android';
-        Self.specialName := EMPTY_STRING;
-        Self.version := EMPTY_STRING;
-        Self.changes := EMPTY_STRING;
-        Self.licenseFile := EMPTY_STRING;
-        Self.file_ := EMPTY_STRING;
-        Self.size := IntToStr(0);
-        Self.validTime := IntToStr(0);
-        Self.retries := EMPTY_STRING;
-end;
     
-
-constructor TDownloadableItem.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-var
-  value: string;
-  validTime: string;
-  totalYears: string;
-  totalMonths: string;
-  totalDays: string;
-  totalHours: string;
-  totalMinutes: string;
-  totalSeconds: string;
-  totalTime: Int64;
-begin
-    inherited Create;
-    InitFields;
-        Self.id := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.ID))));
-        Self.basicItemId := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TBasicItemData.getInstance().ID))));
-        Self.enabled := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TEntryData.getInstance().ENABLE))));
-        Self.system := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.SYSTEM))));
-        Self.platform := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.PLATFORM))));
-        Self.specialName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.SPECIAL_NAME))));
-        Self.version := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VERSION))));
-        Self.changes := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.CHANGES))));
-        Self.licenseFile := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.LICENSE_FILE))));
-        Self.file_ := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.FILE_))));
-        value := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.SIZE))));
-        if not ((value = '')) then begin
-            Self.size := IntToStr(value);
-        end else begin
-            Self.size := 0;
-        end;
-        validTime := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME))));
-        if not ((validTime = '')) then begin
-            Self.validTime := IntToStr(validTime);
-        end else begin
-            totalYears := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_YEARS))));
-            totalMonths := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_MONTHS))));
-            totalDays := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_DAYS))));
-            totalHours := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_HOURS))));
-            totalMinutes := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_MINUTES))));
-            totalSeconds := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.VALID_TIME_SECONDS))));
-            totalTime := TTimeUtil.getInstance().getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds);
-            Self.validTime := totalTime;
-        end;
-        Self.retries := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TDownloadItemData.RETRIES))));
-end;
     
-
-function TDownloadableItem.toVector: TBasicArrayList;
-var
-  calendar: TCalendar;
-  time: string;
-  values: TBasicArrayList;
-begin
-        calendar := TCalendar.getInstance();
-        time := calendar.getTimeInMillis().toString();
-        values := TBasicArrayListD.Create();
-        values.add(TJava.Box(Self.getId()));
-        values.add(TJava.Box(Self.basicItemId));
-        values.add(TJava.Box(Self.enabled));
-        values.add(TJava.Box(Self.getSpecialName()));
-        values.add(TJava.Box(Self.getVersion()));
-        values.add(TJava.Box(Self.getChanges()));
-        values.add(TJava.Box(Self.getSystem()));
-        values.add(TJava.Box(Self.getPlatform()));
-        values.add(TJava.Box(Self.getLicenseFile()));
-        values.add(TJava.Box(Self.getFile()));
-        values.add(TJava.Box(Self.getSize().toString()));
-        values.add(TJava.Box(Self.getValidTime().toString()));
-        values.add(TJava.Box(Self.getRetries()));
-        values.add(TJava.Box(time));
-        values.add(TJava.Box(time));
-        Exit(values);
-end;
     
-
-function TDownloadableItem.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  values: TJavaHashMap<TObject, TObject>;
-  calendar: TCalendar;
-  time: string;
-begin
-        values := TStdUtil.getInstance().createHashMap();
-        values.put(TJava.Box(TDownloadItemData.ID), TJava.Box(Self.getId()));
-        values.put(TJava.Box(TBasicItemData.getInstance().ID), TJava.Box(Self.basicItemId));
-        values.put(TJava.Box(TEntryData.getInstance().ENABLE), TJava.Box(Self.enabled));
-        values.put(TJava.Box(TDownloadItemData.SYSTEM), TJava.Box(Self.getSystem()));
-        values.put(TJava.Box(TDownloadItemData.PLATFORM), TJava.Box(Self.getPlatform()));
-        values.put(TJava.Box(TDownloadItemData.SPECIAL_NAME), TJava.Box(Self.getSpecialName()));
-        values.put(TJava.Box(TDownloadItemData.VERSION), TJava.Box(Self.getVersion()));
-        values.put(TJava.Box(TDownloadItemData.CHANGES), TJava.Box(Self.getChanges()));
-        values.put(TJava.Box(TDownloadItemData.LICENSE_FILE), TJava.Box(Self.getLicenseFile()));
-        values.put(TJava.Box(TDownloadItemData.FILE_), TJava.Box(Self.getFile()));
-        values.put(TJava.Box(TDownloadItemData.SIZE), TJava.Box(Self.getSize().toString()));
-        values.put(TJava.Box(TDownloadItemData.VALID_TIME), TJava.Box(Self.getValidTime().toString()));
-        values.put(TJava.Box(TDownloadItemData.RETRIES), TJava.Box(Self.getRetries()));
-        calendar := TCalendar.getInstance();
-        time := TJava.NewString(calendar.getTimeInMillis().toString());
-        values.put(TJava.Box(TEntryData.getInstance().LASTMODIFIED), TJava.Box(time));
-        Exit(values);
-end;
     
-
-function TDownloadableItem.getId: string;
-begin
-        Exit(Self.id);
-end;
     
-
-function TDownloadableItem.getSystem: string;
-begin
-        Exit(Self.system);
-end;
     
-
-function TDownloadableItem.getPlatform: string;
-begin
-        Exit(Self.platform);
-end;
     
-
-function TDownloadableItem.getSpecialName: string;
-begin
-        Exit(Self.specialName);
-end;
     
-
-function TDownloadableItem.getVersion: string;
-begin
-        Exit(Self.version);
-end;
     
-
-function TDownloadableItem.getChanges: string;
-begin
-        Exit(Self.changes);
-end;
     
-
-function TDownloadableItem.getLicenseFile: string;
-begin
-        Exit(Self.licenseFile);
-end;
     
-
-function TDownloadableItem.getFile: string;
-begin
-        Exit(Self.file_);
-end;
     
+        jtemp1 => StringUtil_jm_getInstance_0()
+        j_EMPTY_STRING = jtemp1%f_EMPTY_STRING
+        jtemp2 => ProductIdGenerator_jnew_0()
+        this%f_id = jtemp2%jm_getNext_0()
+        this%f_basicItemId = j_id
+        jtemp3 => EntryData_jm_getInstance_0()
+        this%f_enabled = jtemp3%f_YES
+        this%f_system = 'Java'
+        this%f_platform = 'Android'
+        this%f_specialName = j_EMPTY_STRING
+        this%f_version = j_EMPTY_STRING
+        this%f_changes = j_EMPTY_STRING
+        this%f_licenseFile = j_EMPTY_STRING
+        this%f_file = j_EMPTY_STRING
+        this%f_size = JR_intString(0)
+        this%f_validTime = JR_intString(0)
+        this%f_retries = j_EMPTY_STRING
+  end function
 
-function TDownloadableItem.getSize: Int64;
-begin
-        Exit(Self.size);
-end;
+  recursive function DownloadableItem_jnew_1b(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(DownloadableItem), pointer :: this
+    character(len=:), allocatable :: j_value
+    character(len=:), allocatable :: j_validTime
+    character(len=:), allocatable :: j_totalYears
+    character(len=:), allocatable :: j_totalMonths
+    character(len=:), allocatable :: j_totalDays
+    character(len=:), allocatable :: j_totalHours
+    character(len=:), allocatable :: j_totalMinutes
+    character(len=:), allocatable :: j_totalSeconds
+    integer(8) :: j_totalTime
+    class(BasicItemData), pointer :: jtemp4
+    class(EntryData), pointer :: jtemp5
+    class(StringValidationUtil), pointer :: jtemp6
+    class(StringValidationUtil), pointer :: jtemp7
+    class(TimeUtil), pointer :: jtemp8
+    allocate(this)
+    this%jclass = 'DownloadableItem'
+    this%f_id = ''
+    this%f_basicItemId = ''
+    this%f_enabled = ''
+    this%f_system = ''
+    this%f_platform = ''
+    this%f_specialName = ''
+    this%f_version = ''
+    this%f_changes = ''
+    this%f_licenseFile = ''
+    this%f_file = ''
+    this%f_retries = ''
     
-
-function TDownloadableItem.getValidTime: Int64;
-begin
-        Exit(Self.validTime);
-end;
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        this%f_id = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_ID()))
+        jtemp4 => BasicItemData_jm_getInstance_0()
+        this%f_basicItemId = JR_toString(j_hashMap%jm_get_1(jtemp4%f_ID))
+        jtemp5 => EntryData_jm_getInstance_0()
+        this%f_enabled = JR_toString(j_hashMap%jm_get_1(jtemp5%f_ENABLE))
+        this%f_system = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_SYSTEM()))
+        this%f_platform = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_PLATFORM()))
+        this%f_specialName = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_SPECIAL_NAME()))
+        this%f_version = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VERSION()))
+        this%f_changes = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_CHANGES()))
+        this%f_licenseFile = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_LICENSE_FILE()))
+        this%f_file = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_FILE()))
+        j_value = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_SIZE()))
+        jtemp6 => StringValidationUtil_jm_getInstance_0()
+        if ((.not. jtemp6%jm_isEmpty_1(j_value))) then
+            this%f_size = j_value
+        else
+            this%f_size = 0
+        end if
+        j_validTime = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME()))
+        jtemp7 => StringValidationUtil_jm_getInstance_0()
+        if ((.not. jtemp7%jm_isEmpty_1(j_validTime))) then
+            this%f_validTime = j_validTime
+        else
+            j_totalYears = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_YEARS()))
+            j_totalMonths = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_MONTHS()))
+            j_totalDays = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_DAYS()))
+            j_totalHours = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_HOURS()))
+            j_totalMinutes = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_MINUTES()))
+            j_totalSeconds = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_VALID_TIME_SECONDS()))
+            jtemp8 => TimeUtil_jm_getInstance_0()
+            j_totalTime = jtemp8%jm_getTotalTime_6(j_totalYears, j_totalMonths, j_totalDays, j_totalHours, j_totalMinutes, j_totalSeconds)
+            this%f_validTime = j_totalTime
+        end if
+        this%f_retries = JR_toString(j_hashMap%jm_get_1(DownloadItemData_jstatic_RETRIES()))
+  end function
 
-function TDownloadableItem.getRetries: string;
-begin
-        Exit(Self.retries);
-end;
+  recursive function DownloadableItem_jm_toVector_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(Calendar), pointer :: j_calendar
+    character(len=:), allocatable :: j_time
+    class(BasicArrayList), pointer :: j_values
+    integer(8) :: jtemp9
+    integer(8) :: jtemp10
+    integer(8) :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_calendar => Calendar_jm_getInstance_0()
+        jtemp9 = j_calendar%jm_getTimeInMillis_0()
+        j_time = jtemp9%jm_toString_0()
+        j_values => BasicArrayListD_jnew_0()
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getId_0())
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(this%f_basicItemId))
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(this%f_enabled))
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getSpecialName_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getVersion_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getChanges_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getSystem_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getPlatform_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getLicenseFile_0())
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getFile_0())
+        jtemp10 = this%jm_getSize_0()
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(JR_toString(jtemp10)))
+        jtemp11 = this%jm_getValidTime_0()
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(JR_toString(jtemp11)))
+        jdiscardBoolean = j_values%jm_add_1(this%jm_getRetries_0())
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(j_time))
+        jdiscardBoolean = j_values%jm_add_1(JR_boxString(j_time))
+        jresult => j_values
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function DownloadableItem_jm_toHashMap_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_values
+    class(Calendar), pointer :: j_calendar
+    character(len=:), allocatable :: j_time
+    class(StdUtil), pointer :: jtemp12
+    class(BasicItemData), pointer :: jtemp13
+    class(EntryData), pointer :: jtemp14
+    integer(8) :: jtemp15
+    integer(8) :: jtemp16
+    integer(8) :: jtemp17
+    class(EntryData), pointer :: jtemp18
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp12 => StdUtil_jm_getInstance_0()
+        j_values => jtemp12%jm_createHashMap_0()
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_ID(), this%jm_getId_0())
+        jtemp13 => BasicItemData_jm_getInstance_0()
+        jdiscardRef => j_values%jm_put_2(jtemp13%f_ID, this%f_basicItemId)
+        jtemp14 => EntryData_jm_getInstance_0()
+        jdiscardRef => j_values%jm_put_2(jtemp14%f_ENABLE, this%f_enabled)
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_SYSTEM(), this%jm_getSystem_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_PLATFORM(), this%jm_getPlatform_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_SPECIAL_NAME(), this%jm_getSpecialName_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_VERSION(), this%jm_getVersion_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_CHANGES(), this%jm_getChanges_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_LICENSE_FILE(), this%jm_getLicenseFile_0())
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_FILE(), this%jm_getFile_0())
+        jtemp15 = this%jm_getSize_0()
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_SIZE(), JR_toString(jtemp15))
+        jtemp16 = this%jm_getValidTime_0()
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_VALID_TIME(), JR_toString(jtemp16))
+        jdiscardRef => j_values%jm_put_2(DownloadItemData_jstatic_RETRIES(), this%jm_getRetries_0())
+        j_calendar => Calendar_jm_getInstance_0()
+        jtemp17 = j_calendar%jm_getTimeInMillis_0()
+        j_time = jtemp17%jm_toString_0()
+        jtemp18 => EntryData_jm_getInstance_0()
+        jdiscardRef => j_values%jm_put_2(jtemp18%f_LASTMODIFIED, j_time)
+        jresult => j_values
+        return
+  end function
 
-end.
+  recursive function DownloadableItem_jm_getId_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_id
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getSystem_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_system
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getPlatform_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_platform
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getSpecialName_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_specialName
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getVersion_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_version
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getChanges_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_changes
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getLicenseFile_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_licenseFile
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getFile_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_file
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getSize_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    integer(8) :: jresult
+        jresult = this%f_size
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getValidTime_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    integer(8) :: jresult
+        jresult = this%f_validTime
+        return
+  end function
+
+  recursive function DownloadableItem_jm_getRetries_0(this) result(jresult)
+    class(DownloadableItem), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_retries
+        return
+  end function
+end module DownloadableItem_m
 

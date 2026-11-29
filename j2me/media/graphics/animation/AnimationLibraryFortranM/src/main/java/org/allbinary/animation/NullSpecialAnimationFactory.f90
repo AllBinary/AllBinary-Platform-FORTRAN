@@ -29,13 +29,13 @@ module NullSpecialAnimationFactory_m
   end type
 
   ! NullSpecialAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullSpecialAnimationFactory_jas_ProceduralAnimationInt_58d5448b
     class(NullSpecialAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => NullSpecialAnimationFactory_jas_ProceduralAnimationInt_d3d9d2f3
   end type
 
-  class(NullSpecialAnimationFactory), pointer, save :: NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATION_FACTORY => null()
+  class(NullSpecialAnimationFactory), pointer, save :: NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATI_1f2d7fcb => null()
   logical, save :: NullSpecialAnimationFactory_jset_NULL_SPECIAL_ANIMATION_FACTORY = .false.
 
 contains
@@ -48,40 +48,42 @@ contains
     select type (object)
     class is (NullSpecialAnimationFactory)
       jresult => object
+    class is (NullSpecialAnimationFactory_jas_ProceduralAnimationInt_58d5448b)
+      jresult => object%jtarget
     end select
   end function
 
-  function NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function NullSpecialAnimationFactory_jas_ProceduralAnimationInt_e0736c2a(object) result(jresult)
     class(NullSpecialAnimationFactory), target :: object
-    class(NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(NullSpecialAnimationFactory_jas_ProceduralAnimationInt_58d5448b), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'NullSpecialAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(NullSpecialAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function NullSpecialAnimationFactory_jas_ProceduralAnimationInt_d3d9d2f3(this, j_animationInterface) result(jresult)
+    class(NullSpecialAnimationFactory_jas_ProceduralAnimationInt_58d5448b), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
   end function
 
-  function NullSpecialAnimationFactory_jstatic_NULL_SPECIAL_ANIMATION_FACTORY() result(jresult)
+  function NullSpecialAnimationFactory_jstatic_NULL_SPECIAL_ANIMA_ed11c5ff() result(jresult)
     class(NullSpecialAnimationFactory), pointer :: jresult
     if (.not. NullSpecialAnimationFactory_jset_NULL_SPECIAL_ANIMATION_FACTORY) then
       NullSpecialAnimationFactory_jset_NULL_SPECIAL_ANIMATION_FACTORY = .true.
-      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATION_FACTORY => NullSpecialAnimationFactory_jnew_0()
+      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATI_1f2d7fcb => NullSpecialAnimationFactory_jnew_0()
     end if
-    jresult => NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATION_FACTORY
+    jresult => NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATI_1f2d7fcb
   end function
 
-  subroutine NullSpecialAnimationFactory_jsetstatic_NULL_SPECIAL_ANIMATION_FACTORY(jvalue)
+  subroutine NullSpecialAnimationFactory_jsetstatic_NULL_SPECIAL_AN_eebea203(jvalue)
     class(NullSpecialAnimationFactory), target, optional :: jvalue
     NullSpecialAnimationFactory_jset_NULL_SPECIAL_ANIMATION_FACTORY = .true.
     if (present(jvalue)) then
-      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATION_FACTORY => jvalue
+      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATI_1f2d7fcb => jvalue
     else
-      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATION_FACTORY => null()
+      NullSpecialAnimationFactory_jcell_NULL_SPECIAL_ANIMATI_1f2d7fcb => null()
     end if
   end subroutine
 
@@ -94,7 +96,7 @@ contains
 
   recursive function NullSpecialAnimationFactory_jm_getFactoryInstance_0() result(jresult)
     class(NullSpecialAnimationFactory), pointer :: jresult
-        jresult => NullSpecialAnimationFactory_jstatic_NULL_SPECIAL_ANIMATION_FACTORY()
+        jresult => NullSpecialAnimationFactory_jstatic_NULL_SPECIAL_ANIMA_ed11c5ff()
         return
   end function
 

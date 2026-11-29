@@ -104,6 +104,16 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Fortran variant classes (2026-11-25): no OpenGLESNullImageJ2MEJavaLibraryFortran dependency. This project compiles OpenGLESImage, OpenGLESImageExclusionUtil and OpenGLESImageTranslate itself (fortran-variants.txt): its OpenGLESImage has fields the J2ME one does not, and the Java project does not depend on the J2ME one either -->
+        <!-- Fortran variant classes: OpenGLNoneOtherJavaLibraryFortran compiles the classes this project also has (fortran-variants.txt), so this project uses its modules (a class compiled twice has two vtable layouts in gfortran) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneOtherJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image
 module BottomToTopImageAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use Anchor_m
   use PrimitiveIntUtil_m
@@ -23,6 +26,7 @@ module BottomToTopImageAnimation_m
   type, extends(ImageSegmentAnimation) :: BottomToTopImageAnimation
     integer(4) :: f_startHeight = 0
     integer(4) :: f_currentHeight = 0
+    integer(4) :: f_anchor_jc = 0
   contains
     procedure :: jm_nextFrame_0 => BottomToTopImageAnimation_jm_nextFrame_0
     procedure :: jm_previousFrame_0 => BottomToTopImageAnimation_jm_previousFrame_0
@@ -56,11 +60,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BottomToTopImageAnimation'
     
     
-    this%f_anchor = Anchor_jstatic_TOP_LEFT()
+    this%f_anchor_jc = Anchor_jstatic_TOP_LEFT()
         continue ! super()
         call this%jm_setFrame_1((this%jm_getSize_0() - 1))
   end function
@@ -74,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageSegmentAnimation%jm_previousFrame_0()
         call this%jm_update_0()
   end subroutine
@@ -87,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageSegmentAnimation%jm_nextFrame_0()
         call this%jm_update_0()
   end subroutine
@@ -101,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ImageSegmentAnimation%jm_setFrame_1(j_index)
         call this%jm_update_0()
   end subroutine
@@ -123,7 +131,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call j_graphics%jm_drawRegion_9(this%jm_getImage_0(), this%jm_getStartX_0(), this%f_startHeight, this%jm_getDrawWidth_0(), this%f_currentHeight, Sprite_jstatic_TRANS_NONE(), j_x, (j_y + this%f_startHeight), this%f_anchor)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_graphics%jm_drawRegion_9(this%jm_getImage_0(), this%jm_getStartX_0(), this%f_startHeight, this%jm_getDrawWidth_0(), this%f_currentHeight, Sprite_jstatic_TRANS_NONE(), j_x, (j_y + this%f_startHeight), this%f_anchor_jc)
   end subroutine
 end module BottomToTopImageAnimation_m
 

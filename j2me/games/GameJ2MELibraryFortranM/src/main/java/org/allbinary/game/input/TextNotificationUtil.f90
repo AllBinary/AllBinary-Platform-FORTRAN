@@ -24,6 +24,7 @@ module TextNotificationUtil_m
   use SelectSound_m
   use Integer_m
   use Boolean_m
+  use PlayerQueue_m
   implicit none
 
   type, extends(JObject) :: TextNotificationUtil
@@ -94,7 +95,7 @@ contains
   recursive subroutine TextNotificationUtil_jm_fireError_1(this, j_message)
     class(TextNotificationUtil), target :: this
     character(len=*), intent(in) :: j_message
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp1
+    class(PlayerQueue), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -102,15 +103,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp1%jm_add_1(ErrorSound_jm_getInstance_0())
+        call jtemp1%jm_add_1(ErrorSound_jm_getInstance_0())
         call this%jm_fire_1(j_message)
   end subroutine
 
   recursive subroutine TextNotificationUtil_jm_fireNew_1(this, j_message)
     class(TextNotificationUtil), target :: this
     character(len=*), intent(in) :: j_message
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp2
+    class(PlayerQueue), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -118,15 +120,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp2%jm_add_1(SelectSound_jm_getInstance_0())
+        call jtemp2%jm_add_1(SelectSound_jm_getInstance_0())
         call this%jm_fire_1(j_message)
   end subroutine
 
   recursive subroutine TextNotificationUtil_jm_fireSuccess_1(this, j_message)
     class(TextNotificationUtil), target :: this
     character(len=*), intent(in) :: j_message
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp3
+    class(PlayerQueue), pointer :: jtemp3
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -134,8 +137,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp3%jm_add_1(SelectSound_jm_getInstance_0())
+        call jtemp3%jm_add_1(SelectSound_jm_getInstance_0())
         call this%jm_fire_1(j_message)
   end subroutine
 
@@ -151,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => BasicColorFactory_jm_getInstance_0()
         j_gameNotificationEvent => GameNotificationEvent_jnew_5(this, j_message, this%f_TWO, jtemp6%f_RED, this%f_FALSE)
         call this%f_gameNotificationEventHandler%jm_fireEvent_1(j_gameNotificationEvent)

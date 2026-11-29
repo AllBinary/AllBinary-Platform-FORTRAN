@@ -14,6 +14,7 @@
 ! package org.allbinary.layer
 module AllBinaryLayer_m
   use JR_m
+  use Graphics_m
   use BasicGroupFactory_m
   use Group_m
   use GPoint_m
@@ -66,7 +67,7 @@ module AllBinaryLayer_m
     procedure :: jm_getGroupInterface_0 => AllBinaryLayer_jm_getGroupInterface_0
     procedure :: jm_implmentsTickableInterface_0 => AllBinaryLayer_jm_implmentsTickableInterface_0
     procedure :: jm_implmentsGameInputInterface_0 => AllBinaryLayer_jm_implmentsGameInputInterface_0
-    procedure :: jm_implmentsArtificialIntelligenceCompositeInterface_0 => AllBinaryLayer_jm_implmentsArtificialIntelligenceCompositeInterface_0
+    procedure :: jm_implmentsArtificialIntelligenceCompositeInterface_0 => AllBinaryLayer_jm_implmentsArtificialIntelligenceCompo_b9b369a5
     procedure :: jm_implmentsCollidableInterface_0 => AllBinaryLayer_jm_implmentsCollidableInterface_0
     procedure :: jm_implementsThreedInterface_0 => AllBinaryLayer_jm_implementsThreedInterface_0
     procedure :: jm_getType_0 => AllBinaryLayer_jm_getType_0
@@ -92,10 +93,10 @@ module AllBinaryLayer_m
     procedure :: jm_getZ2_0 => AllBinaryLayer_jas_LayerInterface_jm_getZ2_0
     procedure :: jm_getHalfWidth_0 => AllBinaryLayer_jas_LayerInterface_jm_getHalfWidth_0
     procedure :: jm_getHalfHeight_0 => AllBinaryLayer_jas_LayerInterface_jm_getHalfHeight_0
-    procedure :: jm_implmentsTickableInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsTickableInterface_0
-    procedure :: jm_implmentsGameInputInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsGameInputInterface_0
-    procedure :: jm_implmentsArtificialIntelligenceCompositeInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsArtificialIntelligenceCompositeInterface_0
-    procedure :: jm_implmentsCollidableInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsCollidableInterface_0
+    procedure :: jm_implmentsTickableInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsTickable_1bfe8836
+    procedure :: jm_implmentsGameInputInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsGameInpu_761c766f
+    procedure :: jm_implmentsArtificialIntelligenceCompositeInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsArtifici_676b4579
+    procedure :: jm_implmentsCollidableInterface_0 => AllBinaryLayer_jas_LayerInterface_jm_implmentsCollidab_a7cb92cc
     procedure :: jm_getType_0 => AllBinaryLayer_jas_LayerInterface_jm_getType_0
   end type
 
@@ -114,6 +115,8 @@ contains
     select type (object)
     class is (AllBinaryLayer)
       jresult => object
+    class is (AllBinaryLayer_jas_LayerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -205,25 +208,25 @@ contains
     jresult = this%jtarget%jm_getHalfHeight_0()
   end function
 
-  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsTickableInterface_0(this) result(jresult)
+  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsTickable_1bfe8836(this) result(jresult)
     class(AllBinaryLayer_jas_LayerInterface), target :: this
     logical :: jresult
     jresult = this%jtarget%jm_implmentsTickableInterface_0()
   end function
 
-  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsGameInputInterface_0(this) result(jresult)
+  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsGameInpu_761c766f(this) result(jresult)
     class(AllBinaryLayer_jas_LayerInterface), target :: this
     logical :: jresult
     jresult = this%jtarget%jm_implmentsGameInputInterface_0()
   end function
 
-  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsArtificialIntelligenceCompositeInterface_0(this) result(jresult)
+  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsArtifici_676b4579(this) result(jresult)
     class(AllBinaryLayer_jas_LayerInterface), target :: this
     logical :: jresult
     jresult = this%jtarget%jm_implmentsArtificialIntelligenceCompositeInterface_0()
   end function
 
-  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsCollidableInterface_0(this) result(jresult)
+  recursive function AllBinaryLayer_jas_LayerInterface_jm_implmentsCollidab_a7cb92cc(this) result(jresult)
     class(AllBinaryLayer_jas_LayerInterface), target :: this
     logical :: jresult
     jresult = this%jtarget%jm_implmentsCollidableInterface_0()
@@ -291,6 +294,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AllBinaryLayer'
     this%f_name = ''
@@ -329,6 +333,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ABLayer%jm_setPosition_3(j_x, j_y, j_z)
   end subroutine
 
@@ -344,6 +349,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ABLayer%jm_moveDXYZ_3(j_dx, j_dy, j_dz)
   end subroutine
 
@@ -392,6 +398,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ABLayer%jm_setVisible_1(j_visible)
   end subroutine
 
@@ -412,6 +419,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ABLayer%jm_paint_1(j_graphics)
   end subroutine
 
@@ -524,7 +532,7 @@ contains
         return
   end function
 
-  recursive function AllBinaryLayer_jm_implmentsArtificialIntelligenceCompositeInterface_0(this) result(jresult)
+  recursive function AllBinaryLayer_jm_implmentsArtificialIntelligenceCompo_b9b369a5(this) result(jresult)
     class(AllBinaryLayer), target :: this
     logical :: jresult
         jresult = .false.
@@ -574,6 +582,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_positionStrings => PositionStrings_jm_getInstance_0()
         j_commonLabels => CommonLabels_jm_getInstance_0()
@@ -609,6 +618,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         call this%jm_toStringAppend_1(j_stringBuffer)
         jresult = j_stringBuffer%jm_toString_0()

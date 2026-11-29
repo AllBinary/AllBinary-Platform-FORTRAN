@@ -1,49 +1,50 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2026 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.util
-unit ABPriorityQueue;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2026 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.util
+module ABPriorityQueue_m
+  use JR_m
+  use PriorityQueue_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(PriorityQueue) :: ABPriorityQueue
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TABPriorityQueue<E> = class(TPriorityQueue<E>)
-  public
-    constructor Create;
-  end;
+  function ABPriorityQueue_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ABPriorityQueue), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ABPriorityQueue)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ABPriorityQueue_jnew_0() result(this)
+    class(ABPriorityQueue), pointer :: this
+    allocate(this)
+    this%jclass = 'ABPriorityQueue'
+  end function
+end module ABPriorityQueue_m
 
-{AB:CODE}
-
-constructor TABPriorityQueue<E>.Create;
-begin
-  inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function ABPriorityQueue_jnew_0_jext() result(this)
+  use ABPriorityQueue_m, only: JObject, ABPriorityQueue_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ABPriorityQueue_jnew_0()
+end function
 

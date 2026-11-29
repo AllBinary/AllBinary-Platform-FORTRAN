@@ -51,6 +51,8 @@ contains
     select type (object)
     class is (FallingPickupLayer)
       jresult => object
+    class is (FallingPickupLayer_jas_TickableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -105,6 +107,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPosition_3(this%f_x, (this%f_y + 1), this%f_z)
   end subroutine
 

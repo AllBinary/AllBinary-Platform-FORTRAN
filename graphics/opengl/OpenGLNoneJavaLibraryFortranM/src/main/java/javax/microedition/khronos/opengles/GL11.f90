@@ -5,6 +5,7 @@ module GL11_m
   use Buffer_m
   use FloatBuffer_m
   use IntBuffer_m
+  use GL10_m
   implicit none
 
   type, extends(GL10) :: GL11
@@ -15,10 +16,10 @@ module GL11_m
     procedure :: jm_glClipPlanef_3 => GL11_jm_glClipPlanef_3
     procedure :: jm_glClipPlanef_2 => GL11_jm_glClipPlanef_2
     procedure :: jm_glColor4ub_4 => GL11_jm_glColor4ub_4
-    procedure :: jm_glColorPointer_4 => GL11_jm_glColorPointer_4
+    procedure :: jm_glColorPointer_4b => GL11_jm_glColorPointer_4b
     procedure :: jm_glDeleteBuffers_3 => GL11_jm_glDeleteBuffers_3
     procedure :: jm_glDeleteBuffers_2 => GL11_jm_glDeleteBuffers_2
-    procedure :: jm_glDrawElements_4 => GL11_jm_glDrawElements_4
+    procedure :: jm_glDrawElements_4b => GL11_jm_glDrawElements_4b
     procedure :: jm_glGenBuffers_3 => GL11_jm_glGenBuffers_3
     procedure :: jm_glGenBuffers_2 => GL11_jm_glGenBuffers_2
     procedure :: jm_glGetBufferParameteriv_4 => GL11_jm_glGetBufferParameteriv_4
@@ -40,11 +41,11 @@ module GL11_m
     procedure :: jm_glIsBuffer_1 => GL11_jm_glIsBuffer_1
     procedure :: jm_glIsEnabled_1 => GL11_jm_glIsEnabled_1
     procedure :: jm_glIsTexture_1 => GL11_jm_glIsTexture_1
-    procedure :: jm_glNormalPointer_3 => GL11_jm_glNormalPointer_3
+    procedure :: jm_glNormalPointer_3b => GL11_jm_glNormalPointer_3b
     procedure :: jm_glPointParameterf_2 => GL11_jm_glPointParameterf_2
     procedure :: jm_glPointParameterfv_3 => GL11_jm_glPointParameterfv_3
     procedure :: jm_glPointParameterfv_2 => GL11_jm_glPointParameterfv_2
-    procedure :: jm_glTexCoordPointer_4 => GL11_jm_glTexCoordPointer_4
+    procedure :: jm_glTexCoordPointer_4b => GL11_jm_glTexCoordPointer_4b
     procedure :: jm_glTexEnvi_3 => GL11_jm_glTexEnvi_3
     procedure :: jm_glTexEnviv_4 => GL11_jm_glTexEnviv_4
     procedure :: jm_glTexEnviv_3 => GL11_jm_glTexEnviv_3
@@ -52,7 +53,7 @@ module GL11_m
     procedure :: jm_glTexParameterfv_3 => GL11_jm_glTexParameterfv_3
     procedure :: jm_glTexParameteriv_4 => GL11_jm_glTexParameteriv_4
     procedure :: jm_glTexParameteriv_3 => GL11_jm_glTexParameteriv_3
-    procedure :: jm_glVertexPointer_4 => GL11_jm_glVertexPointer_4
+    procedure :: jm_glVertexPointer_4b => GL11_jm_glVertexPointer_4b
   end type
 
   integer(4), save :: GL11_jcell_GL_ACTIVE_TEXTURE
@@ -2198,12 +2199,12 @@ contains
     error stop 'AbstractMethodError: GL11.glColor4ub'
   end subroutine
 
-  recursive subroutine GL11_jm_glColorPointer_4(this, j_size, j_type, j_stride, j_offset)
+  recursive subroutine GL11_jm_glColorPointer_4b(this, j_size, j_type, j_stride, j_pointer)
     class(GL11), target :: this
     integer(4), value :: j_size
     integer(4), value :: j_type
     integer(4), value :: j_stride
-    integer(4), value :: j_offset
+    integer(4), value :: j_pointer
     error stop 'AbstractMethodError: GL11.glColorPointer'
   end subroutine
 
@@ -2222,12 +2223,12 @@ contains
     error stop 'AbstractMethodError: GL11.glDeleteBuffers'
   end subroutine
 
-  recursive subroutine GL11_jm_glDrawElements_4(this, j_mode, j_count, j_type, j_offset)
+  recursive subroutine GL11_jm_glDrawElements_4b(this, j_mode, j_count, j_type, j_indices)
     class(GL11), target :: this
     integer(4), value :: j_mode
     integer(4), value :: j_count
     integer(4), value :: j_type
-    integer(4), value :: j_offset
+    integer(4), value :: j_indices
     error stop 'AbstractMethodError: GL11.glDrawElements'
   end subroutine
 
@@ -2399,11 +2400,11 @@ contains
     error stop 'AbstractMethodError: GL11.glIsTexture'
   end function
 
-  recursive subroutine GL11_jm_glNormalPointer_3(this, j_type, j_stride, j_offset)
+  recursive subroutine GL11_jm_glNormalPointer_3b(this, j_type, j_stride, j_pointer)
     class(GL11), target :: this
     integer(4), value :: j_type
     integer(4), value :: j_stride
-    integer(4), value :: j_offset
+    integer(4), value :: j_pointer
     error stop 'AbstractMethodError: GL11.glNormalPointer'
   end subroutine
 
@@ -2429,12 +2430,12 @@ contains
     error stop 'AbstractMethodError: GL11.glPointParameterfv'
   end subroutine
 
-  recursive subroutine GL11_jm_glTexCoordPointer_4(this, j_size, j_type, j_stride, j_offset)
+  recursive subroutine GL11_jm_glTexCoordPointer_4b(this, j_size, j_type, j_stride, j_pointer)
     class(GL11), target :: this
     integer(4), value :: j_size
     integer(4), value :: j_type
     integer(4), value :: j_stride
-    integer(4), value :: j_offset
+    integer(4), value :: j_pointer
     error stop 'AbstractMethodError: GL11.glTexCoordPointer'
   end subroutine
 
@@ -2497,12 +2498,12 @@ contains
     error stop 'AbstractMethodError: GL11.glTexParameteriv'
   end subroutine
 
-  recursive subroutine GL11_jm_glVertexPointer_4(this, j_size, j_type, j_stride, j_offset)
+  recursive subroutine GL11_jm_glVertexPointer_4b(this, j_size, j_type, j_stride, j_pointer)
     class(GL11), target :: this
     integer(4), value :: j_size
     integer(4), value :: j_type
     integer(4), value :: j_stride
-    integer(4), value :: j_offset
+    integer(4), value :: j_pointer
     error stop 'AbstractMethodError: GL11.glVertexPointer'
   end subroutine
 end module GL11_m

@@ -37,15 +37,15 @@ module CountedPickedUpLayerInterfaceFactory_m
   end type
 
   ! CountedPickedUpLayerInterfaceFactory used as a CountedPickedUpLayerInterfaceFactoryInterface
-  type, extends(CountedPickedUpLayerInterfaceFactoryInterface) :: CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface
+  type, extends(CountedPickedUpLayerInterfaceFactoryInterface) :: CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_d4211597
     class(CountedPickedUpLayerInterfaceFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getTotal_0 => CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface_jm_getTotal_0
-    procedure :: jm_getId_0 => CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface_jm_getId_0
+    procedure :: jm_getTotal_0 => CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_9baea593
+    procedure :: jm_getId_0 => CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_2a13132e
   end type
 
-  class(CountedPickedUpLayerInterfaceFactory), pointer, save :: CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY => null()
-  logical, save :: CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_PICKUP_LAYER_FACTORY = .false.
+  class(CountedPickedUpLayerInterfaceFactory), pointer, save :: CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTE_e9543949 => null()
+  logical, save :: CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_b12893c1 = .false.
 
 contains
 
@@ -57,49 +57,51 @@ contains
     select type (object)
     class is (CountedPickedUpLayerInterfaceFactory)
       jresult => object
+    class is (CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_d4211597)
+      jresult => object%jtarget
     end select
   end function
 
-  function CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface_jnew(object) result(jresult)
+  function CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_755c629e(object) result(jresult)
     class(CountedPickedUpLayerInterfaceFactory), target :: object
-    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface), pointer :: jresult
+    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_d4211597), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'CountedPickedUpLayerInterfaceFactory'
     jresult%jtarget => object
   end function
 
-  recursive function CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface_jm_getTotal_0(this) result(jresult)
-    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface), target :: this
+  recursive function CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_9baea593(this) result(jresult)
+    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_d4211597), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getTotal_0()
   end function
 
-  recursive function CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface_jm_getId_0(this) result(jresult)
-    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPickedUpLayerInterfaceFactoryInterface), target :: this
+  recursive function CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_2a13132e(this) result(jresult)
+    class(CountedPickedUpLayerInterfaceFactory_jas_CountedPicked_d4211597), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getId_0()
   end function
 
-  function CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY() result(jresult)
+  function CountedPickedUpLayerInterfaceFactory_jstatic_NULL_COUN_242a4a55() result(jresult)
     class(CountedPickedUpLayerInterfaceFactory), pointer :: jresult
     class(PickedUpLayerTypeFactory), pointer :: jtemp1
     class(NullAnimationFactory), pointer :: jtemp2
-    if (.not. CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_PICKUP_LAYER_FACTORY) then
-      CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_PICKUP_LAYER_FACTORY = .true.
+    if (.not. CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_b12893c1) then
+      CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_b12893c1 = .true.
       jtemp1 => PickedUpLayerTypeFactory_jm_getInstance_0()
     jtemp2 => NullAnimationFactory_jm_getFactoryInstance_0()
-    CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY => CountedPickedUpLayerInterfaceFactory_jnew_3(jtemp1%f_NONE, IconLayer_jstatic_NULL_ICON_LAYER(), jtemp2%jm_getInstance_1(0))
+    CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTE_e9543949 => CountedPickedUpLayerInterfaceFactory_jnew_3(jtemp1%f_NONE, IconLayer_jstatic_NULL_ICON_LAYER(), jtemp2%jm_getInstance_1(0))
     end if
-    jresult => CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY
+    jresult => CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTE_e9543949
   end function
 
-  subroutine CountedPickedUpLayerInterfaceFactory_jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(jvalue)
+  subroutine CountedPickedUpLayerInterfaceFactory_jsetstatic_NULL_C_94d7c82f(jvalue)
     class(CountedPickedUpLayerInterfaceFactory), target, optional :: jvalue
-    CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_PICKUP_LAYER_FACTORY = .true.
+    CountedPickedUpLayerInterfaceFactory_jset_NULL_COUNTED_b12893c1 = .true.
     if (present(jvalue)) then
-      CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY => jvalue
+      CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTE_e9543949 => jvalue
     else
-      CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY => null()
+      CountedPickedUpLayerInterfaceFactory_jcell_NULL_COUNTE_e9543949 => null()
     end if
   end subroutine
 
@@ -117,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CountedPickedUpLayerInterfaceFactory'
     

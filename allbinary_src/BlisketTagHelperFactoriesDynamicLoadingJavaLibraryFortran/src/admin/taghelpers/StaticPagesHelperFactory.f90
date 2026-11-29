@@ -1,71 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module StaticPagesHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LicensingException_m
+  use TagHelperFactoryInterface_m
+  use HelperFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit StaticPagesHelperFactory;
+  type, extends(TagHelperFactoryInterface) :: StaticPagesHelperFactory
+  contains
+    procedure :: jm_getInstance_2 => StaticPagesHelperFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: StaticPagesHelperFactory_jcell_CLASSNAME
+  logical, save :: StaticPagesHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: StaticPagesHelperFactory_jcell_FACTORYNAME
+  logical, save :: StaticPagesHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactoryInterface;
+  function StaticPagesHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StaticPagesHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StaticPagesHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStaticPagesHelperFactory = class(TInterfacedObject, ITagHelperFactoryInterface)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
+  function StaticPagesHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. StaticPagesHelperFactory_jset_CLASSNAME) then
+      StaticPagesHelperFactory_jset_CLASSNAME = .true.
+      StaticPagesHelperFactory_jcell_CLASSNAME = 'admin.taghelpers.StaticPagesHelper'
+    end if
+    jresult = StaticPagesHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  HelperFactory, LicensingException;
+  subroutine StaticPagesHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    StaticPagesHelperFactory_jset_CLASSNAME = .true.
+    StaticPagesHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function StaticPagesHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. StaticPagesHelperFactory_jset_FACTORYNAME) then
+      StaticPagesHelperFactory_jset_FACTORYNAME = .true.
+      StaticPagesHelperFactory_jcell_FACTORYNAME = 'StaticPagesHelperFactory'
+    end if
+    jresult = StaticPagesHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
+  subroutine StaticPagesHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    StaticPagesHelperFactory_jset_FACTORYNAME = .true.
+    StaticPagesHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-function TStaticPagesHelperFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function StaticPagesHelperFactory_jnew_0() result(this)
+    class(StaticPagesHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'StaticPagesHelperFactory'
+        continue
+  end function
 
-constructor TStaticPagesHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws LicensingException
-function TStaticPagesHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TStaticPagesHelperFactory.FACTORYNAME, TStaticPagesHelperFactory.CLASSNAME, hashMap_, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TStaticPagesHelperFactory.CLASSNAME := 'admin.taghelpers.StaticPagesHelper';
-  TStaticPagesHelperFactory.FACTORYNAME := 'StaticPagesHelperFactory';
-  {AB:END}
-
-end.
+  recursive function StaticPagesHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(StaticPagesHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(StaticPagesHelperFactory_jstatic_FACTORYNAME(), StaticPagesHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module StaticPagesHelperFactory_m
 

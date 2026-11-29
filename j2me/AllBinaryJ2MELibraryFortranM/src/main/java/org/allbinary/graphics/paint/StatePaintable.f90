@@ -41,6 +41,8 @@ contains
     select type (object)
     class is (StatePaintable)
       jresult => object
+    class is (StatePaintable_jas_StateControlledInterface)
+      jresult => object%jtarget
     end select
   end function
 

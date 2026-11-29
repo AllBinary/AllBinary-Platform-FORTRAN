@@ -60,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorExplosionAnimationFactory'
     this%f_vectorExplosionGenerator => VectorExplosionGenerator_jm_getInstance_0()
@@ -77,7 +78,7 @@ contains
     class(VectorAnimationInterface), pointer :: j_vectorRotationAnimationInterface
     integer(4) :: j_frame
     integer(4), allocatable :: j_framePoints(:,:)
-    integer(4), allocatable :: j_points(:,:,:)
+    type(JIntArray2), allocatable :: j_points(:)
         j_vectorRotationAnimationInterface => VectorAnimationInterface_jcast(j_animationInterface)
         j_frame = j_vectorRotationAnimationInterface%jm_getFrame_0()
         j_framePoints = j_vectorRotationAnimationInterface%jm_getPoints_1(j_frame)

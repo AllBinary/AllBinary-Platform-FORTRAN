@@ -66,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_openGLESImage%f_imageProcessor%jm_translate_3(j_gl, (this%f_translateX + ((j_openGLESImage%f_openGLESImageProperties%f_scaleX * j_x))), (this%f_translateY + ((j_openGLESImage%f_openGLESImageProperties%f_scaleY * j_y))))
   end subroutine
 
@@ -80,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_openGLESImage%f_imageProcessor%jm_translate_3(j_gl, this%f_translateX2, this%f_translateY2)
   end subroutine
 end module OpenGLESDeviceImageTranslate_m

@@ -1,89 +1,97 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tables.workflow
+module WorkFlowEntityFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use WorkFlowEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tables.workflow
-unit WorkFlowEntityFactory;
+  type, extends(JObject) :: WorkFlowEntityFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_create2_0 => WorkFlowEntityFactory_jm_create2_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(WorkFlowEntityFactory), pointer, save :: WorkFlowEntityFactory_jcell_instance => null()
+  logical, save :: WorkFlowEntityFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, WorkFlowEntity;
+  function WorkFlowEntityFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WorkFlowEntityFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WorkFlowEntityFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TWorkFlowEntityFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TWorkFlowEntityFactory;
-    procedure InitFields;
-        class function getInstance: TWorkFlowEntityFactory; static;
-        constructor Create;
-        function create2: TWorkFlowEntity; virtual;
-  end;
+  function WorkFlowEntityFactory_jstatic_instance() result(jresult)
+    class(WorkFlowEntityFactory), pointer :: jresult
+    if (.not. WorkFlowEntityFactory_jset_instance) then
+      WorkFlowEntityFactory_jset_instance = .true.
+      WorkFlowEntityFactory_jcell_instance => WorkFlowEntityFactory_jnew_0()
+    end if
+    jresult => WorkFlowEntityFactory_jcell_instance
+  end function
 
-implementation
-uses
-  CommonStrings;
+  subroutine WorkFlowEntityFactory_jsetstatic_instance(jvalue)
+    class(WorkFlowEntityFactory), target, optional :: jvalue
+    WorkFlowEntityFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      WorkFlowEntityFactory_jcell_instance => jvalue
+    else
+      WorkFlowEntityFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function WorkFlowEntityFactory_jnew_0() result(this)
+    class(WorkFlowEntityFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'WorkFlowEntityFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function WorkFlowEntityFactory_jm_getInstance_0() result(jresult)
+    class(WorkFlowEntityFactory), pointer :: jresult
+        jresult => WorkFlowEntityFactory_jstatic_instance()
+        return
+  end function
 
-procedure TWorkFlowEntityFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TWorkFlowEntityFactory.getInstance: TWorkFlowEntityFactory;
-begin
-        Exit(TWorkFlowEntityFactory.instance);
-end;
-    
-
-constructor TWorkFlowEntityFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TWorkFlowEntityFactory.create2: TWorkFlowEntity;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            Exit(TWorkFlowEntity.Create());
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TWorkFlowEntityFactory.instance := TWorkFlowEntityFactory.Create();
-  {AB:END}
-
-end.
+  recursive function WorkFlowEntityFactory_jm_create2_0(this) result(jresult)
+    class(WorkFlowEntityFactory), target :: this
+    class(WorkFlowEntity), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => WorkFlowEntity_jnew_0()
+            return
+  end function
+end module WorkFlowEntityFactory_m
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.midlet
 module MidletExitProcessor_m
   use JR_m
+  use MIDlet_m
   use Processor_m
   use System_m
   implicit none
@@ -56,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call System_jm_exit_1(0)
   end subroutine
 end module MidletExitProcessor_m

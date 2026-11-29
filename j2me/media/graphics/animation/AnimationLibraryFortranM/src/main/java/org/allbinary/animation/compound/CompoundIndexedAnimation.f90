@@ -15,6 +15,7 @@
 module CompoundIndexedAnimation_m
   use JR_m
   use GL_m
+  use Graphics_m
   use Animation_m
   use AnimationBehavior_m
   use IndexedAnimation_m
@@ -49,10 +50,10 @@ module CompoundIndexedAnimation_m
   type, extends(CompoundAnimationInterface) :: CompoundIndexedAnimation_jas_CompoundAnimationInterface
     class(CompoundIndexedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getCurrentAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_getCurrentAnimation_0
-    procedure :: jm_nextAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_nextAnimation_0
-    procedure :: jm_previousAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_previousAnimation_0
-    procedure :: jm_setAnimation_1 => CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_setAnimation_1
+    procedure :: jm_getCurrentAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterfac_14a728b1
+    procedure :: jm_nextAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterfac_94352441
+    procedure :: jm_previousAnimation_0 => CompoundIndexedAnimation_jas_CompoundAnimationInterfac_67bbf23d
+    procedure :: jm_setAnimation_1 => CompoundIndexedAnimation_jas_CompoundAnimationInterfac_cc9cbd95
   end type
 
 
@@ -66,6 +67,8 @@ contains
     select type (object)
     class is (CompoundIndexedAnimation)
       jresult => object
+    class is (CompoundIndexedAnimation_jas_CompoundAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -77,23 +80,23 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_getCurrentAnimation_0(this) result(jresult)
+  recursive function CompoundIndexedAnimation_jas_CompoundAnimationInterfac_14a728b1(this) result(jresult)
     class(CompoundIndexedAnimation_jas_CompoundAnimationInterface), target :: this
     class(IndexedAnimation), pointer :: jresult
     jresult => this%jtarget%jm_getCurrentAnimation_0()
   end function
 
-  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_nextAnimation_0(this)
+  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterfac_94352441(this)
     class(CompoundIndexedAnimation_jas_CompoundAnimationInterface), target :: this
     call this%jtarget%jm_nextAnimation_0()
   end subroutine
 
-  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_previousAnimation_0(this)
+  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterfac_67bbf23d(this)
     class(CompoundIndexedAnimation_jas_CompoundAnimationInterface), target :: this
     call this%jtarget%jm_previousAnimation_0()
   end subroutine
 
-  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterface_jm_setAnimation_1(this, j_index)
+  recursive subroutine CompoundIndexedAnimation_jas_CompoundAnimationInterfac_cc9cbd95(this, j_index)
     class(CompoundIndexedAnimation_jas_CompoundAnimationInterface), target :: this
     integer(4), value :: j_index
     call this%jtarget%jm_setAnimation_1(j_index)
@@ -123,6 +126,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_indexedAnimation => IndexedAnimation_jcast(Animation_jcast(this%f_animationInterfaceArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call j_indexedAnimation%jm_setFrame_1(j_index)
   end subroutine
@@ -155,6 +159,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_indexedAnimation => IndexedAnimation_jcast(Animation_jcast(this%f_animationInterfaceArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call j_indexedAnimation%jm_previousFrame_0()
   end subroutine
@@ -181,6 +186,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => Animation_jcast(this%f_animationInterfaceArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call jstaticref1%jm_nextFrame_0()
         end associate
@@ -198,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref2 => Animation_jcast(this%f_animationInterfaceArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call jstaticref2%jm_paintXY_3(j_graphics, j_x, j_y)
         end associate
@@ -216,6 +223,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref3 => Animation_jcast(this%f_animationInterfaceArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v))
         call jstaticref3%jm_paintThreedXYZ_4(j_graphics, j_x, j_y, j_z)
         end associate
@@ -238,6 +246,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_frame = this%jm_getFrame_0()
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
         call this%jm_setFrame_1(j_frame)
@@ -253,6 +262,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_frame = this%jm_getFrame_0()
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
         call this%jm_setFrame_1(j_frame)
@@ -269,6 +279,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_frame = this%jm_getFrame_0()
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
         call this%jm_setFrame_1(j_frame)
@@ -299,10 +310,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp1 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             associate (jstaticref4 => Animation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref4%jm_set_1(j_gl)
             end associate

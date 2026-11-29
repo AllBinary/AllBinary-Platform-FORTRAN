@@ -65,6 +65,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if ((this%f_index >= this%f_list%jm_size_0())) then
                 call this%jm_addDefault_0()
@@ -87,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%IndexedBasicArrayListCache%jm_clear_0()
         continue
         j_index = (this%f_list%jm_size_0() - 1)
@@ -111,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('S: ')
         jdiscardRef => j_stringBuffer%jm_appendint_1(this%f_list%jm_size_0())

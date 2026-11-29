@@ -50,6 +50,8 @@ contains
     select type (object)
     class is (GameScrollMenuPaintable)
       jresult => object
+    class is (GameScrollMenuPaintable_jas_ColorChangeListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -75,12 +77,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameScrollMenuPaintable'
         continue ! super()
         call this%jm_setColor_1(j_basicColor)
         jtemp1 => ColorChangeEventHandler_jm_getInstance_0()
-        call jtemp1%jm_addListenerInterface_1(this)
+        call jtemp1%jm_addListenerInterface_1(GameScrollMenuPaintable_jas_ColorChangeListener_jnew(this))
   end function
 
   recursive subroutine GameScrollMenuPaintable_jm_setState_1(this, j_state)
@@ -93,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setCurrentStatePaintable_1(this%jm_getMainDemoStatePaintable_0())
   end subroutine
 
@@ -119,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mainGameDemoStatePaintable => MainGameDemoStatePaintable_jcast(this%jm_getMainDemoStatePaintable_0())
         j_formPaintable => FormPaintable_jcast(j_mainGameDemoStatePaintable%jm_getMenuPaintableInterface_0())
         j_scrollSelectionForm => ScrollSelectionForm_jcast(j_formPaintable%jm_getForm_0())

@@ -35,7 +35,7 @@ module CompleteMotionGestureInputEvent_m
   end type
 
   ! CompleteMotionGestureInputEvent used as a CompleteMotionGestureInputInterface
-  type, extends(CompleteMotionGestureInputInterface) :: CompleteMotionGestureInputEvent_jas_CompleteMotionGestureInputInterface
+  type, extends(CompleteMotionGestureInputInterface) :: CompleteMotionGestureInputEvent_jas_CompleteMotionGest_8ee32391
     class(CompleteMotionGestureInputEvent), pointer :: jtarget => null()
   end type
 
@@ -50,12 +50,14 @@ contains
     select type (object)
     class is (CompleteMotionGestureInputEvent)
       jresult => object
+    class is (CompleteMotionGestureInputEvent_jas_CompleteMotionGest_8ee32391)
+      jresult => object%jtarget
     end select
   end function
 
-  function CompleteMotionGestureInputEvent_jas_CompleteMotionGestureInputInterface_jnew(object) result(jresult)
+  function CompleteMotionGestureInputEvent_jas_CompleteMotionGest_fd7600e4(object) result(jresult)
     class(CompleteMotionGestureInputEvent), target :: object
-    class(CompleteMotionGestureInputEvent_jas_CompleteMotionGestureInputInterface), pointer :: jresult
+    class(CompleteMotionGestureInputEvent_jas_CompleteMotionGest_8ee32391), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'CompleteMotionGestureInputEvent'
     jresult%jtarget => object
@@ -75,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CompleteMotionGestureInputEvent'
     this%f_name = ''

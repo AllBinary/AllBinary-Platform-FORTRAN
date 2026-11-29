@@ -15,6 +15,7 @@
 module AllBinaryMediaManager_m
   use JR_m
   use InputStream_m
+  use Player_m
   use TsUtil_m
   use ProgressCanvasFactory_m
   use LogUtil_m
@@ -23,6 +24,7 @@ module AllBinaryMediaManager_m
   use Sounds_m
   use SoundsFactoryInterface_m
   use NoPlayer_m
+  use ProgressCanvas_m
   implicit none
 
   type, extends(JObject) :: AllBinaryMediaManager
@@ -87,7 +89,7 @@ contains
     class(SoundsFactoryInterface), target, optional :: j_soundsFactoryInterface
     class(LogUtil), pointer :: j_logUtil
     class(CommonStrings), pointer :: j_commonString
-    class(ProgressCanvasFactory), pointer :: jtemp1
+    class(ProgressCanvas), pointer :: jtemp1
     class(Sounds), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -96,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_logUtil => LogUtil_jm_getInstance_0()
         j_commonString => CommonStrings_jm_getInstance_0()
         call j_logUtil%jm_putF_3(j_commonString%f_START, JR_boxString(AllBinaryMediaManager_jstatic_THIS()), j_commonString%f_INIT)
@@ -117,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => Sounds_jnew_1(j_soundsFactoryInterface)
         call jtemp3%jm_stopAll_0()
         jtemp4 => Sounds_jnew_1(j_soundsFactoryInterface)
@@ -138,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_logUtil => LogUtil_jm_getInstance_0()
         j_commonString => CommonStrings_jm_getInstance_0()
         call j_logUtil%jm_putF_3(j_commonString%f_START, JR_boxString(AllBinaryMediaManager_jstatic_THIS()), 'creatPlayer(InputStream)')
@@ -157,6 +162,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_logUtil => LogUtil_jm_getInstance_0()
         j_commonString => CommonStrings_jm_getInstance_0()
         call j_logUtil%jm_putF_3(j_commonString%f_START, JR_boxString(AllBinaryMediaManager_jstatic_THIS()), 'creatPlayer(locator)')

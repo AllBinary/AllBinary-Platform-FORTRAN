@@ -76,6 +76,7 @@ contains
   recursive subroutine GameInput_jm_add_1(this, j_gameKeyEvent)
     class(GameInput), target :: this
     class(GameKeyEvent), target, optional :: j_gameKeyEvent
+    logical :: jsc_N67356
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -83,7 +84,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((this%f_isRemoveDuplicateKeyPresses .and. this%f_gameKeyEventList%jm_contains_1(j_gameKeyEvent))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N67356 = this%f_isRemoveDuplicateKeyPresses
+        if (jsc_N67356) then
+            jsc_N67356 = this%f_gameKeyEventList%jm_contains_1(j_gameKeyEvent)
+        end if
+        if (jsc_N67356) then
             return
         end if
         if (present(j_gameKeyEvent)) then
@@ -103,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_removalGameKeyEventList%jm_add_1(j_gameKeyEvent)
   end subroutine
 
@@ -123,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_gameKeyEventList%jm_clear_0()
   end subroutine
 
@@ -139,12 +147,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%f_gameKeyEventList
         continue
-        j_index = j_index - 1
-        jtemp3 = j_index
         j_index = j_list%jm_size_0()
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             j_gameKeyEvent => GameKeyEvent_jcast(j_list%f_objectArray((j_index) + 1)%v)
             if ((j_gameKeyEvent%jm_getSourceId_0() /= 1)) then
                 jdiscardRef => j_list%jm_removeAt_1(j_index)
@@ -168,16 +178,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_removeList => this%f_removalGameKeyEventList
         j_list => this%f_gameKeyEventList
         j_size = j_removeList%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
             j_anyType => j_removeList%f_objectArray((j_index) + 1)%v
-            j_index2 = j_index2 - 1
-            jtemp4 = j_index2
             j_index2 = j_list%jm_size_0()
-            do while ((jtemp4 >= 0))
+            do
+                j_index2 = j_index2 - 1
+            jtemp4 = j_index2
+                if (.not. ((jtemp4 >= 0))) exit
                 if (JR_same(j_list%f_objectArray((j_index2) + 1)%v, j_anyType)) then
                     jdiscardRef => j_list%jm_removeAt_1(j_index2)
                 end if

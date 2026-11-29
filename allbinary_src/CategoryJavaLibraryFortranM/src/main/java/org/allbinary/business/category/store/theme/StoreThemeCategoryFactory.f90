@@ -1,252 +1,287 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.store.theme
+module StoreThemeCategoryFactory_m
+  use JR_m
+  use HashMap_m
+  use CategoryFactoryInterface_m
+  use CategoryInterface_m
+  use CategoryUtil_m
+  use CategoryPropertiesFactory_m
+  use CategoryPropertiesFactoryInterface_m
+  use RootStoreThemeCategoryPropertiesFactory_m
+  use LogUtil_m
+  use AbPath_m
+  use StringUtil_m
+  use TransformInfoInterface_m
+  use CommonStrings_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use StoreThemeCategory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.store.theme
-unit StoreThemeCategoryFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CategoryFactoryInterface, CategoryInterface, LogUtil, AbPath, TransformInfoInterface, CommonStrings, Node;
-
-type
-  {AB:TYPES}
-  TStoreThemeCategoryFactory = class(TInterfacedObject, ICategoryFactoryInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    transformInfoInterface: ITransformInfoInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function getRootInstance: ICategoryInterface; overload; virtual;
-        function getRootInstance(categoryAbPath: TAbPath): ICategoryInterface; overload; virtual;
-        function getRootInstanceFromNode(node_: TNode): ICategoryInterface; virtual;
-        function getInstance(categoryPath: string; level: Integer): ICategoryInterface; overload; virtual;
-        function getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPath: string): ICategoryInterface; overload; virtual;
-        function getInstance(node_: TNode; level: Integer): ICategoryInterface; overload; virtual;
-        function getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; node_: TNode): ICategoryInterface; overload; virtual;
-        function getInstance(categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>; level: Integer): ICategoryInterface; overload; virtual;
-        function getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>): ICategoryInterface; overload; virtual;
-  end;
-
-implementation
-uses
-  StoreThemeCategory, CategoryUtil, CategoryPropertiesFactory, CategoryPropertiesFactoryInterface, RootStoreThemeCategoryPropertiesFactory, StringUtil;
+  type, extends(CategoryFactoryInterface) :: StoreThemeCategoryFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(TransformInfoInterface), pointer :: f_transformInfoInterface => null()
+  contains
+    procedure :: jm_getRootInstance_0 => StoreThemeCategoryFactory_jm_getRootInstance_0
+    procedure :: jm_getRootInstance_1 => StoreThemeCategoryFactory_jm_getRootInstance_1
+    procedure :: jm_getRootInstanceFromNode_1 => StoreThemeCategoryFactory_jm_getRootInstanceFromNode_1
+    procedure :: jm_getInstance_2 => StoreThemeCategoryFactory_jm_getInstance_2
+    procedure :: jm_getInstance_3 => StoreThemeCategoryFactory_jm_getInstance_3
+    procedure :: jm_getInstance_2b => StoreThemeCategoryFactory_jm_getInstance_2b
+    procedure :: jm_getInstance_3b => StoreThemeCategoryFactory_jm_getInstance_3b
+    procedure :: jm_getInstance_2c => StoreThemeCategoryFactory_jm_getInstance_2c
+    procedure :: jm_getInstance_3c => StoreThemeCategoryFactory_jm_getInstance_3c
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreThemeCategoryFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-end;
+  function StoreThemeCategoryFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreThemeCategoryFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreThemeCategoryFactory)
+      jresult => object
+    end select
+  end function
 
-function TStoreThemeCategoryFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function StoreThemeCategoryFactory_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(StoreThemeCategoryFactory), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'StoreThemeCategoryFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
+        associate (jstatic_N71016 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N71016%jm_contains_1(jtemp1%f_CATEGORY)) then
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'StoreCategoryFactory(TransformInfoInterface transformInfoInterface)')
+        end if
+        end associate
+        this%f_transformInfoInterface => j_transformInfoInterface
+  end function
 
-constructor TStoreThemeCategoryFactory.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-    inherited Create;
-    InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().CATEGORY) then begin
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'StoreCategoryFactory(TransformInfoInterface transformInfoInterface)');
-        end;
-        Self.transformInfoInterface := transformInfoInterface_;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getRootInstance_0(this) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(RootStoreThemeCategoryPropertiesFactory_jnew_1(this%f_transformInfoInterface))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_3(this%f_transformInfoInterface, j_categoryPropertiesFactoryInterface, 0))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getRootInstance: ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TRootStoreThemeCategoryPropertiesFactory.Create(Self.transformInfoInterface)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, categoryPropertiesFactoryInterface_, 0)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getRootInstance()', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getRootInstance_1(this, j_categoryPath) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(AbPath), target, optional :: j_categoryPath
+    class(CategoryInterface), pointer :: jresult
+    integer(4) :: j_level
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_level = CategoryUtil_jm_getPathLevel_1(j_categoryPath)
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(RootStoreThemeCategoryPropertiesFactory_jnew_2(this%f_transformInfoInterface, j_categoryPath))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_3(this%f_transformInfoInterface, j_categoryPropertiesFactoryInterface, j_level))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getRootInstance(categoryAbPath: TAbPath): ICategoryInterface;
-var
-  level: Integer;
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            level := TCategoryUtil.getPathLevel(categoryAbPath);
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TRootStoreThemeCategoryPropertiesFactory.Create(Self.transformInfoInterface, categoryAbPath)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, categoryPropertiesFactoryInterface_, level)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getRootInstance(String)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getRootInstanceFromNode_1(this, j_node) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(Node), target, optional :: j_node
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(AbPath), pointer :: j_categoryPath
+    integer(4) :: j_level
+    class(StringUtil), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(RootStoreThemeCategoryPropertiesFactory_jnew_2(this%f_transformInfoInterface, j_node))
+            jtemp4 => StringUtil_jm_getInstance_0()
+            j_categoryPath => AbPath_jnew_2(CategoryUtil_jm_getNameFromNode_1(j_node), jtemp4%f_EMPTY_STRING)
+            j_level = CategoryUtil_jm_getPathLevel_1(j_categoryPath)
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_4(this%f_transformInfoInterface, j_node, j_categoryPropertiesFactoryInterface, j_level))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getRootInstanceFromNode(node_: TNode): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-  categoryPath: TAbPath;
-  level: Integer;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TRootStoreThemeCategoryPropertiesFactory.Create(Self.transformInfoInterface, node_)) as ICategoryPropertiesFactoryInterface);
-            categoryPath := TAbPath.Create(TCategoryUtil.getNameFromNode(node_), TStringUtil.getInstance().EMPTY_STRING);
-            level := TCategoryUtil.getPathLevel(categoryPath);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, node_, categoryPropertiesFactoryInterface_, level)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getRootInstance(node)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getInstance_2(this, j_categoryPath, j_level) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    character(len=*), intent(in) :: j_categoryPath
+    integer(4), value :: j_level
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_categoryPath))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_3(this%f_transformInfoInterface, j_categoryPropertiesFactoryInterface, j_level))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getInstance(categoryPath: string; level: Integer): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(categoryPath)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, categoryPropertiesFactoryInterface_, level)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(String, int)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getInstance_3(this, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPath) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    character(len=*), intent(in) :: j_categoryPath
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_categoryPath))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_4(this%f_transformInfoInterface, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPath: string): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(categoryPath)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(CategoryInterface, CategoryInterface , String, int)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getInstance_2b(this, j_node, j_level) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(Node), target, optional :: j_node
+    integer(4), value :: j_level
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_node))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_3(this%f_transformInfoInterface, j_categoryPropertiesFactoryInterface, j_level))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getInstance(node_: TNode; level: Integer): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(node_)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, categoryPropertiesFactoryInterface_, level)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(Node, int)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getInstance_3b(this, j_rootCategoryInterface, j_parentCategoryInterface, j_node) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(Node), target, optional :: j_node
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_node))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_4(this%f_transformInfoInterface, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; node_: TNode): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(node_)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(CategoryInterface, CategoryInterface, Node, int)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive function StoreThemeCategoryFactory_jm_getInstance_2c(this, j_categoryPropertiesHashMap, j_level) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(HashMap), target, optional :: j_categoryPropertiesHashMap
+    integer(4), value :: j_level
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_categoryPropertiesHashMap))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_3(this%f_transformInfoInterface, j_categoryPropertiesFactoryInterface, j_level))
+            return
+  end function
 
-function TStoreThemeCategoryFactory.getInstance(categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>; level: Integer): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(categoryPropertiesHashMap)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, categoryPropertiesFactoryInterface_, level)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(HashMap)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
-
-function TStoreThemeCategoryFactory.getInstance(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>): ICategoryInterface;
-var
-  categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface;
-begin
-        try
-            categoryPropertiesFactoryInterface_ := (TJava.ToObject(TCategoryPropertiesFactory.Create(categoryPropertiesHashMap)) as ICategoryPropertiesFactoryInterface);
-            Exit((TJava.ToObject(TStoreThemeCategory.Create(Self.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_)) as ICategoryInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(CategoryInterface, CategoryInterface, HashMap)', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreThemeCategoryFactory_jm_getInstance_3c(this, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesHashMap) result(jresult)
+    class(StoreThemeCategoryFactory), target :: this
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(HashMap), target, optional :: j_categoryPropertiesHashMap
+    class(CategoryInterface), pointer :: jresult
+    class(CategoryPropertiesFactoryInterface), pointer :: j_categoryPropertiesFactoryInterface
+    class(LogConfigTypeFactory), pointer :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_categoryPropertiesFactoryInterface => CategoryPropertiesFactoryInterface_jcast(CategoryPropertiesFactory_jnew_1(j_categoryPropertiesHashMap))
+            jresult => CategoryInterface_jcast(StoreThemeCategory_jnew_4(this%f_transformInfoInterface, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface))
+            return
+  end function
+end module StoreThemeCategoryFactory_m
 

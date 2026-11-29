@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.pickup.health
 module HealLayer_m
   use JR_m
+  use Graphics_m
   use HealthInterface_m
   use HealthVisitorInterface_m
   use PointFactory_m
@@ -47,6 +48,8 @@ contains
     select type (object)
     class is (HealLayer)
       jresult => object
+    class is (HealLayer_jas_HealthVisitorInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -91,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_healthInterface%jm_isAlive_0()) then
             call j_healthInterface%jm_healMax_0()
         else

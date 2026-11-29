@@ -14,10 +14,17 @@
 ! package org.allbinary
 module TsUtil_m
   use JR_m
+  use Displayable_m
+  use Form_m
+  use InvalidRecordIDException_m
+  use RecordStore_m
+  use RecordStoreException_m
+  use RecordStoreNotOpenException_m
   use NullUtil_m
   use System_m
   use Float_m
   use Double_m
+  use ClassLoader_m
   implicit none
 
   type, extends(JObject) :: TsUtil
@@ -121,6 +128,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_anyType => j_any
         call JR_wait(j_anyType)
   end subroutine
@@ -140,11 +148,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => RecordStore_jcast(j_anyType)
         continue
         continue ! synchronized
             j_data = JR_newIntArray(j_recordStore%jm_getRecordSize_1(j_recordId))
-            call j_recordStore%jm_getRecord_3(j_recordId, j_data, 0)
+            jdiscardInt = j_recordStore%jm_getRecord_3(j_recordId, j_data, 0)
         jtemp1 => NullUtil_jm_getInstance_0()
         jresult = merge(jtemp1%f_NULL_BYTE_ARRAY, j_data, (size(j_data, 1) < 1))
         return
@@ -233,6 +242,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call System_jm_gc_0()
   end subroutine
 end module TsUtil_m

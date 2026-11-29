@@ -1,264 +1,322 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.dom
+module DomHelper_m
+  use JR_m
+  use ByteArrayOutputStream_m
+  use File_m
+  use LogUtil_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.dom
-unit DomHelper;
+  type, extends(JObject) :: DomHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_createDocument_0 => DomHelper_jm_createDocument_0
+    procedure :: jm_createDocument_1 => DomHelper_jm_createDocument_1
+    procedure :: jm_toString_1 => DomHelper_jm_toString_1
+    procedure :: jm_save_2 => DomHelper_jm_save_2
+    procedure :: jm_getChildNodeList_2 => DomHelper_jm_getChildNodeList_2
+    procedure :: jm_getChildrenWithoutTextNodes_2 => DomHelper_jm_getChildrenWithoutTextNodes_2
+    procedure :: jm_getWithoutTextNodes_1 => DomHelper_jm_getWithoutTextNodes_1
+    procedure :: jm_searchNodeList_2 => DomHelper_jm_searchNodeList_2
+    procedure :: jm_searchNodeList_2b => DomHelper_jm_searchNodeList_2b
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(DomHelper), pointer, save :: DomHelper_jcell_instance => null()
+  logical, save :: DomHelper_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, BasicArrayList, Document, Node, NodeList;
+  function DomHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DomHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DomHelper)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TDomHelper = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TDomHelper;
-    procedure InitFields;
-        class function getInstance: TDomHelper; static;
-        constructor Create;
-        function createDocument: TDocument; overload; virtual;
-        function createDocument(xmlFile: TFile): TDocument; overload; virtual;
-        function toString(document_: TDocument): string; virtual;
-        procedure save(file_: TFile; document_: TDocument); virtual;
-        function getChildNodeList(nodeName: string; nodeList_: TNodeList): TNodeList; virtual;
-        function getChildrenWithoutTextNodes(nodeName: string; nodeList_: TNodeList): TBasicArrayList; virtual;
-        function getWithoutTextNodes(nodeList_: TNodeList): TBasicArrayList; virtual;
-        function searchNodeList(nodeName: string; nodeList_: TNodeList): TNode; overload; virtual;
-        function searchNodeList(nodeName: string; nodeList_: TBasicArrayList): TNode; overload; virtual;
-  end;
+  function DomHelper_jstatic_instance() result(jresult)
+    class(DomHelper), pointer :: jresult
+    if (.not. DomHelper_jset_instance) then
+      DomHelper_jset_instance = .true.
+      DomHelper_jcell_instance => DomHelper_jnew_0()
+    end if
+    jresult => DomHelper_jcell_instance
+  end function
 
-implementation
-uses
-  BasicArrayListD;
+  subroutine DomHelper_jsetstatic_instance(jvalue)
+    class(DomHelper), target, optional :: jvalue
+    DomHelper_jset_instance = .true.
+    if (present(jvalue)) then
+      DomHelper_jcell_instance => jvalue
+    else
+      DomHelper_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function DomHelper_jnew_0() result(this)
+    class(DomHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'DomHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function DomHelper_jm_getInstance_0() result(jresult)
+    class(DomHelper), pointer :: jresult
+        jresult => DomHelper_jstatic_instance()
+        return
+  end function
 
-procedure TDomHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  recursive function DomHelper_jm_createDocument_0(this) result(jresult)
+    class(DomHelper), target :: this
+    class(Document), pointer :: jresult
+    class(DocumentBuilderFactory), pointer :: j_factory
+    class(DocumentBuilder), pointer :: j_builder
+    class(Document), pointer :: j_document
+        continue ! try
+            j_factory => DocumentBuilderFactory_jm_newInstance_0()
+            j_builder => j_factory%jm_newDocumentBuilder_0()
+            j_document => j_builder%jm_newDocument_0()
+            jresult => j_document
+            return
+  end function
 
-class function TDomHelper.getInstance: TDomHelper;
-begin
-        Exit(TDomHelper.instance);
-end;
-    
+  recursive function DomHelper_jm_createDocument_1(this, j_xmlFile) result(jresult)
+    class(DomHelper), target :: this
+    class(File), target, optional :: j_xmlFile
+    class(Document), pointer :: jresult
+    class(DocumentBuilderFactory), pointer :: j_factory
+    class(DocumentBuilder), pointer :: j_builder
+    class(Document), pointer :: j_document
+        continue ! try
+            j_factory => DocumentBuilderFactory_jm_newInstance_0()
+            j_builder => j_factory%jm_newDocumentBuilder_0()
+            j_document => j_builder%jm_parse_1(j_xmlFile)
+            jresult => j_document
+            return
+  end function
 
-constructor TDomHelper.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function DomHelper_jm_toString_1(this, j_document) result(jresult)
+    class(DomHelper), target :: this
+    class(Document), target, optional :: j_document
+    character(len=:), allocatable :: jresult
+    class(DOMSource), pointer :: j_domSource
+    class(ByteArrayOutputStream), pointer :: j_byteArrayOutputStream
+    class(StreamResult), pointer :: j_streamResult
+    class(TransformerFactory), pointer :: j_copyTransformerFactory
+    class(Transformer), pointer :: j_copyTransformer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_domSource => DOMSource_jnew_1(j_document)
+            j_byteArrayOutputStream => ByteArrayOutputStream_jnew_0()
+            j_streamResult => StreamResult_jnew_1(j_byteArrayOutputStream)
+            j_copyTransformerFactory => TransformerFactory_jm_newInstance_0()
+            j_copyTransformer => j_copyTransformerFactory%jm_newTransformer_0()
+            call j_copyTransformer%jm_transform_2(j_domSource, j_streamResult)
+            jresult = j_byteArrayOutputStream%jm_toString_0()
+            return
+  end function
 
-function TDomHelper.createDocument: TDocument;
-var
-  factory: TDocumentBuilderFactory;
-  builder: TDocumentBuilder;
-  document_: TDocument;
-begin
-        try
-            factory := TDocumentBuilderFactory.newInstance();
-            builder := factory.newDocumentBuilder();
-            document_ := builder.newDocument();
-            Exit(document_);
-        except
-            on e: SysUtils.Exception do begin
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive subroutine DomHelper_jm_save_2(this, j_file, j_document)
+    class(DomHelper), target :: this
+    class(File), target, optional :: j_file
+    class(Document), target, optional :: j_document
+    class(TransformerFactory), pointer :: j_copyTransformerFactory
+    class(Transformer), pointer :: j_copyTransformer
+    class(DOMSource), pointer :: j_domSource
+    class(StreamResult), pointer :: j_streamResult
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_copyTransformerFactory => TransformerFactory_jm_newInstance_0()
+            j_copyTransformer => j_copyTransformerFactory%jm_newTransformer_0()
+            j_domSource => DOMSource_jnew_1(j_document)
+            call j_file%jm_createNewFile_0()
+            j_streamResult => StreamResult_jnew_1(j_file)
+            call j_copyTransformer%jm_transform_2(j_domSource, j_streamResult)
+  end subroutine
 
-// throws Exception
-function TDomHelper.createDocument(xmlFile: TFile): TDocument;
-var
-  factory: TDocumentBuilderFactory;
-  builder: TDocumentBuilder;
-  document_: TDocument;
-begin
-        try
-            factory := TDocumentBuilderFactory.newInstance();
-            builder := factory.newDocumentBuilder();
-            document_ := builder.parse(xmlFile);
-            Exit(document_);
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive function DomHelper_jm_getChildNodeList_2(this, j_nodeName, j_nodeList) result(jresult)
+    class(DomHelper), target :: this
+    character(len=*), intent(in) :: j_nodeName
+    class(NodeList), target, optional :: j_nodeList
+    class(NodeList), pointer :: jresult
+    integer(4) :: j_numberOfNodes
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp1
+        j_numberOfNodes = j_nodeList%jm_getLength_0()
+        j_index = 0
+        do while ((j_index < j_numberOfNodes))
+            j_node => j_nodeList%jm_item_1(j_index)
+            jtemp1 => j_node%jm_getNodeName_0()
+            if ((jtemp1%jm_compareTo_1(j_nodeName) == 0)) then
+                jresult => j_node%jm_getChildNodes_0()
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
 
-// throws Exception
-function TDomHelper.toString(document_: TDocument): string;
-var
-  domSource_: TDOMSource;
-  byteArrayOutputStream: TByteArrayOutputStream;
-  streamResult_: TStreamResult;
-  copyTransformerFactory: TTransformerFactory;
-  copyTransformer: TTransformer;
-begin
-        try
-            domSource_ := TDOMSource.Create(document_);
-            byteArrayOutputStream := TByteArrayOutputStream.Create;
-            streamResult_ := TStreamResult.Create(byteArrayOutputStream);
-            copyTransformerFactory := TTransformerFactory.newInstance();
-            copyTransformer := copyTransformerFactory.newTransformer();
-            copyTransformer.transform(domSource_, streamResult_);
-            Exit(byteArrayOutputStream.toString());
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive function DomHelper_jm_getChildrenWithoutTextNodes_2(this, j_nodeName, j_nodeList) result(jresult)
+    class(DomHelper), target :: this
+    character(len=*), intent(in) :: j_nodeName
+    class(NodeList), target, optional :: j_nodeList
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_list
+    class(NodeList), pointer :: j_childNodeList
+    integer(4) :: j_numberOfChildren
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_list => BasicArrayListD_jnew_0()
+        j_childNodeList => this%jm_getChildNodeList_2(j_nodeName, j_nodeList)
+        j_numberOfChildren = j_childNodeList%jm_getLength_0()
+        j_index = 0
+        do while ((j_index < j_numberOfChildren))
+            j_node => j_childNodeList%jm_item_1(j_index)
+            if ((j_node%jm_getNodeType_0() /= Node_jstatic_TEXT_NODE())) then
+                jdiscardBoolean = j_list%jm_add_1(j_node)
+            end if
+            j_index = j_index + 1
+        end do
+        jresult => j_list
+        return
+  end function
 
-// throws Exception
-procedure TDomHelper.save(file_: TFile; document_: TDocument);
-var
-  copyTransformerFactory: TTransformerFactory;
-  copyTransformer: TTransformer;
-  domSource_: TDOMSource;
-  streamResult_: TStreamResult;
-begin
-        try
-            copyTransformerFactory := TTransformerFactory.newInstance();
-            copyTransformer := copyTransformerFactory.newTransformer();
-            domSource_ := TDOMSource.Create(document_);
-            file_.createNewFile();
-            streamResult_ := TStreamResult.Create(file_);
-            copyTransformer.transform(domSource_, streamResult_);
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive function DomHelper_jm_getWithoutTextNodes_1(this, j_nodeList) result(jresult)
+    class(DomHelper), target :: this
+    class(NodeList), target, optional :: j_nodeList
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_list
+    integer(4) :: j_numberOfChildren
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_list => BasicArrayListD_jnew_0()
+        j_numberOfChildren = j_nodeList%jm_getLength_0()
+        j_index = 0
+        do while ((j_index < j_numberOfChildren))
+            j_node => j_nodeList%jm_item_1(j_index)
+            if ((j_node%jm_getNodeType_0() /= Node_jstatic_TEXT_NODE())) then
+                jdiscardBoolean = j_list%jm_add_1(j_node)
+            end if
+            j_index = j_index + 1
+        end do
+        jresult => j_list
+        return
+  end function
 
-// throws Exception
-function TDomHelper.getChildNodeList(nodeName: string; nodeList_: TNodeList): TNodeList;
-var
-  numberOfNodes: Integer;
-  node_: TNode;
-  index: Integer;
-begin
-        numberOfNodes := nodeList_.getLength();
-        for index := 0 to numberOfNodes - 1 do begin
-            node_ := nodeList_.item(index);
-            if (node_.getNodeName().compareTo(nodeName)) = (0) then begin
-                Exit(node_.getChildNodes());
-            end;
-        end;
-        raise SysUtils.Exception.Create(nodeName + ' Node Not Found');
-end;
-    
+  recursive function DomHelper_jm_searchNodeList_2(this, j_nodeName, j_nodeList) result(jresult)
+    class(DomHelper), target :: this
+    character(len=*), intent(in) :: j_nodeName
+    class(NodeList), target, optional :: j_nodeList
+    class(Node), pointer :: jresult
+    integer(4) :: j_numberOfNodes
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_numberOfNodes = j_nodeList%jm_getLength_0()
+        j_index = 0
+        do while ((j_index < j_numberOfNodes))
+            j_node => j_nodeList%jm_item_1(j_index)
+            call this%f_logUtil%jm_putF_3(('NodeName: ' // j_node%jm_getNodeName_0()), this, 'searchNodeList')
+            jtemp2 => j_node%jm_getNodeName_0()
+            if ((jtemp2%jm_compareTo_1(j_nodeName) == 0)) then
+                jresult => j_node
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
 
-// throws Exception
-function TDomHelper.getChildrenWithoutTextNodes(nodeName: string; nodeList_: TNodeList): TBasicArrayList;
-var
-  list: TBasicArrayList;
-  childNodeList: TNodeList;
-  numberOfChildren: Integer;
-  node_: TNode;
-  index: Integer;
-begin
-        list := TBasicArrayListD.Create();
-        childNodeList := Self.getChildNodeList(nodeName, nodeList_);
-        numberOfChildren := childNodeList.getLength();
-        for index := 0 to numberOfChildren - 1 do begin
-            node_ := childNodeList.item(index);
-            if (node_.getNodeType()) <> (TNode.TEXT_NODE) then begin
-                list.add(TJava.Box(node_));
-            end;
-        end;
-        Exit(list);
-end;
-    
-
-// throws Exception
-function TDomHelper.getWithoutTextNodes(nodeList_: TNodeList): TBasicArrayList;
-var
-  list: TBasicArrayList;
-  numberOfChildren: Integer;
-  node_: TNode;
-  index: Integer;
-begin
-        list := TBasicArrayListD.Create();
-        numberOfChildren := nodeList_.getLength();
-        for index := 0 to numberOfChildren - 1 do begin
-            node_ := nodeList_.item(index);
-            if (node_.getNodeType()) <> (TNode.TEXT_NODE) then begin
-                list.add(TJava.Box(node_));
-            end;
-        end;
-        Exit(list);
-end;
-    
-
-// throws Exception
-function TDomHelper.searchNodeList(nodeName: string; nodeList_: TNodeList): TNode;
-var
-  numberOfNodes: Integer;
-  node_: TNode;
-  index: Integer;
-begin
-        numberOfNodes := nodeList_.getLength();
-        for index := 0 to numberOfNodes - 1 do begin
-            node_ := nodeList_.item(index);
-            Self.logUtil.putF('NodeName: ' + TJava.ToString(node_.getNodeName()), TJava.Box(Self), 'searchNodeList');
-            if (node_.getNodeName().compareTo(nodeName)) = (0) then begin
-                Exit(node_);
-            end;
-        end;
-        raise SysUtils.Exception.Create(nodeName + ' Node Not Found in search');
-end;
-    
-
-// throws Exception
-function TDomHelper.searchNodeList(nodeName: string; nodeList_: TBasicArrayList): TNode;
-var
-  numberOfNodes: Integer;
-  node_: TNode;
-  index: Integer;
-begin
-        numberOfNodes := nodeList_.size();
-        for index := 0 to numberOfNodes - 1 do begin
-            node_ := TNode(TJava.ToObject(nodeList_.get(index)));
-            Self.logUtil.putF('NodeName: ' + TJava.ToString(node_.getNodeName()), TJava.Box(Self), 'searchNodeList');
-            if (node_.getNodeName().compareTo(nodeName)) = (0) then begin
-                Exit(node_);
-            end;
-        end;
-        raise SysUtils.Exception.Create(nodeName + ' Node Not Found in search');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TDomHelper.instance := TDomHelper.Create();
-  {AB:END}
-
-end.
+  recursive function DomHelper_jm_searchNodeList_2b(this, j_nodeName, j_nodeList) result(jresult)
+    class(DomHelper), target :: this
+    character(len=*), intent(in) :: j_nodeName
+    class(BasicArrayList), target, optional :: j_nodeList
+    class(Node), pointer :: jresult
+    integer(4) :: j_numberOfNodes
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_numberOfNodes = j_nodeList%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_numberOfNodes))
+            j_node => Node_jcast(j_nodeList%jm_get_1(j_index))
+            call this%f_logUtil%jm_putF_3(('NodeName: ' // j_node%jm_getNodeName_0()), this, 'searchNodeList')
+            jtemp3 => j_node%jm_getNodeName_0()
+            if ((jtemp3%jm_compareTo_1(j_nodeName) == 0)) then
+                jresult => j_node
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module DomHelper_m
 

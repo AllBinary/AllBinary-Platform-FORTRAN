@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_weaponLayer => this%f_weaponLayerCircularStaticPool%jm_getInstanceWeaponLayer_8(this%jm_getOwnerLayerInterface_0(), this%f_relativeRelationship%jm_getX_0(), this%f_relativeRelationship%jm_getY_0(), this%f_relativeRelationship%jm_getZ_0(), j_angle, j_otherAngle, j_weaponProperties, j_scoreableInterface)
         call j_allbinaryLayerManager%jm_append_1(j_weaponLayer)
   end subroutine

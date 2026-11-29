@@ -1,91 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.store.theme
+module StoreThemeCategoriesView_m
+  use JR_m
+  use CategoryInterface_m
+  use DomNodeInterface_m
+  use Document_m
+  use Node_m
+  use StoreThemeCategoryInterface_m
+  use StoreThemeCategoryView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.store.theme
-unit StoreThemeCategoriesView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, StoreThemeCategoryInterface;
-
-type
-  {AB:TYPES}
-  TStoreThemeCategoriesView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    categoryInterface: IStoreThemeCategoryInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(categoryInterface_: IStoreThemeCategoryInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  StoreThemeCategoryView, CategoryInterface;
+  type, extends(DomNodeInterface) :: StoreThemeCategoriesView
+    class(StoreThemeCategoryInterface), pointer :: f_categoryInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => StoreThemeCategoriesView_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreThemeCategoriesView.InitFields;
-begin
-  
-end;
+  function StoreThemeCategoriesView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreThemeCategoriesView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreThemeCategoriesView)
+      jresult => object
+    end select
+  end function
 
-function TStoreThemeCategoriesView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function StoreThemeCategoriesView_jnew_1(j_categoryInterface) result(this)
+    class(StoreThemeCategoryInterface), target, optional :: j_categoryInterface
+    class(StoreThemeCategoriesView), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreThemeCategoriesView'
     
+        this%f_categoryInterface => j_categoryInterface
+  end function
 
-constructor TStoreThemeCategoriesView.Create(categoryInterface_: IStoreThemeCategoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryInterface := categoryInterface_;
-end;
-    
-
-// throws Exception
-function TStoreThemeCategoriesView.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-  childArray: TArray<TObject>;
-  size: Integer;
-  childCategoryInterface: ICategoryInterface;
-  childCategoryNode: TNode;
-  i: Integer;
-begin
-        node_ := TStoreThemeCategoryView.Create(Self.categoryInterface).toXmlNode(document_);
-        childArray := Self.categoryInterface.getChildNodes().toArray();
-        size := System.Length(childArray);
-        for i := 0 to size - 1 do begin
-            childCategoryInterface := (TJava.ToObject(childArray[i]) as ICategoryInterface);
-            childCategoryNode := TStoreThemeCategoriesView.Create((TJava.ToObject(childCategoryInterface) as IStoreThemeCategoryInterface)).toXmlNode(document_);
-            node_.appendChild(childCategoryNode);
-        end;
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreThemeCategoriesView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(StoreThemeCategoriesView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    type(JRef), allocatable :: j_childArray(:)
+    integer(4) :: j_size
+    class(CategoryInterface), pointer :: j_childCategoryInterface
+    class(Node), pointer :: j_childCategoryNode
+    integer(4) :: j_i
+    class(StoreThemeCategoryView), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(StoreThemeCategoriesView), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => StoreThemeCategoryView_jnew_1(this%f_categoryInterface)
+        j_node => jtemp1%jm_toXmlNode_1(j_document)
+        jtemp2 => this%f_categoryInterface%jm_getChildNodes_0()
+        j_childArray = jtemp2%jm_toArray_0()
+        j_size = size(j_childArray, 1)
+        j_i = 0
+        do while ((j_i < j_size))
+            j_childCategoryInterface => CategoryInterface_jcast(j_childArray((j_i) + 1)%v)
+            jtemp3 => StoreThemeCategoriesView_jnew_1(StoreThemeCategoryInterface_jcast(j_childCategoryInterface))
+            j_childCategoryNode => jtemp3%jm_toXmlNode_1(j_document)
+            call j_node%jm_appendChild_1(j_childCategoryNode)
+            j_i = j_i + 1
+        end do
+        jresult => j_node
+        return
+  end function
+end module StoreThemeCategoriesView_m
 

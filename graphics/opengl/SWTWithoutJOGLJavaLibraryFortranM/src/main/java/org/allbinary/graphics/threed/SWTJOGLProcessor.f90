@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.threed
 module SWTJOGLProcessor_m
   use JR_m
+  use Font_m
+  use MIDlet_m
   use GLHolder_m
   use RatioProcessor_m
   implicit none

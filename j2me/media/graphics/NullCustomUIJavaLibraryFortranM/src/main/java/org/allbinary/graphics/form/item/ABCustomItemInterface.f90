@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.form.item
 module ABCustomItemInterface_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: ABCustomItemInterface

@@ -14,6 +14,8 @@
 ! package org.allbinary.game.configuration
 module SaveGameForm_m
   use JR_m
+  use CommandListener_m
+  use TextField_m
   use MIDPUtil_m
   use GameCommandsFactory_m
   use BasicColor_m
@@ -78,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'SaveGameForm'
     this%f_meUtil => MIDPUtil_jm_getInstance_0()
@@ -85,7 +88,7 @@ contains
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)
         jtemp1 => ABSystemWrapper_jm_getInstance_0()
         j_timeString = JR_longString(jtemp1%jm_currentTimeMillis_0())
-        call this%f_meUtil%jm_appendItem_2(this, TextField_jnew_4('Name: ', j_timeString, 30, TextField_jstatic_ANY()))
+        jdiscardInt = this%f_meUtil%jm_appendItem_2(this, TextField_jnew_4('Name: ', j_timeString, 30, TextField_jstatic_ANY()))
         call this%jm_initCommands_1(j_commandListener)
   end function
 
@@ -117,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         call this%jm_removeAllCommands_0()
         call this%jm_addCommand_1(j_gameCommandsFactory%f_SAVE)

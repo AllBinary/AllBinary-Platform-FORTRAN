@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module ScrollCurrentSelectionForm_m
   use JR_m
+  use Graphics_m
   use Processor_m
   use Rectangle_m
   use BasicColor_m
@@ -62,7 +63,7 @@ module ScrollCurrentSelectionForm_m
   type, extends(UpdateMyFontInterface) :: ScrollCurrentSelectionForm_jas_UpdateMyFontInterface
     class(ScrollCurrentSelectionForm), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => ScrollCurrentSelectionForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => ScrollCurrentSelectionForm_jas_UpdateMyFontInterface_j_4f814b91
   end type
 
 
@@ -76,6 +77,8 @@ contains
     select type (object)
     class is (ScrollCurrentSelectionForm)
       jresult => object
+    class is (ScrollCurrentSelectionForm_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -87,7 +90,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine ScrollCurrentSelectionForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine ScrollCurrentSelectionForm_jas_UpdateMyFontInterface_j_4f814b91(this, j_graphics)
     class(ScrollCurrentSelectionForm_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -106,7 +109,7 @@ contains
     allocate(this)
     this%jclass = 'ScrollCurrentSelectionForm'
     
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(ScrollCurrentSelectionForm_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     this%f_processor => Processor_jm_getInstance_0()
     this%f_preItemIndexDx => ItemIndexDx_jm_getInstance_0()
@@ -129,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ScrollSelectionForm%jm_init_2(j_rectangle, j_formType)
         j_formTypeFactory => FormTypeFactory_jm_getInstance_0()
         if (JR_same(j_formType, j_formTypeFactory%f_TEMP_HORIZONTAL_FORM)) then
@@ -292,6 +296,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_processor%jm_process_0()
             j_delta = 0
@@ -311,11 +316,11 @@ contains
                     j_delta = this%jm_paintUnselectedItem_5(j_graphics, j_index, j_item, (j_deltaX + j_diffX), j_deltaY)
                     call this%f_paintable%jm_paint_4(j_graphics, j_index, (j_deltaX + j_diffX), j_deltaY)
                 end if
-                if ((this%f_formType == j_formTypeFactory%f_TEMP_HORIZONTAL_FORM)) then
+                if (JR_same(this%f_formType, j_formTypeFactory%f_TEMP_HORIZONTAL_FORM)) then
                     continue
-                else if ((this%f_formType == j_formTypeFactory%f_HORIZONTAL_FORM)) then
+                else if (JR_same(this%f_formType, j_formTypeFactory%f_HORIZONTAL_FORM)) then
                     j_deltaX = j_delta
-                else if ((this%f_formType == j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
+                else if (JR_same(this%f_formType, j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
                     j_deltaY = j_delta
                 else
                     error stop JR_toString(JR_newJObject('Exception'))

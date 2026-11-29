@@ -26,6 +26,7 @@ module DemoGameMidlet_m
   use GameMidlet_m
   use DemoRunnable_m
   use CreateGameRunnable_m
+  use ThreadPool_m
   implicit none
 
   type, extends(GameMidlet) :: DemoGameMidlet
@@ -68,8 +69,13 @@ contains
     class(DemoGameMidlet), target :: this
     logical :: jresult
     class(ABHashtable), pointer :: j_hashtable
+    logical :: jsc_N74494
         j_hashtable => this%jm_getStartStateHashtable_0()
-        if ((associated(j_hashtable) .and. (j_hashtable%jm_size_0() > 0))) then
+        jsc_N74494 = associated(j_hashtable)
+        if (jsc_N74494) then
+            jsc_N74494 = (j_hashtable%jm_size_0() > 0)
+        end if
+        if (jsc_N74494) then
             jresult = .true.
             return
         else
@@ -95,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_NOT_IMPLEMENTED, this, this%f_commonStrings%f_CREATE)
         jresult => NullGameCanvasRunnable_jstatic_NULL_GAME_CANVAS_RUNNABLE()
         return
@@ -127,7 +134,7 @@ contains
   recursive subroutine DemoGameMidlet_jm_setDemo_0(this)
     class(DemoGameMidlet), target :: this
     class(ProgressCanvas), pointer :: j_progressCanvas
-    class(PrimaryThreadPool), pointer :: jtemp1
+    class(ThreadPool), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -135,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'setDemo')
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
         call j_progressCanvas%jm_start_0()
@@ -148,7 +156,7 @@ contains
     class(ProgressCanvas), pointer :: j_progressCanvas
     class(ABHashtable), pointer :: j_hashtable
     class(StdUtil), pointer :: jtemp2
-    class(PrimaryThreadPool), pointer :: jtemp3
+    class(ThreadPool), pointer :: jtemp3
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -156,6 +164,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_CREATE_GAME = 'createGame'
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, j_CREATE_GAME)
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()

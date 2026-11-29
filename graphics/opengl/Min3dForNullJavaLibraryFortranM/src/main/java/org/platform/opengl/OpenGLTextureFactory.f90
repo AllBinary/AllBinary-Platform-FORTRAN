@@ -1,60 +1,84 @@
-// Generated Code Do Not Modify
-// package org.platform.opengl
-unit OpenGLTextureFactory;
+! Generated Code Do Not Modify
+! package org.platform.opengl
+module OpenGLTextureFactory_m
+  use JR_m
+  use GL10_m
+  use Image_m
+  use PlatformTextureBaseFactory_m
+  use OpenGLGLUUtils_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(PlatformTextureBaseFactory) :: OpenGLTextureFactory
+    class(OpenGLGLUUtils), pointer :: f_gluUtils => null()
+  contains
+    procedure :: jm_load_6 => OpenGLTextureFactory_jm_load_6
+  end type
 
-interface
+  class(OpenGLTextureFactory), pointer, save :: OpenGLTextureFactory_jcell_instance => null()
+  logical, save :: OpenGLTextureFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL10, Image, PlatformTextureBaseFactory, OpenGLGLUUtils;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLTextureFactory = class(TPlatformTextureBaseFactory)
-  public
-    gluUtils: TOpenGLGLUUtils;
-    class var instance: TOpenGLTextureFactory;
-    procedure InitFields;
-        class function getInstance: TOpenGLTextureFactory; static;
-        constructor Create;
-        procedure load(gl: IGL10; target: Integer; level: Integer; image_: TImage; border: Integer; flip: Boolean); override;
-  end;
+  function OpenGLTextureFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLTextureFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLTextureFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLTextureFactory_jstatic_instance() result(jresult)
+    class(OpenGLTextureFactory), pointer :: jresult
+    if (.not. OpenGLTextureFactory_jset_instance) then
+      OpenGLTextureFactory_jset_instance = .true.
+      OpenGLTextureFactory_jcell_instance => OpenGLTextureFactory_jnew_0()
+    end if
+    jresult => OpenGLTextureFactory_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine OpenGLTextureFactory_jsetstatic_instance(jvalue)
+    class(OpenGLTextureFactory), target, optional :: jvalue
+    OpenGLTextureFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLTextureFactory_jcell_instance => jvalue
+    else
+      OpenGLTextureFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TOpenGLTextureFactory.InitFields;
-begin
-  Self.gluUtils := TOpenGLGLUUtils.getInstance();
-end;
-    
+  recursive function OpenGLTextureFactory_jnew_0() result(this)
+    class(OpenGLTextureFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLTextureFactory'
+    this%f_gluUtils => OpenGLGLUUtils_jm_getInstance_0()
+        continue
+  end function
 
-class function TOpenGLTextureFactory.getInstance: TOpenGLTextureFactory;
-begin
-        Exit(TOpenGLTextureFactory.instance);
-end;
-    
+  recursive function OpenGLTextureFactory_jm_getInstance_0() result(jresult)
+    class(OpenGLTextureFactory), pointer :: jresult
+        jresult => OpenGLTextureFactory_jstatic_instance()
+        return
+  end function
 
-constructor TOpenGLTextureFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive subroutine OpenGLTextureFactory_jm_load_6(this, j_gl, j_target, j_level, j_image, j_border, j_flip)
+    class(OpenGLTextureFactory), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_target
+    integer(4), value :: j_level
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_border
+    logical, value :: j_flip
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
+end module OpenGLTextureFactory_m
 
-procedure TOpenGLTextureFactory.load(gl: IGL10; target: Integer; level: Integer; image_: TImage; border: Integer; flip: Boolean);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLTextureFactory.instance := TOpenGLTextureFactory.Create();
-  {AB:END}
-
-end.
+function OpenGLTextureFactory_jnew_0_jext() result(this)
+  use OpenGLTextureFactory_m, only: JObject, OpenGLTextureFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => OpenGLTextureFactory_jnew_0()
+end function
 

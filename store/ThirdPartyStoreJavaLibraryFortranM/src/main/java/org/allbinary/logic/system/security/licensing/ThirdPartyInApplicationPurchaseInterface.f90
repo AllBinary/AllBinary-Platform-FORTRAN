@@ -24,7 +24,7 @@ module ThirdPartyInApplicationPurchaseInterface_m
     procedure :: jm_onDestroy_0 => ThirdPartyInApplicationPurchaseInterface_jm_onDestroy_0
     procedure :: jm_onStart_0 => ThirdPartyInApplicationPurchaseInterface_jm_onStart_0
     procedure :: jm_onActivityResult_3 => ThirdPartyInApplicationPurchaseInterface_jm_onActivityResult_3
-    procedure :: jm_onSaveInstanceState_1 => ThirdPartyInApplicationPurchaseInterface_jm_onSaveInstanceState_1
+    procedure :: jm_onSaveInstanceState_1 => ThirdPartyInApplicationPurchaseInterface_jm_onSaveInst_338895a9
     procedure :: jm_onStop_0 => ThirdPartyInApplicationPurchaseInterface_jm_onStop_0
     procedure :: jm_requestPurchase_1 => ThirdPartyInApplicationPurchaseInterface_jm_requestPurchase_1
     procedure :: jm_requestReceipts_0 => ThirdPartyInApplicationPurchaseInterface_jm_requestReceipts_0
@@ -85,7 +85,7 @@ contains
     error stop 'AbstractMethodError: ThirdPartyInApplicationPurchaseInterface.onActivityResult'
   end subroutine
 
-  recursive subroutine ThirdPartyInApplicationPurchaseInterface_jm_onSaveInstanceState_1(this, j_anyType)
+  recursive subroutine ThirdPartyInApplicationPurchaseInterface_jm_onSaveInst_338895a9(this, j_anyType)
     class(ThirdPartyInApplicationPurchaseInterface), target :: this
     class(JObject), target, optional :: j_anyType
     error stop 'AbstractMethodError: ThirdPartyInApplicationPurchaseInterface.onSaveInstanceState'

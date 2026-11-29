@@ -62,6 +62,8 @@ contains
     select type (object)
     class is (IndexedAnimation)
       jresult => object
+    class is (IndexedAnimation_jas_IndexedAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -117,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationBehaviorP%jm_reset_0()
         call this%jm_setFrame_1(0)
   end subroutine
@@ -187,6 +190,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1(j_indexedAnimation%jm_getFrame_0())
         call this%jm_setDx_1(j_indexedAnimation%jm_getDx_0())
         call this%jm_setDy_1(j_indexedAnimation%jm_getDy_0())

@@ -54,6 +54,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_abFileArray = JR_newRefArray(size(j_files, 1))
             j_index = (size(j_files, 1) - 1)
@@ -75,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult => AbFile_jnew_1(j_file)
             return

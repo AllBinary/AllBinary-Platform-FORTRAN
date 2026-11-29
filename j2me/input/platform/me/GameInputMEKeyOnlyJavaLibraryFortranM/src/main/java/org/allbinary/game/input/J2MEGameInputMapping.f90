@@ -20,6 +20,7 @@ module J2MEGameInputMapping_m
   use J2MEKeyFactory_m
   use GameKeyFactory_m
   use Input_m
+  use InputToGameKeyMapping_m
   implicit none
 
   type, extends(PersistentInputMapping) :: J2MEGameInputMapping
@@ -57,6 +58,7 @@ contains
     class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
     class(J2MEKeyFactory), pointer :: jtemp2
     class(InputToGameKeyMapping), pointer :: jtemp3
+    logical :: jsc_N67644
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -64,11 +66,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_INIT)
         jtemp2 => J2MEKeyFactory_jm_getInstance_0()
         call jtemp2%jm_init_0()
         call this%PersistentInputMapping%jm_init_1(j_abeClientInformation)
-        if (((this%jm_getTotalMapped_0() == 0) .or. this%jm_isDefaultNew_0())) then
+        jsc_N67644 = (this%jm_getTotalMapped_0() == 0)
+        if (.not. jsc_N67644) then
+            jsc_N67644 = this%jm_isDefaultNew_0()
+        end if
+        if (jsc_N67644) then
             jtemp3 => this%jm_getInputMapping_0()
             call jtemp3%jm_addMapping_1(this%jm_getDefault_0())
             call this%jm_save_1(j_abeClientInformation)

@@ -26,13 +26,13 @@ module ArtificialIntelligenceInterfaceFactoryInterfaceFactory_m
   type, extends(JObject) :: ArtificialIntelligenceInterfaceFactoryInterfaceFactory
     class(BasicArrayList), pointer :: f_list => null()
   contains
-    procedure :: jm_clear_0 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_clear_0
-    procedure :: jm_getInstanceFromCollection_1 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_getInstanceFromCollection_1
+    procedure :: jm_clear_0 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_2b91b4e6
+    procedure :: jm_getInstanceFromCollection_1 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_d53f15ed
     procedure :: jm_add_1 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_add_1
   end type
 
-  class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), pointer, save :: ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jcell_SINGLETON => null()
-  logical, save :: ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jset_SINGLETON = .false.
+  class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), pointer, save :: ArtificialIntelligenceInterfaceFactoryInterfaceFactory_513ebd94 => null()
+  logical, save :: ArtificialIntelligenceInterfaceFactoryInterfaceFactory_6f5c8748 = .false.
 
 contains
 
@@ -47,22 +47,22 @@ contains
     end select
   end function
 
-  function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jstatic_SINGLETON() result(jresult)
+  function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_d4742a20() result(jresult)
     class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), pointer :: jresult
-    if (.not. ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jset_SINGLETON) then
-      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jset_SINGLETON = .true.
-      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jcell_SINGLETON => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jnew_0()
+    if (.not. ArtificialIntelligenceInterfaceFactoryInterfaceFactory_6f5c8748) then
+      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_6f5c8748 = .true.
+      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_513ebd94 => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jnew_0()
     end if
-    jresult => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jcell_SINGLETON
+    jresult => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_513ebd94
   end function
 
-  subroutine ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jsetstatic_SINGLETON(jvalue)
+  subroutine ArtificialIntelligenceInterfaceFactoryInterfaceFactory_3ccd8f36(jvalue)
     class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), target, optional :: jvalue
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jset_SINGLETON = .true.
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory_6f5c8748 = .true.
     if (present(jvalue)) then
-      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jcell_SINGLETON => jvalue
+      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_513ebd94 => jvalue
     else
-      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jcell_SINGLETON => null()
+      ArtificialIntelligenceInterfaceFactoryInterfaceFactory_513ebd94 => null()
     end if
   end subroutine
 
@@ -75,18 +75,18 @@ contains
     this%f_list => jtemp1%jm_getImmutableInstance_0()
   end function
 
-  recursive subroutine ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_clear_0(this)
+  recursive subroutine ArtificialIntelligenceInterfaceFactoryInterfaceFactory_2b91b4e6(this)
     class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), target :: this
         this%f_list => BasicArrayListD_jnew_0()
   end subroutine
 
-  recursive function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_getInstance_0() result(jresult)
+  recursive function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_bf789b24() result(jresult)
     class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), pointer :: jresult
-        jresult => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jstatic_SINGLETON()
+        jresult => ArtificialIntelligenceInterfaceFactoryInterfaceFactory_d4742a20()
         return
   end function
 
-  recursive function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_jm_getInstanceFromCollection_1(this, j_hashtable) result(jresult)
+  recursive function ArtificialIntelligenceInterfaceFactoryInterfaceFactory_d53f15ed(this, j_hashtable) result(jresult)
     class(ArtificialIntelligenceInterfaceFactoryInterfaceFactory), target :: this
     class(ABHashtable), target, optional :: j_hashtable
     class(ArtificialIntelligenceInterfaceFactoryInterface), pointer :: jresult
@@ -110,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_artificialIntelligenceInterfaceFactoryInterface)
   end subroutine
 end module ArtificialIntelligenceInterfaceFactoryInterfaceFactory_m

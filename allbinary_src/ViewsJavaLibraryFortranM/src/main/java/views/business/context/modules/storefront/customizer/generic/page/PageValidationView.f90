@@ -1,236 +1,340 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.business.context.modules.storefront.customizer.generic.page
+module PageValidationView_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use TransformInfoEntity_m
+  use TransformInfoEntityBuilder_m
+  use DomDocumentHelper_m
+  use XmlDocumentHelper_m
+  use StdUtil_m
+  use LogUtil_m
+  use ValidationComponentInterface_m
+  use StringMaker_m
+  use TransformInfo_m
+  use TransformInfoHttpInterface_m
+  use TransformInfoInterface_m
+  use TransformInfoObjectConfigInterface_m
+  use PageValidation_m
+  use TitleData_m
+  use Document_m
+  use Node_m
+  use CustomizerUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use PageView_m
+  use String_m
+  use AbPath_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.business.context.modules.storefront.customizer.generic.page
-unit PageValidationView;
+  type, extends(PageView) :: PageValidationView
+  contains
+    procedure :: jm_isValid_0 => PageValidationView_jm_isValid_0
+    procedure :: jm_validationInfo_0 => PageValidationView_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => PageValidationView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => PageValidationView_jm_toValidationInfoNode_1
+    procedure :: jm_getTransformInfoInterface_0 => PageValidationView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ValidationComponentInterface, TransformInfoInterface, Document, Node, PageView;
-
-type
-  {AB:TYPES}
-  TPageValidationView = class(TPageView, IValidationComponentInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayList, TransformInfoEntity, TransformInfoEntityBuilder, DomDocumentHelper, XmlDocumentHelper, StdUtil, StringMaker, TransformInfo, TransformInfoHttpInterface, TransformInfoObjectConfigInterface, PageValidation, TitleData, CustomizerUtil;
+  ! PageValidationView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: PageValidationView_jas_ValidationComponentInterface
+    class(PageValidationView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPageValidationView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function PageValidationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PageValidationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PageValidationView)
+      jresult => object
+    class is (PageValidationView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TPageValidationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function PageValidationView_jas_ValidationComponentInterface_jnew(object) result(jresult)
+    class(PageValidationView), target :: object
+    class(PageValidationView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'PageValidationView'
+    jresult%jtarget => object
+  end function
 
-constructor TPageValidationView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            Self.logUtil.putF('View Name: ' + transformInfoInterface_.getName(), TJava.Box(Self), 'PageViewValidation()');
-        end;
-end;
-    
+  recursive function PageValidationView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(PageValidationView), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'PageValidationView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+        associate (jstatic_N75132 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N75132%jm_contains_1(jtemp1%f_VIEW)) then
+            call this%f_logUtil%jm_putF_3(('View Name: ' // j_transformInfoInterface%jm_getName_0()), this, 'PageViewValidation()')
+        end if
+        end associate
+  end function
 
-function TPageValidationView.isValid: Boolean;
-var
-  isValid: Boolean;
-  transformInfoEntityInterface: TTransformInfoEntity;
-  pageObjectConfigInterface: ITransformInfoObjectConfigInterface;
-  allViewsToBeModifiedVector: TBasicArrayList;
-  size: Integer;
-  transformInfoInterface_: TTransformInfo;
-  viewNameOfViewToBeModified: string;
-  stringBuffer: TStringMaker;
-  httpTransformInfoInterface: ITransformInfoHttpInterface;
-  specifiedTransformInfoInterface: ITransformInfoInterface;
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  title: string;
-  pageValidation_: TPageValidation;
-  document_: TDocument;
-  documentString: string;
-  index: Integer;
-begin
-        try
-            isValid := True;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.IS_VALID);
-            end;
-            transformInfoEntityInterface := TTransformInfoEntityBuilder.getInstance();
-            pageObjectConfigInterface := Self.getTransformInfoInterface().getObjectConfigInterface();
-            allViewsToBeModifiedVector := pageObjectConfigInterface.getGroupTransforms();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('Views To Be Modified: ' + IntToStr(allViewsToBeModifiedVector.size()), TJava.Box(Self), 'get(transformInfoInterface)');
-            end;
-            size := allViewsToBeModifiedVector.size();
-            for index := 0 to size - 1 do begin
-                transformInfoInterface_ := TTransformInfo(TJava.ToObject(allViewsToBeModifiedVector.get(index)));
-                viewNameOfViewToBeModified := transformInfoInterface_.getName();
-                if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                    stringBuffer := TStringMaker.Create();
-                    stringBuffer.append(Self.getTransformInfoInterface().getName());
-                    stringBuffer.append(' is modifying view: ');
-                    stringBuffer.append(viewNameOfViewToBeModified);
-                    Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), 'insert()');
-                end;
-                httpTransformInfoInterface := (TJava.ToObject(Self.getTransformInfoInterface()) as ITransformInfoHttpInterface);
-                specifiedTransformInfoInterface := transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext());
-                if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                    stringBuffer := TStringMaker.Create();
-                    stringBuffer.append(Self.getTransformInfoInterface().getName());
-                    stringBuffer.append(' is adding data to view: ');
-                    stringBuffer.append(viewNameOfViewToBeModified);
-                    Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), 'insert()');
-                end;
-                hashMap_ := TStdUtil.getInstance().createHashMap();
-                title := specifiedTransformInfoInterface.getName().substring(Self.getTransformInfoInterface().getStoreName().length());
-                if (CompareStr(title, 'index')) = (0) then begin
-                    hashMap_.put(TJava.Box(TTitleData.getInstance().TEXT), TJava.Box(TJava.ToString(Self.getTransformInfoInterface().getStoreName()) + ' - Home Page'));
-                end else begin
-                    hashMap_.put(TJava.Box(TTitleData.getInstance().TEXT), TJava.Box(TJava.ToString(Self.getTransformInfoInterface().getStoreName()) + ' -' + title));
-                end;
-                pageValidation_ := TPageValidation.Create(hashMap_);
-                if (pageValidation_.isValid()) = (False) then begin
-                    isValid := False;
-                end;
-                if (isValid) = (True) then begin
-                    document_ := TDomDocumentHelper.create_();
-                    document_.appendChild(pageValidation_.toXmlNode(document_));
-                    documentString := TXmlDocumentHelper.toString(document_);
-                    if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                        stringBuffer := TStringMaker.Create();
-                        stringBuffer.append(viewNameOfViewToBeModified);
-                        stringBuffer.append(' is changing data in ');
-                        stringBuffer.append(specifiedTransformInfoInterface.getDataFilePath().toString());
-                        stringBuffer.append(' to the following data:'#10'');
-                        stringBuffer.append(documentString);
-                        Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), Self.commonStrings.IS_VALID);
-                    end;
-                    TCustomizerUtil.getInstance().write(specifiedTransformInfoInterface, documentString);
-                end;
-            end;
-            Exit(isValid);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to validate', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function PageValidationView_jm_isValid_0(this) result(jresult)
+    class(PageValidationView), target :: this
+    logical :: jresult
+    logical :: j_isValid
+    class(TransformInfoEntity), pointer :: j_transformInfoEntityInterface
+    class(TransformInfoObjectConfigInterface), pointer :: j_pageObjectConfigInterface
+    class(BasicArrayList), pointer :: j_allViewsToBeModifiedVector
+    integer(4) :: j_size
+    class(TransformInfo), pointer :: j_transformInfoInterface
+    character(len=:), allocatable :: j_viewNameOfViewToBeModified
+    class(StringMaker), pointer :: j_stringBuffer
+    class(TransformInfoHttpInterface), pointer :: j_httpTransformInfoInterface
+    class(TransformInfoInterface), pointer :: j_specifiedTransformInfoInterface
+    class(HashMap), pointer :: j_hashMap
+    character(len=:), allocatable :: j_title
+    class(PageValidation), pointer :: j_pageValidation
+    class(Document), pointer :: j_document
+    character(len=:), allocatable :: j_documentString
+    integer(4) :: j_index
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(TransformInfoInterface), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(TransformInfoInterface), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(TransformInfoInterface), pointer :: jtemp8
+    class(StdUtil), pointer :: jtemp9
+    character(len=:), allocatable :: jtemp10
+    character(len=:), allocatable :: jtemp11
+    class(TransformInfoInterface), pointer :: jtemp12
+    class(TitleData), pointer :: jtemp13
+    class(TransformInfoInterface), pointer :: jtemp14
+    class(TitleData), pointer :: jtemp15
+    class(TransformInfoInterface), pointer :: jtemp16
+    class(LogConfigTypeFactory), pointer :: jtemp17
+    class(AbPath), pointer :: jtemp18
+    class(CustomizerUtil), pointer :: jtemp19
+    class(LogConfigTypeFactory), pointer :: jtemp20
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_isValid = .true.
+            associate (jstatic_N75356 => LogConfigTypes_jstatic_LOGGING())
+            jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75356%jm_contains_1(jtemp2%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_IS_VALID)
+            end if
+            end associate
+            j_transformInfoEntityInterface => TransformInfoEntityBuilder_jm_getInstance_0()
+            jtemp3 => this%jm_getTransformInfoInterface_0()
+            j_pageObjectConfigInterface => jtemp3%jm_getObjectConfigInterface_0()
+            j_allViewsToBeModifiedVector => j_pageObjectConfigInterface%jm_getGroupTransforms_0()
+            associate (jstatic_N75629 => LogConfigTypes_jstatic_LOGGING())
+            jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75629%jm_contains_1(jtemp4%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('Views To Be Modified: ' // JR_intString(j_allViewsToBeModifiedVector%jm_size_0())), this, 'get(transformInfoInterface)')
+            end if
+            end associate
+            j_size = j_allViewsToBeModifiedVector%jm_size_0()
+            j_index = 0
+            do while ((j_index < j_size))
+                j_transformInfoInterface => TransformInfo_jcast(j_allViewsToBeModifiedVector%jm_get_1(j_index))
+                j_viewNameOfViewToBeModified = j_transformInfoInterface%jm_getName_0()
+                associate (jstatic_N75912 => LogConfigTypes_jstatic_LOGGING())
+                jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+                if (jstatic_N75912%jm_contains_1(jtemp5%f_VIEW)) then
+                    j_stringBuffer => StringMaker_jnew_0()
+                    jtemp6 => this%jm_getTransformInfoInterface_0()
+                    jdiscardRef => j_stringBuffer%jm_append_1(jtemp6%jm_getName_0())
+                    jdiscardRef => j_stringBuffer%jm_append_1(' is modifying view: ')
+                    jdiscardRef => j_stringBuffer%jm_append_1(j_viewNameOfViewToBeModified)
+                    call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'insert()')
+                end if
+                end associate
+                j_httpTransformInfoInterface => TransformInfoHttpInterface_jcast(this%jm_getTransformInfoInterface_0())
+                j_specifiedTransformInfoInterface => j_transformInfoEntityInterface%jm_get_3(j_viewNameOfViewToBeModified, j_httpTransformInfoInterface%jm_getPropertiesHashMap_0(), j_httpTransformInfoInterface%jm_getPageContext_0())
+                associate (jstatic_N76298 => LogConfigTypes_jstatic_LOGGING())
+                jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+                if (jstatic_N76298%jm_contains_1(jtemp7%f_VIEW)) then
+                    j_stringBuffer => StringMaker_jnew_0()
+                    jtemp8 => this%jm_getTransformInfoInterface_0()
+                    jdiscardRef => j_stringBuffer%jm_append_1(jtemp8%jm_getName_0())
+                    jdiscardRef => j_stringBuffer%jm_append_1(' is adding data to view: ')
+                    jdiscardRef => j_stringBuffer%jm_append_1(j_viewNameOfViewToBeModified)
+                    call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'insert()')
+                end if
+                end associate
+                jtemp9 => StdUtil_jm_getInstance_0()
+                j_hashMap => jtemp9%jm_createHashMap_0()
+                jtemp12 => this%jm_getTransformInfoInterface_0()
+                jtemp11 = jtemp12%jm_getStoreName_0()
+                jtemp10 = j_specifiedTransformInfoInterface%jm_getName_0()
+                j_title = JR_substring(jtemp10, len(jtemp11))
+                if ((JR_compareTo(j_title, 'index') == 0)) then
+                    jtemp16 => this%jm_getTransformInfoInterface_0()
+                    jtemp15 => TitleData_jm_getInstance_0()
+                    jdiscardRef => j_hashMap%jm_put_2(jtemp15%f_TEXT, (jtemp16%jm_getStoreName_0() // ' - Home Page'))
+                else
+                    jtemp14 => this%jm_getTransformInfoInterface_0()
+                    jtemp13 => TitleData_jm_getInstance_0()
+                    jdiscardRef => j_hashMap%jm_put_2(jtemp13%f_TEXT, ((jtemp14%jm_getStoreName_0() // ' -') // j_title))
+                end if
+                j_pageValidation => PageValidation_jnew_1(j_hashMap)
+                if (JR_same(j_pageValidation%jm_isValid_0(), .false.)) then
+                    j_isValid = .false.
+                end if
+                if (JR_same(j_isValid, .true.)) then
+                    j_document => DomDocumentHelper_jm_create_0()
+                    call j_document%jm_appendChild_1(j_pageValidation%jm_toXmlNode_1(j_document))
+                    j_documentString = XmlDocumentHelper_jm_toString_1(j_document)
+                    associate (jstatic_N77212 => LogConfigTypes_jstatic_LOGGING())
+                    jtemp17 => LogConfigTypeFactory_jm_getInstance_0()
+                    if (jstatic_N77212%jm_contains_1(jtemp17%f_VIEW)) then
+                        j_stringBuffer => StringMaker_jnew_0()
+                        jdiscardRef => j_stringBuffer%jm_append_1(j_viewNameOfViewToBeModified)
+                        jdiscardRef => j_stringBuffer%jm_append_1(' is changing data in ')
+                        jtemp18 => j_specifiedTransformInfoInterface%jm_getDataFilePath_0()
+                        jdiscardRef => j_stringBuffer%jm_append_1(jtemp18%jm_toString_0())
+                        jdiscardRef => j_stringBuffer%jm_append_1(JR_unescape(' to the following data:\n'))
+                        jdiscardRef => j_stringBuffer%jm_append_1(j_documentString)
+                        call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, this%f_commonStrings%f_IS_VALID)
+                    end if
+                    end associate
+                    jtemp19 => CustomizerUtil_jm_getInstance_0()
+                    call jtemp19%jm_write_2(j_specifiedTransformInfoInterface, j_documentString)
+                end if
+                j_index = j_index + 1
+            end do
+            jresult = j_isValid
+            return
+  end function
 
-function TPageValidationView.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-  transformInfoEntityInterface: TTransformInfoEntity;
-  objectConfig: ITransformInfoObjectConfigInterface;
-  httpTransformInfoInterface: ITransformInfoHttpInterface;
-  allViewsToBeModifiedVector: TBasicArrayList;
-  size: Integer;
-  transformInfoInterface_: TTransformInfo;
-  viewNameOfViewToBeModified: string;
-  specifiedTransformInfoInterface: ITransformInfoInterface;
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  title: string;
-  pageValidation_: TPageValidation;
-  index: Integer;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            transformInfoEntityInterface := TTransformInfoEntityBuilder.getInstance();
-            objectConfig := Self.getTransformInfoInterface().getObjectConfigInterface();
-            httpTransformInfoInterface := (TJava.ToObject(Self.getTransformInfoInterface()) as ITransformInfoHttpInterface);
-            allViewsToBeModifiedVector := objectConfig.getGroupTransforms();
-            size := allViewsToBeModifiedVector.size();
-            for index := 0 to size - 1 do begin
-                transformInfoInterface_ := TTransformInfo(TJava.ToObject(allViewsToBeModifiedVector.get(index)));
-                viewNameOfViewToBeModified := transformInfoInterface_.getName();
-                specifiedTransformInfoInterface := transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext());
-                hashMap_ := TStdUtil.getInstance().createHashMap();
-                title := specifiedTransformInfoInterface.getName().substring(Self.getTransformInfoInterface().getStoreName().length());
-                if (CompareStr(title, 'index')) = (0) then begin
-                    hashMap_.put(TJava.Box(TTitleData.getInstance().TEXT), TJava.Box(TJava.ToString(Self.getTransformInfoInterface().getStoreName()) + ' - Home Page'));
-                end else begin
-                    hashMap_.put(TJava.Box(TTitleData.getInstance().TEXT), TJava.Box(TJava.ToString(Self.getTransformInfoInterface().getStoreName()) + ' -' + title));
-                end;
-                pageValidation_ := TPageValidation.Create(hashMap_);
-                if (pageValidation_.isValid()) = (False) then begin
-                    stringBuffer.append('TransformInfo Name for PageValidation:' + specifiedTransformInfoInterface.getName());
-                    stringBuffer.append('PageValidation:' + TJava.ToString(hashMap_));
-                    stringBuffer.append('PageValidation Info:' + TJava.ToString(pageValidation_.validationInfo()));
-                end;
-            end;
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('An auto generated page name was invalid.');
-            end;
-        end;
-end;
-    
+  recursive function PageValidationView_jm_validationInfo_0(this) result(jresult)
+    class(PageValidationView), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(TransformInfoEntity), pointer :: j_transformInfoEntityInterface
+    class(TransformInfoObjectConfigInterface), pointer :: j_objectConfig
+    class(TransformInfoHttpInterface), pointer :: j_httpTransformInfoInterface
+    class(BasicArrayList), pointer :: j_allViewsToBeModifiedVector
+    integer(4) :: j_size
+    class(TransformInfo), pointer :: j_transformInfoInterface
+    character(len=:), allocatable :: j_viewNameOfViewToBeModified
+    class(TransformInfoInterface), pointer :: j_specifiedTransformInfoInterface
+    class(HashMap), pointer :: j_hashMap
+    character(len=:), allocatable :: j_title
+    class(PageValidation), pointer :: j_pageValidation
+    integer(4) :: j_index
+    class(TransformInfoInterface), pointer :: jtemp21
+    class(StdUtil), pointer :: jtemp22
+    character(len=:), allocatable :: jtemp23
+    character(len=:), allocatable :: jtemp24
+    class(TransformInfoInterface), pointer :: jtemp25
+    class(TitleData), pointer :: jtemp26
+    class(TransformInfoInterface), pointer :: jtemp27
+    class(TitleData), pointer :: jtemp28
+    class(TransformInfoInterface), pointer :: jtemp29
+    class(LogConfigTypeFactory), pointer :: jtemp30
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            j_transformInfoEntityInterface => TransformInfoEntityBuilder_jm_getInstance_0()
+            jtemp21 => this%jm_getTransformInfoInterface_0()
+            j_objectConfig => jtemp21%jm_getObjectConfigInterface_0()
+            j_httpTransformInfoInterface => TransformInfoHttpInterface_jcast(this%jm_getTransformInfoInterface_0())
+            j_allViewsToBeModifiedVector => j_objectConfig%jm_getGroupTransforms_0()
+            j_size = j_allViewsToBeModifiedVector%jm_size_0()
+            j_index = 0
+            do while ((j_index < j_size))
+                j_transformInfoInterface => TransformInfo_jcast(j_allViewsToBeModifiedVector%jm_get_1(j_index))
+                j_viewNameOfViewToBeModified = j_transformInfoInterface%jm_getName_0()
+                j_specifiedTransformInfoInterface => j_transformInfoEntityInterface%jm_get_3(j_viewNameOfViewToBeModified, j_httpTransformInfoInterface%jm_getPropertiesHashMap_0(), j_httpTransformInfoInterface%jm_getPageContext_0())
+                jtemp22 => StdUtil_jm_getInstance_0()
+                j_hashMap => jtemp22%jm_createHashMap_0()
+                jtemp25 => this%jm_getTransformInfoInterface_0()
+                jtemp24 = jtemp25%jm_getStoreName_0()
+                jtemp23 = j_specifiedTransformInfoInterface%jm_getName_0()
+                j_title = JR_substring(jtemp23, len(jtemp24))
+                if ((JR_compareTo(j_title, 'index') == 0)) then
+                    jtemp29 => this%jm_getTransformInfoInterface_0()
+                    jtemp28 => TitleData_jm_getInstance_0()
+                    jdiscardRef => j_hashMap%jm_put_2(jtemp28%f_TEXT, (jtemp29%jm_getStoreName_0() // ' - Home Page'))
+                else
+                    jtemp27 => this%jm_getTransformInfoInterface_0()
+                    jtemp26 => TitleData_jm_getInstance_0()
+                    jdiscardRef => j_hashMap%jm_put_2(jtemp26%f_TEXT, ((jtemp27%jm_getStoreName_0() // ' -') // j_title))
+                end if
+                j_pageValidation => PageValidation_jnew_1(j_hashMap)
+                if (JR_same(j_pageValidation%jm_isValid_0(), .false.)) then
+                    jdiscardRef => j_stringBuffer%jm_append_1(('TransformInfo Name for PageValidation:' // j_specifiedTransformInfoInterface%jm_getName_0()))
+                    jdiscardRef => j_stringBuffer%jm_append_1(('PageValidation:' // JR_toString(j_hashMap)))
+                    jdiscardRef => j_stringBuffer%jm_append_1(('PageValidation Info:' // j_pageValidation%jm_validationInfo_0()))
+                end if
+                j_index = j_index + 1
+            end do
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TPageValidationView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function PageValidationView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(PageValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TPageValidationView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function PageValidationView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(PageValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TPageValidationView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PageValidationView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(PageValidationView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%PageView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module PageValidationView_m
 

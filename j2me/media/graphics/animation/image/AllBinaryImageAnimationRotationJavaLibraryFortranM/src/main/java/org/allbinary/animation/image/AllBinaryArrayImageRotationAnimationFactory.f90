@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module AllBinaryArrayImageRotationAnimationFactory_m
   use JR_m
+  use Image_m
   use NullImage_m
   use Animation_m
   use AnimationBehaviorFactory_m
@@ -35,7 +36,7 @@ module AllBinaryArrayImageRotationAnimationFactory_m
     procedure :: jm_initDXY_2 => AllBinaryArrayImageRotationAnimationFactory_jm_initDXY_2
     procedure :: jm_getInstance_1 => AllBinaryArrayImageRotationAnimationFactory_jm_getInstance_1
     procedure :: jm_setImageArray_1 => AllBinaryArrayImageRotationAnimationFactory_jm_setImageArray_1
-    procedure :: jm_getAngleIncrement_0 => AllBinaryArrayImageRotationAnimationFactory_jm_getAngleIncrement_0
+    procedure :: jm_getAngleIncrement_0 => AllBinaryArrayImageRotationAnimationFactory_jm_getAngl_785bc37e
   end type
 
 
@@ -66,6 +67,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AllBinaryArrayImageRotationAnimationFactory'
     this%f_imageArray = NullImage_jstatic_NULL_IMAGE_ARRAY()
@@ -90,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => AngleFactory_jm_getInstance_0()
         jtemp2 => GameConfigurationCentral_jm_getInstance_0()
         j_arrayImageRotationAnimationFactory => AllBinaryArrayImageRotationAnimationFactory_jnew_5(j_image, j_image%jm_getWidth_0(), j_image%jm_getHeight_0(), (jtemp1%f_TOTAL_ANGLE / jtemp2%jm_getGameControlFidelity_0()), AnimationBehaviorFactory_jm_getInstance_0())
@@ -112,6 +115,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_arrayImageRotationAnimationFactory => AllBinaryArrayImageRotationAnimationFactory_jnew_5(j_image, j_image%jm_getWidth_0(), j_image%jm_getHeight_0(), j_angleIncrement, AnimationBehaviorFactory_jm_getInstance_0())
         call j_arrayImageRotationAnimationFactory%jm_initDXY_2(j_dx, j_dy)
         jresult => j_arrayImageRotationAnimationFactory
@@ -129,6 +133,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => AngleFactory_jm_getInstance_0()
         jtemp3 => ImageToRotationImageArrayUtil_jm_getInstance_0()
         call this%jm_setImageArray_1(jtemp3%jm_generate_3(this%jm_getImage_0(), this%jm_getAngleIncrement_0(), jtemp4%f_TOTAL_ANGLE))
@@ -154,6 +159,7 @@ contains
     integer(4) :: j_index
     class(AngleFactory), pointer :: jtemp5
     class(AngleFactory), pointer :: jtemp6
+    logical :: jsc_N70380
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -161,6 +167,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scaledImageArray = JR_newRefArray(size(this%f_imageArray, 1))
         j_size = size(j_scaledImageArray, 1)
         j_image => this%jm_getImage_0()
@@ -169,7 +176,11 @@ contains
             j_scaledImageArray((j_index) + 1)%v => this%f_animationFactoryImageScaleUtil%jm_createImage_5(j_image, j_image%jm_getWidth_0(), j_image%jm_getHeight_0(), this%f_scaleProperties%f_scaleWidth, this%f_scaleProperties%f_scaleHeight)
             j_index = j_index + 1
         end do
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+        jsc_N70380 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N70380) then
+            jsc_N70380 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N70380) then
             call this%f_animationFactoryImageScaleUtil%jm_processAdjust_1(this)
             jtemp6 => AngleFactory_jm_getInstance_0()
             jresult => AdjustedImageArrayRotationAnimation_jnew_6(j_scaledImageArray, AngleInfo_jm_getInstance_1(JR_i16(this%jm_getAngleIncrement_0())), jtemp6%f_TOTAL_ANGLE, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
@@ -187,7 +198,7 @@ contains
         this%f_imageArray = j_imageArray
   end subroutine
 
-  recursive function AllBinaryArrayImageRotationAnimationFactory_jm_getAngleIncrement_0(this) result(jresult)
+  recursive function AllBinaryArrayImageRotationAnimationFactory_jm_getAngl_785bc37e(this) result(jresult)
     class(AllBinaryArrayImageRotationAnimationFactory), target :: this
     integer(4) :: jresult
         jresult = this%f_angleIncrement

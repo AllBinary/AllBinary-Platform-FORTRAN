@@ -1,91 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.money.payment.gateway
+module PaymentGatewayEncryptedMapping_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use TableMappingInterface_m
+  use PaymentGatewayInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.money.payment.gateway
-unit PaymentGatewayEncryptedMapping;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, TableMappingInterface, PaymentGatewayInterface;
-
-type
-  {AB:TYPES}
-  TPaymentGatewayEncryptedMapping = class(TInterfacedObject, ITableMappingInterface)
-  public
-    paymentGatewayInterface: IPaymentGatewayInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(paymentGatewayInterface_: IPaymentGatewayInterface);
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function toVector: TBasicArrayList; virtual;
-        function getKey: TObject; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(TableMappingInterface) :: PaymentGatewayEncryptedMapping
+    class(PaymentGatewayInterface), pointer :: f_paymentGatewayInterface => null()
+  contains
+    procedure :: jm_toHashMap_0 => PaymentGatewayEncryptedMapping_jm_toHashMap_0
+    procedure :: jm_toVector_0 => PaymentGatewayEncryptedMapping_jm_toVector_0
+    procedure :: jm_getKey_0 => PaymentGatewayEncryptedMapping_jm_getKey_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPaymentGatewayEncryptedMapping.InitFields;
-begin
-  
-end;
+  function PaymentGatewayEncryptedMapping_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PaymentGatewayEncryptedMapping), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PaymentGatewayEncryptedMapping)
+      jresult => object
+    end select
+  end function
 
-function TPaymentGatewayEncryptedMapping.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function PaymentGatewayEncryptedMapping_jnew_1(j_paymentGatewayInterface) result(this)
+    class(PaymentGatewayInterface), target, optional :: j_paymentGatewayInterface
+    class(PaymentGatewayEncryptedMapping), pointer :: this
+    allocate(this)
+    this%jclass = 'PaymentGatewayEncryptedMapping'
     
+        this%f_paymentGatewayInterface => j_paymentGatewayInterface
+  end function
 
-constructor TPaymentGatewayEncryptedMapping.Create(paymentGatewayInterface_: IPaymentGatewayInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.paymentGatewayInterface := paymentGatewayInterface_;
-end;
-    
+  recursive function PaymentGatewayEncryptedMapping_jm_toHashMap_0(this) result(jresult)
+    class(PaymentGatewayEncryptedMapping), target :: this
+    class(HashMap), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_toHashMap_1(.true.)
+        return
+  end function
 
-// throws Exception
-function TPaymentGatewayEncryptedMapping.toHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        Exit(Self.paymentGatewayInterface.toHashMap(True));
-end;
-    
+  recursive function PaymentGatewayEncryptedMapping_jm_toVector_0(this) result(jresult)
+    class(PaymentGatewayEncryptedMapping), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_toVector_1(.true.)
+        return
+  end function
 
-function TPaymentGatewayEncryptedMapping.toVector: TBasicArrayList;
-begin
-        Exit(Self.paymentGatewayInterface.toVector(True));
-end;
-    
-
-// throws Exception
-function TPaymentGatewayEncryptedMapping.getKey: TObject;
-begin
-        Exit(TJava.Box(TJava.Box(Self.paymentGatewayInterface.getKey())));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PaymentGatewayEncryptedMapping_jm_getKey_0(this) result(jresult)
+    class(PaymentGatewayEncryptedMapping), target :: this
+    class(JObject), pointer :: jresult
+        jresult => this%f_paymentGatewayInterface%jm_getKey_0()
+        return
+  end function
+end module PaymentGatewayEncryptedMapping_m
 

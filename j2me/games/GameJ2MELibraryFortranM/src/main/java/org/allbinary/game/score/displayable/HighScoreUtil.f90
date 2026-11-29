@@ -14,6 +14,8 @@
 ! package org.allbinary.game.score.displayable
 module HighScoreUtil_m
   use JR_m
+  use Command_m
+  use CommandListener_m
   use GameInfo_m
   use HighScore_m
   use HighScoreNamePersistanceSingleton_m
@@ -121,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_highScoresArray = j_highScoresArrayP
         this%f_firstTime = .false.
         call this%jm_saveHighScore_0()
@@ -137,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => HighScoreNamePersistanceSingleton_jm_getInstance_0()
         call jtemp2%jm_save_3(this%f_abeClientInformation, this%f_gameInfo, j_name)
         call this%f_highScore%jm_setName_1(j_name)
@@ -162,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => StringUtil_jm_getInstance_0()
         jtemp5 => StringMaker_jnew_0()
         jtemp4 => jtemp5%jm_append_1(this%f_commonStrings%f_START)
@@ -200,6 +205,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commandListener => j_myCanvas%jm_getCustomCommandListener_0()
         call j_commandListener%jm_commandAction_2(HighScoreUtil_jstatic_SUBMIT_TEXTBOX_COMMAND(), j_myCanvas)
   end subroutine

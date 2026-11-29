@@ -1,123 +1,126 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.security.licensing.client
+module XmlRpcAbeLicenseRetrievalClient_m
+  use JR_m
+  use StringUtil_m
+  use IOException_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use CryptInterface_m
+  use LogUtil_m
+  use XmlRpcAbeClient_m
+  use ExceptionUtil_m
+  use StringMaker_m
+  use AbeClientInformationInterface_m
+  use AbeClientLicense_m
+  use AbeLicenseInterface_m
+  use CommonLabels_m
+  use ABHashtable_m
+  use XmlRpcClient_m
+  use XmlRpcException_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.security.licensing.client
-unit XmlRpcAbeLicenseRetrievalClient;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CryptInterface, LogUtil, XmlRpcAbeClient, AbeClientInformationInterface;
-
-type
-  {AB:TYPES}
-  TXmlRpcAbeLicenseRetrievalClient = class(TXmlRpcAbeClient)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create(clientInfo: IAbeClientInformationInterface);
-        function get(anyType: TObject; cryptInterface_: ICryptInterface): TObject; virtual;
-  end;
-
-implementation
-uses
-  StringUtil, BasicArrayList, BasicArrayListD, ExceptionUtil, StringMaker, AbeClientLicense, AbeLicenseInterface, CommonLabels, ABHashtable, XmlRpcClient, XmlRpcException;
+  type, extends(XmlRpcAbeClient) :: XmlRpcAbeLicenseRetrievalClient
+  contains
+    procedure :: jm_get_2 => XmlRpcAbeLicenseRetrievalClient_jm_get_2
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TXmlRpcAbeLicenseRetrievalClient.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function XmlRpcAbeLicenseRetrievalClient_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(XmlRpcAbeLicenseRetrievalClient), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (XmlRpcAbeLicenseRetrievalClient)
+      jresult => object
+    end select
+  end function
 
-constructor TXmlRpcAbeLicenseRetrievalClient.Create(clientInfo: IAbeClientInformationInterface);
-begin
-        inherited Create(clientInfo, 'LicServ.getLicense');
-        InitFields;
-end;
-    
+  recursive function XmlRpcAbeLicenseRetrievalClient_jnew_1(j_clientInfo) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_clientInfo
+    class(XmlRpcAbeLicenseRetrievalClient), pointer :: this
+    allocate(this)
+    this%jclass = 'XmlRpcAbeLicenseRetrievalClient'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+  end function
 
-// throws Exception
-function TXmlRpcAbeLicenseRetrievalClient.get(anyType: TObject; cryptInterface_: ICryptInterface): TObject;
-var
-  server: string;
-  stringBuffer: TStringMaker;
-  param: TBasicArrayList;
-  xmlRpcClient_: TXmlRpcClient;
-  hashtable: TABHashtable<TObject, TObject>;
-  result_: TObject;
-  resultHashtable: TABHashtable<TObject, TObject>;
-  abeLicenseInterface_: IAbeLicenseInterface;
-begin
-        try
-            server := Self.getClientInfo().getLicenseServer(Self.getServer());
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append(TRYING);
-            stringBuffer.appendint(Integer(Trunc(Self.getServer())));
-            stringBuffer.append(TSEP);
-            stringBuffer.append(server);
-            Self.logUtil.putF(TJava.ToString(TCommonLabels.getInstance().START_LABEL) + stringBuffer.toString(), TJava.Box(Self), Self.commonStrings.GET);
-            param := TBasicArrayListD.Create();
-            xmlRpcClient_ := TXmlRpcClient.Create(server);
-            Self.setClient(xmlRpcClient_);
-            xmlRpcClient_.setBasicAuthentication(TStringUtil.getInstance().EMPTY_STRING, TStringUtil.getInstance().EMPTY_STRING);
-            hashtable := Self.getClientInfo().toHashtable();
-            Self.logUtil.putF(TJava.ToString(CLIENT_INFO) + hashtable.toString(), TJava.Box(Self), Self.commonStrings.GET);
-            param.add(TJava.Box(hashtable));
-            result_ := TJava.Box(xmlRpcClient_.executeWithCrypt(Self.getRemoteMethod(), param, cryptInterface_));
-            Self.logUtil.putF(TJava.ToString(RESULT_) + result_.toString(), TJava.Box(Self), Self.commonStrings.GET);
-            resultHashtable := TABHashtable<TObject, TObject>(TJava.ToObject(result_));
-            if not (TAbeClientLicense.hasRequiredKeys(resultHashtable)) then begin
-                Self.logUtil.putF(INVALID, TJava.Box(Self), Self.commonStrings.GET);
-                Exit(TJava.Box(Self.tryAnother(anyType)));
-            end;
-            abeLicenseInterface_ := TAbeClientLicense.Create(resultHashtable);
-            Self.logUtil.putF(TJava.ToString(Self.commonStrings.END_) + stringBuffer.toString(), TJava.Box(Self), Self.commonStrings.GET);
-            Self.isOnline := True;
-            Exit(TJava.Box(abeLicenseInterface_));
-        except
-            on e: TIOException do begin
-            Self.logUtil.put(EXCEPTION_IN_CLIENT, TJava.Box(Self), Self.commonStrings.GET, TJava.Box(e));
-            Self.logUtil.putF((TRYING_OTHER_SERVERS) + (TExceptionUtil.getInstance().getStackTrace(e)), TJava.Box(Self), Self.commonStrings.GET);
-            if not (e.Message.startsWith(HOST_NOT_RESOLVED)) then begin
-                Exit(TJava.Box(Self.tryAnother(anyType)));
-            end else begin
-                Self.isOnline := False;
-                raise SysUtils.Exception.Create(HOST_NOT_RESOLVED_MSG);
-            end;
-            end;
-            on e: TXmlRpcException do begin
-            Self.logUtil.put(SERVER_REPORTED_ERROR, TJava.Box(Self), Self.commonStrings.GET, TJava.Box(e));
-            Exit(TJava.Box(Self.tryAnother(anyType)));
-            end;
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(UNKNOWN_ERROR, TJava.Box(Self), Self.commonStrings.GET, TJava.Box(e));
-            Exit(TJava.Box(Self.tryAnother(anyType)));
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function XmlRpcAbeLicenseRetrievalClient_jm_get_2(this, j_anyType, j_cryptInterface) result(jresult)
+    class(XmlRpcAbeLicenseRetrievalClient), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(CryptInterface), target, optional :: j_cryptInterface
+    class(JObject), pointer :: jresult
+    character(len=:), allocatable :: j_server
+    class(StringMaker), pointer :: j_stringBuffer
+    class(BasicArrayList), pointer :: j_param
+    class(XmlRpcClient), pointer :: j_xmlRpcClient
+    class(ABHashtable), pointer :: j_hashtable
+    class(JObject), pointer :: j_result
+    class(ABHashtable), pointer :: j_resultHashtable
+    class(AbeLicenseInterface), pointer :: j_abeLicenseInterface
+    class(AbeClientInformationInterface), pointer :: jtemp1
+    class(CommonLabels), pointer :: jtemp2
+    class(StringUtil), pointer :: jtemp3
+    class(StringUtil), pointer :: jtemp4
+    class(AbeClientInformationInterface), pointer :: jtemp5
+    class(ExceptionUtil), pointer :: jtemp6
+    class(JObject), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => this%jm_getClientInfo_0()
+            j_server = jtemp1%jm_getLicenseServer_1(this%jm_getServer_0())
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_TRYING)
+            jdiscardRef => j_stringBuffer%jm_appendint_1(this%jm_getServer_0())
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_SEP)
+            jdiscardRef => j_stringBuffer%jm_append_1(j_server)
+            jtemp2 => CommonLabels_jm_getInstance_0()
+            call this%f_logUtil%jm_putF_3((jtemp2%f_START_LABEL // j_stringBuffer%jm_toString_0()), this, this%f_commonStrings%f_GET)
+            j_param => BasicArrayListD_jnew_0()
+            j_xmlRpcClient => XmlRpcClient_jnew_1(j_server)
+            call this%jm_setClient_1(j_xmlRpcClient)
+            jtemp3 => StringUtil_jm_getInstance_0()
+            jtemp4 => StringUtil_jm_getInstance_0()
+            call j_xmlRpcClient%jm_setBasicAuthentication_2(jtemp3%f_EMPTY_STRING, jtemp4%f_EMPTY_STRING)
+            jtemp5 => this%jm_getClientInfo_0()
+            j_hashtable => jtemp5%jm_toHashtable_0()
+            call this%f_logUtil%jm_putF_3((this%f_CLIENT_INFO // j_hashtable%jm_toString_0()), this, this%f_commonStrings%f_GET)
+            jdiscardBoolean = j_param%jm_add_1(j_hashtable)
+            j_result => j_xmlRpcClient%jm_executeWithCrypt_3(this%jm_getRemoteMethod_0(), j_param, j_cryptInterface)
+            call this%f_logUtil%jm_putF_3((this%f_RESULT // JR_toString(j_result)), this, this%f_commonStrings%f_GET)
+            j_resultHashtable => ABHashtable_jcast(j_result)
+            if ((.not. AbeClientLicense_jm_hasRequiredKeys_1(j_resultHashtable))) then
+                call this%f_logUtil%jm_putF_3(this%f_INVALID, this, this%f_commonStrings%f_GET)
+                jresult => this%jm_tryAnother_1(j_anyType)
+                return
+            end if
+            j_abeLicenseInterface => AbeClientLicense_jnew_1(j_resultHashtable)
+            call this%f_logUtil%jm_putF_3((this%f_commonStrings%f_END // j_stringBuffer%jm_toString_0()), this, this%f_commonStrings%f_GET)
+            call XmlRpcAbeClient_jsetstatic_isOnline(.true.)
+            jresult => j_abeLicenseInterface
+            return
+  end function
+end module XmlRpcAbeLicenseRetrievalClient_m
 

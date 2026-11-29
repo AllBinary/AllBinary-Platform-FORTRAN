@@ -101,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_basicArrayList => BasicArrayListD_jnew_0()
         do while (this%jm_hasMoreElements_1(j_enumeration))
             jdiscardBoolean = j_basicArrayList%jm_add_1(this%jm_nextElement_1(j_enumeration))

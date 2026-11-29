@@ -1,71 +1,73 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2002 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.crypt.jcehelper
-unit AbCrypt;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2002 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.crypt.jcehelper
+module AbCrypt_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: AbCrypt
+  contains
+    procedure :: jm_encrypt_1 => AbCrypt_jm_encrypt_1
+    procedure :: jm_decrypt_1 => AbCrypt_jm_decrypt_1
+    procedure :: jm_mutilate_1 => AbCrypt_jm_mutilate_1
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TAbCrypt = class(TObject)
-  public
-        constructor Create(algorithm: string; key: string);
-        function encrypt(array_: TArray<ShortInt>): TArray<ShortInt>; virtual;
-        function decrypt(array_: TArray<ShortInt>): TArray<ShortInt>; virtual;
-        function mutilate(array_: TArray<ShortInt>): TArray<ShortInt>; virtual;
-  end;
+  function AbCrypt_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbCrypt), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbCrypt)
+      jresult => object
+    end select
+  end function
 
-implementation
+  recursive function AbCrypt_jnew_2(j_algorithm, j_key) result(this)
+    character(len=*), intent(in) :: j_algorithm
+    character(len=*), intent(in) :: j_key
+    class(AbCrypt), pointer :: this
+    allocate(this)
+    this%jclass = 'AbCrypt'
+        continue
+  end function
 
-{AB:CODE}
-    
+  recursive function AbCrypt_jm_encrypt_1(this, j_array) result(jresult)
+    class(AbCrypt), target :: this
+    integer(4) :: j_array(:)
+    integer(4), allocatable :: jresult(:)
+        jresult = null()
+        return
+  end function
 
-constructor TAbCrypt.Create(algorithm: string; key: string);
-begin
-    inherited Create;
-end;
-    
+  recursive function AbCrypt_jm_decrypt_1(this, j_array) result(jresult)
+    class(AbCrypt), target :: this
+    integer(4) :: j_array(:)
+    integer(4), allocatable :: jresult(:)
+        jresult = null()
+        return
+  end function
 
-function TAbCrypt.encrypt(array_: TArray<ShortInt>): TArray<ShortInt>;
-begin
-        Exit(nil);
-end;
-    
-
-function TAbCrypt.decrypt(array_: TArray<ShortInt>): TArray<ShortInt>;
-begin
-        Exit(nil);
-end;
-    
-
-function TAbCrypt.mutilate(array_: TArray<ShortInt>): TArray<ShortInt>;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AbCrypt_jm_mutilate_1(this, j_array) result(jresult)
+    class(AbCrypt), target :: this
+    integer(4) :: j_array(:)
+    integer(4), allocatable :: jresult(:)
+        jresult = null()
+        return
+  end function
+end module AbCrypt_m
 

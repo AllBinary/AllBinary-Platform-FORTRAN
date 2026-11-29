@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image.sprite
 module OneRowSpriteIndexedAnimationFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use BaseImageAnimationFactory_m
@@ -74,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_oneRowSpriteIndexedAnimationFactory => OneRowSpriteIndexedAnimationFactory_jnew_7(j_image, PrimitiveIntUtil_jm_getArrayInstance_0(), j_image%jm_getHeight_0(), j_image%jm_getHeight_0(), 0, 0, j_animationBehaviorFactory)
         call j_oneRowSpriteIndexedAnimationFactory%jm_initW_1(j_dx)
         jresult => j_oneRowSpriteIndexedAnimationFactory
@@ -94,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_oneRowSpriteIndexedAnimationFactory => OneRowSpriteIndexedAnimationFactory_jnew_7(j_image, PrimitiveIntUtil_jm_getArrayInstance_0(), j_image%jm_getHeight_0(), j_image%jm_getHeight_0(), 0, 0, j_animationBehaviorFactory)
         call j_oneRowSpriteIndexedAnimationFactory%jm_init_2(j_dx, j_dy)
         jresult => j_oneRowSpriteIndexedAnimationFactory
@@ -136,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_init_2(j_dx, 0)
         this%f_animationFactoryInitializationVisitor%f_dx = (this%f_animationFactoryInitializationVisitor%f_dx + (-(shifta(this%f_animationFactoryInitializationVisitor%f_width, iand(2, 31)))))
   end subroutine
@@ -147,8 +152,13 @@ contains
     class(Sprite), pointer :: j_sprite
     class(BasicColorUtil), pointer :: jtemp1
     class(BasicColorUtil), pointer :: jtemp2
+    logical :: jsc_N70283
         j_sprite => this%f_animationFactorySpriteScaleUtil%jm_createImage_5(this%jm_getImage_0(), this%f_animationFactoryInitializationVisitor%f_width, this%f_animationFactoryInitializationVisitor%f_height, this%f_scaleProperties%f_scaleWidth, this%f_scaleProperties%f_scaleHeight)
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+        jsc_N70283 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N70283) then
+            jsc_N70283 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N70283) then
             jtemp2 => BasicColorUtil_jm_getInstance_0()
             jresult => AdjustedSpriteIndexedAnimation_jnew_6(j_sprite, this%jm_getImage_0(), jtemp2%f_ZERO_ARRAY, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
             return

@@ -26,6 +26,8 @@ module MineLayer_m
   use ViewPositionBase_m
   use ViewPositionEventHandler_m
   use MineWeaponResources_m
+  use AnimationInterfaceFactoryInterface_m
+  use PlayerQueue_m
   implicit none
 
   type, extends(SimpleWeaponLayer) :: MineLayer
@@ -81,7 +83,7 @@ contains
     this%f_viewPositionEventHandler => ViewPositionEventHandler_jm_getInstance_0()
         jtemp4 => MineWeaponResources_jm_getInstance_0()
         jtemp5 => PointFactory_jm_getInstance_0()
-        jtemp3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp3 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp1 => NoMovementFactory_jm_getInstance_0()
         jtemp2 => jtemp3%jm_get_1(jtemp4%f_RESOURCE)
         continue ! super()
@@ -92,7 +94,7 @@ contains
     integer(4), value :: j_x
     integer(4), value :: j_y
     integer(4), value :: j_z
-    class(SecondaryPlayerQueueFactory), pointer :: jtemp6
+    class(PlayerQueue), pointer :: jtemp6
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -100,10 +102,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setPosition_3((j_x + 5), (j_y + 5), j_z)
         call this%f_viewPositionEventHandler%jm_addListener_1(AllBinaryLayer_jcast(this))
         jtemp6 => SecondaryPlayerQueueFactory_jm_getInstance_0()
-        jdiscardBoolean = jtemp6%jm_add_1(DropWeaponSound_jm_getInstance_0())
+        call jtemp6%jm_add_1(DropWeaponSound_jm_getInstance_0())
   end subroutine
 
   recursive subroutine MineLayer_jm_damage_2(this, j_damage, j_damageType)
@@ -124,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%SimpleWeaponLayer%jm_getDamage_1(j_damageType)
         jresult = this%jm_getInitDamage_0()
         return
@@ -139,9 +143,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%SimpleWeaponLayer%jm_setDestroyed_1(j_destroyed)
         if (this%jm_isDestroyed_0()) then
-            call this%f_viewPositionEventHandler%jm_removeListener_1(this)
+            call this%f_viewPositionEventHandler%jm_removeListener_1(AllBinaryGameLayer_jas_ViewPositionEventListenerInterface_jnew(this))
         end if
   end subroutine
 end module MineLayer_m

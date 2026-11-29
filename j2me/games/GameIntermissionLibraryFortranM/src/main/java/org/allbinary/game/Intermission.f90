@@ -79,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_enabled = j_value
         if (this%jm_isEnabled_0()) then
             jtemp1 => this%jm_getTimeDelayHelper_0()

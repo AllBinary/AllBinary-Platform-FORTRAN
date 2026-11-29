@@ -1,233 +1,300 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageModifierUtil_m
+  use JR_m
+  use Graphics_m
+  use Image_m
+  use Anchor_m
+  use BasicColor_m
+  use CommonStrings_m
+  use LogUtil_m
+  use StringMaker_m
+  use PlaynImage_m
+  use ResourceCallbackStrings_m
+  use Canvas_m
+  use CanvasImage_m
+  use Callback_m
+  implicit none
+
+  type, extends(JObject) :: ImageModifierUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(ResourceCallbackStrings), pointer :: f_resourceCallbackStrings => null()
+    logical, allocatable :: f_alphaArray(:)
+  contains
+    procedure :: jm_setColor_4 => ImageModifierUtil_jm_setColor_4
+    procedure :: jm_changeColor_4 => ImageModifierUtil_jm_changeColor_4
+    procedure :: jm_setAlpha_4 => ImageModifierUtil_jm_setAlpha_4
+    procedure :: jm_setAlphaF_4 => ImageModifierUtil_jm_setAlphaF_4
+    procedure :: jm_setAlpha2_4 => ImageModifierUtil_jm_setAlpha2_4
+    procedure :: jm_setAlpha3_2 => ImageModifierUtil_jm_setAlpha3_2
+    procedure :: jm_getImageArray_1 => ImageModifierUtil_jm_getImageArray_1
+    procedure :: jm_handleImage_3 => ImageModifierUtil_jm_handleImage_3
+    procedure :: jm_copy_4 => ImageModifierUtil_jm_copy_4
+    procedure :: jm_reset_0 => ImageModifierUtil_jm_reset_0
+  end type
+
+
+contains
+
+  function ImageModifierUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageModifierUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageModifierUtil)
+      jresult => object
+    end select
+  end function
+
+  function ImageModifierUtil_jnew_0() result(this)
+    class(ImageModifierUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageModifierUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_resourceCallbackStrings => ResourceCallbackStrings_jm_getInstance_0()
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageModifierUtil;
+  end function
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  recursive function ImageModifierUtil_jm_getInstanceOrCreate_0() result(jresult)
+    class(ImageModifierUtil), pointer :: jresult
+        jresult => ImageModifierUtil_jnew_0()
+        return
+  end function
 
-interface
+  recursive subroutine ImageModifierUtil_jm_setColor_4(this, j_unusedOriginalImage, j_image, j_imageIndex, j_basicColor)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_unusedOriginalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    class(BasicColor), target, optional :: j_basicColor
+    continue
+  end subroutine
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, BasicColor, CommonStrings, LogUtil, ResourceCallbackStrings;
+  recursive subroutine ImageModifierUtil_jm_changeColor_4(this, j_unusedOriginalImage, j_image, j_imageIndex, j_basicColor)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_unusedOriginalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    class(BasicColor), target, optional :: j_basicColor
+    continue
+  end subroutine
 
-type
-  {AB:TYPES}
-  TImageModifierUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    resourceCallbackStrings: TResourceCallbackStrings;
-    alphaArray: TArray<Boolean>;
-    procedure InitFields;
-    constructor Create;
-        class function getInstanceOrCreate: TImageModifierUtil; static;
-        procedure setColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor); virtual;
-        procedure changeColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor); virtual;
-        procedure setAlpha(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Integer); virtual;
-        procedure setAlphaF(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Single); virtual;
-        procedure setAlpha2(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Single); virtual;
-        procedure setAlpha3(image_: TImage; alpha: Single); virtual;
-        function getImageArray(originalImageArray: TArray<TImage>): TArray<TImage>; virtual;
-        procedure handleImage(imageArray: TArray<TImage>; index: Integer; image_: TImage); virtual;
-        procedure copy(imageArray: TArray<TImage>; index: Integer; image_: TImage; image3: TImage); virtual;
-        procedure reset; virtual;
-  end;
+  recursive subroutine ImageModifierUtil_jm_setAlpha_4(this, j_originalImage, j_image, j_imageIndex, j_alpha)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    integer(4), value :: j_alpha
+    real(4) :: j_alphaF
+    real(4) :: j_alphaFloat
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_alphaF = real(j_alpha, 4)
+        j_alphaFloat = (j_alphaF / 255.0)
+        call this%jm_setAlphaF_4(j_originalImage, j_image, j_imageIndex, j_alphaFloat)
+  end subroutine
 
-implementation
-uses
-  Graphics, Anchor, StringMaker, PlaynImage, Canvas, CanvasImage, Callback;
+  recursive subroutine ImageModifierUtil_jm_setAlphaF_4(this, j_originalImage, j_image, j_imageIndex, j_alpha)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    real(4), value :: j_alpha
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (this%f_alphaArray((j_imageIndex) + 1)) then
+            this%f_alphaArray((j_imageIndex) + 1) = .false.
+            call this%jm_setAlpha2_4(j_originalImage, j_image, j_imageIndex, j_alpha)
+        end if
+  end subroutine
 
+  recursive subroutine ImageModifierUtil_jm_setAlpha2_4(this, j_originalImage, j_image, j_imageIndex, j_alpha)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_imageIndex
+    real(4), value :: j_alpha
+    class(PlaynImage), pointer :: j_htmlImage
+    class(CanvasImage), pointer :: j_canvasImage
+    class(Image), pointer :: j_originalPlaynImage
+    class(Canvas), pointer :: j_canvas
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_htmlImage => PlaynImage_jcast(j_image)
+        j_canvasImage => CanvasImage_jcast(j_htmlImage%jm_getImage_0())
+        associate (jstatic_N78909 => PlaynImage_jcast(j_originalImage))
+        j_originalPlaynImage => Image_jcast(jstatic_N78909%jm_getImage_0())
+        end associate
+        j_canvas => j_canvasImage%jm_canvas_0()
+        call j_canvas%jm_clear_0()
+        call j_canvas%jm_setAlpha_1(j_alpha)
+        call j_canvas%jm_drawImage_3(j_originalPlaynImage, 0, 0)
+  end subroutine
 
-{AB:CODE}
+  recursive subroutine ImageModifierUtil_jm_setAlpha3_2(this, j_image, j_alpha)
+    class(ImageModifierUtil), target :: this
+    class(Image), target, optional :: j_image
+    real(4), value :: j_alpha
+    real(4) :: j_alphaF
+    real(4) :: j_alphaFloat
+    class(PlaynImage), pointer :: j_htmlImage
+    class(CanvasImage), pointer :: j_canvasImage
+    class(Canvas), pointer :: j_canvas
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_alphaF = j_alpha
+        j_alphaFloat = (j_alphaF / 255.0)
+        j_htmlImage => PlaynImage_jcast(j_image)
+        j_canvasImage => CanvasImage_jcast(j_htmlImage%jm_getImage_0())
+        j_canvas => j_canvasImage%jm_canvas_0()
+        call j_canvas%jm_setAlpha_1(j_alphaFloat)
+  end subroutine
 
-procedure TImageModifierUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.resourceCallbackStrings := TResourceCallbackStrings.getInstance();
-  
-end;
+  recursive function ImageModifierUtil_jm_getImageArray_1(this, j_originalImageArray) result(jresult)
+    class(ImageModifierUtil), target :: this
+    type(JRef) :: j_originalImageArray(:)
+    type(JRef), allocatable :: jresult(:)
+    integer(4) :: j_size
+    type(JRef), allocatable :: j_imageArray(:)
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_size = size(j_originalImageArray, 1)
+        this%f_alphaArray = JR_newBoolArray(j_size)
+        j_imageArray = JR_newRefArray(j_size)
+        j_index = 0
+        do while ((j_index < j_size))
+            j_imageArray((j_index) + 1)%v => Image_jcast(j_originalImageArray((j_index) + 1)%v)
+            call this%jm_handleImage_3(j_imageArray, j_index, Image_jcast(j_originalImageArray((j_index) + 1)%v))
+            j_index = j_index + 1
+        end do
+        jresult = j_imageArray
+        return
+  end function
 
-constructor TImageModifierUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_handleImage_3(this, j_imageArray, j_index, j_image)
+    class(ImageModifierUtil), target :: this
+    type(JRef) :: j_imageArray(:)
+    integer(4), value :: j_index
+    class(Image), target, optional :: j_image
+    class(Image), pointer :: j_image3
+    class(Callback), pointer :: j_callback
+    class(LogUtil), pointer :: j_logUtil
+    class(StringMaker), pointer :: jtemp1
+    class(StringMaker), pointer :: jtemp2
+    class(StringMaker), pointer :: jtemp3
+    class(StringMaker), pointer :: jtemp4
+    logical :: jsc_N80252
+    logical :: jsc_N80256
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N80048 => PlaynImage_jcast(j_image))
+        j_image3 => Image_jcast(jstatic_N80048%jm_getImage_0())
+        end associate
+        if (associated(j_image3)) then
+            jsc_N80256 = j_image3%jm_isReady_0()
+            if (.not. jsc_N80256) then
+                jsc_N80256 = ((j_image3%jm_width_0() + j_image3%jm_height_0()) <= 0)
+            end if
+            jsc_N80252 = jsc_N80256
+            if (.not. jsc_N80252) then
+                jsc_N80252 = JR_strEquals(j_image%jm_getName_0(), this%f_resourceCallbackStrings%f_FROM_DATA)
+            end if
+            if (jsc_N80252) then
+                call this%jm_copy_4(j_imageArray, j_index, j_image, j_image3)
+            else
+                j_callback => Callback_jnew_0()
+                call j_image3%jm_addCallback_1(j_callback)
+            end if
+        else
+            call this%f_logUtil%jm_putF_3((this%f_resourceCallbackStrings%f_NULL // JR_boolString(j_image%jm_isMutable_0())), this, this%f_resourceCallbackStrings%f_HANDLE_IMAGE)
+        end if
+  end subroutine
 
-class function TImageModifierUtil.getInstanceOrCreate: TImageModifierUtil;
-begin
-        Exit(TImageModifierUtil.Create());
-end;
-    
+  recursive subroutine ImageModifierUtil_jm_copy_4(this, j_imageArray, j_index, j_image, j_image3)
+    class(ImageModifierUtil), target :: this
+    type(JRef) :: j_imageArray(:)
+    integer(4), value :: j_index
+    class(Image), target, optional :: j_image
+    class(Image), target, optional :: j_image3
+    class(Image), pointer :: j_image2
+    class(Graphics), pointer :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_image2 => Image_jm_createImageWH_2(j_image3%jm_width_0(), j_image3%jm_height_0())
+            j_graphics => j_image2%jm_getGraphics_0()
+            call j_graphics%jm_drawImage_4(j_image, 0, 0, Anchor_jstatic_TOP_LEFT())
+            j_imageArray((j_index) + 1)%v => j_image2
+  end subroutine
 
-procedure TImageModifierUtil.setColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor);
-begin
-end;
-    
-
-procedure TImageModifierUtil.changeColor(unusedOriginalImage: TImage; image_: TImage; imageIndex: Integer; basicColor_: TBasicColor);
-begin
-end;
-    
-
-procedure TImageModifierUtil.setAlpha(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Integer);
-var
-  alphaF: Single;
-  alphaFloat: Single;
-begin
-        alphaF := alpha;
-        alphaFloat := (alphaF) / (255.0);
-        Self.setAlphaF(originalImage, image_, imageIndex, alphaFloat);
-end;
-    
-
-procedure TImageModifierUtil.setAlphaF(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Single);
-begin
-        if Self.alphaArray[imageIndex] then begin
-            Self.alphaArray[imageIndex] := False;
-            Self.setAlpha2(originalImage, image_, imageIndex, alpha);
-        end;
-end;
-    
-
-procedure TImageModifierUtil.setAlpha2(originalImage: TImage; image_: TImage; imageIndex: Integer; alpha: Single);
-var
-  htmlImage: TPlaynImage;
-  canvasImage_: TCanvasImage;
-  originalPlaynImage: TImage;
-  canvas_: TCanvas;
-begin
-        htmlImage := TPlaynImage(TJava.ToObject(image_));
-        canvasImage_ := TCanvasImage(TJava.ToObject(htmlImage.getImage()));
-        originalPlaynImage := TImage(TJava.ToObject((TPlaynImage(TJava.ToObject(originalImage))).getImage()));
-        canvas_ := canvasImage_.canvas();
-        canvas_.clear();
-        canvas_.setAlpha(alpha);
-        canvas_.drawImage(originalPlaynImage, 0, 0);
-end;
-    
-
-procedure TImageModifierUtil.setAlpha3(image_: TImage; alpha: Single);
-var
-  alphaF: Single;
-  alphaFloat: Single;
-  htmlImage: TPlaynImage;
-  canvasImage_: TCanvasImage;
-  canvas_: TCanvas;
-begin
-        alphaF := alpha;
-        alphaFloat := (alphaF) / (255.0);
-        htmlImage := TPlaynImage(TJava.ToObject(image_));
-        canvasImage_ := TCanvasImage(TJava.ToObject(htmlImage.getImage()));
-        canvas_ := canvasImage_.canvas();
-        canvas_.setAlpha(alphaFloat);
-end;
-    
-
-function TImageModifierUtil.getImageArray(originalImageArray: TArray<TImage>): TArray<TImage>;
-var
-  size: Integer;
-  imageArray: TArray<TImage>;
-  index: Integer;
-begin
-        size := System.Length(originalImageArray);
-        Self.alphaArray := TJava.NewArray<Boolean>(size);
-        imageArray := TJava.NewArray<TImage>(size);
-        for index := 0 to size - 1 do begin
-            imageArray[index] := originalImageArray[index];
-            Self.handleImage(imageArray, index, originalImageArray[index]);
-        end;
-        Exit(imageArray);
-end;
-    
-
-procedure TImageModifierUtil.handleImage(imageArray: TArray<TImage>; index: Integer; image_: TImage);
-var
-  image3: TImage;
-  callback_: TCallback;
-begin
-        image3 := TImage(TJava.ToObject((TPlaynImage(TJava.ToObject(image_))).getImage()));
-        if (image3) <> (nil) then begin
-            if ((image3.isReady()) or (((image3.width()) + (image3.height())) <= (0))) or (TJava.Equals(image_.getName(), Self.resourceCallbackStrings.FROM_DATA)) then begin
-                Self.copy(imageArray, index, image_, image3);
-            end else begin
-                callback_ := TCallback.Create() (* Java anonymous class body: implement it as a named class
-                    
-
-                procedure T.onSuccess(resource: TObject);
-var
-  logUtil_: TLogUtil;
-begin
-                        logUtil_ := TLogUtil.getInstance();
-                        logUtil_.putF(Self.resourceCallbackStrings.DONE + image_.getName(), TJava.Box(Self), Self.resourceCallbackStrings.HANDLE_IMAGE);
-                        Self.copy(imageArray, index, image_, image3);
-end;
-                    
-
-                procedure T.onFailure(e: SysUtils.Exception);
-var
-  logUtil_: TLogUtil;
-begin
-                        logUtil_ := TLogUtil.getInstance();
-                        logUtil_.putF(TStringMaker.Create().append(Self.commonStrings.EXCEPTION_LABEL).append(Self.resourceCallbackStrings.ERROR).append(image_.getName()).toString(), TJava.Box(Self), Self.resourceCallbackStrings.HANDLE_IMAGE);
-end;
-*);
-                image3.addCallback(callback_);
-            end;
-        end else begin
-            Self.logUtil.putF((Self.resourceCallbackStrings.NULL) + (image_.isMutable()), TJava.Box(Self), Self.resourceCallbackStrings.HANDLE_IMAGE);
-        end;
-end;
-    
-
-procedure TImageModifierUtil.copy(imageArray: TArray<TImage>; index: Integer; image_: TImage; image3: TImage);
-var
-  image2: TImage;
-  graphics_: TGraphics;
-begin
-        try
-            image2 := TImage.createImage(image3.width(), image3.height());
-            graphics_ := image2.getGraphics();
-            graphics_.drawImage(image_, 0, 0, TAnchor.TOP_LEFT);
-            imageArray[index] := image2;
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.putF(TJava.ToString(Self.commonStrings.EXCEPTION_LABEL) + Self.resourceCallbackStrings.DONE, TJava.Box(Self), Self.resourceCallbackStrings.HANDLE_IMAGE);
-            end;
-        end;
-end;
-    
-
-procedure TImageModifierUtil.reset;
-var
-  size: Integer;
-  index: Integer;
-begin
-        size := System.Length(Self.alphaArray);
-        for index := 0 to size - 1 do begin
-            Self.alphaArray[index] := True;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine ImageModifierUtil_jm_reset_0(this)
+    class(ImageModifierUtil), target :: this
+    integer(4) :: j_size
+    integer(4) :: j_index
+        j_size = size(this%f_alphaArray, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            this%f_alphaArray((j_index) + 1) = .true.
+            j_index = j_index + 1
+        end do
+  end subroutine
+end module ImageModifierUtil_m
 

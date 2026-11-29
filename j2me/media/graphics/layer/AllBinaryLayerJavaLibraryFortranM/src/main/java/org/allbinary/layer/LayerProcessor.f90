@@ -90,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerManager => this%jm_getLayerManager_0()
         j_size = j_layerManager%jm_getSize_0()
         j_index = 0

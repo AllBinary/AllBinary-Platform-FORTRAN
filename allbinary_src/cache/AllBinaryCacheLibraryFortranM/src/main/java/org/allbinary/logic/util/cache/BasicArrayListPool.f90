@@ -60,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_buffers%jm_clear_0()
   end subroutine
 
@@ -91,10 +92,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp1 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = j_usedList%jm_size_0()
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             j_anyType => CacheableInterface_jcast(j_usedList%f_objectArray((j_index) + 1)%v)
             call this%jm_add_1(j_anyType)
         end do
@@ -114,14 +117,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = j_usedList%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_list => BasicArrayListCacheable_jcast(j_usedList%f_objectArray((j_index) + 1)%v)
             if ((j_list%jm_size_0() == 0)) then
                 jdiscardRef => j_usedList%jm_removeAt_1(j_index)
-                call this%jm_add_1(j_list)
+                call this%jm_add_1(BasicArrayListCacheable_jas_CacheableInterface_jnew(j_list))
             end if
         end do
   end subroutine

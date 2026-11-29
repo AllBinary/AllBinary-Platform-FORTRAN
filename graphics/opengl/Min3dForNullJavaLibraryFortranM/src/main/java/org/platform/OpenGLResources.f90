@@ -1,95 +1,114 @@
-// Generated Code Do Not Modify
-// package org.platform
-unit OpenGLResources;
+! Generated Code Do Not Modify
+! package org.platform
+module OpenGLResources_m
+  use JR_m
+  use InputStream_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLResources
+  contains
+    procedure :: jm_init_0 => OpenGLResources_jm_init_0
+    procedure :: jm_isExcluded_1 => OpenGLResources_jm_isExcluded_1
+    procedure :: jm_getIdentifier_3 => OpenGLResources_jm_getIdentifier_3
+    procedure :: jm_openRawResource_1 => OpenGLResources_jm_openRawResource_1
+    procedure :: jm_openRawResourceFromName_1 => OpenGLResources_jm_openRawResourceFromName_1
+    procedure :: jm_getResourceAsStream_1 => OpenGLResources_jm_getResourceAsStream_1
+    procedure :: jm_getPackageName_0 => OpenGLResources_jm_getPackageName_0
+  end type
 
-interface
+  class(OpenGLResources), pointer, save :: OpenGLResources_jcell_instance => null()
+  logical, save :: OpenGLResources_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLResources = class(TObject)
-  public
-    class var instance: TOpenGLResources;
-    constructor Create;
-        class function getInstance: TOpenGLResources; static;
-        procedure init; virtual;
-        function isExcluded(name: string): Boolean; virtual;
-        function getIdentifier(name: string; defType: string; defPackage: string): Integer; virtual;
-        function openRawResource(id: Integer): TInputStream; virtual;
-        function openRawResourceFromName(resourceName: string): TInputStream; virtual;
-        function getResourceAsStream(resourceName: string): TInputStream; virtual;
-        function getPackageName: string; virtual;
-  end;
+  function OpenGLResources_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLResources), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLResources)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLResources_jstatic_instance() result(jresult)
+    class(OpenGLResources), pointer :: jresult
+    if (.not. OpenGLResources_jset_instance) then
+      OpenGLResources_jset_instance = .true.
+      OpenGLResources_jcell_instance => OpenGLResources_jnew_0()
+    end if
+    jresult => OpenGLResources_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine OpenGLResources_jsetstatic_instance(jvalue)
+    class(OpenGLResources), target, optional :: jvalue
+    OpenGLResources_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLResources_jcell_instance => jvalue
+    else
+      OpenGLResources_jcell_instance => null()
+    end if
+  end subroutine
 
-constructor TOpenGLResources.Create;
-begin
-  inherited Create;
-end;
-    
+  function OpenGLResources_jnew_0() result(this)
+    class(OpenGLResources), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLResources'
+  end function
 
-class function TOpenGLResources.getInstance: TOpenGLResources;
-begin
-        Exit(TOpenGLResources.instance);
-end;
-    
+  recursive function OpenGLResources_jm_getInstance_0() result(jresult)
+    class(OpenGLResources), pointer :: jresult
+        jresult => OpenGLResources_jstatic_instance()
+        return
+  end function
 
-procedure TOpenGLResources.init;
-begin
-end;
-    
+  recursive subroutine OpenGLResources_jm_init_0(this)
+    class(OpenGLResources), target :: this
+    continue
+  end subroutine
 
-function TOpenGLResources.isExcluded(name: string): Boolean;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLResources_jm_isExcluded_1(this, j_name) result(jresult)
+    class(OpenGLResources), target :: this
+    character(len=*), intent(in) :: j_name
+    logical :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TOpenGLResources.getIdentifier(name: string; defType: string; defPackage: string): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLResources_jm_getIdentifier_3(this, j_name, j_defType, j_defPackage) result(jresult)
+    class(OpenGLResources), target :: this
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_defType
+    character(len=*), intent(in) :: j_defPackage
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-// throws Exception
-function TOpenGLResources.openRawResource(id: Integer): TInputStream;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLResources_jm_openRawResource_1(this, j_id) result(jresult)
+    class(OpenGLResources), target :: this
+    integer(4), value :: j_id
+    class(InputStream), pointer :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-// throws Exception
-function TOpenGLResources.openRawResourceFromName(resourceName: string): TInputStream;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLResources_jm_openRawResourceFromName_1(this, j_resourceName) result(jresult)
+    class(OpenGLResources), target :: this
+    character(len=*), intent(in) :: j_resourceName
+    class(InputStream), pointer :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-// throws Exception
-function TOpenGLResources.getResourceAsStream(resourceName: string): TInputStream;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLResources_jm_getResourceAsStream_1(this, j_resourceName) result(jresult)
+    class(OpenGLResources), target :: this
+    character(len=*), intent(in) :: j_resourceName
+    class(InputStream), pointer :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TOpenGLResources.getPackageName: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLResources.instance := TOpenGLResources.Create();
-  {AB:END}
-
-end.
+  recursive function OpenGLResources_jm_getPackageName_0(this) result(jresult)
+    class(OpenGLResources), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
+end module OpenGLResources_m
 

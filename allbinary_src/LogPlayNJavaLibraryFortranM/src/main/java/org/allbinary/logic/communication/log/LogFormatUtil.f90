@@ -1,164 +1,227 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log
+module LogFormatUtil_m
+  use JR_m
+  use NullUtil_m
+  use TimeStampUtil_m
+  use CommonSeps_m
+  use StringMaker_m
+  use StringUtil_m
+  use ExceptionUtil_m
+  use CommonLabels_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log
-unit LogFormatUtil;
+  type, extends(JObject) :: LogFormatUtil
+    class(TimeStampUtil), pointer :: f_timeStampUtil => null()
+    class(CommonSeps), pointer :: f_commonSeps => null()
+    character(len=:), allocatable :: f_LOG_ERROR
+    character(len=:), allocatable :: f_EMPTY
+    character(len=:), allocatable :: f_STACK_TRACE
+    character(len=:), allocatable :: f_TIME
+    character(len=:), allocatable :: f_CLASS_NAME
+    character(len=:), allocatable :: f_FUNCTION_CALL
+    character(len=:), allocatable :: f_SPECIAL_MESSAGE
+    class(StringUtil), pointer :: f_stringUtil => null()
+    class(ExceptionUtil), pointer :: f_exceptionUtil => null()
+    class(NullUtil), pointer :: f_nullUtil => null()
+  contains
+    procedure :: jm_get_4 => LogFormatUtil_jm_get_4
+    procedure :: jm_getS_3 => LogFormatUtil_jm_getS_3
+    procedure :: jm_getF_2 => LogFormatUtil_jm_getF_2
+    procedure :: jm_getO_1 => LogFormatUtil_jm_getO_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(LogFormatUtil), pointer, save :: LogFormatUtil_jcell_instance => null()
+  logical, save :: LogFormatUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, NullUtil, TimeStampUtil, CommonSeps, StringMaker, StringUtil, ExceptionUtil;
+  function LogFormatUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogFormatUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogFormatUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // ActualPlatform
-  TLogFormatUtil = class(TObject)
-  public
-    timeStampUtil: TTimeStampUtil;
-    commonSeps: TCommonSeps;
-    LOG_ERROR: string;
-    EMPTY: string;
-    STACK_TRACE: string;
-    TIME: string;
-    CLASS_NAME: string;
-    FUNCTION_CALL: string;
-    SPECIAL_MESSAGE: string;
-    stringUtil: TStringUtil;
-    exceptionUtil: TExceptionUtil;
-    nullUtil: TNullUtil;
-    class var instance: TLogFormatUtil;
-    procedure InitFields;
-        class function getInstance: TLogFormatUtil; static;
-        constructor Create;
-        function get(className: string; functionName: string; specialMessage: string; exception: TObject): string; virtual;
-        function getS(className: string; functionName: string; specialMessage: string): string; virtual;
-        function getF(className: string; functionName: string): TStringMaker;
-        function getO(exception: TObject): string; virtual;
-  end;
+  function LogFormatUtil_jstatic_instance() result(jresult)
+    class(LogFormatUtil), pointer :: jresult
+    if (.not. LogFormatUtil_jset_instance) then
+      LogFormatUtil_jset_instance = .true.
+      LogFormatUtil_jcell_instance => LogFormatUtil_jnew_0()
+    end if
+    jresult => LogFormatUtil_jcell_instance
+  end function
 
-implementation
-uses
-  CommonLabels;
+  subroutine LogFormatUtil_jsetstatic_instance(jvalue)
+    class(LogFormatUtil), target, optional :: jvalue
+    LogFormatUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      LogFormatUtil_jcell_instance => jvalue
+    else
+      LogFormatUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function LogFormatUtil_jnew_0() result(this)
+    class(LogFormatUtil), pointer :: this
+    class(CommonLabels), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'LogFormatUtil'
+    this%f_LOG_ERROR = ''
+    this%f_EMPTY = ''
+    this%f_STACK_TRACE = ''
+    this%f_TIME = ''
+    this%f_CLASS_NAME = ''
+    this%f_FUNCTION_CALL = ''
+    this%f_SPECIAL_MESSAGE = ''
+    this%f_timeStampUtil => TimeStampUtil_jm_getInstance_0()
+    this%f_commonSeps => CommonSeps_jm_getInstance_0()
+    this%f_LOG_ERROR = JR_unescape('\nLog-Error: ')
+    this%f_EMPTY = 'Empty'
+    this%f_STACK_TRACE = JR_unescape('\nStack Trace: ')
+    this%f_TIME = 'Time: '
+    this%f_CLASS_NAME = this%f_commonSeps%f_SPACE
+    jtemp1 => CommonLabels_jm_getInstance_0()
+    this%f_FUNCTION_CALL = jtemp1%f_COLON_SEP
+    this%f_SPECIAL_MESSAGE = '> '
+    this%f_stringUtil => StringUtil_jm_getInstance_0()
+    this%f_exceptionUtil => ExceptionUtil_jm_getInstance_0()
+    this%f_nullUtil => NullUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function LogFormatUtil_jm_getInstance_0() result(jresult)
+    class(LogFormatUtil), pointer :: jresult
+        jresult => LogFormatUtil_jstatic_instance()
+        return
+  end function
 
-procedure TLogFormatUtil.InitFields;
-begin
-  Self.timeStampUtil := TTimeStampUtil.getInstance();
-  Self.commonSeps := TCommonSeps.getInstance();
-  Self.LOG_ERROR := ''#10'Log-Error: ';
-  Self.EMPTY := 'Empty';
-  Self.STACK_TRACE := ''#10'Stack Trace: ';
-  Self.TIME := 'Time: ';
-  Self.CLASS_NAME := Self.commonSeps.SPACE;
-  Self.FUNCTION_CALL := TCommonLabels.getInstance().COLON_SEP;
-  Self.SPECIAL_MESSAGE := '> ';
-  Self.stringUtil := TStringUtil.getInstance();
-  Self.exceptionUtil := TExceptionUtil.getInstance();
-  Self.nullUtil := TNullUtil.getInstance();
-end;
-    
+  recursive function LogFormatUtil_jm_get_4(this, j_className, j_functionName, j_specialMessage, j_exception) result(jresult)
+    class(LogFormatUtil), target :: this
+    character(len=*), intent(in) :: j_className
+    character(len=*), intent(in) :: j_functionName
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_exception
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => this%jm_getF_2(j_className, j_functionName)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getO_1(j_exception))
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPECIAL_MESSAGE)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_specialMessage)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_commonSeps%f_NEW_LINE)
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
 
-class function TLogFormatUtil.getInstance: TLogFormatUtil;
-begin
-        Exit(TLogFormatUtil.instance);
-end;
-    
+  recursive function LogFormatUtil_jm_getS_3(this, j_className, j_functionName, j_specialMessage) result(jresult)
+    class(LogFormatUtil), target :: this
+    character(len=*), intent(in) :: j_className
+    character(len=*), intent(in) :: j_functionName
+    character(len=*), intent(in) :: j_specialMessage
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => this%jm_getF_2(j_className, j_functionName)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_SPECIAL_MESSAGE)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_specialMessage)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_commonSeps%f_NEW_LINE)
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
 
-constructor TLogFormatUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function LogFormatUtil_jm_getF_2(this, j_className, j_functionName) result(jresult)
+    class(LogFormatUtil), target :: this
+    character(len=*), intent(in) :: j_className
+    character(len=*), intent(in) :: j_functionName
+    class(StringMaker), pointer :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_TIME)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_timeStampUtil%jm_getAsString_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_CLASS_NAME)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_className)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_FUNCTION_CALL)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_functionName)
+        jresult => j_stringBuffer
+        return
+  end function
 
-function TLogFormatUtil.get(className: string; functionName: string; specialMessage: string; exception: TObject): string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := Self.getF(className, functionName);
-        stringBuffer.append(Self.getO(TJava.Box(exception)));
-        stringBuffer.append(Self.SPECIAL_MESSAGE);
-        stringBuffer.append(specialMessage);
-        stringBuffer.append(Self.commonSeps.NEW_LINE);
-        Exit(stringBuffer.toString());
-end;
-    
-
-function TLogFormatUtil.getS(className: string; functionName: string; specialMessage: string): string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := Self.getF(className, functionName);
-        stringBuffer.append(Self.SPECIAL_MESSAGE);
-        stringBuffer.append(specialMessage);
-        stringBuffer.append(Self.commonSeps.NEW_LINE);
-        Exit(stringBuffer.toString());
-end;
-    
-
-function TLogFormatUtil.getF(className: string; functionName: string): TStringMaker;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(Self.TIME);
-        stringBuffer.append(Self.timeStampUtil.getAsString());
-        stringBuffer.append(Self.CLASS_NAME);
-        stringBuffer.append(className);
-        stringBuffer.append(Self.FUNCTION_CALL);
-        stringBuffer.append(functionName);
-        Exit(stringBuffer);
-end;
-    
-
-function TLogFormatUtil.getO(exception: TObject): string;
-var
-  stringBuffer: TStringMaker;
-  exceptionAsString: string;
-begin
-        if (exception) <> (Self.nullUtil.NULL_OBJECT) then begin
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append(Self.LOG_ERROR);
-            exceptionAsString := exception.toString();
-            if (exceptionAsString) <> ('') then begin
-                stringBuffer.append(exceptionAsString);
-            end else begin
-                stringBuffer.append(Self.EMPTY);
-            end;
-            stringBuffer.append(Self.STACK_TRACE);
-            if (exception) <> (Self.nullUtil.NULL_OBJECT) then begin
-                stringBuffer.append(Self.exceptionUtil.getStackTrace(SysUtils.Exception(exception)));
-            end else begin
-                stringBuffer.append(Self.stringUtil.NULL_STRING);
-            end;
-            Exit(stringBuffer.toString());
-        end else begin
-            Exit(TStringUtil.getInstance().EMPTY_STRING);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogFormatUtil.instance := TLogFormatUtil.Create();
-  {AB:END}
-
-end.
+  recursive function LogFormatUtil_jm_getO_1(this, j_exception) result(jresult)
+    class(LogFormatUtil), target :: this
+    class(JObject), target, optional :: j_exception
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_exceptionAsString
+    class(StringUtil), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. JR_same(j_exception, this%f_nullUtil%f_NULL_OBJECT))) then
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_LOG_ERROR)
+            j_exceptionAsString = JR_toString(j_exception)
+            if (.true.) then
+                jdiscardRef => j_stringBuffer%jm_append_1(j_exceptionAsString)
+            else
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_EMPTY)
+            end if
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_STACK_TRACE)
+            if ((.not. JR_same(j_exception, this%f_nullUtil%f_NULL_OBJECT))) then
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_exceptionUtil%jm_getStackTrace_1(j_exception))
+            else
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%f_NULL_STRING)
+            end if
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+        else
+            jtemp2 => StringUtil_jm_getInstance_0()
+            jresult = jtemp2%f_EMPTY_STRING
+            return
+        end if
+  end function
+end module LogFormatUtil_m
 

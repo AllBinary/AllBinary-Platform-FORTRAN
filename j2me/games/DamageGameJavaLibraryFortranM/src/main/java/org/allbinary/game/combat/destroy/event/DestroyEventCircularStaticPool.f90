@@ -87,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_EVENT_POOL%jm_initAllBinaryEventCircularPool_1(DestroyEventFactory_jnew_1(j_combatGameCanvas))
   end subroutine
 
@@ -102,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_destroyedEvent => DestroyedEvent_jcast(this%f_EVENT_POOL%jm_getNextInstance_0())
         call j_destroyedEvent%jm_setLayerInterfaceForCircularStaticPool_1(j_layerInterface)
         jresult => j_destroyedEvent

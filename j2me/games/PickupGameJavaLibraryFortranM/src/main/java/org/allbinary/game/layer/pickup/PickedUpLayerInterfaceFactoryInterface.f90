@@ -21,9 +21,9 @@ module PickedUpLayerInterfaceFactoryInterface_m
 
   type, extends(JObject) :: PickedUpLayerInterfaceFactoryInterface
   contains
-    procedure :: jm_getPickedUpLayerType_0 => PickedUpLayerInterfaceFactoryInterface_jm_getPickedUpLayerType_0
+    procedure :: jm_getPickedUpLayerType_0 => PickedUpLayerInterfaceFactoryInterface_jm_getPickedUpL_c7d690ba
     procedure :: jm_getIconLayer_0 => PickedUpLayerInterfaceFactoryInterface_jm_getIconLayer_0
-    procedure :: jm_getAnimationInterface_0 => PickedUpLayerInterfaceFactoryInterface_jm_getAnimationInterface_0
+    procedure :: jm_getAnimationInterface_0 => PickedUpLayerInterfaceFactoryInterface_jm_getAnimation_bc2011cd
   end type
 
 
@@ -46,7 +46,7 @@ contains
     this%jclass = 'PickedUpLayerInterfaceFactoryInterface'
   end function
 
-  recursive function PickedUpLayerInterfaceFactoryInterface_jm_getPickedUpLayerType_0(this) result(jresult)
+  recursive function PickedUpLayerInterfaceFactoryInterface_jm_getPickedUpL_c7d690ba(this) result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), target :: this
     class(PickedUpLayerType), pointer :: jresult
     error stop 'AbstractMethodError: PickedUpLayerInterfaceFactoryInterface.getPickedUpLayerType'
@@ -58,7 +58,7 @@ contains
     error stop 'AbstractMethodError: PickedUpLayerInterfaceFactoryInterface.getIconLayer'
   end function
 
-  recursive function PickedUpLayerInterfaceFactoryInterface_jm_getAnimationInterface_0(this) result(jresult)
+  recursive function PickedUpLayerInterfaceFactoryInterface_jm_getAnimation_bc2011cd(this) result(jresult)
     class(PickedUpLayerInterfaceFactoryInterface), target :: this
     class(Animation), pointer :: jresult
     error stop 'AbstractMethodError: PickedUpLayerInterfaceFactoryInterface.getAnimationInterface'

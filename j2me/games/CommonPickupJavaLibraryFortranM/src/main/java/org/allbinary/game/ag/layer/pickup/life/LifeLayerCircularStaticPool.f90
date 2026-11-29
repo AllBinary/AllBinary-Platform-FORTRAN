@@ -52,6 +52,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LifeLayerCircularStaticPool'
         call this%AllBinaryLayerCircularPool%jm_initAllBinaryLayerCircularPool_2(j_allbinaryLayerFactoryInterface, j_total)
@@ -70,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_lifeLayer => LifeLayer_jcast(this%jm_getNextInstance_0())
         j_lifeInterfaceCompositeInterface => LifeInterfaceCompositeInterface_jcast(j_sourceLayerInterface)
         j_lifeInterface => j_lifeInterfaceCompositeInterface%jm_getLifeInterface_0()

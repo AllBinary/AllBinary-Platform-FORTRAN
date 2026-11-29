@@ -1,43 +1,44 @@
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.crypt.file
-unit CryptFileWriter;
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.crypt.file
+module CryptFileWriter_m
+  use JR_m
+  use AbPath_m
+  use Document_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: CryptFileWriter
+  contains
+    procedure :: jm_write_2 => CryptFileWriter_jm_write_2
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbPath, Document;
+contains
 
-type
-  {AB:TYPES}
-  TCryptFileWriter = class(TObject)
-  public
-        constructor Create(decryptedExtension: string; encryptedExtension: string);
-        procedure write(fileAbPath: TAbPath; document_: TDocument); virtual;
-  end;
+  function CryptFileWriter_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CryptFileWriter), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CryptFileWriter)
+      jresult => object
+    end select
+  end function
 
-implementation
+  recursive function CryptFileWriter_jnew_2(j_decryptedExtension, j_encryptedExtension) result(this)
+    character(len=*), intent(in) :: j_decryptedExtension
+    character(len=*), intent(in) :: j_encryptedExtension
+    class(CryptFileWriter), pointer :: this
+    allocate(this)
+    this%jclass = 'CryptFileWriter'
+        continue
+  end function
 
-{AB:CODE}
-    
-
-constructor TCryptFileWriter.Create(decryptedExtension: string; encryptedExtension: string);
-begin
-    inherited Create;
-end;
-    
-
-// throws Exception
-procedure TCryptFileWriter.write(fileAbPath: TAbPath; document_: TDocument);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine CryptFileWriter_jm_write_2(this, j_fileAbPath, j_document)
+    class(CryptFileWriter), target :: this
+    class(AbPath), target, optional :: j_fileAbPath
+    class(Document), target, optional :: j_document
+    continue
+  end subroutine
+end module CryptFileWriter_m
 

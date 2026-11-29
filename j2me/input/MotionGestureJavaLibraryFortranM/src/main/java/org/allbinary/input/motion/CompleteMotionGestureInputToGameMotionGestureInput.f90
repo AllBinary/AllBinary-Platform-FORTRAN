@@ -39,8 +39,8 @@ module CompleteMotionGestureInputToGameMotionGestureInput_m
     procedure :: jm_init_0 => CompleteMotionGestureInputToGameMotionGestureInput_jm_init_0
   end type
 
-  class(CompleteMotionGestureInputToGameMotionGestureInput), pointer, save :: CompleteMotionGestureInputToGameMotionGestureInput_jcell_instance => null()
-  logical, save :: CompleteMotionGestureInputToGameMotionGestureInput_jset_instance = .false.
+  class(CompleteMotionGestureInputToGameMotionGestureInput), pointer, save :: CompleteMotionGestureInputToGameMotionGestureInput_jce_c509fb53 => null()
+  logical, save :: CompleteMotionGestureInputToGameMotionGestureInput_jse_1f38f331 = .false.
 
 contains
 
@@ -55,22 +55,22 @@ contains
     end select
   end function
 
-  function CompleteMotionGestureInputToGameMotionGestureInput_jstatic_instance() result(jresult)
+  function CompleteMotionGestureInputToGameMotionGestureInput_jst_bc278787() result(jresult)
     class(CompleteMotionGestureInputToGameMotionGestureInput), pointer :: jresult
-    if (.not. CompleteMotionGestureInputToGameMotionGestureInput_jset_instance) then
-      CompleteMotionGestureInputToGameMotionGestureInput_jset_instance = .true.
-      CompleteMotionGestureInputToGameMotionGestureInput_jcell_instance => CompleteMotionGestureInputToGameMotionGestureInput_jnew_0()
+    if (.not. CompleteMotionGestureInputToGameMotionGestureInput_jse_1f38f331) then
+      CompleteMotionGestureInputToGameMotionGestureInput_jse_1f38f331 = .true.
+      CompleteMotionGestureInputToGameMotionGestureInput_jce_c509fb53 => CompleteMotionGestureInputToGameMotionGestureInput_jnew_0()
     end if
-    jresult => CompleteMotionGestureInputToGameMotionGestureInput_jcell_instance
+    jresult => CompleteMotionGestureInputToGameMotionGestureInput_jce_c509fb53
   end function
 
-  subroutine CompleteMotionGestureInputToGameMotionGestureInput_jsetstatic_instance(jvalue)
+  subroutine CompleteMotionGestureInputToGameMotionGestureInput_jse_0d27dec3(jvalue)
     class(CompleteMotionGestureInputToGameMotionGestureInput), target, optional :: jvalue
-    CompleteMotionGestureInputToGameMotionGestureInput_jset_instance = .true.
+    CompleteMotionGestureInputToGameMotionGestureInput_jse_1f38f331 = .true.
     if (present(jvalue)) then
-      CompleteMotionGestureInputToGameMotionGestureInput_jcell_instance => jvalue
+      CompleteMotionGestureInputToGameMotionGestureInput_jce_c509fb53 => jvalue
     else
-      CompleteMotionGestureInputToGameMotionGestureInput_jcell_instance => null()
+      CompleteMotionGestureInputToGameMotionGestureInput_jce_c509fb53 => null()
     end if
   end subroutine
 
@@ -81,9 +81,9 @@ contains
     this%f_logUtil => LogUtil_jm_getInstance_0()
   end function
 
-  recursive function CompleteMotionGestureInputToGameMotionGestureInput_jm_getInstance_0() result(jresult)
+  recursive function CompleteMotionGestureInputToGameMotionGestureInput_jm__b101caeb() result(jresult)
     class(CompleteMotionGestureInputToGameMotionGestureInput), pointer :: jresult
-        jresult => CompleteMotionGestureInputToGameMotionGestureInput_jstatic_instance()
+        jresult => CompleteMotionGestureInputToGameMotionGestureInput_jst_bc278787()
         return
   end function
 
@@ -100,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         continue ! try
             call PreLogUtil_jm_put_3('Compound Motion Gestures', this, j_commonStrings%f_INIT)
@@ -110,7 +111,7 @@ contains
             call j_motionGestureConfiguration%jm_addMotionGestureAction_2(j_list, DiagonalDownLeftTouchInputToGameKeyEventAction_jm_getInstance_0())
             j_list => BasicArrayListD_jnew_0()
             jdiscardBoolean = j_list%jm_add_1(j_touchMotionGestureFactory%f_DIAGONAL_DOWN_RIGHT)
-            call j_motionGestureConfiguration%jm_addMotionGestureAction_2(j_list, DiagonalDownRightTouchInputToGameKeyEventAction_jm_getInstance_0())
+            call j_motionGestureConfiguration%jm_addMotionGestureAction_2(j_list, DiagonalDownRightTouchInputToGameKeyEventAction_jm_get_b861e191())
             j_list => BasicArrayListD_jnew_0()
             jdiscardBoolean = j_list%jm_add_1(j_touchMotionGestureFactory%f_DIAGONAL_UP_LEFT)
             call j_motionGestureConfiguration%jm_addMotionGestureAction_2(j_list, DiagonalUpLeftTouchInputToGameKeyEventAction_jm_getInstance_0())

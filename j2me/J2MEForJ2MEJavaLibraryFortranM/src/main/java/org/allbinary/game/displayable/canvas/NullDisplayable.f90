@@ -2,6 +2,8 @@
 ! package org.allbinary.game.displayable.canvas
 module NullDisplayable_m
   use JR_m
+  use Canvas_m
+  use Graphics_m
   use BaseGameStatistics_m
   use GameStatisticsFactory_m
   implicit none
@@ -61,9 +63,9 @@ contains
         return
   end function
 
-  recursive subroutine NullDisplayable_jm_paint_1(this, j_graphics)
+  recursive subroutine NullDisplayable_jm_paint_1(this, j_g)
     class(NullDisplayable), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -71,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_baseGameStatistics%jm_nextRefresh_0()
   end subroutine
 end module NullDisplayable_m

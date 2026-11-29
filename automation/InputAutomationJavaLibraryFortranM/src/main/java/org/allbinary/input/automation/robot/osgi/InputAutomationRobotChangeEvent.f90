@@ -1,73 +1,71 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.robot.osgi
+module InputAutomationRobotChangeEvent_m
+  use JR_m
+  use InputAutomationRobotInterfaceWrapper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.robot.osgi
-unit InputAutomationRobotChangeEvent;
+  type, extends(JObject) :: InputAutomationRobotChangeEvent
+    class(InputAutomationRobotInterfaceWrapper), pointer :: f_inputAutomationRobotInterfaceWrapper => null()
+  contains
+    procedure :: jm_getInputAutomationRobotInterfaceWrapper_0 => InputAutomationRobotChangeEvent_jm_getInputAutomationR_c375d08c
+    procedure :: jm_setInputAutomationRobotInterfaceWrapper_1 => InputAutomationRobotChangeEvent_jm_setInputAutomationR_5af7d499
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, InputAutomationRobotInterfaceWrapper;
+  function InputAutomationRobotChangeEvent_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationRobotChangeEvent), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationRobotChangeEvent)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInputAutomationRobotChangeEvent = class(TObject)
-  public
-    inputAutomationRobotInterfaceWrapper: TInputAutomationRobotInterfaceWrapper;
-    procedure InitFields;
-        constructor Create(inputAutomationRobotInterfaceWrapper_: TInputAutomationRobotInterfaceWrapper);
-        function getInputAutomationRobotInterfaceWrapper: TInputAutomationRobotInterfaceWrapper; virtual;
-        procedure setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper_: TInputAutomationRobotInterfaceWrapper); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TInputAutomationRobotChangeEvent.InitFields;
-begin
-  
-end;
+  recursive function InputAutomationRobotChangeEvent_jnew_1(j_inputAutomationRobotInterfaceWrapper) result(this)
+    class(InputAutomationRobotInterfaceWrapper), target, optional :: j_inputAutomationRobotInterfaceWrapper
+    class(InputAutomationRobotChangeEvent), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationRobotChangeEvent'
     
+        call this%jm_setInputAutomationRobotInterfaceWrapper_1(j_inputAutomationRobotInterfaceWrapper)
+  end function
 
-constructor TInputAutomationRobotChangeEvent.Create(inputAutomationRobotInterfaceWrapper_: TInputAutomationRobotInterfaceWrapper);
-begin
-    inherited Create;
-    InitFields;
-        Self.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper_);
-end;
-    
+  recursive function InputAutomationRobotChangeEvent_jm_getInputAutomationR_c375d08c(this) result(jresult)
+    class(InputAutomationRobotChangeEvent), target :: this
+    class(InputAutomationRobotInterfaceWrapper), pointer :: jresult
+        jresult => this%f_inputAutomationRobotInterfaceWrapper
+        return
+  end function
 
-function TInputAutomationRobotChangeEvent.getInputAutomationRobotInterfaceWrapper: TInputAutomationRobotInterfaceWrapper;
-begin
-        Exit(Self.inputAutomationRobotInterfaceWrapper);
-end;
-    
-
-procedure TInputAutomationRobotChangeEvent.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper_: TInputAutomationRobotInterfaceWrapper);
-begin
-        Self.inputAutomationRobotInterfaceWrapper := inputAutomationRobotInterfaceWrapper_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationRobotChangeEvent_jm_setInputAutomationR_5af7d499(this, j_inputAutomationRobotInterfaceWrapper)
+    class(InputAutomationRobotChangeEvent), target :: this
+    class(InputAutomationRobotInterfaceWrapper), target, optional :: j_inputAutomationRobotInterfaceWrapper
+        this%f_inputAutomationRobotInterfaceWrapper => j_inputAutomationRobotInterfaceWrapper
+  end subroutine
+end module InputAutomationRobotChangeEvent_m
 

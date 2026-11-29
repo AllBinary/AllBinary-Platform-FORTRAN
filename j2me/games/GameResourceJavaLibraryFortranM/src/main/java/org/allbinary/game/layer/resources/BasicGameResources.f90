@@ -89,11 +89,12 @@ contains
     type(JString) :: j_SIZE(:)
     integer(4) :: j_scale
     class(CommonStrings), pointer :: j_commonStrings
-    class(JObject), pointer :: jtemp3
+    integer(4) :: jtemp3
     class(GameConfigurationCentral), pointer :: jtemp4
     class(StringMaker), pointer :: jtemp5
     class(StringMaker), pointer :: jtemp6
     class(StringMaker), pointer :: jtemp7
+    logical :: jsc_N67071
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -101,11 +102,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp4 => GameConfigurationCentral_jm_getInstance_0()
-            jtemp3 => jtemp4%f_SCALE%jm_getValue_0()
-            j_scale = jtemp3%jm_intValue_0()
-            if (((j_scale > 1) .and. ((j_scale - 1) < size(j_SIZE, 1)))) then
+            jtemp3 = jtemp4%f_SCALE%jm_getValue_0()
+            j_scale = int(jtemp3, 4)
+            jsc_N67071 = (j_scale > 1)
+            if (jsc_N67071) then
+                jsc_N67071 = ((j_scale - 1) < size(j_SIZE, 1))
+            end if
+            if (jsc_N67071) then
                 call this%jm_append_2(j_ROOT, j_SIZE(((j_scale - 1)) + 1)%v)
             else
                 jtemp7 => StringMaker_jnew_0()
@@ -128,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_DESTROY = '_destroy'
         j_string = this%jm_getString_0()
         associate (jstaticref1 => BasicGameResources_jstatic_stringBuffer())
@@ -142,23 +149,27 @@ contains
         associate (jstaticref4 => BasicGameResources_jstatic_stringBuffer())
         jdiscardRef => jstaticref4%jm_append_1(j_sizeString)
         end associate
-        this%f_RESOURCE = JR_toString(BasicGameResources_jstatic_stringBuffer())
         associate (jstaticref5 => BasicGameResources_jstatic_stringBuffer())
-        jdiscardRef => jstaticref5%jm_delete_2(0, jstaticref5%jm_length_0())
+        this%f_RESOURCE = jstaticref5%jm_toString_0()
         end associate
         associate (jstaticref6 => BasicGameResources_jstatic_stringBuffer())
-        jdiscardRef => jstaticref6%jm_append_1(j_ROOT)
+        jdiscardRef => jstaticref6%jm_delete_2(0, jstaticref6%jm_length_0())
         end associate
         associate (jstaticref7 => BasicGameResources_jstatic_stringBuffer())
-        jdiscardRef => jstaticref7%jm_append_1(j_DESTROY)
+        jdiscardRef => jstaticref7%jm_append_1(j_ROOT)
         end associate
         associate (jstaticref8 => BasicGameResources_jstatic_stringBuffer())
-        jdiscardRef => jstaticref8%jm_append_1(j_string)
+        jdiscardRef => jstaticref8%jm_append_1(j_DESTROY)
         end associate
         associate (jstaticref9 => BasicGameResources_jstatic_stringBuffer())
-        jdiscardRef => jstaticref9%jm_append_1(j_sizeString)
+        jdiscardRef => jstaticref9%jm_append_1(j_string)
         end associate
-        this%f_RESOURCE_DESTROY = JR_toString(BasicGameResources_jstatic_stringBuffer())
+        associate (jstaticref10 => BasicGameResources_jstatic_stringBuffer())
+        jdiscardRef => jstaticref10%jm_append_1(j_sizeString)
+        end associate
+        associate (jstaticref11 => BasicGameResources_jstatic_stringBuffer())
+        this%f_RESOURCE_DESTROY = jstaticref11%jm_toString_0()
+        end associate
   end subroutine
 
   recursive function BasicGameResources_jm_getString_0(this) result(jresult)

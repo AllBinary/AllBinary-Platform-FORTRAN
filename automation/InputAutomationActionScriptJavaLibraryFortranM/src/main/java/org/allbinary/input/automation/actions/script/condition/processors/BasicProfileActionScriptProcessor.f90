@@ -1,93 +1,126 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script.condition.processors
+module BasicProfileActionScriptProcessor_m
+  use JR_m
+  use ActionEvent_m
+  use JTreeInterfaceFactory_m
+  use ProfileActionScriptItem_m
+  use ProfileActionScriptConditionInterface_m
+  use Document_m
+  use Node_m
+  use ProfileActionScriptProcessorInterface_m
+  use GenericProfileActionScriptProcessorData_m
+  use JTreeInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script.condition.processors
-unit BasicProfileActionScriptProcessor;
+  type, extends(ProfileActionScriptItem) :: BasicProfileActionScriptProcessor
+  contains
+    procedure :: jm_actionPerformed_1 => BasicProfileActionScriptProcessor_jm_actionPerformed_1
+    procedure :: jm_toXmlNode_1 => BasicProfileActionScriptProcessor_jm_toXmlNode_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ProfileActionScriptItem, Document, Node, ProfileActionScriptProcessorInterface;
-
-type
-  {AB:TYPES}
-  TBasicProfileActionScriptProcessor = class(TProfileActionScriptItem, IProfileActionScriptProcessorInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create(label_: string; node_: TNode); overload;
-        constructor Create(label_: string); overload;
-        procedure actionPerformed(actionEvent_: TActionEvent); virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  GenericProfileActionScriptProcessorData, JTreeInterfaceFactory, ProfileActionScriptConditionInterface;
+  ! BasicProfileActionScriptProcessor used as a ProfileActionScriptProcessorInterface
+  type, extends(ProfileActionScriptProcessorInterface) :: BasicProfileActionScriptProcessor_jas_ProfileActionScr_3aa29c45
+    class(BasicProfileActionScriptProcessor), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-function TBasicProfileActionScriptProcessor.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function BasicProfileActionScriptProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicProfileActionScriptProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicProfileActionScriptProcessor)
+      jresult => object
+    class is (BasicProfileActionScriptProcessor_jas_ProfileActionScr_3aa29c45)
+      jresult => object%jtarget
+    end select
+  end function
 
-constructor TBasicProfileActionScriptProcessor.Create(label_: string; node_: TNode);
-begin
-        inherited Create(label_, node_);
-end;
-    
+  function BasicProfileActionScriptProcessor_jas_ProfileActionScr_c9c9d8b0(object) result(jresult)
+    class(BasicProfileActionScriptProcessor), target :: object
+    class(BasicProfileActionScriptProcessor_jas_ProfileActionScr_3aa29c45), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'BasicProfileActionScriptProcessor'
+    jresult%jtarget => object
+  end function
 
-constructor TBasicProfileActionScriptProcessor.Create(label_: string);
-begin
-        inherited Create(label_);
-end;
-    
+  recursive function BasicProfileActionScriptProcessor_jnew_2(j_label, j_node) result(this)
+    character(len=*), intent(in) :: j_label
+    class(Node), target, optional :: j_node
+    class(BasicProfileActionScriptProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicProfileActionScriptProcessor'
+        continue ! super()
+  end function
 
-procedure TBasicProfileActionScriptProcessor.actionPerformed(actionEvent_: TActionEvent);
-var
-  profileActionScriptConditionInterface_: IProfileActionScriptConditionInterface;
-begin
-        inherited actionPerformed(actionEvent_);
-        if (actionEvent_.getActionCommand().compareTo(DELETE_)) = (0) then begin
-            if (TJava.ToObject(Self.getParent()) is IProfileActionScriptConditionInterface) then begin
-                profileActionScriptConditionInterface_ := (TJava.ToObject(Self.getParent()) as IProfileActionScriptConditionInterface);
-                profileActionScriptConditionInterface_.removeProcessor((TJava.ToObject(Self) as IProfileActionScriptProcessorInterface));
-                TJTreeInterfaceFactory.getInstance().getJTreeInterface().updateJTree();
-            end;
-        end;
-end;
-    
+  recursive function BasicProfileActionScriptProcessor_jnew_1(j_label) result(this)
+    character(len=*), intent(in) :: j_label
+    class(BasicProfileActionScriptProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'BasicProfileActionScriptProcessor'
+        continue ! super()
+  end function
 
-// throws Exception
-function TBasicProfileActionScriptProcessor.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-begin
-        node_ := document_.createElement(TGenericProfileActionScriptProcessorData.NAME);
-        Exit(node_);
-end;
+  recursive subroutine BasicProfileActionScriptProcessor_jm_actionPerformed_1(this, j_actionEvent)
+    class(BasicProfileActionScriptProcessor), target :: this
+    class(ActionEvent), target, optional :: j_actionEvent
+    class(ProfileActionScriptConditionInterface), pointer :: j_profileActionScriptConditionInterface
+    class(JObject), pointer :: jtemp1
+    class(JTreeInterface), pointer :: jtemp2
+    class(JTreeInterfaceFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ProfileActionScriptItem%jm_actionPerformed_1(j_actionEvent)
+        jtemp1 => j_actionEvent%jm_getActionCommand_0()
+        if ((jtemp1%jm_compareTo_1(ProfileActionScriptItem_jstatic_DELETE()) == 0)) then
+            if ((JR_className(this%jm_getParent_0()) == 'ProfileActionScriptConditionInterface')) then
+                j_profileActionScriptConditionInterface => ProfileActionScriptConditionInterface_jcast(this%jm_getParent_0())
+                call j_profileActionScriptConditionInterface%jm_removeProcessor_1(ProfileActionScriptProcessorInterface_jcast(this))
+                jtemp3 => JTreeInterfaceFactory_jm_getInstance_0()
+                jtemp2 => jtemp3%jm_getJTreeInterface_0()
+                call jtemp2%jm_updateJTree_0()
+            end if
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function BasicProfileActionScriptProcessor_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(BasicProfileActionScriptProcessor), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+        j_node => j_document%jm_createElement_1(GenericProfileActionScriptProcessorData_jstatic_NAME())
+        jresult => j_node
+        return
+  end function
+end module BasicProfileActionScriptProcessor_m
 
-end.
+function BasicProfileActionScriptProcessor_jnew_1_jext(p1) result(this)
+  use BasicProfileActionScriptProcessor_m, only: JObject, BasicProfileActionScriptProcessor_jnew_1
+  implicit none
+      character(len=*), intent(in) :: p1
+  class(JObject), pointer :: this
+  this => BasicProfileActionScriptProcessor_jnew_1(p1)
+end function
 

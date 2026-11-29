@@ -22,7 +22,7 @@ module HighScoresCanvasChangeLevelInputProcessorFactory_m
 
   type, extends(HighScoresCanvasInputProcessorFactoryInterface) :: HighScoresCanvasChangeLevelInputProcessorFactory
   contains
-    procedure :: jm_getInstance_1 => HighScoresCanvasChangeLevelInputProcessorFactory_jm_getInstance_1
+    procedure :: jm_getInstance_1 => HighScoresCanvasChangeLevelInputProcessorFactory_jm_ge_93c577f7
   end type
 
 
@@ -45,7 +45,7 @@ contains
     this%jclass = 'HighScoresCanvasChangeLevelInputProcessorFactory'
   end function
 
-  recursive function HighScoresCanvasChangeLevelInputProcessorFactory_jm_getInstance_1(this, j_highScoresCanvas) result(jresult)
+  recursive function HighScoresCanvasChangeLevelInputProcessorFactory_jm_ge_93c577f7(this, j_highScoresCanvas) result(jresult)
     class(HighScoresCanvasChangeLevelInputProcessorFactory), target :: this
     class(HighScoresCanvas), target, optional :: j_highScoresCanvas
     class(HighScoresCanvasInputProcessor), pointer :: jresult

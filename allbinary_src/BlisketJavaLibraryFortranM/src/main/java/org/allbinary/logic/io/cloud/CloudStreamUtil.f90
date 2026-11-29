@@ -1,131 +1,181 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io
+module CloudStreamUtil_m
+  use JR_m
+  use InputStream_m
+  use LogUtil_m
+  use AbFile_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use AbFileInputStream_m
+  use AbFileLocalInputStream_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io
-unit CloudStreamUtil;
+  type, extends(JObject) :: CloudStreamUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getFile_1 => CloudStreamUtil_jm_getFile_1
+    procedure :: jm_getFileAnyWhere_1 => CloudStreamUtil_jm_getFileAnyWhere_1
+    procedure :: jm_getFileLocal_1 => CloudStreamUtil_jm_getFileLocal_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(CloudStreamUtil), pointer, save :: CloudStreamUtil_jcell_instance => null()
+  logical, save :: CloudStreamUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbFile;
+  function CloudStreamUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CloudStreamUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CloudStreamUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCloudStreamUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TCloudStreamUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TCloudStreamUtil; static;
-        function getFile(file_: TAbFile): TInputStream; virtual;
-        function getFileAnyWhere(file_: TAbFile): TInputStream; virtual;
-        function getFileLocal(file_: TAbFile): TInputStream; virtual;
-  end;
+  function CloudStreamUtil_jstatic_instance() result(jresult)
+    class(CloudStreamUtil), pointer :: jresult
+    if (.not. CloudStreamUtil_jset_instance) then
+      CloudStreamUtil_jset_instance = .true.
+      CloudStreamUtil_jcell_instance => CloudStreamUtil_jnew_0()
+    end if
+    jresult => CloudStreamUtil_jcell_instance
+  end function
 
-implementation
-uses
-  AbFileInputStream, AbFileLocalInputStream;
+  subroutine CloudStreamUtil_jsetstatic_instance(jvalue)
+    class(CloudStreamUtil), target, optional :: jvalue
+    CloudStreamUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      CloudStreamUtil_jcell_instance => jvalue
+    else
+      CloudStreamUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  function CloudStreamUtil_jnew_0() result(this)
+    class(CloudStreamUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'CloudStreamUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+  end function
 
-{AB:CODE}
+  recursive function CloudStreamUtil_jm_getInstance_0() result(jresult)
+    class(CloudStreamUtil), pointer :: jresult
+        jresult => CloudStreamUtil_jstatic_instance()
+        return
+  end function
 
-procedure TCloudStreamUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  recursive function CloudStreamUtil_jm_getFile_1(this, j_file) result(jresult)
+    class(CloudStreamUtil), target :: this
+    class(AbFile), target, optional :: j_file
+    class(InputStream), pointer :: jresult
+    class(InputStream), pointer :: j_inputStream
+    integer(4) :: j_available
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_inputStream => AbFileInputStream_jm_createFromAbFile_1(j_file)
+        j_available = j_inputStream%jm_available_0()
+        if ((j_available > 0)) then
+            associate (jstatic_N70574 => LogConfigTypes_jstatic_LOGGING())
+            jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N70574%jm_contains_1(jtemp1%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('Cloud File Bytes: ' // JR_intString(j_available)), this, 'processRequest()')
+            end if
+            end associate
+        end if
+        jresult => j_inputStream
+        return
+  end function
 
-constructor TCloudStreamUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive function CloudStreamUtil_jm_getFileAnyWhere_1(this, j_file) result(jresult)
+    class(CloudStreamUtil), target :: this
+    class(AbFile), target, optional :: j_file
+    class(InputStream), pointer :: jresult
+    class(InputStream), pointer :: j_inputStream
+    integer(4) :: j_available
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_inputStream => AbFileLocalInputStream_jnew_1(j_file)
+        j_available = j_inputStream%jm_available_0()
+        if ((j_available > 0)) then
+            associate (jstatic_N71100 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71100%jm_contains_1(jtemp3%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('Local File Bytes: ' // JR_intString(j_available)), this, 'processRequest()')
+            end if
+            end associate
+        else
+            j_inputStream => AbFileInputStream_jm_createFromAbFile_1(j_file)
+            j_available = j_inputStream%jm_available_0()
+            if ((j_available > 0)) then
+                associate (jstatic_N70978 => LogConfigTypes_jstatic_LOGGING())
+                jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+                if (jstatic_N70978%jm_contains_1(jtemp2%f_VIEWERROR)) then
+                    call this%f_logUtil%jm_putF_3(('Cloud File Bytes: ' // JR_intString(j_available)), this, 'processRequest()')
+                end if
+                end associate
+            end if
+        end if
+        jresult => j_inputStream
+        return
+  end function
 
-class function TCloudStreamUtil.getInstance: TCloudStreamUtil;
-begin
-        Exit(TCloudStreamUtil.instance);
-end;
-    
-
-// throws Exception
-function TCloudStreamUtil.getFile(file_: TAbFile): TInputStream;
-var
-  inputStream_: TInputStream;
-  available: Integer;
-begin
-        inputStream_ := TAbFileInputStream.createFromAbFile(file_);
-        available := inputStream_.available();
-        if (available) > (0) then begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('Cloud File Bytes: ' + IntToStr(available), TJava.Box(Self), 'processRequest()');
-            end;
-        end;
-        Exit(inputStream_);
-end;
-    
-
-// throws Exception
-function TCloudStreamUtil.getFileAnyWhere(file_: TAbFile): TInputStream;
-var
-  inputStream_: TInputStream;
-  available: Integer;
-begin
-        inputStream_ := TAbFileLocalInputStream.Create(file_);
-        available := inputStream_.available();
-        if (available) > (0) then begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('Local File Bytes: ' + IntToStr(available), TJava.Box(Self), 'processRequest()');
-            end;
-        end else begin
-            inputStream_ := TAbFileInputStream.createFromAbFile(file_);
-            available := inputStream_.available();
-            if (available) > (0) then begin
-                if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                    Self.logUtil.putF('Cloud File Bytes: ' + IntToStr(available), TJava.Box(Self), 'processRequest()');
-                end;
-            end;
-        end;
-        Exit(inputStream_);
-end;
-    
-
-// throws Exception
-function TCloudStreamUtil.getFileLocal(file_: TAbFile): TInputStream;
-var
-  inputStream_: TInputStream;
-  available: Integer;
-begin
-        inputStream_ := TAbFileLocalInputStream.Create(file_);
-        available := inputStream_.available();
-        if (available) > (0) then begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('Local File Bytes: ' + IntToStr(available), TJava.Box(Self), 'processRequest()');
-            end;
-        end;
-        Exit(inputStream_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TCloudStreamUtil.instance := TCloudStreamUtil.Create();
-  {AB:END}
-
-end.
+  recursive function CloudStreamUtil_jm_getFileLocal_1(this, j_file) result(jresult)
+    class(CloudStreamUtil), target :: this
+    class(AbFile), target, optional :: j_file
+    class(InputStream), pointer :: jresult
+    class(InputStream), pointer :: j_inputStream
+    integer(4) :: j_available
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_inputStream => AbFileLocalInputStream_jnew_1(j_file)
+        j_available = j_inputStream%jm_available_0()
+        if ((j_available > 0)) then
+            associate (jstatic_N71402 => LogConfigTypes_jstatic_LOGGING())
+            jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71402%jm_contains_1(jtemp4%f_VIEW)) then
+                call this%f_logUtil%jm_putF_3(('Local File Bytes: ' // JR_intString(j_available)), this, 'processRequest()')
+            end if
+            end associate
+        end if
+        jresult => j_inputStream
+        return
+  end function
+end module CloudStreamUtil_m
 

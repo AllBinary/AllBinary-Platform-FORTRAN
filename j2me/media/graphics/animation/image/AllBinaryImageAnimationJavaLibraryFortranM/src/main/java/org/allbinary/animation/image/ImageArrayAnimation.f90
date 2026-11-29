@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module ImageArrayAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use NullImage_m
   use AnimationBehavior_m
   use IndexedAnimation_m
@@ -67,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ImageArrayAnimation'
     this%f_imageArray = NullImage_jstatic_NULL_IMAGE_ARRAY()
@@ -93,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
   end subroutine
 
@@ -105,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardInt = this%f_circularIndexUtil%jm_previous_0()
   end subroutine
 
@@ -118,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
   end subroutine
 
@@ -183,6 +189,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_drawImage_4(Image_jcast(this%f_imageArray((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v), j_x, j_y, this%f_anchor)
   end subroutine
 end module ImageArrayAnimation_m

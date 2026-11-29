@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module Paintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use PaintableInterface_m
   implicit none

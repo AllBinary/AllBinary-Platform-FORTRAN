@@ -66,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = size(this%f_artificialIntelligenceInterfaceArray, 1)
         j_index = 0
         do while ((j_index < j_size))

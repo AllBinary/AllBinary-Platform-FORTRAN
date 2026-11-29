@@ -1,148 +1,196 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.shipping
+module ShippingMethodsFactory_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use DynamicObjectData_m
+  use StoreFrontInterface_m
+  use BasicWeightShippingModuleView_m
+  use NoShippingModuleView_m
+  use ShippingInterface_m
+  use DomNodeHelper_m
+  use DomSearchHelper_m
+  use DomDocumentHelper_m
+  use FREEBLISKET_PATH_GLOBALS_m
+  use URLGLOBALS_m
+  use CryptFileReader_m
+  use AbPath_m
+  use AbPathData_m
+  use StringMaker_m
+  use AbeFactory_m
+  use AbeClientInformationInterface_m
+  use TransformInfoObjectConfigData_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use ShippingMethodsData_m
+  use ShippingMethodData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.shipping
-unit ShippingMethodsFactory;
+  type, extends(JObject) :: ShippingMethodsFactory
+    class(ShippingInterface), pointer :: f_defaultShippingMethodInterface => null()
+    class(Document), pointer :: f_document => null()
+    class(BasicArrayList), pointer :: f_shippingVector => null()
+  contains
+    procedure :: jm_getInstance_0 => ShippingMethodsFactory_jm_getInstance_0
+    procedure :: jm_getDefaultInstance_0 => ShippingMethodsFactory_jm_getDefaultInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILEPATHSTRING
+  logical, save :: ShippingMethodsFactory_jset_SHIPPINGMETHODSFILEPATHSTRING = .false.
+  character(len=:), allocatable, save :: ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILENAME
+  logical, save :: ShippingMethodsFactory_jset_SHIPPINGMETHODSFILENAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, StoreFrontInterface, ShippingInterface, AbeClientInformationInterface, Document;
+  function ShippingMethodsFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ShippingMethodsFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ShippingMethodsFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TShippingMethodsFactory = class(TObject)
-  public
-    defaultShippingMethodInterface: IShippingInterface;
-    document: TDocument;
-    shippingVector: TBasicArrayList;
-    class var SHIPPINGMETHODSFILEPATHSTRING: string;
-    class var SHIPPINGMETHODSFILENAME: string;
-    procedure InitFields;
-    class procedure StaticInitializer; static;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; storeFrontInterface_: IStoreFrontInterface);
-        function getInstance: TBasicArrayList; virtual;
-        function getDefaultInstance: IShippingInterface; virtual;
-  end;
+  function ShippingMethodsFactory_jstatic_SHIPPINGMETHODSFILEPATHSTRING() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. ShippingMethodsFactory_jset_SHIPPINGMETHODSFILEPATHSTRING) then
+      ShippingMethodsFactory_jset_SHIPPINGMETHODSFILEPATHSTRING = .true.
+    end if
+    jresult = ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILEPATHSTRING
+  end function
 
-implementation
-uses
-  ShippingMethodsData, ShippingMethodData, BasicArrayListD, DynamicObjectData, BasicWeightShippingModuleView, NoShippingModuleView, DomNodeHelper, DomSearchHelper, DomDocumentHelper, FREEBLISKET_PATH_GLOBALS, URLGLOBALS, StdUtil, CryptFileReader, AbPath, AbPathData, StringMaker, AbeFactory, TransformInfoObjectConfigData, Node, NodeList;
+  subroutine ShippingMethodsFactory_jsetstatic_SHIPPINGMETHODSFILEPATHSTRING(jvalue)
+    character(len=*), intent(in) :: jvalue
+    ShippingMethodsFactory_jset_SHIPPINGMETHODSFILEPATHSTRING = .true.
+    ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILEPATHSTRING = jvalue
+  end subroutine
 
+  function ShippingMethodsFactory_jstatic_SHIPPINGMETHODSFILENAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. ShippingMethodsFactory_jset_SHIPPINGMETHODSFILENAME) then
+      ShippingMethodsFactory_jset_SHIPPINGMETHODSFILENAME = .true.
+      ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILENAME = 'shippingMethods.xml'
+    end if
+    jresult = ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILENAME
+  end function
 
-{AB:CODE}
+  subroutine ShippingMethodsFactory_jsetstatic_SHIPPINGMETHODSFILENAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    ShippingMethodsFactory_jset_SHIPPINGMETHODSFILENAME = .true.
+    ShippingMethodsFactory_jcell_SHIPPINGMETHODSFILENAME = jvalue
+  end subroutine
 
-procedure TShippingMethodsFactory.InitFields;
-begin
-  
-  
-  
-end;
+  recursive function ShippingMethodsFactory_jnew_2(j_abeClientInformation, j_storeFrontInterface) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(StoreFrontInterface), target, optional :: j_storeFrontInterface
+    class(ShippingMethodsFactory), pointer :: this
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_sep
+    class(AbPath), pointer :: j_abPath
+    character(len=:), allocatable :: j_data
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_node
+    class(NodeList), pointer :: j_shippingMethodNodeChildren
+    class(Node), pointer :: j_shippingMethodNameNode
+    class(Node), pointer :: j_classNameNode
+    character(len=:), allocatable :: j_shippingMethodClassName
+    class(ShippingInterface), pointer :: j_shippingMethodInterface
+    class(Node), pointer :: j_defaultShippingMethodNameNode
+    character(len=:), allocatable :: j_defaultShippingMethodNameNodeValue
+    integer(4) :: j_index
+    class(AbPathData), pointer :: jtemp2
+    class(FREEBLISKET_PATH_GLOBALS), pointer :: jtemp3
+    class(CryptFileReader), pointer :: jtemp4
+    class(TransformInfoObjectConfigData), pointer :: jtemp5
+    class(TransformInfoObjectConfigData), pointer :: jtemp6
+    class(AbeFactory), pointer :: jtemp7
+    logical :: jsc_N73189
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'ShippingMethodsFactory'
     
-
-class procedure TShippingMethodsFactory.StaticInitializer;
-var
-  stringBuffer: TStringMaker;
-  sep: string;
-begin
-        stringBuffer := TStringMaker.Create();
-        sep := TAbPathData.getInstance().SEPARATOR;
-        stringBuffer.append(sep);
-        stringBuffer.append('generic');
-        stringBuffer.append(sep);
-        stringBuffer.append('shipping');
-        stringBuffer.append(sep);
-        TShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING := stringBuffer.toString();
-end;
     
-
-constructor TShippingMethodsFactory.Create(abeClientInformation: IAbeClientInformationInterface; storeFrontInterface_: IStoreFrontInterface);
-var
-  stringBuffer: TStringMaker;
-  sep: string;
-  abPath_: TAbPath;
-  data: string;
-  nodeList_: TNodeList;
-  node_: TNode;
-  shippingMethodNodeChildren: TNodeList;
-  shippingMethodNameNode: TNode;
-  classNameNode: TNode;
-  shippingMethodClassName: string;
-  shippingMethodInterface: IShippingInterface;
-  defaultShippingMethodNameNode: TNode;
-  defaultShippingMethodNameNodeValue: string;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        stringBuffer := TStringMaker.Create();
-        sep := TAbPathData.getInstance().SEPARATOR;
-        stringBuffer.append(TURLGLOBALS.getMainPath());
-        stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH);
-        stringBuffer.append(storeFrontInterface_.getName());
-        stringBuffer.append(sep);
-        stringBuffer.append(TShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING);
-        abPath_ := TAbPath(TJava.ToObject(TAbPath.Create(stringBuffer.toString(), Self.SHIPPINGMETHODSFILENAME)));
-        data := TCryptFileReader.Create(TTransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TTransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(abPath_);
-        Self.document := TDomDocumentHelper.create_(data);
-        Self.shippingVector := TBasicArrayListD.Create();
-        nodeList_ := Self.document.getElementsByTagName(TShippingMethodsData.NAME);
-        for index := 0 to nodeList_.getLength() - 1 do begin
-            node_ := nodeList_.item(index);
-            shippingMethodNodeChildren := node_.getChildNodes();
-            shippingMethodNameNode := TDomSearchHelper.getNode(TShippingMethodData.NAME, shippingMethodNodeChildren);
-            classNameNode := TDomSearchHelper.getNode(TDynamicObjectData.NAME, shippingMethodNameNode.getChildNodes());
-            shippingMethodClassName := TDomNodeHelper.getTextNodeValue(classNameNode);
-            shippingMethodInterface := (TJava.ToObject(TAbeFactory.getInstance().getInstance(abeClientInformation, shippingMethodClassName)) as IShippingInterface);
-            Self.shippingVector.add(TJava.Box(shippingMethodInterface));
-            defaultShippingMethodNameNode := TDomSearchHelper.getNode(TShippingMethodData.DEFAULT, shippingMethodNameNode.getChildNodes());
-            defaultShippingMethodNameNodeValue := TDomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode);
-            if ((defaultShippingMethodNameNodeValue) <> ('')) and ((CompareStr(defaultShippingMethodNameNodeValue, TShippingMethodData.DEFAULT)) = (0)) then begin
-                Self.defaultShippingMethodInterface := shippingMethodInterface;
-            end;
-        end;
-        if (Self.shippingVector.size()) < (1) then begin
-            Self.defaultShippingMethodInterface := TBasicWeightShippingModuleView.Create();
-            Self.shippingVector.add(TJava.Box(Self.defaultShippingMethodInterface));
-            Self.shippingVector.add(TJava.Box(TNoShippingModuleView.Create()));
-        end;
-end;
     
+        j_stringBuffer => StringMaker_jnew_0()
+        jtemp2 => AbPathData_jm_getInstance_0()
+        j_sep = jtemp2%f_SEPARATOR
+        jdiscardRef => j_stringBuffer%jm_append_1(URLGLOBALS_jm_getMainPath_0())
+        jtemp3 => FREEBLISKET_PATH_GLOBALS_jm_getInstance_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(jtemp3%f_XSLPATH)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_storeFrontInterface%jm_getName_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(j_sep)
+        jdiscardRef => j_stringBuffer%jm_append_1(ShippingMethodsFactory_jstatic_SHIPPINGMETHODSFILEPATHSTRING())
+        j_abPath => AbPath_jcast(AbPath_jnew_2(j_stringBuffer%jm_toString_0(), ShippingMethodsFactory_jstatic_SHIPPINGMETHODSFILENAME()))
+        jtemp5 => TransformInfoObjectConfigData_jm_getInstance_0()
+        jtemp6 => TransformInfoObjectConfigData_jm_getInstance_0()
+        jtemp4 => CryptFileReader_jnew_2(jtemp5%f_UNCRYPTED_EXTENSION, jtemp6%f_ENCRYPTED_EXTENSION)
+        j_data = jtemp4%jm_get_1(j_abPath)
+        this%f_document => DomDocumentHelper_jm_create_1(j_data)
+        this%f_shippingVector => BasicArrayListD_jnew_0()
+        j_nodeList => this%f_document%jm_getElementsByTagName_1(ShippingMethodsData_jstatic_NAME())
+        j_index = 0
+        do while ((j_index < j_nodeList%jm_getLength_0()))
+            j_node => j_nodeList%jm_item_1(j_index)
+            j_shippingMethodNodeChildren => j_node%jm_getChildNodes_0()
+            j_shippingMethodNameNode => DomSearchHelper_jm_getNode_2(ShippingMethodData_jstatic_NAME(), j_shippingMethodNodeChildren)
+            j_classNameNode => DomSearchHelper_jm_getNode_2(DynamicObjectData_jstatic_NAME(), j_shippingMethodNameNode%jm_getChildNodes_0())
+            j_shippingMethodClassName = DomNodeHelper_jm_getTextNodeValue_1(j_classNameNode)
+            jtemp7 => AbeFactory_jm_getInstance_0()
+            j_shippingMethodInterface => ShippingInterface_jcast(jtemp7%jm_getInstance_2(j_abeClientInformation, j_shippingMethodClassName))
+            jdiscardBoolean = this%f_shippingVector%jm_add_1(j_shippingMethodInterface)
+            j_defaultShippingMethodNameNode => DomSearchHelper_jm_getNode_2(ShippingMethodData_jstatic_DEFAULT(), j_shippingMethodNameNode%jm_getChildNodes_0())
+            j_defaultShippingMethodNameNodeValue = DomNodeHelper_jm_getTextNodeValue_1(j_defaultShippingMethodNameNode)
+            jsc_N73189 = .true.
+            if (jsc_N73189) then
+                jsc_N73189 = (JR_compareTo(j_defaultShippingMethodNameNodeValue, ShippingMethodData_jstatic_DEFAULT()) == 0)
+            end if
+            if (jsc_N73189) then
+                this%f_defaultShippingMethodInterface => j_shippingMethodInterface
+            end if
+            j_index = j_index + 1
+        end do
+        if ((this%f_shippingVector%jm_size_0() < 1)) then
+            this%f_defaultShippingMethodInterface => BasicWeightShippingModuleView_jnew_0()
+            jdiscardBoolean = this%f_shippingVector%jm_add_1(this%f_defaultShippingMethodInterface)
+            jdiscardBoolean = this%f_shippingVector%jm_add_1(NoShippingModuleView_jnew_0())
+        end if
+  end function
 
-// throws Exception
-function TShippingMethodsFactory.getInstance: TBasicArrayList;
-begin
-        Exit(Self.shippingVector);
-end;
-    
+  recursive function ShippingMethodsFactory_jm_getInstance_0(this) result(jresult)
+    class(ShippingMethodsFactory), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_shippingVector
+        return
+  end function
 
-function TShippingMethodsFactory.getDefaultInstance: IShippingInterface;
-begin
-        Exit(Self.defaultShippingMethodInterface);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  
-  TShippingMethodsFactory.SHIPPINGMETHODSFILENAME := 'shippingMethods.xml';
-  TShippingMethodsFactory.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function ShippingMethodsFactory_jm_getDefaultInstance_0(this) result(jresult)
+    class(ShippingMethodsFactory), target :: this
+    class(ShippingInterface), pointer :: jresult
+        jresult => this%f_defaultShippingMethodInterface
+        return
+  end function
+end module ShippingMethodsFactory_m
 

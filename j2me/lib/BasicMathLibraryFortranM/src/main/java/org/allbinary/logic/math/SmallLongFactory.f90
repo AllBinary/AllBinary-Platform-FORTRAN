@@ -150,7 +150,7 @@ contains
     character(len=:), allocatable :: jresult
     integer(4) :: j_i
         j_i = (j_index + this%f_NEGATIVE_MAX)
-        if ((.not. allocated(this%f_STRING_ARRAY((j_i) + 1)%v))) then
+        if (.false.) then
             this%f_STRING_ARRAY((j_i) + 1)%v = JR_toString(this%f_INTEGER_ARRAY((j_i) + 1))
         end if
         jresult = this%f_STRING_ARRAY((j_i) + 1)%v

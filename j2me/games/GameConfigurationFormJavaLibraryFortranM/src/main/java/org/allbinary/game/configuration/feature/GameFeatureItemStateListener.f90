@@ -14,6 +14,9 @@
 ! package org.allbinary.game.configuration.feature
 module GameFeatureItemStateListener_m
   use JR_m
+  use ChoiceGroup_m
+  use Item_m
+  use ItemStateListener_m
   use GameConfigurationGauge_m
   use GameConfigurationUtil_m
   use GameOptionsForm_m
@@ -81,20 +84,21 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameFeatureItemStateListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
     
         this%f_gameOptionsForm => j_gameOptionsForm
         j_gameFeatureFactory => GameFeatureFactory_jm_getInstance_0()
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_DAMAGE_FLOATERS)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_DROPPED_ITEMS)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_GAME_INPUT_LAYER_PROCESSOR)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_HEALTH_BARS)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_SOUND)
-        jdiscardBoolean = GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_TICKABLE_LAYER_PROCESSOR)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_ARTIFICIAL_INTELLEGENCE_PROCESSOR)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_COLLIDABLE_INTERFACE_LAYER_PROCESSOR)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_DAMAGE_FLOATERS)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_DROPPED_ITEMS)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_GAME_INPUT_LAYER_PROCESSOR)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_HEALTH_BARS)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_SOUND)
+        call GameFeatureItemStateListener_jm_add_1(j_gameFeatureFactory%f_TICKABLE_LAYER_PROCESSOR)
   end function
 
   recursive subroutine GameFeatureItemStateListener_jm_add_1(j_gameFeature)
@@ -106,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref1 => GameFeatureItemStateListener_jstatic_toggleList())
         if ((.not. jstaticref1%jm_contains_1(j_gameFeature))) then
             associate (jstaticref2 => GameFeatureItemStateListener_jstatic_toggleList())
@@ -133,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_itemLabel = j_item%jm_getLabel_0()
             jtemp4 => CommonLabels_jm_getInstance_0()

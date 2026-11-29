@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.form.item
 module ABCustomImageItem_m
   use JR_m
+  use Image_m
   use NullImage_m
   use BasicColor_m
   use ABCustomItem_m

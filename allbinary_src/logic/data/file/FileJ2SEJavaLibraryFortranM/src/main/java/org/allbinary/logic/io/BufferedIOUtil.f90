@@ -60,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => StringUtil_jm_getInstance_0()
         j_line = jtemp1%f_EMPTY_STRING
         j_tmpOut => BufferedWriter_jnew_1(FileWriter_jnew_1(AbFileNativeUtil_jm_get_1(j_backupFileBak)))

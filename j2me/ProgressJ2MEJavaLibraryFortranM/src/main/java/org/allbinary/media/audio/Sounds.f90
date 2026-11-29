@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module Sounds_m
   use JR_m
+  use Player_m
   use ProgressCanvas_m
   use ProgressCanvasFactory_m
   use LogUtil_m
@@ -86,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_INIT)
         j_commonLabels => CommonLabels_jm_getInstance_0()
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
@@ -133,6 +135,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_soundStrings%f_STOP_ALL)
         j_soundInterfaceArray = this%f_soundsFactoryInterface%jm_getSoundInterfaceArray_0()
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
@@ -165,6 +168,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_soundStrings%f_CLOSE_ALL)
         j_soundInterfaceArray = this%f_soundsFactoryInterface%jm_getSoundInterfaceArray_0()
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()

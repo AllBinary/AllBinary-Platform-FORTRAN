@@ -24,10 +24,10 @@ module BaseAnimationInterfaceFactoryInterfaceComposite_m
   type, extends(AnimationInterfaceFactoryInterface) :: BaseAnimationInterfaceFactoryInterfaceComposite
     type(JRef), allocatable :: f_basicAnimationInterfaceFactoryInterfaceArray(:)
   contains
-    procedure :: jm_getInstance_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_getInstance_1
-    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0
-    procedure :: jm_setBasicAnimationInterfaceFactoryInterfaceArray_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_setBasicAnimationInterfaceFactoryInterfaceArray_1
-    procedure :: jm_setInitialScale_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_setInitialScale_1
+    procedure :: jm_getInstance_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_get_d3a611ee
+    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_get_adb3927f
+    procedure :: jm_setBasicAnimationInterfaceFactoryInterfaceArray_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_set_a826ca8c
+    procedure :: jm_setInitialScale_1 => BaseAnimationInterfaceFactoryInterfaceComposite_jm_set_1b8c160b
   end type
 
 
@@ -53,7 +53,7 @@ contains
         this%f_basicAnimationInterfaceFactoryInterfaceArray = j_basicAnimationInterfaceFactoryInterfaceArray
   end function
 
-  recursive function BaseAnimationInterfaceFactoryInterfaceComposite_jm_getInstance_1(this, j_instanceId) result(jresult)
+  recursive function BaseAnimationInterfaceFactoryInterfaceComposite_jm_get_d3a611ee(this, j_instanceId) result(jresult)
     class(BaseAnimationInterfaceFactoryInterfaceComposite), target :: this
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
@@ -63,20 +63,20 @@ contains
         return
   end function
 
-  recursive function BaseAnimationInterfaceFactoryInterfaceComposite_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0(this) result(jresult)
+  recursive function BaseAnimationInterfaceFactoryInterfaceComposite_jm_get_adb3927f(this) result(jresult)
     class(BaseAnimationInterfaceFactoryInterfaceComposite), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_basicAnimationInterfaceFactoryInterfaceArray
         return
   end function
 
-  recursive subroutine BaseAnimationInterfaceFactoryInterfaceComposite_jm_setBasicAnimationInterfaceFactoryInterfaceArray_1(this, j_basicAnimationInterfaceFactoryInterfaceArray)
+  recursive subroutine BaseAnimationInterfaceFactoryInterfaceComposite_jm_set_a826ca8c(this, j_basicAnimationInterfaceFactoryInterfaceArray)
     class(BaseAnimationInterfaceFactoryInterfaceComposite), target :: this
     type(JRef) :: j_basicAnimationInterfaceFactoryInterfaceArray(:)
         this%f_basicAnimationInterfaceFactoryInterfaceArray = j_basicAnimationInterfaceFactoryInterfaceArray
   end subroutine
 
-  recursive subroutine BaseAnimationInterfaceFactoryInterfaceComposite_jm_setInitialScale_1(this, j_scaleProperties)
+  recursive subroutine BaseAnimationInterfaceFactoryInterfaceComposite_jm_set_1b8c160b(this, j_scaleProperties)
     class(BaseAnimationInterfaceFactoryInterfaceComposite), target :: this
     class(ScaleProperties), target, optional :: j_scaleProperties
     continue

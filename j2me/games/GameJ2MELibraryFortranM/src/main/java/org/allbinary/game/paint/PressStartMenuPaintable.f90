@@ -14,6 +14,8 @@
 ! package org.allbinary.game.paint
 module PressStartMenuPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use AppletUtil_m
   use Anchor_m
   use DisplayInfoSingleton_m
@@ -49,7 +51,7 @@ module PressStartMenuPaintable_m
   type, extends(UpdateMyFontInterface) :: PressStartMenuPaintable_jas_UpdateMyFontInterface
     class(PressStartMenuPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => PressStartMenuPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => PressStartMenuPaintable_jas_UpdateMyFontInterface_jm_u_f01417fb
   end type
 
 
@@ -63,6 +65,8 @@ contains
     select type (object)
     class is (PressStartMenuPaintable)
       jresult => object
+    class is (PressStartMenuPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -74,7 +78,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine PressStartMenuPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine PressStartMenuPaintable_jas_UpdateMyFontInterface_jm_u_f01417fb(this, j_graphics)
     class(PressStartMenuPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -94,7 +98,7 @@ contains
     this%f_PRESS_START = 'Press Screen To Start'
     this%f_KEY_START = 'Press or Click F2 To Begin'
     this%f_MENU_START = 'Press Start From The Menu To Begin'
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(PressStartMenuPaintable_jas_UpdateMyFontInterface_jnew(this))
     jtemp1 => StringUtil_jm_getInstance_0()
     this%f_startString = jtemp1%f_EMPTY_STRING
     this%f_timeDelayHelper => TimeDelayHelper_jnew_1(1100)
@@ -116,7 +120,7 @@ contains
     class(PressStartMenuPaintable), target :: this
     class(Graphics), target, optional :: j_graphics
     class(Font), pointer :: j_font
-    class(JObject), pointer :: jtemp3
+    class(Font), pointer :: jtemp3
         j_font => j_graphics%jm_getFont_0()
         jtemp3 => j_graphics%jm_getFont_0()
         this%f_beginWidth = (shifta(jtemp3%jm_stringWidth_1(this%f_startString), iand(1, 31)))
@@ -134,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_timeDelayHelper%jm_isTimeTNT_0()) then
             if (this%jm_isFlash_0()) then
                 call this%jm_setFlash_1(.false.)

@@ -28,6 +28,7 @@ module TopUBoundBounceAIFactory_m
   use ABHashtable_m
   use BoundBounceAI_m
   use ReverseVelocityBoundsVisitor_m
+  use BasicDecimal_m
   implicit none
 
   type, extends(ArtificialIntelligenceInterfaceFactoryInterface) :: TopUBoundBounceAIFactory
@@ -69,7 +70,7 @@ contains
     class(GPoint), pointer :: j_point
     class(DisplayInfoSingleton), pointer :: j_displayInfo
     class(Rectangle), pointer :: j_rectangle
-    class(JObject), pointer :: jtemp1
+    class(BasicDecimal), pointer :: jtemp1
     class(PointFactory), pointer :: jtemp2
         j_velocityInterfaceCompositeInterface => VelocityInterfaceCompositeInterface_jcast(j_ownerLayerInterface)
         j_velocityInterface => VelocityInterface_jcast(j_velocityInterfaceCompositeInterface%jm_getVelocityProperties_0())
@@ -81,7 +82,7 @@ contains
         j_point => jtemp2%jm_createXY_2(j_halfWidth, (j_halfHeight + 60))
         j_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
         j_rectangle => Rectangle_jnew_3(j_point, (((j_displayInfo%jm_getLastWidth_0() - j_halfWidth) - j_point%jm_getX_0())), (((j_displayInfo%jm_getLastHeight_0() - j_halfHeight) - j_point%jm_getY_0())))
-        jresult => BoundBounceAI_jnew_4(j_ownerLayerInterface, j_gameInput, TopULayerBounds_jnew_1(j_rectangle), ReverseVelocityBoundsVisitor_jnew_1(j_ownerLayerInterface))
+        jresult => BoundBounceAI_jnew_4(j_ownerLayerInterface, j_gameInput, TopULayerBounds_jnew_1(j_rectangle), ReverseVelocityBoundsVisitor_jnew_1(AllBinaryLayer_jas_LayerInterface_jnew(j_ownerLayerInterface)))
         return
   end function
 end module TopUBoundBounceAIFactory_m

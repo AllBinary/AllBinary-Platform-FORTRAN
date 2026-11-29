@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable.canvas
 module FormInputProcessor_m
   use JR_m
+  use Canvas_m
   use GameKey_m
   use GameKeyEventSourceInterface_m
   use GameKeyFactory_m
@@ -31,6 +32,7 @@ module FormInputProcessor_m
   use CommonSeps_m
   use CommonStrings_m
   use AllBinaryGameCanvas_m
+  use UpGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(InputProcessor) :: FormInputProcessor
@@ -97,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp6 => StringMaker_jnew_0()
             jtemp7 => CommonSeps_jm_getInstance_0()
@@ -107,7 +110,7 @@ contains
             jtemp1 => jtemp2%jm_appendint_1(j_deviceId)
             call PreLogUtil_jm_put_3(jtemp1%jm_toString_0(), this, this%f_gameInputStrings%f_KEY_PRESSED)
             j_input => this%f_inputFactory%jm_getInstanceById_1(j_keyCode)
-            j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(this%f_allBinaryGameCanvas, j_input)
+            j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(AllBinaryGameCanvas_jas_MenuListener_jnew(this%f_allBinaryGameCanvas), j_input)
             call this%f_downKeyEventHandler%jm_fireEventForGameKeyEvent_1(j_gameKeyEvent)
   end subroutine
 
@@ -136,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_input => this%f_inputFactory%jm_getInstanceById_1(j_keyCode)
             if (this%f_platformKeyFactory%jm_isEnter_1(j_input)) then

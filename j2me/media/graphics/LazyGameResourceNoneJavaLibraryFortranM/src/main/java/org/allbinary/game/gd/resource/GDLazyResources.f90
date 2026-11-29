@@ -1,70 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.gd.resource
+module GDLazyResources_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.gd.resource
-unit GDLazyResources;
+  type, extends(JObject) :: GDLazyResources
+    integer(4), allocatable :: f_imageResourceWidthArray(:)
+    integer(4), allocatable :: f_imageResourceHeightArray(:)
+    type(JString), allocatable :: f_requiredResourcesBeforeLoadingArray(:)
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(GDLazyResources), pointer, save :: GDLazyResources_jcell_instance => null()
+  logical, save :: GDLazyResources_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function GDLazyResources_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GDLazyResources), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GDLazyResources)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGDLazyResources = class(TObject)
-  public
-    imageResourceWidthArray: TArray<Integer>;
-    imageResourceHeightArray: TArray<Integer>;
-    requiredResourcesBeforeLoadingArray: TArray<string>;
-    class var instance: TGDLazyResources;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TGDLazyResources; static;
-  end;
+  function GDLazyResources_jstatic_instance() result(jresult)
+    class(GDLazyResources), pointer :: jresult
+    if (.not. GDLazyResources_jset_instance) then
+      GDLazyResources_jset_instance = .true.
+      GDLazyResources_jcell_instance => GDLazyResources_jnew_0()
+    end if
+    jresult => GDLazyResources_jcell_instance
+  end function
 
-implementation
+  subroutine GDLazyResources_jsetstatic_instance(jvalue)
+    class(GDLazyResources), target, optional :: jvalue
+    GDLazyResources_jset_instance = .true.
+    if (present(jvalue)) then
+      GDLazyResources_jcell_instance => jvalue
+    else
+      GDLazyResources_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function GDLazyResources_jnew_0() result(this)
+    class(GDLazyResources), pointer :: this
+    allocate(this)
+    this%jclass = 'GDLazyResources'
+    this%f_imageResourceWidthArray = [integer(4) :: ]
+    this%f_imageResourceHeightArray = [integer(4) :: ]
+    this%f_requiredResourcesBeforeLoadingArray = [JString :: ]
+  end function
 
-procedure TGDLazyResources.InitFields;
-begin
-  Self.imageResourceWidthArray := nil;
-  Self.imageResourceHeightArray := nil;
-  Self.requiredResourcesBeforeLoadingArray := nil;
-end;
-
-constructor TGDLazyResources.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TGDLazyResources.getInstance: TGDLazyResources;
-begin
-        Exit(TGDLazyResources.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TGDLazyResources.instance := TGDLazyResources.Create();
-  {AB:END}
-
-end.
+  recursive function GDLazyResources_jm_getInstance_0() result(jresult)
+    class(GDLazyResources), pointer :: jresult
+        jresult => GDLazyResources_jstatic_instance()
+        return
+  end function
+end module GDLazyResources_m
 

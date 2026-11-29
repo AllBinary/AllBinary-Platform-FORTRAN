@@ -14,6 +14,7 @@
 ! package org.allbinary.game.input
 module GameKeyFactory_m
   use JR_m
+  use Canvas_m
   use NullUtil_m
   use CommonPhoneStrings_m
   use GameKey_m

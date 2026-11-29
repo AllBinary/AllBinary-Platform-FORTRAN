@@ -1,90 +1,113 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit UpgradableWideRTSLayerPaintable;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module UpgradableWideRTSLayerPaintable_m
+  use JR_m
+  use Graphics_m
+  use CommonSeps_m
+  use StringMaker_m
+  use StringUtil_m
+  use RTSLayerCompositePaintable_m
+  use UpgradableRTSLayerHudPaintable_m
+  use RTSLayer_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, UpgradableRTSLayerHudPaintable, RTSLayer, RTSLayerCompositePaintable;
-
-type
-  {AB:TYPES}
-  TUpgradableWideRTSLayerPaintable = class(TRTSLayerCompositePaintable)
-  public
-    cost: string;
-    procedure InitFields;
-        constructor Create(upgradableRTSLayerHudPaintable_: TUpgradableRTSLayerHudPaintable);
-        procedure update(rtsLayer_: TRTSLayer); override;
-        procedure paint(graphics_: TGraphics); override;
-        procedure setCost(cost: string); virtual;
-        function getCost: string; virtual;
-  end;
-
-implementation
-uses
-  CommonSeps, StringMaker, StringUtil;
+  type, extends(RTSLayerCompositePaintable) :: UpgradableWideRTSLayerPaintable
+    character(len=:), allocatable :: f_cost
+  contains
+    procedure :: jm_update_1 => UpgradableWideRTSLayerPaintable_jm_update_1
+    procedure :: jm_paint_1 => UpgradableWideRTSLayerPaintable_jm_paint_1
+    procedure :: jm_setCost_1 => UpgradableWideRTSLayerPaintable_jm_setCost_1
+    procedure :: jm_getCost_0 => UpgradableWideRTSLayerPaintable_jm_getCost_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUpgradableWideRTSLayerPaintable.InitFields;
-begin
-  Self.cost := TStringUtil.getInstance().EMPTY_STRING;
-end;
-    
+  function UpgradableWideRTSLayerPaintable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UpgradableWideRTSLayerPaintable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UpgradableWideRTSLayerPaintable)
+      jresult => object
+    end select
+  end function
 
-constructor TUpgradableWideRTSLayerPaintable.Create(upgradableRTSLayerHudPaintable_: TUpgradableRTSLayerHudPaintable);
-begin
-        inherited Create(upgradableRTSLayerHudPaintable_);
-        InitFields;
-end;
-    
+  recursive function UpgradableWideRTSLayerPaintable_jnew_1(j_upgradableRTSLayerHudPaintable) result(this)
+    class(UpgradableRTSLayerHudPaintable), target, optional :: j_upgradableRTSLayerHudPaintable
+    class(UpgradableWideRTSLayerPaintable), pointer :: this
+    class(StringUtil), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'UpgradableWideRTSLayerPaintable'
+    this%f_cost = ''
+    jtemp1 => StringUtil_jm_getInstance_0()
+    this%f_cost = jtemp1%f_EMPTY_STRING
+        continue ! super()
+  end function
 
-procedure TUpgradableWideRTSLayerPaintable.update(rtsLayer_: TRTSLayer);
-begin
-        inherited update(rtsLayer_);
-        Self.setCost(TStringMaker.Create().append(Self.getUpgradeCost()).append(TCommonSeps.getInstance().SPACE).append(Self.getDownGradeCost()).toString());
-end;
-    
+  recursive subroutine UpgradableWideRTSLayerPaintable_jm_update_1(this, j_rtsLayer)
+    class(UpgradableWideRTSLayerPaintable), target :: this
+    class(RTSLayer), target, optional :: j_rtsLayer
+    class(StringMaker), pointer :: jtemp2
+    class(StringMaker), pointer :: jtemp3
+    class(StringMaker), pointer :: jtemp4
+    class(StringMaker), pointer :: jtemp5
+    class(CommonSeps), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%RTSLayerCompositePaintable%jm_update_1(j_rtsLayer)
+        jtemp6 => CommonSeps_jm_getInstance_0()
+        jtemp5 => StringMaker_jnew_0()
+        jtemp4 => jtemp5%jm_append_1(this%jm_getUpgradeCost_0())
+        jtemp3 => jtemp4%jm_append_1(jtemp6%f_SPACE)
+        jtemp2 => jtemp3%jm_append_1(this%jm_getDownGradeCost_0())
+        call this%jm_setCost_1(jtemp2%jm_toString_0())
+  end subroutine
 
-procedure TUpgradableWideRTSLayerPaintable.paint(graphics_: TGraphics);
-begin
-        graphics_.drawString(Self.getCost(), Self.upgradableRTSLayerHudPaintable.textX, Self.upgradableRTSLayerHudPaintable.costY, 0);
-end;
-    
+  recursive subroutine UpgradableWideRTSLayerPaintable_jm_paint_1(this, j_graphics)
+    class(UpgradableWideRTSLayerPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_graphics%jm_drawString_4(this%jm_getCost_0(), this%f_upgradableRTSLayerHudPaintable%f_textX, this%f_upgradableRTSLayerHudPaintable%f_costY, 0)
+  end subroutine
 
-procedure TUpgradableWideRTSLayerPaintable.setCost(cost: string);
-begin
-        Self.cost := cost;
-end;
-    
+  recursive subroutine UpgradableWideRTSLayerPaintable_jm_setCost_1(this, j_cost)
+    class(UpgradableWideRTSLayerPaintable), target :: this
+    character(len=*), intent(in) :: j_cost
+        this%f_cost = j_cost
+  end subroutine
 
-function TUpgradableWideRTSLayerPaintable.getCost: string;
-begin
-        Exit(Self.cost);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UpgradableWideRTSLayerPaintable_jm_getCost_0(this) result(jresult)
+    class(UpgradableWideRTSLayerPaintable), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_cost
+        return
+  end function
+end module UpgradableWideRTSLayerPaintable_m
 

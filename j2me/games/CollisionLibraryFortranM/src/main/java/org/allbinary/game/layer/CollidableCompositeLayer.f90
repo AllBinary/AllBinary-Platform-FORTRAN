@@ -34,7 +34,7 @@ module CollidableCompositeLayer_m
   type, extends(AllBinaryGameLayer) :: CollidableCompositeLayer
     class(CollidableBaseBehavior), pointer :: f_collidableInferface => null()
   contains
-    procedure :: jm_getArtificialIntelligenceInterface_0 => CollidableCompositeLayer_jm_getArtificialIntelligenceInterface_0
+    procedure :: jm_getArtificialIntelligenceInterface_0 => CollidableCompositeLayer_jm_getArtificialIntelligenceI_6bd861c3
     procedure :: jm_getCollidableInferface_0 => CollidableCompositeLayer_jm_getCollidableInferface_0
     procedure :: jm_setCollidableInferface_1 => CollidableCompositeLayer_jm_setCollidableInferface_1
     procedure :: jm_implmentsCollidableInterface_0 => CollidableCompositeLayer_jm_implmentsCollidableInterface_0
@@ -43,10 +43,10 @@ module CollidableCompositeLayer_m
   end type
 
   ! CollidableCompositeLayer used as a CollidableInterfaceCompositeInterface
-  type, extends(CollidableInterfaceCompositeInterface) :: CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface
+  type, extends(CollidableInterfaceCompositeInterface) :: CollidableCompositeLayer_jas_CollidableInterfaceCompos_0ba06913
     class(CollidableCompositeLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_getCollidableInferface_0 => CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface_jm_getCollidableInferface_0
+    procedure :: jm_getCollidableInferface_0 => CollidableCompositeLayer_jas_CollidableInterfaceCompos_4952a795
   end type
 
   class(JObject), pointer, save :: CollidableCompositeLayer_jcell_NULL_COLLIDABLE_COMPOSITE_LAYER => null()
@@ -62,24 +62,26 @@ contains
     select type (object)
     class is (CollidableCompositeLayer)
       jresult => object
+    class is (CollidableCompositeLayer_jas_CollidableInterfaceCompos_0ba06913)
+      jresult => object%jtarget
     end select
   end function
 
-  function CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface_jnew(object) result(jresult)
+  function CollidableCompositeLayer_jas_CollidableInterfaceCompos_8b11dca2(object) result(jresult)
     class(CollidableCompositeLayer), target :: object
-    class(CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface), pointer :: jresult
+    class(CollidableCompositeLayer_jas_CollidableInterfaceCompos_0ba06913), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'CollidableCompositeLayer'
     jresult%jtarget => object
   end function
 
-  recursive function CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface_jm_getCollidableInferface_0(this) result(jresult)
-    class(CollidableCompositeLayer_jas_CollidableInterfaceCompositeInterface), target :: this
+  recursive function CollidableCompositeLayer_jas_CollidableInterfaceCompos_4952a795(this) result(jresult)
+    class(CollidableCompositeLayer_jas_CollidableInterfaceCompos_0ba06913), target :: this
     class(CollidableBaseBehavior), pointer :: jresult
     jresult => this%jtarget%jm_getCollidableInferface_0()
   end function
 
-  function CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER() result(jresult)
+  function CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPO_f16754f8() result(jresult)
     class(JObject), pointer :: jresult
     class(NullUtil), pointer :: jtemp1
     if (.not. CollidableCompositeLayer_jset_NULL_COLLIDABLE_COMPOSITE_LAYER) then
@@ -90,7 +92,7 @@ contains
     jresult => CollidableCompositeLayer_jcell_NULL_COLLIDABLE_COMPOSITE_LAYER
   end function
 
-  subroutine CollidableCompositeLayer_jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(jvalue)
+  subroutine CollidableCompositeLayer_jsetstatic_NULL_COLLIDABLE_CO_a28845ee(jvalue)
     class(JObject), target, optional :: jvalue
     CollidableCompositeLayer_jset_NULL_COLLIDABLE_COMPOSITE_LAYER = .true.
     if (present(jvalue)) then
@@ -114,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CollidableCompositeLayer'
     jtemp4 => CollidableNeverCollideBehaviorFactory_jm_getInstance_0()
@@ -129,15 +132,15 @@ contains
     class(NullUtil), pointer :: jtemp2
     class(StringUtil), pointer :: jtemp3
         jtemp2 => NullUtil_jm_getInstance_0()
-        if (JR_same(CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), jtemp2%f_NULL_OBJECT)) then
+        if (JR_same(CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPO_f16754f8(), jtemp2%f_NULL_OBJECT)) then
             jtemp3 => StringUtil_jm_getInstance_0()
-            call CollidableCompositeLayer_jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(CollidableCompositeLayer_jnew_4(jtemp3%f_EMPTY_STRING, RectangleFactory_jstatic_SINGLETON(), ViewPositionBase_jstatic_NULL_VIEW_POSITION(), CollidableNeverCollideBehaviorFactory_jm_getInstance_0()))
+            call CollidableCompositeLayer_jsetstatic_NULL_COLLIDABLE_CO_a28845ee(CollidableCompositeLayer_jnew_4(jtemp3%f_EMPTY_STRING, RectangleFactory_jstatic_SINGLETON(), ViewPositionBase_jstatic_NULL_VIEW_POSITION(), CollidableNeverCollideBehaviorFactory_jm_getInstance_0()))
         end if
-        jresult => CollidableCompositeLayer_jcast(CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER())
+        jresult => CollidableCompositeLayer_jcast(CollidableCompositeLayer_jstatic_NULL_COLLIDABLE_COMPO_f16754f8())
         return
   end function
 
-  recursive function CollidableCompositeLayer_jm_getArtificialIntelligenceInterface_0(this) result(jresult)
+  recursive function CollidableCompositeLayer_jm_getArtificialIntelligenceI_6bd861c3(this) result(jresult)
     class(CollidableCompositeLayer), target :: this
     class(ArtificialIntelligenceInterface), pointer :: jresult
     class(JObject), pointer :: jdiscardRef
@@ -147,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2(this%f_commonStrings%f_NOT_IMPLEMENTED, this)
         jresult => ArtificialIntelligence_jm_getInstance_0()
         return
@@ -184,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         call this%AllBinaryGameLayer%jm_toStringAppend_1(j_stringBuffer)
         jdiscardRef => j_stringBuffer%jm_append_1(j_commonSeps%f_NEW_LINE)
@@ -202,6 +207,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         call this%jm_toStringAppend_1(j_stringBuffer)
         jresult = j_stringBuffer%jm_toString_0()

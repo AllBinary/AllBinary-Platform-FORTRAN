@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.text
 module CustomTextAnimation_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use AnimationBehavior_m
   use FontDebugFactory_m
   use StringUtil_m
@@ -61,6 +63,8 @@ contains
     select type (object)
     class is (CustomTextAnimation)
       jresult => object
+    class is (CustomTextAnimation_jas_TextInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -137,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_existingFont => j_graphics%jm_getFont_0()
         call this%f_fontDebugFactory%jm_setFont_2(this%f_font, j_graphics)
@@ -166,6 +171,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%TextAnimation%jm_setTextWithOnMeasure_2(j_text, j_textChangeListener)
   end subroutine
 
@@ -179,6 +185,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. JR_strEquals(this%f_lastText, j_text))) then
             this%f_hasChanged = .true.
             this%f_lastText = j_text

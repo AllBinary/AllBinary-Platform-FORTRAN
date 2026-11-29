@@ -28,7 +28,7 @@ module StoreAppClientInformation_m
   type, extends(LongArrayIdentifierInterface) :: StoreAppClientInformation_jas_LongArrayIdentifierInterface
     class(StoreAppClientInformation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getLongArrayIdentifier_0 => StoreAppClientInformation_jas_LongArrayIdentifierInterface_jm_getLongArrayIdentifier_0
+    procedure :: jm_getLongArrayIdentifier_0 => StoreAppClientInformation_jas_LongArrayIdentifierInter_b7008b52
   end type
 
 
@@ -42,6 +42,8 @@ contains
     select type (object)
     class is (StoreAppClientInformation)
       jresult => object
+    class is (StoreAppClientInformation_jas_LongArrayIdentifierInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -53,7 +55,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function StoreAppClientInformation_jas_LongArrayIdentifierInterface_jm_getLongArrayIdentifier_0(this) result(jresult)
+  recursive function StoreAppClientInformation_jas_LongArrayIdentifierInter_b7008b52(this) result(jresult)
     class(StoreAppClientInformation_jas_LongArrayIdentifierInterface), target :: this
     integer(8), allocatable :: jresult(:)
     jresult = this%jtarget%jm_getLongArrayIdentifier_0()

@@ -15,6 +15,7 @@
 module SimultaneousCompoundRotationAnimation_m
   use JR_m
   use GL_m
+  use Graphics_m
   use AnimationBehavior_m
   use RotationAnimation_m
   use Direction_m
@@ -45,8 +46,8 @@ module SimultaneousCompoundRotationAnimation_m
     procedure :: jm_adjustFrameToAngle_1 => SimultaneousCompoundRotationAnimation_jm_adjustFrameToAngle_1
     procedure :: jm_adjustFrame_1 => SimultaneousCompoundRotationAnimation_jm_adjustFrame_1
     procedure :: jm_getAngleInfoP_0 => SimultaneousCompoundRotationAnimation_jm_getAngleInfoP_0
-    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundRotationAnimation_jm_getAnimationInterfaceArray_0
-    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundRotationAnimation_jm_setAnimationInterfaceArray_1
+    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundRotationAnimation_jm_getAnimationI_7d76335c
+    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundRotationAnimation_jm_setAnimationI_c7428bd1
     procedure :: jm_set_1 => SimultaneousCompoundRotationAnimation_jm_set_1
   end type
 
@@ -80,7 +81,7 @@ contains
   recursive subroutine SimultaneousCompoundRotationAnimation_jm_setFrame_1(this, j_index)
     class(SimultaneousCompoundRotationAnimation), target :: this
     integer(4), value :: j_index
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
     integer(4) :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -89,11 +90,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
-        j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp2 >= 0))
-            associate (jstaticref1 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_index_jv = size(this%f_animationInterfaceArray, 1)
+        do
+            j_index_jv = j_index_jv - 1
+        jtemp2 = j_index_jv
+            if (.not. ((jtemp2 >= 0))) exit
+            associate (jstaticref1 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index_jv) + 1)%v))
             call jstaticref1%jm_setFrame_1(j_index)
             end associate
         end do
@@ -137,10 +140,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp3 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             associate (jstaticref5 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref5%jm_previousFrame_0()
             end associate
@@ -158,10 +163,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp4 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             associate (jstaticref6 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref6%jm_nextFrame_0()
             end associate
@@ -179,10 +186,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp5 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp5 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp5 = j_index
+            if (.not. ((jtemp5 >= 0))) exit
             associate (jstaticref7 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref7%jm_previousRotation_0()
             end associate
@@ -200,10 +209,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp6 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp6 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp6 = j_index
+            if (.not. ((jtemp6 >= 0))) exit
             associate (jstaticref8 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref8%jm_nextRotation_0()
             end associate
@@ -237,10 +248,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp7 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp7 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp7 = j_index
+            if (.not. ((jtemp7 >= 0))) exit
             associate (jstaticref9 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref9%jm_paintXY_3(j_graphics, j_x, j_y)
             end associate
@@ -262,10 +275,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp8 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp8 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp8 = j_index
+            if (.not. ((jtemp8 >= 0))) exit
             associate (jstaticref10 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref10%jm_paintThreedXYZ_4(j_graphics, j_x, j_y, j_z)
             end associate
@@ -284,10 +299,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp9 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp9 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp9 = j_index
+            if (.not. ((jtemp9 >= 0))) exit
             associate (jstaticref11 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref11%jm_setFrameByDirection_1(j_direction)
             end associate
@@ -306,10 +323,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp10 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp10 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp10 = j_index
+            if (.not. ((jtemp10 >= 0))) exit
             associate (jstaticref12 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref12%jm_setFrameToAngle_1(j_angle)
             end associate
@@ -326,6 +345,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrame_1(j_angle%jm_getValue_0())
   end subroutine
 
@@ -341,10 +361,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp11 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp11 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp11 = j_index
+            if (.not. ((jtemp11 >= 0))) exit
             associate (jstaticref13 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref13%jm_adjustFrame_1(j_angle)
             end associate
@@ -360,14 +382,14 @@ contains
         return
   end function
 
-  recursive function SimultaneousCompoundRotationAnimation_jm_getAnimationInterfaceArray_0(this) result(jresult)
+  recursive function SimultaneousCompoundRotationAnimation_jm_getAnimationI_7d76335c(this) result(jresult)
     class(SimultaneousCompoundRotationAnimation), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_animationInterfaceArray
         return
   end function
 
-  recursive subroutine SimultaneousCompoundRotationAnimation_jm_setAnimationInterfaceArray_1(this, j_animationInterfaceArray)
+  recursive subroutine SimultaneousCompoundRotationAnimation_jm_setAnimationI_c7428bd1(this, j_animationInterfaceArray)
     class(SimultaneousCompoundRotationAnimation), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
         this%f_animationInterfaceArray = j_animationInterfaceArray
@@ -385,10 +407,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp12 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp12 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp12 = j_index
+            if (.not. ((jtemp12 >= 0))) exit
             associate (jstaticref15 => RotationAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref15%jm_set_1(j_gl)
             end associate

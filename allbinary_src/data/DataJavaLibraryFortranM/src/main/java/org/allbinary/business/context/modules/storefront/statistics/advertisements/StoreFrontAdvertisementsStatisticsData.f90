@@ -1,67 +1,73 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront.statistics.advertisements
+module StoreFrontAdvertisementsStatisticsData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront.statistics.advertisements
-unit StoreFrontAdvertisementsStatisticsData;
+  type, extends(JObject) :: StoreFrontAdvertisementsStatisticsData
+    character(len=:), allocatable :: f_NAME
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(StoreFrontAdvertisementsStatisticsData), pointer, save :: StoreFrontAdvertisementsStatisticsData_jcell_instance => null()
+  logical, save :: StoreFrontAdvertisementsStatisticsData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function StoreFrontAdvertisementsStatisticsData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontAdvertisementsStatisticsData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontAdvertisementsStatisticsData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStoreFrontAdvertisementsStatisticsData = class(TObject)
-  public
-    NAME: string;
-    class var instance: TStoreFrontAdvertisementsStatisticsData;
-    procedure InitFields;
-        class function getInstance: TStoreFrontAdvertisementsStatisticsData; static;
-        constructor Create;
-  end;
+  function StoreFrontAdvertisementsStatisticsData_jstatic_instance() result(jresult)
+    class(StoreFrontAdvertisementsStatisticsData), pointer :: jresult
+    if (.not. StoreFrontAdvertisementsStatisticsData_jset_instance) then
+      StoreFrontAdvertisementsStatisticsData_jset_instance = .true.
+      StoreFrontAdvertisementsStatisticsData_jcell_instance => StoreFrontAdvertisementsStatisticsData_jnew_0()
+    end if
+    jresult => StoreFrontAdvertisementsStatisticsData_jcell_instance
+  end function
 
-implementation
+  subroutine StoreFrontAdvertisementsStatisticsData_jsetstatic_instance(jvalue)
+    class(StoreFrontAdvertisementsStatisticsData), target, optional :: jvalue
+    StoreFrontAdvertisementsStatisticsData_jset_instance = .true.
+    if (present(jvalue)) then
+      StoreFrontAdvertisementsStatisticsData_jcell_instance => jvalue
+    else
+      StoreFrontAdvertisementsStatisticsData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function StoreFrontAdvertisementsStatisticsData_jnew_0() result(this)
+    class(StoreFrontAdvertisementsStatisticsData), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontAdvertisementsStatisticsData'
+    this%f_NAME = ''
+    this%f_NAME = 'STOREFRONT_ADVERTISEMENTS_STATISTICS_NAME'
+        continue
+  end function
 
-procedure TStoreFrontAdvertisementsStatisticsData.InitFields;
-begin
-  Self.NAME := 'STOREFRONT_ADVERTISEMENTS_STATISTICS_NAME';
-end;
-    
-
-class function TStoreFrontAdvertisementsStatisticsData.getInstance: TStoreFrontAdvertisementsStatisticsData;
-begin
-        Exit(TStoreFrontAdvertisementsStatisticsData.instance);
-end;
-    
-
-constructor TStoreFrontAdvertisementsStatisticsData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TStoreFrontAdvertisementsStatisticsData.instance := TStoreFrontAdvertisementsStatisticsData.Create();
-  {AB:END}
-
-end.
+  recursive function StoreFrontAdvertisementsStatisticsData_jm_getInstance_0() result(jresult)
+    class(StoreFrontAdvertisementsStatisticsData), pointer :: jresult
+        jresult => StoreFrontAdvertisementsStatisticsData_jstatic_instance()
+        return
+  end function
+end module StoreFrontAdvertisementsStatisticsData_m
 

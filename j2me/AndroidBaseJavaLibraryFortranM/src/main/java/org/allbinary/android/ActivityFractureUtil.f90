@@ -1,62 +1,58 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android
+module ActivityFractureUtil_m
+  use JR_m
+  use Activity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android
-unit ActivityFractureUtil;
+  type, extends(JObject) :: ActivityFractureUtil
+  contains
+    procedure :: jm_process_1 => ActivityFractureUtil_jm_process_1
+    procedure :: jm_setFullScreen_1 => ActivityFractureUtil_jm_setFullScreen_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Activity;
+  function ActivityFractureUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ActivityFractureUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ActivityFractureUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TActivityFractureUtil = class(TObject)
-  public
-    constructor Create;
-        procedure process(activity_: TActivity); virtual;
-        procedure setFullScreen(activity_: TActivity); virtual;
-  end;
+  function ActivityFractureUtil_jnew_0() result(this)
+    class(ActivityFractureUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ActivityFractureUtil'
+  end function
 
-implementation
+  recursive subroutine ActivityFractureUtil_jm_process_1(this, j_activity)
+    class(ActivityFractureUtil), target :: this
+    class(Activity), target, optional :: j_activity
+    continue
+  end subroutine
 
-{AB:CODE}
-
-constructor TActivityFractureUtil.Create;
-begin
-  inherited Create;
-end;
-    
-
-// throws Exception
-procedure TActivityFractureUtil.process(activity_: TActivity);
-begin
-end;
-    
-
-procedure TActivityFractureUtil.setFullScreen(activity_: TActivity);
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine ActivityFractureUtil_jm_setFullScreen_1(this, j_activity)
+    class(ActivityFractureUtil), target :: this
+    class(Activity), target, optional :: j_activity
+    continue
+  end subroutine
+end module ActivityFractureUtil_m
 

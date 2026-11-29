@@ -106,6 +106,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_group => this%jm_getNextGroup_0()
         call j_group%jm_setName_1(j_name)
         jresult => j_group
@@ -130,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         j_stringUtil => StringUtil_jm_getInstance_0()
         j_TEAM = 'Team '

@@ -20,6 +20,8 @@ module GameKeyEventHandler_m
   use PressGameKeyEventHandler_m
   use UpGameKeyEventHandler_m
   use DownGameKeyEventHandler_m
+  use UpGameKeyEventHandlerBase_m
+  use DownGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(JObject) :: GameKeyEventHandler
@@ -96,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_pressGameKeyEventHandler%jm_removeAllListeners_0()
         call this%f_upGameKeyEventHandler%jm_removeAllListeners_0()
         call this%f_downGameKeyEventHandler%jm_removeAllListeners_0()
@@ -114,6 +117,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(j_eventListenerInterface%jm_toString_0(), this, this%f_commonStrings%f_ADD_LISTENER)
         call this%f_pressGameKeyEventHandler%jm_addListenerSingleThreaded_1(j_eventListenerInterface)
         jtemp1 => this%f_upGameKeyEventHandler%jm_getInstanceForPlayer_1(j_playerInputId)
@@ -132,6 +136,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(j_eventListenerInterface%jm_toString_0(), this, this%f_commonStrings%f_ADD_LISTENER)
         call this%f_pressGameKeyEventHandler%jm_addListenerSingleThreaded_1(j_eventListenerInterface)
         call this%f_upGameKeyEventHandler%jm_addListenerSingleThreaded_1(j_eventListenerInterface)
@@ -148,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(j_eventListenerInterface%jm_toString_0(), this, this%f_commonStrings%f_REMOVE_LISTENER)
         call this%f_pressGameKeyEventHandler%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)
         call this%f_upGameKeyEventHandler%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)

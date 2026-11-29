@@ -94,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'Orientation'
     this%f_yaw => BasicDecimal_jnew_1(int(0, 8))
@@ -116,14 +117,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        associate (jstatic_N66238 => Orientation_jstatic_SINGLETON())
-        call jstatic_N66238%f_yaw%jm_setint_1(j_yaw)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N66250 => Orientation_jstatic_SINGLETON())
+        call jstatic_N66250%f_yaw%jm_setint_1(j_yaw)
         end associate
-        associate (jstatic_N66285 => Orientation_jstatic_SINGLETON())
-        call jstatic_N66285%f_pitch%jm_setint_1(j_pitch)
+        associate (jstatic_N66297 => Orientation_jstatic_SINGLETON())
+        call jstatic_N66297%f_pitch%jm_setint_1(j_pitch)
         end associate
-        associate (jstatic_N66332 => Orientation_jstatic_SINGLETON())
-        call jstatic_N66332%f_roll%jm_setint_1(j_roll)
+        associate (jstatic_N66344 => Orientation_jstatic_SINGLETON())
+        call jstatic_N66344%f_roll%jm_setint_1(j_roll)
         end associate
         jresult => Orientation_jstatic_SINGLETON()
         return
@@ -140,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Y: ')
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_yaw%jm_toString_0())

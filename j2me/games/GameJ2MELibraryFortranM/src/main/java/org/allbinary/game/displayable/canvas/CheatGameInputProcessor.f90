@@ -97,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameLayerManager => this%f_gameCanvas%jm_getLayerManager_0()
             j_list => this%jm_getGameKeyEventList_0()

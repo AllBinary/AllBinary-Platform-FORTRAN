@@ -23,6 +23,7 @@ module ResourceUtil_m
   use StringMaker_m
   use StringUtil_m
   use Integer_m
+  use ClassLoader_m
   implicit none
 
   type, extends(JObject) :: ResourceUtil
@@ -149,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp9 => StringMaker_jnew_0()
         jtemp8 => jtemp9%jm_append_1(this%f_path)
         jtemp7 => jtemp8%jm_append_1(j_resource)
@@ -157,7 +159,7 @@ contains
         if (associated(j_inputStream)) then
             j_byteArray = JR_newIntArray(j_inputStream%jm_available_0())
             jtemp10 => StreamUtil_jm_getInstance_0()
-            call jtemp10%jm_getByteArray_3(j_inputStream, ByteArrayOutputStream_jnew_0(), j_byteArray)
+            jdiscardIntArray = jtemp10%jm_getByteArray_3(j_inputStream, ByteArrayOutputStream_jnew_0(), j_byteArray)
             jresult => ByteArrayInputStream_jnew_1(j_byteArray)
             return
         end if

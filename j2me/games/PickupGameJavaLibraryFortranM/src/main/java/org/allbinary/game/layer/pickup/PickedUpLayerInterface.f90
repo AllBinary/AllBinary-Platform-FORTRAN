@@ -20,7 +20,7 @@ module PickedUpLayerInterface_m
 
   type, extends(LayerInterface) :: PickedUpLayerInterface
   contains
-    procedure :: jm_getPickedUpLayerInterfaceFactoryInterface_0 => PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFactoryInterface_0
+    procedure :: jm_getPickedUpLayerInterfaceFactoryInterface_0 => PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFac_c98038b9
     procedure :: jm_setPickedUp_0 => PickedUpLayerInterface_jm_setPickedUp_0
   end type
 
@@ -44,7 +44,7 @@ contains
     this%jclass = 'PickedUpLayerInterface'
   end function
 
-  recursive function PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFactoryInterface_0(this) result(jresult)
+  recursive function PickedUpLayerInterface_jm_getPickedUpLayerInterfaceFac_c98038b9(this) result(jresult)
     class(PickedUpLayerInterface), target :: this
     class(PickedUpLayerInterfaceFactoryInterface), pointer :: jresult
     error stop 'AbstractMethodError: PickedUpLayerInterface.getPickedUpLayerInterfaceFactoryInterface'

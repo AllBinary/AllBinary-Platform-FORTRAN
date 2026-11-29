@@ -20,7 +20,7 @@ module RectangleResourceFactoryInterface_m
   type, extends(JObject) :: RectangleResourceFactoryInterface
   contains
     procedure :: jm_getRectangle_1 => RectangleResourceFactoryInterface_jm_getRectangle_1
-    procedure :: jm_getRectangleArrayOfArrays_1 => RectangleResourceFactoryInterface_jm_getRectangleArrayOfArrays_1
+    procedure :: jm_getRectangleArrayOfArrays_1 => RectangleResourceFactoryInterface_jm_getRectangleArray_a158ee5a
   end type
 
 
@@ -50,7 +50,7 @@ contains
     error stop 'AbstractMethodError: RectangleResourceFactoryInterface.getRectangle'
   end function
 
-  recursive function RectangleResourceFactoryInterface_jm_getRectangleArrayOfArrays_1(this, j_resource) result(jresult)
+  recursive function RectangleResourceFactoryInterface_jm_getRectangleArray_a158ee5a(this, j_resource) result(jresult)
     class(RectangleResourceFactoryInterface), target :: this
     character(len=*), intent(in) :: j_resource
     type(JRef), allocatable :: jresult(:,:)

@@ -1,107 +1,133 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.workflow
+module WorkFlowView_m
+  use JR_m
+  use DomNodeInterface_m
+  use LogUtil_m
+  use WorkFlowInterface_m
+  use TransformInfoInterface_m
+  use Document_m
+  use Node_m
+  use HttpStoreComponentView_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.workflow
-unit WorkFlowView;
+  type, extends(HttpStoreComponentView) :: WorkFlowView
+    class(WorkFlowInterface), pointer :: f_workFlowInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => WorkFlowView_jm_toXmlNode_1
+    procedure :: jm_addDomNodeInterfaces_0 => WorkFlowView_jm_addDomNodeInterfaces_0
+    procedure :: jm_view_0 => WorkFlowView_jm_view_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! WorkFlowView used as a DomNodeInterface
+  type, extends(DomNodeInterface) :: WorkFlowView_jas_DomNodeInterface
+    class(WorkFlowView), pointer :: jtarget => null()
+  contains
+    procedure :: jm_toXmlNode_1 => WorkFlowView_jas_DomNodeInterface_jm_toXmlNode_1
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, LogUtil, WorkFlowInterface, TransformInfoInterface, Document, Node, HttpStoreComponentView;
+contains
 
-type
-  {AB:TYPES}
-  TWorkFlowView = class(THttpStoreComponentView, IDomNodeInterface)
-  public
-    logUtil: TLogUtil;
-    workFlowInterface: IWorkFlowInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        procedure addDomNodeInterfaces; virtual;
-        function view: string; virtual;
-  end;
+  function WorkFlowView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WorkFlowView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WorkFlowView)
+      jresult => object
+    class is (WorkFlowView_jas_DomNodeInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
+  function WorkFlowView_jas_DomNodeInterface_jnew(object) result(jresult)
+    class(WorkFlowView), target :: object
+    class(WorkFlowView_jas_DomNodeInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'WorkFlowView'
+    jresult%jtarget => object
+  end function
 
-{AB:CODE}
+  recursive function WorkFlowView_jas_DomNodeInterface_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(WorkFlowView_jas_DomNodeInterface), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    jresult => this%jtarget%jm_toXmlNode_1(j_document)
+  end function
 
-procedure TWorkFlowView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
-
-function TWorkFlowView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function WorkFlowView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(WorkFlowView), pointer :: this
+    allocate(this)
+    this%jclass = 'WorkFlowView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        continue ! super()
+  end function
 
-constructor TWorkFlowView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-end;
-    
+  recursive function WorkFlowView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(WorkFlowView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => null()
+            return
+  end function
 
-function TWorkFlowView.toXmlNode(document_: TDocument): TNode;
-begin
-        try
-            Exit(nil);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'toXmlNode()', TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive subroutine WorkFlowView_jm_addDomNodeInterfaces_0(this)
+    class(WorkFlowView), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_addDomNodeInterface_1(DomNodeInterface_jcast(this))
+  end subroutine
 
-procedure TWorkFlowView.addDomNodeInterfaces;
-begin
-        Self.addDomNodeInterface((TJava.ToObject(Self) as IDomNodeInterface));
-end;
-    
-
-// throws Exception
-function TWorkFlowView.view: string;
-begin
-        try
-            Self.addDomNodeInterfaces();
-            Exit(inherited view());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function WorkFlowView_jm_view_0(this) result(jresult)
+    class(WorkFlowView), target :: this
+    character(len=:), allocatable :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_addDomNodeInterfaces_0()
+            jresult = this%HttpStoreComponentView%jm_view_0()
+            return
+  end function
+end module WorkFlowView_m
 

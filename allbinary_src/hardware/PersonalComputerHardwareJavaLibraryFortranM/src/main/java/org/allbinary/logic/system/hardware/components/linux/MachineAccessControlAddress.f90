@@ -1,73 +1,81 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.hardware.components.linux
+module MachineAccessControlAddress_m
+  use JR_m
+  use StringUtil_m
+  use HardwareComponentInterface_m
+  use MachineAccessControlAddressInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.hardware.components.linux
-unit MachineAccessControlAddress;
+  type, extends(HardwareComponentInterface) :: MachineAccessControlAddress
+  contains
+    procedure :: jm_compareTo_1 => MachineAccessControlAddress_jm_compareTo_1
+    procedure :: jm_toString_0 => MachineAccessControlAddress_jm_toString_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, HardwareComponentInterface, MachineAccessControlAddressInterface;
-
-type
-  {AB:TYPES}
-  TMachineAccessControlAddress = class(TInterfacedObject, IHardwareComponentInterface, IMachineAccessControlAddressInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create;
-        function compareTo(componentInterface: IHardwareComponentInterface): Boolean; virtual;
-        function toString: string; virtual;
-  end;
-
-implementation
-uses
-  StringUtil;
+  ! MachineAccessControlAddress used as a MachineAccessControlAddressInterface
+  type, extends(MachineAccessControlAddressInterface) :: MachineAccessControlAddress_jas_MachineAccessControlAd_cd33b0f7
+    class(MachineAccessControlAddress), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-function TMachineAccessControlAddress.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function MachineAccessControlAddress_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MachineAccessControlAddress), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MachineAccessControlAddress)
+      jresult => object
+    class is (MachineAccessControlAddress_jas_MachineAccessControlAd_cd33b0f7)
+      jresult => object%jtarget
+    end select
+  end function
 
-constructor TMachineAccessControlAddress.Create;
-begin
-    inherited Create;
-end;
-    
+  function MachineAccessControlAddress_jas_MachineAccessControlAd_7a83e33e(object) result(jresult)
+    class(MachineAccessControlAddress), target :: object
+    class(MachineAccessControlAddress_jas_MachineAccessControlAd_cd33b0f7), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'MachineAccessControlAddress'
+    jresult%jtarget => object
+  end function
 
-function TMachineAccessControlAddress.compareTo(componentInterface: IHardwareComponentInterface): Boolean;
-begin
-        Exit(True);
-end;
-    
+  recursive function MachineAccessControlAddress_jnew_0() result(this)
+    class(MachineAccessControlAddress), pointer :: this
+    allocate(this)
+    this%jclass = 'MachineAccessControlAddress'
+        continue
+  end function
 
-function TMachineAccessControlAddress.toString: string;
-begin
-        Exit(TStringUtil.getInstance().EMPTY_STRING);
-end;
+  recursive function MachineAccessControlAddress_jm_compareTo_1(this, j_componentInterface) result(jresult)
+    class(MachineAccessControlAddress), target :: this
+    class(HardwareComponentInterface), target, optional :: j_componentInterface
+    logical :: jresult
+        jresult = .true.
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function MachineAccessControlAddress_jm_toString_0(this) result(jresult)
+    class(MachineAccessControlAddress), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringUtil), pointer :: jtemp1
+        jtemp1 => StringUtil_jm_getInstance_0()
+        jresult = jtemp1%f_EMPTY_STRING
+        return
+  end function
+end module MachineAccessControlAddress_m
 

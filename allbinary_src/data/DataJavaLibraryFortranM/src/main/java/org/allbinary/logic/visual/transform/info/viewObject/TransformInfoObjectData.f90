@@ -1,69 +1,76 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info.viewObject
+module TransformInfoObjectData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info.viewObject
-unit TransformInfoObjectData;
+  type, extends(JObject) :: TransformInfoObjectData
+    character(len=:), allocatable :: f_UNCRYPTED_EXTENSION
+    character(len=:), allocatable :: f_ENCRYPTED_EXTENSION
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(TransformInfoObjectData), pointer, save :: TransformInfoObjectData_jcell_instance => null()
+  logical, save :: TransformInfoObjectData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function TransformInfoObjectData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoObjectData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoObjectData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformInfoObjectData = class(TObject)
-  public
-    UNCRYPTED_EXTENSION: string;
-    ENCRYPTED_EXTENSION: string;
-    class var instance: TTransformInfoObjectData;
-    procedure InitFields;
-        class function getInstance: TTransformInfoObjectData; static;
-        constructor Create;
-  end;
+  function TransformInfoObjectData_jstatic_instance() result(jresult)
+    class(TransformInfoObjectData), pointer :: jresult
+    if (.not. TransformInfoObjectData_jset_instance) then
+      TransformInfoObjectData_jset_instance = .true.
+      TransformInfoObjectData_jcell_instance => TransformInfoObjectData_jnew_0()
+    end if
+    jresult => TransformInfoObjectData_jcell_instance
+  end function
 
-implementation
+  subroutine TransformInfoObjectData_jsetstatic_instance(jvalue)
+    class(TransformInfoObjectData), target, optional :: jvalue
+    TransformInfoObjectData_jset_instance = .true.
+    if (present(jvalue)) then
+      TransformInfoObjectData_jcell_instance => jvalue
+    else
+      TransformInfoObjectData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function TransformInfoObjectData_jnew_0() result(this)
+    class(TransformInfoObjectData), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoObjectData'
+    this%f_UNCRYPTED_EXTENSION = ''
+    this%f_ENCRYPTED_EXTENSION = ''
+    this%f_UNCRYPTED_EXTENSION = 'class'
+    this%f_ENCRYPTED_EXTENSION = 'abw'
+        continue
+  end function
 
-procedure TTransformInfoObjectData.InitFields;
-begin
-  Self.UNCRYPTED_EXTENSION := 'class';
-  Self.ENCRYPTED_EXTENSION := 'abw';
-end;
-    
-
-class function TTransformInfoObjectData.getInstance: TTransformInfoObjectData;
-begin
-        Exit(TTransformInfoObjectData.instance);
-end;
-    
-
-constructor TTransformInfoObjectData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTransformInfoObjectData.instance := TTransformInfoObjectData.Create();
-  {AB:END}
-
-end.
+  recursive function TransformInfoObjectData_jm_getInstance_0() result(jresult)
+    class(TransformInfoObjectData), pointer :: jresult
+        jresult => TransformInfoObjectData_jstatic_instance()
+        return
+  end function
+end module TransformInfoObjectData_m
 

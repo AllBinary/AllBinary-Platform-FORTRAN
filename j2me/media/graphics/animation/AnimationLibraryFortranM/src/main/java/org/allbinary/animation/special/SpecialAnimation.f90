@@ -34,7 +34,7 @@ module SpecialAnimation_m
   type, extends(SpecialAnimationInterface) :: SpecialAnimation_jas_SpecialAnimationInterface
     class(SpecialAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_setLastFrame_0 => SpecialAnimation_jas_SpecialAnimationInterface_jm_setLastFrame_0
+    procedure :: jm_setLastFrame_0 => SpecialAnimation_jas_SpecialAnimationInterface_jm_setL_c08edcba
     procedure :: jm_isComplete_0 => SpecialAnimation_jas_SpecialAnimationInterface_jm_isComplete_0
   end type
 
@@ -51,6 +51,8 @@ contains
     select type (object)
     class is (SpecialAnimation)
       jresult => object
+    class is (SpecialAnimation_jas_SpecialAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -62,7 +64,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine SpecialAnimation_jas_SpecialAnimationInterface_jm_setLastFrame_0(this)
+  recursive subroutine SpecialAnimation_jas_SpecialAnimationInterface_jm_setL_c08edcba(this)
     class(SpecialAnimation_jas_SpecialAnimationInterface), target :: this
     call this%jtarget%jm_setLastFrame_0()
   end subroutine

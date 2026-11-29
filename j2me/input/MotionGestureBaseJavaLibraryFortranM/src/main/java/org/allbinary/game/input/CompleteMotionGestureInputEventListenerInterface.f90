@@ -20,7 +20,7 @@ module CompleteMotionGestureInputEventListenerInterface_m
 
   type, extends(EventListenerInterface) :: CompleteMotionGestureInputEventListenerInterface
   contains
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => CompleteMotionGestureInputEventListenerInterface_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => CompleteMotionGestureInputEventListenerInterface_jm_on_63f813c5
   end type
 
 
@@ -43,7 +43,7 @@ contains
     this%jclass = 'CompleteMotionGestureInputEventListenerInterface'
   end function
 
-  recursive subroutine CompleteMotionGestureInputEventListenerInterface_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine CompleteMotionGestureInputEventListenerInterface_jm_on_63f813c5(this, j_completeMotionGestureInputEvent)
     class(CompleteMotionGestureInputEventListenerInterface), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     error stop 'AbstractMethodError: CompleteMotionGestureInputEventListenerInterface.onCompleteMotionGestureInputEvent'

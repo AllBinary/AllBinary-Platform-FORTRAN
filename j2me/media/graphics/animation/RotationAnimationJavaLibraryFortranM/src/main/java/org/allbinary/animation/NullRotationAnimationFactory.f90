@@ -32,14 +32,14 @@ module NullRotationAnimationFactory_m
   end type
 
   ! NullRotationAnimationFactory used as a ProceduralAnimationInterfaceFactoryInterface
-  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface
+  type, extends(ProceduralAnimationInterfaceFactoryInterface) :: NullRotationAnimationFactory_jas_ProceduralAnimationIn_69aa31b8
     class(NullRotationAnimationFactory), pointer :: jtarget => null()
   contains
-    procedure :: jm_getInstanceAnimation_1 => NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => NullRotationAnimationFactory_jas_ProceduralAnimationIn_e37071e0
   end type
 
-  class(NullRotationAnimationFactory), pointer, save :: NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMATION_FACTORY => null()
-  logical, save :: NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMATION_FACTORY = .false.
+  class(NullRotationAnimationFactory), pointer, save :: NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMA_475da6df => null()
+  logical, save :: NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMAT_f1578c33 = .false.
 
 contains
 
@@ -51,40 +51,42 @@ contains
     select type (object)
     class is (NullRotationAnimationFactory)
       jresult => object
+    class is (NullRotationAnimationFactory_jas_ProceduralAnimationIn_69aa31b8)
+      jresult => object%jtarget
     end select
   end function
 
-  function NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jnew(object) result(jresult)
+  function NullRotationAnimationFactory_jas_ProceduralAnimationIn_ed74b31d(object) result(jresult)
     class(NullRotationAnimationFactory), target :: object
-    class(NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), pointer :: jresult
+    class(NullRotationAnimationFactory_jas_ProceduralAnimationIn_69aa31b8), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'NullRotationAnimationFactory'
     jresult%jtarget => object
   end function
 
-  recursive function NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
-    class(NullRotationAnimationFactory_jas_ProceduralAnimationInterfaceFactoryInterface), target :: this
+  recursive function NullRotationAnimationFactory_jas_ProceduralAnimationIn_e37071e0(this, j_animationInterface) result(jresult)
+    class(NullRotationAnimationFactory_jas_ProceduralAnimationIn_69aa31b8), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     jresult => this%jtarget%jm_getInstanceAnimation_1(j_animationInterface)
   end function
 
-  function NullRotationAnimationFactory_jstatic_NULL_ROTATION_ANIMATION_FACTORY() result(jresult)
+  function NullRotationAnimationFactory_jstatic_NULL_ROTATION_ANI_8d52b66b() result(jresult)
     class(NullRotationAnimationFactory), pointer :: jresult
-    if (.not. NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMATION_FACTORY) then
-      NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMATION_FACTORY = .true.
-      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMATION_FACTORY => NullRotationAnimationFactory_jnew_0()
+    if (.not. NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMAT_f1578c33) then
+      NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMAT_f1578c33 = .true.
+      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMA_475da6df => NullRotationAnimationFactory_jnew_0()
     end if
-    jresult => NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMATION_FACTORY
+    jresult => NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMA_475da6df
   end function
 
-  subroutine NullRotationAnimationFactory_jsetstatic_NULL_ROTATION_ANIMATION_FACTORY(jvalue)
+  subroutine NullRotationAnimationFactory_jsetstatic_NULL_ROTATION__173ad1a1(jvalue)
     class(NullRotationAnimationFactory), target, optional :: jvalue
-    NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMATION_FACTORY = .true.
+    NullRotationAnimationFactory_jset_NULL_ROTATION_ANIMAT_f1578c33 = .true.
     if (present(jvalue)) then
-      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMATION_FACTORY => jvalue
+      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMA_475da6df => jvalue
     else
-      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMATION_FACTORY => null()
+      NullRotationAnimationFactory_jcell_NULL_ROTATION_ANIMA_475da6df => null()
     end if
   end subroutine
 
@@ -99,7 +101,7 @@ contains
 
   recursive function NullRotationAnimationFactory_jm_getFactoryInstance_0() result(jresult)
     class(NullRotationAnimationFactory), pointer :: jresult
-        jresult => NullRotationAnimationFactory_jstatic_NULL_ROTATION_ANIMATION_FACTORY()
+        jresult => NullRotationAnimationFactory_jstatic_NULL_ROTATION_ANI_8d52b66b()
         return
   end function
 

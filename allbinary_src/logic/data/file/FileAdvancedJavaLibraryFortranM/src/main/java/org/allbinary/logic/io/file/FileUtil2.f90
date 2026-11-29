@@ -1,91 +1,109 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file
-unit FileUtil2;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file
+module FileUtil2_m
+  use JR_m
+  use LogUtil_m
+  use AbFileInputStream_m
+  use StreamUtil_m
+  use CommonStrings_m
+  use BasicArrayList_m
+  use SimpleFileUtil_m
+  use AbFile_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: FileUtil2
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(StreamUtil), pointer :: f_streamUtil => null()
+  contains
+    procedure :: jm_loadFileAsList_3 => FileUtil2_jm_loadFileAsList_3
+  end type
 
-interface
+  class(FileUtil2), pointer, save :: FileUtil2_jcell_instance => null()
+  logical, save :: FileUtil2_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, StreamUtil, CommonStrings, BasicArrayList, AbFile;
+contains
 
-type
-  {AB:TYPES}
-  TFileUtil2 = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    streamUtil: TStreamUtil;
-    class var instance: TFileUtil2;
-    procedure InitFields;
-        class function getInstance: TFileUtil2; static;
-        constructor Create;
-        function loadFileAsList(file_: TAbFile; max: Integer; byteArray1: TArray<ShortInt>): TBasicArrayList; virtual;
-  end;
+  function FileUtil2_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FileUtil2), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FileUtil2)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  SimpleFileUtil, AbFileInputStream;
+  function FileUtil2_jstatic_instance() result(jresult)
+    class(FileUtil2), pointer :: jresult
+    if (.not. FileUtil2_jset_instance) then
+      FileUtil2_jset_instance = .true.
+      FileUtil2_jcell_instance => FileUtil2_jnew_0()
+    end if
+    jresult => FileUtil2_jcell_instance
+  end function
 
+  subroutine FileUtil2_jsetstatic_instance(jvalue)
+    class(FileUtil2), target, optional :: jvalue
+    FileUtil2_jset_instance = .true.
+    if (present(jvalue)) then
+      FileUtil2_jcell_instance => jvalue
+    else
+      FileUtil2_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function FileUtil2_jnew_0() result(this)
+    class(FileUtil2), pointer :: this
+    allocate(this)
+    this%jclass = 'FileUtil2'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_streamUtil => StreamUtil_jm_getInstance_0()
+        continue
+  end function
 
-procedure TFileUtil2.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.streamUtil := TStreamUtil.getInstance();
-end;
-    
+  recursive function FileUtil2_jm_getInstance_0() result(jresult)
+    class(FileUtil2), pointer :: jresult
+        jresult => FileUtil2_jstatic_instance()
+        return
+  end function
 
-class function TFileUtil2.getInstance: TFileUtil2;
-begin
-        Exit(TFileUtil2.instance);
-end;
-    
-
-constructor TFileUtil2.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-function TFileUtil2.loadFileAsList(file_: TAbFile; max: Integer; byteArray1: TArray<ShortInt>): TBasicArrayList;
-var
-  inputStream: TAbFileInputStream;
-begin
-        inputStream := nil;
-        try
-            inputStream := TAbFileInputStream.createFromAbFile(file_);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.ADD, TJava.Box(e));
-            end;
-        end;
-        Exit(TSimpleFileUtil.getInstance().loadFileAsList(inputStream, max, byteArray1));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TFileUtil2.instance := TFileUtil2.Create();
-  {AB:END}
-
-end.
+  recursive function FileUtil2_jm_loadFileAsList_3(this, j_file, j_max, j_byteArray1) result(jresult)
+    class(FileUtil2), target :: this
+    class(AbFile), target, optional :: j_file
+    integer(4), value :: j_max
+    integer(4) :: j_byteArray1(:)
+    class(BasicArrayList), pointer :: jresult
+    class(AbFileInputStream), pointer :: j_inputStream
+    class(SimpleFileUtil), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_inputStream => null()
+        continue ! try
+            j_inputStream => AbFileInputStream_jm_createFromAbFile_1(j_file)
+        jtemp1 => SimpleFileUtil_jm_getInstance_0()
+        jresult => jtemp1%jm_loadFileAsList_3(j_inputStream, j_max, j_byteArray1)
+        return
+  end function
+end module FileUtil2_m
 

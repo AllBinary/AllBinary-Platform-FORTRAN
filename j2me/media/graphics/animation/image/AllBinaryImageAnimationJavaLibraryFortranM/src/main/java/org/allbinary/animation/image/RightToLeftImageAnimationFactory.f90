@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module RightToLeftImageAnimationFactory_m
   use JR_m
+  use Image_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use PrimitiveIntUtil_m
@@ -57,6 +58,7 @@ contains
     integer(4), value :: j_instanceId
     class(Animation), pointer :: jresult
     class(Image), pointer :: j_scaledImage
+    logical :: jsc_N68128
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -64,8 +66,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scaledImage => this%f_animationFactoryImageScaleUtil%jm_createImage_5(this%jm_getImage_0(), this%f_animationFactoryInitializationVisitor%f_width, this%f_animationFactoryInitializationVisitor%f_height, this%f_scaleProperties%f_scaleWidth, this%f_scaleProperties%f_scaleHeight)
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+        jsc_N68128 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N68128) then
+            jsc_N68128 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N68128) then
             call this%f_animationFactoryImageScaleUtil%jm_processAdjust_1(this)
             jresult => AdjustedRightToLeftImageAnimation_jnew_4(j_scaledImage, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
             return

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration.persistance
 module NullRecordFilter_m
   use JR_m
+  use RecordFilter_m
   implicit none
 
   type, extends(RecordFilter) :: NullRecordFilter

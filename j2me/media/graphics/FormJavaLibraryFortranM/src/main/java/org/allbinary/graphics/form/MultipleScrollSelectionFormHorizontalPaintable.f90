@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.form
 module MultipleScrollSelectionFormHorizontalPaintable_m
   use JR_m
+  use Graphics_m
   use ABCustomItem_m
   use ItemIndexPaintable_m
   use MultipleScrollSelectionHorizontalForm_m

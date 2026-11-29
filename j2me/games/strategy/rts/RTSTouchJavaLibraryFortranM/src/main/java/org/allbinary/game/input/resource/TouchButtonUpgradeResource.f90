@@ -1,59 +1,78 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2007 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input.resource
-unit TouchButtonUpgradeResource;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2007 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.input.resource
+module TouchButtonUpgradeResource_m
+  use JR_m
+  use TouchButtonResource_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(TouchButtonResource) :: TouchButtonUpgradeResource
+  end type
 
-interface
+  class(TouchButtonResource), pointer, save :: TouchButtonUpgradeResource_jcell_instance => null()
+  logical, save :: TouchButtonUpgradeResource_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TouchButtonResource;
+contains
 
-type
-  {AB:TYPES}
-  TTouchButtonUpgradeResource = class(TTouchButtonResource)
-  public
-    class var instance: TTouchButtonResource;
-        class function getInstance: TTouchButtonResource; static;
-        constructor Create;
-  end;
+  function TouchButtonUpgradeResource_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TouchButtonUpgradeResource), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TouchButtonUpgradeResource)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function TouchButtonUpgradeResource_jstatic_instance() result(jresult)
+    class(TouchButtonResource), pointer :: jresult
+    if (.not. TouchButtonUpgradeResource_jset_instance) then
+      TouchButtonUpgradeResource_jset_instance = .true.
+      TouchButtonUpgradeResource_jcell_instance => TouchButtonUpgradeResource_jnew_0()
+    end if
+    jresult => TouchButtonUpgradeResource_jcell_instance
+  end function
 
-{AB:CODE}
-    
+  subroutine TouchButtonUpgradeResource_jsetstatic_instance(jvalue)
+    class(TouchButtonResource), target, optional :: jvalue
+    TouchButtonUpgradeResource_jset_instance = .true.
+    if (present(jvalue)) then
+      TouchButtonUpgradeResource_jcell_instance => jvalue
+    else
+      TouchButtonUpgradeResource_jcell_instance => null()
+    end if
+  end subroutine
 
-class function TTouchButtonUpgradeResource.getInstance: TTouchButtonResource;
-begin
-        Exit(TTouchButtonUpgradeResource.instance);
-end;
-    
+  recursive function TouchButtonUpgradeResource_jnew_0() result(this)
+    class(TouchButtonUpgradeResource), pointer :: this
+    allocate(this)
+    this%jclass = 'TouchButtonUpgradeResource'
+        continue ! super()
+  end function
 
-constructor TTouchButtonUpgradeResource.Create;
-begin
-        inherited Create('/touch_button_upgrade_64_by_64.png', '/touch_button_upgrade_hint_64_by_64.png');
-end;
+  recursive function TouchButtonUpgradeResource_jm_getInstance_0() result(jresult)
+    class(TouchButtonResource), pointer :: jresult
+        jresult => TouchButtonUpgradeResource_jstatic_instance()
+        return
+  end function
+end module TouchButtonUpgradeResource_m
 
-initialization
-  {AB:INITIALIZATION}
-  TTouchButtonUpgradeResource.instance := TTouchButtonUpgradeResource.Create();
-  {AB:END}
-
-end.
+function TouchButtonUpgradeResource_jnew_0_jext() result(this)
+  use TouchButtonUpgradeResource_m, only: JObject, TouchButtonUpgradeResource_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => TouchButtonUpgradeResource_jnew_0()
+end function
 

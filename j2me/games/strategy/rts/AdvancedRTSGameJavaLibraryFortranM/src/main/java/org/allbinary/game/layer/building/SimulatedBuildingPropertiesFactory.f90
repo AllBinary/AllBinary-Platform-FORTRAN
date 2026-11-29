@@ -1,101 +1,135 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer.building
-unit SimulatedBuildingPropertiesFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer.building
+module SimulatedBuildingPropertiesFactory_m
+  use JR_m
+  use DamageFloaters_m
+  use TrackingEvent_m
+  use TrackingEventHandler_m
+  use NullPaintable_m
+  use Paintable_m
+  use StdUtil_m
+  use ABHashtable_m
+  use BuildingPropertiesFactory_m
+  use BuildingLayer_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(BuildingPropertiesFactory) :: SimulatedBuildingPropertiesFactory
+  contains
+    procedure :: jm_getEfficiencyPerLevel_1 => SimulatedBuildingPropertiesFactory_jm_getEfficiencyPerLevel_1
+    procedure :: jm_getDamageFloaters_1 => SimulatedBuildingPropertiesFactory_jm_getDamageFloaters_1
+    procedure :: jm_getHealthBar_1 => SimulatedBuildingPropertiesFactory_jm_getHealthBar_1
+    procedure :: jm_getHashtable_0 => SimulatedBuildingPropertiesFactory_jm_getHashtable_0
+    procedure :: jm_getTrackingEvent_1 => SimulatedBuildingPropertiesFactory_jm_getTrackingEvent_1
+  end type
 
-interface
+  class(SimulatedBuildingPropertiesFactory), pointer, save :: SimulatedBuildingPropertiesFactory_jcell_instanceC => null()
+  logical, save :: SimulatedBuildingPropertiesFactory_jset_instanceC = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DamageFloaters, TrackingEvent, Paintable, ABHashtable, BuildingLayer, BuildingPropertiesFactory;
+contains
 
-type
-  {AB:TYPES}
-  TSimulatedBuildingPropertiesFactory = class(TBuildingPropertiesFactory)
-  public
-    class var instanceC: TSimulatedBuildingPropertiesFactory;
-    constructor Create;
-        class function getInstance: TSimulatedBuildingPropertiesFactory; static;
-        function getEfficiencyPerLevel(buildingLayer_: TBuildingLayer): Integer; override;
-        function getDamageFloaters(buildingLayer_: TBuildingLayer): TDamageFloaters; override;
-        function getHealthBar(buildingLayer_: TBuildingLayer): TPaintable; override;
-        function getHashtable: TABHashtable<TObject, TObject>; override;
-        function getTrackingEvent(buildingLayer_: TBuildingLayer): TTrackingEvent; override;
-  end;
+  function SimulatedBuildingPropertiesFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SimulatedBuildingPropertiesFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SimulatedBuildingPropertiesFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  TrackingEventHandler, NullPaintable, StdUtil;
+  function SimulatedBuildingPropertiesFactory_jstatic_instanceC() result(jresult)
+    class(SimulatedBuildingPropertiesFactory), pointer :: jresult
+    if (.not. SimulatedBuildingPropertiesFactory_jset_instanceC) then
+      SimulatedBuildingPropertiesFactory_jset_instanceC = .true.
+      SimulatedBuildingPropertiesFactory_jcell_instanceC => SimulatedBuildingPropertiesFactory_jnew_0()
+    end if
+    jresult => SimulatedBuildingPropertiesFactory_jcell_instanceC
+  end function
 
+  subroutine SimulatedBuildingPropertiesFactory_jsetstatic_instanceC(jvalue)
+    class(SimulatedBuildingPropertiesFactory), target, optional :: jvalue
+    SimulatedBuildingPropertiesFactory_jset_instanceC = .true.
+    if (present(jvalue)) then
+      SimulatedBuildingPropertiesFactory_jcell_instanceC => jvalue
+    else
+      SimulatedBuildingPropertiesFactory_jcell_instanceC => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function SimulatedBuildingPropertiesFactory_jnew_0() result(this)
+    class(SimulatedBuildingPropertiesFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'SimulatedBuildingPropertiesFactory'
+  end function
 
-constructor TSimulatedBuildingPropertiesFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getInstance_0() result(jresult)
+    class(SimulatedBuildingPropertiesFactory), pointer :: jresult
+        jresult => SimulatedBuildingPropertiesFactory_jstatic_instanceC()
+        return
+  end function
 
-class function TSimulatedBuildingPropertiesFactory.getInstance: TSimulatedBuildingPropertiesFactory;
-begin
-        Exit(TSimulatedBuildingPropertiesFactory.instanceC);
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getEfficiencyPerLevel_1(this, j_buildingLayer) result(jresult)
+    class(SimulatedBuildingPropertiesFactory), target :: this
+    class(BuildingLayer), target, optional :: j_buildingLayer
+    integer(4) :: jresult
+        jresult = 0
+        return
+  end function
 
-function TSimulatedBuildingPropertiesFactory.getEfficiencyPerLevel(buildingLayer_: TBuildingLayer): Integer;
-begin
-        Exit(0);
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getDamageFloaters_1(this, j_buildingLayer) result(jresult)
+    class(SimulatedBuildingPropertiesFactory), target :: this
+    class(BuildingLayer), target, optional :: j_buildingLayer
+    class(DamageFloaters), pointer :: jresult
+    class(DamageFloaters), pointer :: j_damageFloaters
+        j_damageFloaters => DamageFloaters_jm_getInstance_0()
+        this%f_damageFloatersPaintableInterface => j_damageFloaters
+        jresult => j_damageFloaters
+        return
+  end function
 
-function TSimulatedBuildingPropertiesFactory.getDamageFloaters(buildingLayer_: TBuildingLayer): TDamageFloaters;
-var
-  damageFloaters_: TDamageFloaters;
-begin
-        damageFloaters_ := TDamageFloaters.getInstance();
-        Self.damageFloatersPaintableInterface := damageFloaters_;
-        Exit(damageFloaters_);
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getHealthBar_1(this, j_buildingLayer) result(jresult)
+    class(SimulatedBuildingPropertiesFactory), target :: this
+    class(BuildingLayer), target, optional :: j_buildingLayer
+    class(Paintable), pointer :: jresult
+        jresult => NullPaintable_jm_getInstance_0()
+        return
+  end function
 
-// throws Exception
-function TSimulatedBuildingPropertiesFactory.getHealthBar(buildingLayer_: TBuildingLayer): TPaintable;
-begin
-        Exit(TNullPaintable.getInstance());
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getHashtable_0(this) result(jresult)
+    class(SimulatedBuildingPropertiesFactory), target :: this
+    class(ABHashtable), pointer :: jresult
+    class(StdUtil), pointer :: jtemp1
+        jtemp1 => StdUtil_jm_getInstance_0()
+        jresult => jtemp1%f_NULL_TABLE
+        return
+  end function
 
-function TSimulatedBuildingPropertiesFactory.getHashtable: TABHashtable<TObject, TObject>;
-begin
-        Exit(TStdUtil.getInstance().NULL_TABLE);
-end;
-    
+  recursive function SimulatedBuildingPropertiesFactory_jm_getTrackingEvent_1(this, j_buildingLayer) result(jresult)
+    class(SimulatedBuildingPropertiesFactory), target :: this
+    class(BuildingLayer), target, optional :: j_buildingLayer
+    class(TrackingEvent), pointer :: jresult
+        jresult => TrackingEvent_jnew_1(TrackingEventHandler_jm_getInstance_0())
+        return
+  end function
+end module SimulatedBuildingPropertiesFactory_m
 
-function TSimulatedBuildingPropertiesFactory.getTrackingEvent(buildingLayer_: TBuildingLayer): TTrackingEvent;
-begin
-        Exit(TTrackingEvent.Create(TJava.Box(TTrackingEventHandler.getInstance())));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TSimulatedBuildingPropertiesFactory.instanceC := TSimulatedBuildingPropertiesFactory.Create();
-  {AB:END}
-
-end.
+function SimulatedBuildingPropertiesFactory_jnew_0_jext() result(this)
+  use SimulatedBuildingPropertiesFactory_m, only: JObject, SimulatedBuildingPropertiesFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => SimulatedBuildingPropertiesFactory_jnew_0()
+end function
 

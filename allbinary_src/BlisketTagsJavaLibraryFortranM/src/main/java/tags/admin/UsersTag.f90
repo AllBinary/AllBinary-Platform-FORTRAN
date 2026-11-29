@@ -1,93 +1,98 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package tags.admin
+module UsersTag_m
+  use JR_m
+  use UserRoleData_m
+  use AbResponseHandler_m
+  use StoreValidationTransformTag_m
+  use GLOBALS2_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package tags.admin
-unit UsersTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreValidationTransformTag;
-
-type
-  {AB:TYPES}
-  TUsersTag = class(TStoreValidationTransformTag)
-  public
-    role: string;
-    procedure InitFields;
-        constructor Create;
-        procedure setRole(value: string); virtual;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  UserRoleData, AbResponseHandler;
+  type, extends(StoreValidationTransformTag) :: UsersTag
+    character(len=:), allocatable :: f_role
+  contains
+    procedure :: jm_setRole_1 => UsersTag_jm_setRole_1
+    procedure :: jm_doStartTag_0 => UsersTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUsersTag.InitFields;
-begin
-  
-end;
+  function UsersTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UsersTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UsersTag)
+      jresult => object
+    end select
+  end function
+
+  recursive function UsersTag_jnew_0() result(this)
+    class(UsersTag), pointer :: this
+    allocate(this)
+    this%jclass = 'UsersTag'
+    this%f_role = ''
     
+        continue
+  end function
 
-constructor TUsersTag.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive subroutine UsersTag_jm_setRole_1(this, j_value)
+    class(UsersTag), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_role = j_value
+  end subroutine
 
-procedure TUsersTag.setRole(value: string);
-begin
-        Self.role := value;
-end;
-    
+  recursive function UsersTag_jm_doStartTag_0(this) result(jresult)
+    class(UsersTag), target :: this
+    integer(4) :: jresult
+    class(HashMap), pointer :: jtemp1
+    character(len=:), allocatable :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_setName_1('Admin Users View')
+            call this%jm_setObjectFile_1('views.admin.user.UsersValidationView')
+            if (associated(this%jm_getCommand_0())) then
+                jtemp1 => this%jm_getPropertiesHashMap_0()
+                jdiscardRef => jtemp1%jm_put_2(UserRoleData_jstatic_NAME(), this%f_role)
+                jtemp2 = this%jm_getCommand_0()
+                if ((JR_compareTo(jtemp2, GLOBALS2_jstatic_VIEW()) == 0)) then
+                    continue
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+                jresult = this%StoreValidationTransformTag%jm_doStartTag_0()
+                return
+            end if
+            error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module UsersTag_m
 
-// throws JspTagException
-function TUsersTag.doStartTag: Integer;
-begin
-        try
-            Self.setName('Admin Users View');
-            Self.setObjectFile('views.admin.user.UsersValidationView');
-            if not TJava.IsNull(Self.getCommand()) then begin
-                Self.getPropertiesHashMap().put(TUserRoleData.NAME, Self.role);
-                if (Self.getCommand().compareTo(Torg.allbinary.globals.GLOBALS2.VIEW)) = (0) then begin
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Command: ' + TJava.ToString(Self.getCommand()));
-                end;
-                Exit(inherited doStartTag());
-            end;
-            raise SysUtils.Exception.Create('Command Null');
-        except
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function UsersTag_jnew_0_jext() result(this)
+  use UsersTag_m, only: JObject, UsersTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => UsersTag_jnew_0()
+end function
 

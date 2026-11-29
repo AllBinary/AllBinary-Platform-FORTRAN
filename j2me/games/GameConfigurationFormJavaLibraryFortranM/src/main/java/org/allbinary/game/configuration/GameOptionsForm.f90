@@ -14,6 +14,11 @@
 ! package org.allbinary.game.configuration
 module GameOptionsForm_m
   use JR_m
+  use Choice_m
+  use Command_m
+  use CommandListener_m
+  use Item_m
+  use TextField_m
   use MIDPUtil_m
   use GameCommandsFactory_m
   use GameFeatureChoiceGroups_m
@@ -83,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameOptionsForm'
     this%f_meUtil => MIDPUtil_jm_getInstance_0()
@@ -109,6 +115,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CommandForm%jm_close_0()
         call this%jm_save_1(j_abeClientInformation)
   end subroutine
@@ -129,6 +136,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => OrientationData_jm_getInstance_0()
         j_key = jtemp3%f_ORIENTATION_SENSOR_INPUT
         jtemp4 => GameFeatureChoiceGroups_jm_getExclusiveInstance_0()
@@ -161,6 +169,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_hashtable => GameConfigurationTextInput_jm_getHashtable_0()
         j_size = j_hashtable%jm_size_0()
         jtemp6 => HashtableUtil_jm_getInstance_0()
@@ -171,7 +180,7 @@ contains
         do while ((j_index < j_size))
             j_gameConfigurationTextInput => GameConfigurationTextInput_jcast(j_hashtable%jm_get_1(j_objectArray((j_index) + 1)%v))
             j_textField => TextField_jnew_4(j_gameConfigurationTextInput%jm_getLabel_0(), j_gameConfigurationTextInput%jm_getText_0(), 30, TextField_jstatic_ANY())
-            call this%f_meUtil%jm_appendItem_2(this, j_textField)
+            jdiscardInt = this%f_meUtil%jm_appendItem_2(this, j_textField)
             j_index = j_index + 1
         end do
   end subroutine
@@ -198,6 +207,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'addConfiguration'
         j_NAME = 'Name: '
         jtemp7 => GameConfigurationSingleton_jm_getInstance_0()
@@ -218,7 +228,7 @@ contains
             j_gauge => GameConfigurationGauge_jnew_1(j_gameConfiguration)
             call j_gauge%jm_setDefaultCommand_1(j_GAUGE_CHANGE)
             call j_gauge%jm_setItemCommandListener_1(GameFeatureItemCommandListener_jnew_1(this))
-            call this%f_meUtil%jm_appendItem_2(this, j_gauge)
+            jdiscardInt = this%f_meUtil%jm_appendItem_2(this, j_gauge)
             j_index = j_index + 1
         end do
   end subroutine
@@ -234,6 +244,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         call this%jm_removeAllCommands_0()
         call this%jm_addCommand_1(j_gameCommandsFactory%f_CLOSE_OPTIONS)
@@ -257,7 +268,7 @@ contains
     class(GameConfigurationUtil), pointer :: jtemp12
     class(StdUtil), pointer :: jtemp13
     class(GameConfigurationCentral), pointer :: jtemp14
-    class(Integer), pointer :: jtemp15
+    integer(4) :: jtemp15
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -265,6 +276,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%jm_size_0()
         continue
         j_index = 0
@@ -284,8 +296,8 @@ contains
         j_hashtable => jtemp13%jm_createHashtable_0()
         jtemp14 => GameConfigurationCentral_jm_getInstance_0()
         j_SCALE => jtemp14%f_SCALE
-        jtemp15 => j_SCALE%jm_getValue_0()
-        jdiscardRef => j_hashtable%jm_put_2(j_SCALE%jm_getName_0(), JR_intString(jtemp15%jm_intValue_0()))
+        jtemp15 = j_SCALE%jm_getValue_0()
+        jdiscardRef => j_hashtable%jm_put_2(j_SCALE%jm_getName_0(), JR_intString(int(jtemp15, 4)))
         j_keyValuePersistance => GameConfigurationPersistanceSingleton_jm_getInstance_0()
         call j_keyValuePersistance%jm_clear_0()
         call j_keyValuePersistance%jm_loadAll_1(j_abeClientInformation)

@@ -1,165 +1,223 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.configuration
+module InputAutomationModuleConfigurations_m
+  use JR_m
+  use File_m
+  use FileInputStream_m
+  use HashMap_m
+  use List_m
+  use DomDocumentHelper_m
+  use InputAutomationModuleData_m
+  use NewInputAutomationModulesData_m
+  use LogUtil_m
+  use AbeClientInformationInterface_m
+  use Document_m
+  use Node_m
+  use NodeList_m
+  use InputAutomationModuleConfiguration_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.configuration
-unit InputAutomationModuleConfigurations;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface, Document, InputAutomationModuleConfiguration;
-
-type
-  {AB:TYPES}
-  TInputAutomationModuleConfigurations = class(TObject)
-  public
-    logUtil: TLogUtil;
-    hashMap: TJavaHashMap<TObject, TObject>;
-    procedure InitFields;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; file_: TFile); overload;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; document_: TDocument); overload;
-        constructor Create(inputAutomationModuleConfigurationList: IList<TInputAutomationModuleConfiguration>); overload;
-        constructor Create; overload;
-        procedure add(inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration); virtual;
-        procedure remove(inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration); virtual;
-        function getHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        procedure setHashMap(hashMap_: TJavaHashMap<TObject, TObject>); virtual;
-  end;
-
-implementation
-uses
-  DomDocumentHelper, InputAutomationModuleData, NewInputAutomationModulesData, Node, NodeList;
+  type, extends(JObject) :: InputAutomationModuleConfigurations
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(HashMap), pointer :: f_hashMap => null()
+  contains
+    procedure :: jm_add_1 => InputAutomationModuleConfigurations_jm_add_1
+    procedure :: jm_remove_1 => InputAutomationModuleConfigurations_jm_remove_1
+    procedure :: jm_getHashMap_0 => InputAutomationModuleConfigurations_jm_getHashMap_0
+    procedure :: jm_setHashMap_1 => InputAutomationModuleConfigurations_jm_setHashMap_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInputAutomationModuleConfigurations.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function InputAutomationModuleConfigurations_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationModuleConfigurations), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationModuleConfigurations)
+      jresult => object
+    end select
+  end function
+
+  recursive function InputAutomationModuleConfigurations_jnew_2(j_abeClientInformation, j_file) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(File), target, optional :: j_file
+    class(InputAutomationModuleConfigurations), pointer :: this
+    integer(4), allocatable :: j_bytes(:)
+    class(FileInputStream), pointer :: j_idFile
+    integer(4) :: j_length
+    character(len=:), allocatable :: j_data
+    integer(4) :: j_endIndex
+    class(Document), pointer :: j_document
+    class(NodeList), pointer :: j_nodeList
+    class(NodeList), pointer :: j_nameNodeList
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfigurations'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        call this%jm_setHashMap_1(HashMap_jnew_0())
+        j_bytes = JR_newIntArray(100000)
+        j_idFile => FileInputStream_jnew_1(j_file)
+        j_length = j_idFile%jm_read_1(j_bytes)
+        j_data = JR_fromBytes(j_bytes)
+        j_endIndex = JR_lastIndexOf(j_data, iachar('>'))
+        j_document => DomDocumentHelper_jm_create_1(JR_substring(j_data, 0, (j_endIndex + 1)))
+        j_nodeList => j_document%jm_getElementsByTagName_1(NewInputAutomationModulesData_jstatic_NAME())
+        if ((j_nodeList%jm_getLength_0() > 0)) then
+            j_nameNodeList => j_document%jm_getElementsByTagName_1(InputAutomationModuleData_jstatic_NAME())
+            call this%f_logUtil%jm_putF_3(('Number Of Module(s) Specified: ' // j_nameNodeList%jm_getLength_0()), this, 'Contructor')
+            j_index = 0
+            do while ((j_index < j_nameNodeList%jm_getLength_0()))
+                j_node => j_nameNodeList%jm_item_1(j_index)
+                call this%jm_add_1(InputAutomationModuleConfiguration_jnew_2(j_abeClientInformation, j_node))
+                j_index = j_index + 1
+            end do
+        end if
+  end function
 
-constructor TInputAutomationModuleConfigurations.Create(abeClientInformation: IAbeClientInformationInterface; file_: TFile);
-var
-  bytes: TArray<ShortInt>;
-  idFile: TFileInputStream;
-  length: Integer;
-  data: string;
-  endIndex: Integer;
-  document_: TDocument;
-  nodeList_: TNodeList;
-  nameNodeList: TNodeList;
-  node_: TNode;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        Self.setHashMap(TJavaHashMap<TObject, TObject>.Create());
-        bytes := TJava.NewArray<ShortInt>(100000);
-        idFile := TFileInputStream.Create(file_);
-        length := idFile.read(bytes);
-        data := TJava.NewString(bytes);
-        endIndex := (RPos(TJava.ToString('>'), data) - 1);
-        document_ := TDomDocumentHelper.create_(Copy(data, (0) + 1, ((endIndex) + (1)) - (0)));
-        nodeList_ := document_.getElementsByTagName(TNewInputAutomationModulesData.NAME);
-        if (nodeList_.getLength()) > (0) then begin
-            nameNodeList := document_.getElementsByTagName(TInputAutomationModuleData.NAME);
-            Self.logUtil.putF('Number Of Module(s) Specified: ' + TJava.ToString(nameNodeList.getLength()), TJava.Box(Self), 'Contructor');
-            for index := 0 to nameNodeList.getLength() - 1 do begin
-                node_ := nameNodeList.item(index);
-                Self.add(TInputAutomationModuleConfiguration.Create(abeClientInformation, node_));
-            end;
-        end;
-end;
+  recursive function InputAutomationModuleConfigurations_jnew_2b(j_abeClientInformation, j_document) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(Document), target, optional :: j_document
+    class(InputAutomationModuleConfigurations), pointer :: this
+    class(NodeList), pointer :: j_nameNodeList
+    class(Node), pointer :: j_node
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfigurations'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        call this%jm_setHashMap_1(HashMap_jnew_0())
+        j_nameNodeList => j_document%jm_getElementsByTagName_1(InputAutomationModuleData_jstatic_NAME())
+        call this%f_logUtil%jm_putF_3(('Number Of Module(s) Specified: ' // j_nameNodeList%jm_getLength_0()), this, 'Contructor')
+        j_index = 0
+        do while ((j_index < j_nameNodeList%jm_getLength_0()))
+            j_node => j_nameNodeList%jm_item_1(j_index)
+            call this%jm_add_1(InputAutomationModuleConfiguration_jnew_2(j_abeClientInformation, j_node))
+            j_index = j_index + 1
+        end do
+  end function
 
-constructor TInputAutomationModuleConfigurations.Create(abeClientInformation: IAbeClientInformationInterface; document_: TDocument);
-var
-  nameNodeList: TNodeList;
-  node_: TNode;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        Self.setHashMap(TJavaHashMap<TObject, TObject>.Create());
-        nameNodeList := document_.getElementsByTagName(TInputAutomationModuleData.NAME);
-        Self.logUtil.putF('Number Of Module(s) Specified: ' + TJava.ToString(nameNodeList.getLength()), TJava.Box(Self), 'Contructor');
-        for index := 0 to nameNodeList.getLength() - 1 do begin
-            node_ := nameNodeList.item(index);
-            Self.add(TInputAutomationModuleConfiguration.Create(abeClientInformation, node_));
-        end;
-end;
+  recursive function InputAutomationModuleConfigurations_jnew_1(j_inputAutomationModuleConfigurationList) result(this)
+    class(JObject), target, optional :: j_inputAutomationModuleConfigurationList
+    class(InputAutomationModuleConfigurations), pointer :: this
+    integer(4) :: j_size
+    class(InputAutomationModuleConfiguration), pointer :: j_inputAutomationModuleConfiguration
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfigurations'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        call this%jm_setHashMap_1(HashMap_jnew_0())
+        j_size = j_inputAutomationModuleConfigurationList%jm_size_0()
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_inputAutomationModuleConfiguration => j_inputAutomationModuleConfigurationList%jm_get_1(j_index)
+            call this%jm_add_1(j_inputAutomationModuleConfiguration)
+            j_index = j_index + 1
+        end do
+  end function
 
-constructor TInputAutomationModuleConfigurations.Create(inputAutomationModuleConfigurationList: IList<TInputAutomationModuleConfiguration>);
-var
-  size: Integer;
-  inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        Self.setHashMap(TJavaHashMap<TObject, TObject>.Create());
-        size := inputAutomationModuleConfigurationList.size();
-        
-        for index := 0 to size - 1 do begin
-            inputAutomationModuleConfiguration_ := inputAutomationModuleConfigurationList.get(index);
-            Self.add(inputAutomationModuleConfiguration_);
-        end;
-end;
+  recursive function InputAutomationModuleConfigurations_jnew_0() result(this)
+    class(InputAutomationModuleConfigurations), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InputAutomationModuleConfigurations'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        call this%jm_setHashMap_1(HashMap_jnew_0())
+  end function
 
-constructor TInputAutomationModuleConfigurations.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.setHashMap(TJavaHashMap<TObject, TObject>.Create());
-end;
-    
+  recursive subroutine InputAutomationModuleConfigurations_jm_add_1(this, j_inputAutomationModuleConfiguration)
+    class(InputAutomationModuleConfigurations), target :: this
+    class(InputAutomationModuleConfiguration), target, optional :: j_inputAutomationModuleConfiguration
+    class(HashMap), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => this%jm_getHashMap_0()
+        jdiscardRef => jtemp1%jm_put_2(j_inputAutomationModuleConfiguration%jm_getClassName_0(), j_inputAutomationModuleConfiguration)
+  end subroutine
 
-procedure TInputAutomationModuleConfigurations.add(inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration);
-begin
-        Self.getHashMap().put(inputAutomationModuleConfiguration_.getClassName(), inputAutomationModuleConfiguration_);
-end;
-    
+  recursive subroutine InputAutomationModuleConfigurations_jm_remove_1(this, j_inputAutomationModuleConfiguration)
+    class(InputAutomationModuleConfigurations), target :: this
+    class(InputAutomationModuleConfiguration), target, optional :: j_inputAutomationModuleConfiguration
+    class(HashMap), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp2 => this%jm_getHashMap_0()
+        jdiscardRef => jtemp2%jm_remove_1(j_inputAutomationModuleConfiguration%jm_getClassName_0())
+  end subroutine
 
-procedure TInputAutomationModuleConfigurations.remove(inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration);
-begin
-        Self.getHashMap().remove(inputAutomationModuleConfiguration_.getClassName());
-end;
-    
+  recursive function InputAutomationModuleConfigurations_jm_getHashMap_0(this) result(jresult)
+    class(InputAutomationModuleConfigurations), target :: this
+    class(HashMap), pointer :: jresult
+        jresult => this%f_hashMap
+        return
+  end function
 
-function TInputAutomationModuleConfigurations.getHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        Exit(Self.hashMap);
-end;
-    
-
-procedure TInputAutomationModuleConfigurations.setHashMap(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-        Self.hashMap := hashMap_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine InputAutomationModuleConfigurations_jm_setHashMap_1(this, j_hashMap)
+    class(InputAutomationModuleConfigurations), target :: this
+    class(HashMap), target, optional :: j_hashMap
+        this%f_hashMap => j_hashMap
+  end subroutine
+end module InputAutomationModuleConfigurations_m
 

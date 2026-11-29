@@ -14,6 +14,8 @@
 ! package org.allbinary.game.part
 module CountedLayersHudPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use PickedUpLayerInterfaceFactoryInterface_m
   use DisplayInfoSingleton_m
   use MyFontProcessor_m
@@ -44,7 +46,7 @@ module CountedLayersHudPaintable_m
   type, extends(UpdateMyFontInterface) :: CountedLayersHudPaintable_jas_UpdateMyFontInterface
     class(CountedLayersHudPaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => CountedLayersHudPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => CountedLayersHudPaintable_jas_UpdateMyFontInterface_jm_6e38b4e4
   end type
 
   integer(4), save :: CountedLayersHudPaintable_jcell_XXStringWidth
@@ -60,6 +62,8 @@ contains
     select type (object)
     class is (CountedLayersHudPaintable)
       jresult => object
+    class is (CountedLayersHudPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -71,7 +75,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CountedLayersHudPaintable_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine CountedLayersHudPaintable_jas_UpdateMyFontInterface_jm_6e38b4e4(this, j_graphics)
     class(CountedLayersHudPaintable_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -107,7 +111,7 @@ contains
     
     
     
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(CountedLayersHudPaintable_jas_UpdateMyFontInterface_jnew(this))
     
         this%f_partInterfaceArray = j_partInterfaceArray
         this%f_startIndex = j_startIndex
@@ -153,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_lastWidth = this%f_displayInfoSingleton%jm_getLastWidth_0()
         j_widthEdge = (j_lastWidth - this%f_dropSize)

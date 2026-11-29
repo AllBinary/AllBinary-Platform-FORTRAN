@@ -1,72 +1,126 @@
-// Generated Code Do Not Modify
-// package org.platform.opengl
-unit OpenGLGLU;
+! Generated Code Do Not Modify
+! package org.platform.opengl
+module OpenGLGLU_m
+  use JR_m
+  use GL10_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLGLU
+  contains
+    procedure :: jm_gluLookAt_10 => OpenGLGLU_jm_gluLookAt_10
+    procedure :: jm_gluProject_12 => OpenGLGLU_jm_gluProject_12
+    procedure :: jm_gluUnProject_12 => OpenGLGLU_jm_gluUnProject_12
+    procedure :: jm_glFrustumf_7 => OpenGLGLU_jm_glFrustumf_7
+  end type
 
-interface
+  class(OpenGLGLU), pointer, save :: OpenGLGLU_jcell_instance => null()
+  logical, save :: OpenGLGLU_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL10;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLGLU = class(TObject)
-  public
-    class var instance: TOpenGLGLU;
-    constructor Create;
-        class function getInstance: TOpenGLGLU; static;
-        procedure gluLookAt(gl: IGL10; eyeX: Single; eyeY: Single; eyeZ: Single; centerX: Single; centerY: Single; centerZ: Single; upX: Single; upY: Single; upZ: Single); virtual;
-        function gluProject(gl: IGL10; objX: Single; objY: Single; objZ: Single; model: TArray<Single>; modelOffset: Integer; project: TArray<Single>; projectOffset: Integer; view: TArray<Integer>; viewOffset: Integer; win: TArray<Single>; winOffset: Integer): Integer; virtual;
-        function gluUnProject(gl: IGL10; winX: Single; winY: Single; winZ: Single; model: TArray<Single>; modelOffset: Integer; project: TArray<Single>; projectOffset: Integer; view: TArray<Integer>; viewOffset: Integer; obj: TArray<Single>; objOffset: Integer): Integer; virtual;
-        procedure glFrustumf(gl: IGL10; lt: Single; rt: Single; btm: Single; top: Single; zNear: Single; zFar: Single); virtual;
-  end;
+  function OpenGLGLU_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLGLU), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLGLU)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function OpenGLGLU_jstatic_instance() result(jresult)
+    class(OpenGLGLU), pointer :: jresult
+    if (.not. OpenGLGLU_jset_instance) then
+      OpenGLGLU_jset_instance = .true.
+      OpenGLGLU_jcell_instance => OpenGLGLU_jnew_0()
+    end if
+    jresult => OpenGLGLU_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine OpenGLGLU_jsetstatic_instance(jvalue)
+    class(OpenGLGLU), target, optional :: jvalue
+    OpenGLGLU_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLGLU_jcell_instance => jvalue
+    else
+      OpenGLGLU_jcell_instance => null()
+    end if
+  end subroutine
 
-constructor TOpenGLGLU.Create;
-begin
-  inherited Create;
-end;
-    
+  function OpenGLGLU_jnew_0() result(this)
+    class(OpenGLGLU), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLGLU'
+  end function
 
-class function TOpenGLGLU.getInstance: TOpenGLGLU;
-begin
-        Exit(TOpenGLGLU.instance);
-end;
-    
+  recursive function OpenGLGLU_jm_getInstance_0() result(jresult)
+    class(OpenGLGLU), pointer :: jresult
+        jresult => OpenGLGLU_jstatic_instance()
+        return
+  end function
 
-procedure TOpenGLGLU.gluLookAt(gl: IGL10; eyeX: Single; eyeY: Single; eyeZ: Single; centerX: Single; centerY: Single; centerZ: Single; upX: Single; upY: Single; upZ: Single);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLGLU_jm_gluLookAt_10(this, j_gl, j_eyeX, j_eyeY, j_eyeZ, j_centerX, j_centerY, j_centerZ, j_upX, j_upY, j_upZ)
+    class(OpenGLGLU), target :: this
+    class(GL10), target, optional :: j_gl
+    real(4), value :: j_eyeX
+    real(4), value :: j_eyeY
+    real(4), value :: j_eyeZ
+    real(4), value :: j_centerX
+    real(4), value :: j_centerY
+    real(4), value :: j_centerZ
+    real(4), value :: j_upX
+    real(4), value :: j_upY
+    real(4), value :: j_upZ
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-function TOpenGLGLU.gluProject(gl: IGL10; objX: Single; objY: Single; objZ: Single; model: TArray<Single>; modelOffset: Integer; project: TArray<Single>; projectOffset: Integer; view: TArray<Integer>; viewOffset: Integer; win: TArray<Single>; winOffset: Integer): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLGLU_jm_gluProject_12(this, j_gl, j_objX, j_objY, j_objZ, j_model, j_modelOffset, j_project, j_projectOffset, j_view, j_viewOffset, j_win, j_winOffset) result(jresult)
+    class(OpenGLGLU), target :: this
+    class(GL10), target, optional :: j_gl
+    real(4), value :: j_objX
+    real(4), value :: j_objY
+    real(4), value :: j_objZ
+    real(4) :: j_model(:)
+    integer(4), value :: j_modelOffset
+    real(4) :: j_project(:)
+    integer(4), value :: j_projectOffset
+    integer(4) :: j_view(:)
+    integer(4), value :: j_viewOffset
+    real(4) :: j_win(:)
+    integer(4), value :: j_winOffset
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TOpenGLGLU.gluUnProject(gl: IGL10; winX: Single; winY: Single; winZ: Single; model: TArray<Single>; modelOffset: Integer; project: TArray<Single>; projectOffset: Integer; view: TArray<Integer>; viewOffset: Integer; obj: TArray<Single>; objOffset: Integer): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLGLU_jm_gluUnProject_12(this, j_gl, j_winX, j_winY, j_winZ, j_model, j_modelOffset, j_project, j_projectOffset, j_view, j_viewOffset, j_obj, j_objOffset) result(jresult)
+    class(OpenGLGLU), target :: this
+    class(GL10), target, optional :: j_gl
+    real(4), value :: j_winX
+    real(4), value :: j_winY
+    real(4), value :: j_winZ
+    real(4) :: j_model(:)
+    integer(4), value :: j_modelOffset
+    real(4) :: j_project(:)
+    integer(4), value :: j_projectOffset
+    integer(4) :: j_view(:)
+    integer(4), value :: j_viewOffset
+    real(4) :: j_obj(:)
+    integer(4), value :: j_objOffset
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-procedure TOpenGLGLU.glFrustumf(gl: IGL10; lt: Single; rt: Single; btm: Single; top: Single; zNear: Single; zFar: Single);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLGLU.instance := TOpenGLGLU.Create();
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLGLU_jm_glFrustumf_7(this, j_gl, j_lt, j_rt, j_btm, j_top, j_zNear, j_zFar)
+    class(OpenGLGLU), target :: this
+    class(GL10), target, optional :: j_gl
+    real(4), value :: j_lt
+    real(4), value :: j_rt
+    real(4), value :: j_btm
+    real(4), value :: j_top
+    real(4), value :: j_zNear
+    real(4), value :: j_zFar
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
+end module OpenGLGLU_m
 

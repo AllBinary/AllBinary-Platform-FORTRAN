@@ -14,6 +14,7 @@
 ! package org.allbinary.layer
 module NullLayer_m
   use JR_m
+  use Graphics_m
   use ABLayer_m
   implicit none
 

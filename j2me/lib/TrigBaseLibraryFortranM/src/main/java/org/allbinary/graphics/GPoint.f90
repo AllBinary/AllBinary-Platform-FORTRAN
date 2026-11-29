@@ -151,6 +151,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_positionStrings => PositionStrings_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1(GPoint_jstatic_POINT_LABEL())

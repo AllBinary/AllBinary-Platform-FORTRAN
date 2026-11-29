@@ -70,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_list => this%jm_getGameKeyEventList_0()
             call this%f_gameInputProcessorInterface%jm_onInput_1(j_list)

@@ -23,6 +23,7 @@ module GameConfiguration_m
   use Integer_m
   use Boolean_m
   use GameConfigurationSingleton_m
+  use ABHashtable_m
   implicit none
 
   type, extends(JObject) :: GameConfiguration
@@ -98,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameConfiguration'
     this%f_name = ''
@@ -138,7 +140,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((.not. JR_same(this%f_value, j_value))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((this%f_value /= j_value)) then
             j_oldValue = this%f_value
             this%f_value = j_value
             jtemp12 => StringMaker_jnew_0()
@@ -220,6 +223,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setValue_1(this%jm_getDefaultValue_0())
   end subroutine
 
@@ -227,11 +231,11 @@ contains
     class(GameConfiguration), target :: this
     character(len=:), allocatable :: jresult
     class(StringMaker), pointer :: j_stringBuffer
-    class(Integer), pointer :: jtemp13
-    class(Integer), pointer :: jtemp14
-    class(Integer), pointer :: jtemp15
-    class(Integer), pointer :: jtemp16
-    class(Boolean), pointer :: jtemp17
+    integer(4) :: jtemp13
+    integer(4) :: jtemp14
+    integer(4) :: jtemp15
+    integer(4) :: jtemp16
+    logical :: jtemp17
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -239,23 +243,24 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Name: ')
         jdiscardRef => j_stringBuffer%jm_append_1(this%f_name)
         jdiscardRef => j_stringBuffer%jm_append_1(' Min: ')
-        jtemp13 => this%jm_getMinValue_0()
+        jtemp13 = this%jm_getMinValue_0()
         jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp13, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(' Max: ')
-        jtemp14 => this%jm_getMaxValue_0()
+        jtemp14 = this%jm_getMaxValue_0()
         jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp14, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(' Value: ')
-        jtemp15 => this%jm_getValue_0()
+        jtemp15 = this%jm_getValue_0()
         jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp15, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(' Default: ')
-        jtemp16 => this%jm_getDefaultValue_0()
+        jtemp16 = this%jm_getDefaultValue_0()
         jdiscardRef => j_stringBuffer%jm_appendint_1(int(jtemp16, 4))
         jdiscardRef => j_stringBuffer%jm_append_1(' Modifiable: ')
-        jtemp17 => this%jm_isModifiable_0()
+        jtemp17 = this%jm_isModifiable_0()
         jdiscardRef => j_stringBuffer%jm_appendboolean_1(jtemp17)
         jresult = j_stringBuffer%jm_toString_0()
         return

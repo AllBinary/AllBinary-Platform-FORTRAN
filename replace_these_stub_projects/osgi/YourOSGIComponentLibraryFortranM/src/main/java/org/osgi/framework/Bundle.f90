@@ -1,32 +1,52 @@
-// Generated Code Do Not Modify
-// package org.osgi.framework
-unit Bundle;
+! Generated Code Do Not Modify
+! package org.osgi.framework
+module Bundle_m
+  use JR_m
+  use BundleException_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: Bundle
+  contains
+    procedure :: jm_getSymbolicName_0 => Bundle_jm_getSymbolicName_0
+    procedure :: jm_start_0 => Bundle_jm_start_0
+    procedure :: jm_start_1 => Bundle_jm_start_1
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  IBundle = interface(IJavaObject) ['IBundle']
-        function getSymbolicName: string;
-        procedure start; overload;
-        procedure start(options: Integer); overload;
-  end;
-  TBundle = IBundle;
+  function Bundle_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Bundle), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Bundle)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function Bundle_jnew_0() result(this)
+    class(Bundle), pointer :: this
+    allocate(this)
+    this%jclass = 'Bundle'
+  end function
 
-{AB:CODE}
+  recursive function Bundle_jm_getSymbolicName_0(this) result(jresult)
+    class(Bundle), target :: this
+    character(len=:), allocatable :: jresult
+    error stop 'AbstractMethodError: Bundle.getSymbolicName'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine Bundle_jm_start_0(this)
+    class(Bundle), target :: this
+    error stop 'AbstractMethodError: Bundle.start'
+  end subroutine
 
-end.
+  recursive subroutine Bundle_jm_start_1(this, j_options)
+    class(Bundle), target :: this
+    integer(4), value :: j_options
+    error stop 'AbstractMethodError: Bundle.start'
+  end subroutine
+end module Bundle_m
 

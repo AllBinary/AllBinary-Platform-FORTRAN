@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics
 module Anchor_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: Anchor

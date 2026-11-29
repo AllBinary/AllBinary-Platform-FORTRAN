@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module TimedFireAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use AllBinaryLayer_m
@@ -23,6 +24,7 @@ module TimedFireAI_m
   use TimeDelayHelper_m
   use Integer_m
   use TimeFiredInterface_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(BasicAI) :: TimedFireAI
@@ -82,7 +84,8 @@ contains
     class(TimedFireAI), target :: this
     class(AllBinaryLayerManager), target, optional :: j_layerManager
     class(TimeFiredInterface), pointer :: j_timeFiredInterface
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp2
+    class(GameTickTimeDelayHelper), pointer :: jtemp2
+    logical :: jsc_N69846
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -90,9 +93,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_timeFiredInterface => TimeFiredInterface_jcast(this%jm_getOwnerLayerInterface_0())
         jtemp2 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
-        if ((this%f_maxFireDelayTimeHelper%jm_isTime_1(jtemp2%f_startTime) .and. ((j_timeFiredInterface%jm_getLastFireTime_0() + this%f_maxFireDelayTimeHelper%f_delay) < this%f_maxFireDelayTimeHelper%jm_getStartTime_0()))) then
+        jsc_N69846 = this%f_maxFireDelayTimeHelper%jm_isTime_1(jtemp2%f_startTime)
+        if (jsc_N69846) then
+            jsc_N69846 = ((j_timeFiredInterface%jm_getLastFireTime_0() + this%f_maxFireDelayTimeHelper%f_delay) < this%f_maxFireDelayTimeHelper%jm_getStartTime_0())
+        end if
+        if (jsc_N69846) then
             call this%BasicAI%jm_processKeyAI_1(Canvas_jstatic_KEY_NUM1())
             this%f_maxFireDelayTimeHelper%f_delay = this%f_delay
         end if

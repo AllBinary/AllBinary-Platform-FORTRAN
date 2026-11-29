@@ -14,6 +14,7 @@
 ! package org.allbinary.device
 module GraphicsInterface_m
   use JR_m
+  use Font_m
   use FontDebugBase_m
   implicit none
 

@@ -1,59 +1,48 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2003 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2003 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module SelectedRTSLayersPlayerGameInputProcessor_m
+  use JR_m
+  use GameInputProcessor_m
+  use SelectedRTSLayersPlayerGameInput_m
+  implicit none
+
+  type, extends(GameInputProcessor) :: SelectedRTSLayersPlayerGameInputProcessor
+    class(SelectedRTSLayersPlayerGameInput), pointer :: f_selectedRTSLayersPlayerGameInput => null()
+  end type
+
+
+contains
+
+  function SelectedRTSLayersPlayerGameInputProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SelectedRTSLayersPlayerGameInputProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SelectedRTSLayersPlayerGameInputProcessor)
+      jresult => object
+    end select
+  end function
+
+  recursive function SelectedRTSLayersPlayerGameInputProcessor_jnew_1(j_selectedRTSLayersPlayerGameInput) result(this)
+    class(SelectedRTSLayersPlayerGameInput), target, optional :: j_selectedRTSLayersPlayerGameInput
+    class(SelectedRTSLayersPlayerGameInputProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'SelectedRTSLayersPlayerGameInputProcessor'
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit SelectedRTSLayersPlayerGameInputProcessor;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, SelectedRTSLayersPlayerGameInput, GameInputProcessor;
-
-type
-  {AB:TYPES}
-  TSelectedRTSLayersPlayerGameInputProcessor = class(TGameInputProcessor)
-  public
-    selectedRTSLayersPlayerGameInput: TSelectedRTSLayersPlayerGameInput;
-    procedure InitFields;
-        constructor Create(selectedRTSLayersPlayerGameInput_: TSelectedRTSLayersPlayerGameInput);
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TSelectedRTSLayersPlayerGameInputProcessor.InitFields;
-begin
-  
-end;
-    
-
-constructor TSelectedRTSLayersPlayerGameInputProcessor.Create(selectedRTSLayersPlayerGameInput_: TSelectedRTSLayersPlayerGameInput);
-begin
-    inherited Create;
-    InitFields;
-        Self.selectedRTSLayersPlayerGameInput := selectedRTSLayersPlayerGameInput_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+        this%f_selectedRTSLayersPlayerGameInput => j_selectedRTSLayersPlayerGameInput
+  end function
+end module SelectedRTSLayersPlayerGameInputProcessor_m
 

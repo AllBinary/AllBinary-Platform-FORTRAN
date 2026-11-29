@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_allBinaryGameCanvas%jm_setNonBotPaintableP_1(NullPaintable_jm_getInstance_0())
   end subroutine
 

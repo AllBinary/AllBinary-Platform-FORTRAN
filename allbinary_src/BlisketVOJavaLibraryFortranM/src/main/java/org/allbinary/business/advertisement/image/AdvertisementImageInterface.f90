@@ -1,46 +1,65 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.image
+module AdvertisementImageInterface_m
+  use JR_m
+  use TwoDimensionalConstraintInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.image
-unit AdvertisementImageInterface;
+  type, extends(JObject) :: AdvertisementImageInterface
+  contains
+    procedure :: jm_getFileName_0 => AdvertisementImageInterface_jm_getFileName_0
+    procedure :: jm_getUrl_0 => AdvertisementImageInterface_jm_getUrl_0
+    procedure :: jm_getTwoDimensionalConstraint_0 => AdvertisementImageInterface_jm_getTwoDimensionalConstraint_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TwoDimensionalConstraintInterface;
+  function AdvertisementImageInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementImageInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementImageInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IAdvertisementImageInterface = interface(IJavaObject) ['IAdvertisementImageInterface']
-        function getFileName: string;
-        function getUrl: string;
-        function getTwoDimensionalConstraint: ITwoDimensionalConstraintInterface;
-  end;
-  TAdvertisementImageInterface = IAdvertisementImageInterface;
+  function AdvertisementImageInterface_jnew_0() result(this)
+    class(AdvertisementImageInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementImageInterface'
+  end function
 
-implementation
+  recursive function AdvertisementImageInterface_jm_getFileName_0(this) result(jresult)
+    class(AdvertisementImageInterface), target :: this
+    character(len=:), allocatable :: jresult
+    error stop 'AbstractMethodError: AdvertisementImageInterface.getFileName'
+  end function
 
-{AB:CODE}
+  recursive function AdvertisementImageInterface_jm_getUrl_0(this) result(jresult)
+    class(AdvertisementImageInterface), target :: this
+    character(len=:), allocatable :: jresult
+    error stop 'AbstractMethodError: AdvertisementImageInterface.getUrl'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AdvertisementImageInterface_jm_getTwoDimensionalConstraint_0(this) result(jresult)
+    class(AdvertisementImageInterface), target :: this
+    class(TwoDimensionalConstraintInterface), pointer :: jresult
+    error stop 'AbstractMethodError: AdvertisementImageInterface.getTwoDimensionalConstraint'
+  end function
+end module AdvertisementImageInterface_m
 

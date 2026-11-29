@@ -1,74 +1,137 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.api1
+module VirtualKeyboardAPI1_m
+  use JR_m
+  use VirtualKeyboard_m
+  use VirtualKeyboardEventListenerInterface_m
+  use Activity_m
+  use VirtualKeyboardEvent_m
+  use AllBinaryEventObject_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.api1
-unit VirtualKeyboardAPI1;
+  type, extends(VirtualKeyboard) :: VirtualKeyboardAPI1
+  contains
+    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardAPI1_jm_onVirtualKeyboardEvent_1
+    procedure :: jm_onEvent_1 => VirtualKeyboardAPI1_jm_onEvent_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! VirtualKeyboardAPI1 used as a VirtualKeyboardEventListenerInterface
+  type, extends(VirtualKeyboardEventListenerInterface) :: VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerInterface
+    class(VirtualKeyboardAPI1), pointer :: jtarget => null()
+  contains
+    procedure :: jm_onVirtualKeyboardEvent_1 => VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerIn_992f4b9a
+  end type
 
-interface
+  integer(4), save :: VirtualKeyboardAPI1_jcell_MIN_API
+  logical, save :: VirtualKeyboardAPI1_jset_MIN_API = .false.
+  integer(4), save :: VirtualKeyboardAPI1_jcell_MAX_API
+  logical, save :: VirtualKeyboardAPI1_jset_MAX_API = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, VirtualKeyboard, VirtualKeyboardEventListenerInterface, Activity, VirtualKeyboardEvent, AllBinaryEventObject, EventListenerInterface;
+contains
 
-type
-  {AB:TYPES}
-  TVirtualKeyboardAPI1 = class(TVirtualKeyboard, IVirtualKeyboardEventListenerInterface, IEventListenerInterface)
-  public
-    class var MIN_API: Integer;
-    class var MAX_API: Integer;
-    function JavaObject: TObject;
-        constructor Create(activity_: TActivity);
-        procedure onVirtualKeyboardEvent(virtualKeyboardEvent_: TVirtualKeyboardEvent); virtual;
-        procedure onEvent(eventObject: TAllBinaryEventObject); virtual;
-  end;
+  function VirtualKeyboardAPI1_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(VirtualKeyboardAPI1), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (VirtualKeyboardAPI1)
+      jresult => object
+    class is (VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
+  function VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerIn_c49a1291(object) result(jresult)
+    class(VirtualKeyboardAPI1), target :: object
+    class(VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'VirtualKeyboardAPI1'
+    jresult%jtarget => object
+  end function
 
-{AB:CODE}
+  recursive subroutine VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerIn_992f4b9a(this, j_virtualKeyboardEvent)
+    class(VirtualKeyboardAPI1_jas_VirtualKeyboardEventListenerInterface), target :: this
+    class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
+    call this%jtarget%jm_onVirtualKeyboardEvent_1(j_virtualKeyboardEvent)
+  end subroutine
 
-function TVirtualKeyboardAPI1.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function VirtualKeyboardAPI1_jstatic_MIN_API() result(jresult)
+    integer(4) :: jresult
+    if (.not. VirtualKeyboardAPI1_jset_MIN_API) then
+      VirtualKeyboardAPI1_jset_MIN_API = .true.
+      VirtualKeyboardAPI1_jcell_MIN_API = 1
+    end if
+    jresult = VirtualKeyboardAPI1_jcell_MIN_API
+  end function
 
-constructor TVirtualKeyboardAPI1.Create(activity_: TActivity);
-begin
-    inherited Create;
-end;
-    
+  subroutine VirtualKeyboardAPI1_jsetstatic_MIN_API(jvalue)
+    integer(4), value :: jvalue
+    VirtualKeyboardAPI1_jset_MIN_API = .true.
+    VirtualKeyboardAPI1_jcell_MIN_API = jvalue
+  end subroutine
 
-procedure TVirtualKeyboardAPI1.onVirtualKeyboardEvent(virtualKeyboardEvent_: TVirtualKeyboardEvent);
-begin
-        inherited onVirtualKeyboardEvent(virtualKeyboardEvent_);
-end;
-    
+  function VirtualKeyboardAPI1_jstatic_MAX_API() result(jresult)
+    integer(4) :: jresult
+    if (.not. VirtualKeyboardAPI1_jset_MAX_API) then
+      VirtualKeyboardAPI1_jset_MAX_API = .true.
+      VirtualKeyboardAPI1_jcell_MAX_API = 2
+    end if
+    jresult = VirtualKeyboardAPI1_jcell_MAX_API
+  end function
 
-procedure TVirtualKeyboardAPI1.onEvent(eventObject: TAllBinaryEventObject);
-begin
-        inherited onEvent(eventObject);
-end;
+  subroutine VirtualKeyboardAPI1_jsetstatic_MAX_API(jvalue)
+    integer(4), value :: jvalue
+    VirtualKeyboardAPI1_jset_MAX_API = .true.
+    VirtualKeyboardAPI1_jcell_MAX_API = jvalue
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  TVirtualKeyboardAPI1.MIN_API := 1;
-  TVirtualKeyboardAPI1.MAX_API := 2;
-  {AB:END}
+  recursive function VirtualKeyboardAPI1_jnew_1(j_activity) result(this)
+    class(Activity), target, optional :: j_activity
+    class(VirtualKeyboardAPI1), pointer :: this
+    allocate(this)
+    this%jclass = 'VirtualKeyboardAPI1'
+        continue
+  end function
 
-end.
+  recursive subroutine VirtualKeyboardAPI1_jm_onVirtualKeyboardEvent_1(this, j_virtualKeyboardEvent)
+    class(VirtualKeyboardAPI1), target :: this
+    class(VirtualKeyboardEvent), target, optional :: j_virtualKeyboardEvent
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%VirtualKeyboard%jm_onVirtualKeyboardEvent_1(j_virtualKeyboardEvent)
+  end subroutine
+
+  recursive subroutine VirtualKeyboardAPI1_jm_onEvent_1(this, j_eventObject)
+    class(VirtualKeyboardAPI1), target :: this
+    class(AllBinaryEventObject), target, optional :: j_eventObject
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%VirtualKeyboard%jm_onEvent_1(j_eventObject)
+  end subroutine
+end module VirtualKeyboardAPI1_m
 

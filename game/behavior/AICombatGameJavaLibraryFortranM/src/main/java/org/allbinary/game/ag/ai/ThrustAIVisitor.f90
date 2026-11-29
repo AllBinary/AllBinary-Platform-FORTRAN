@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module ThrustAIVisitor_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use LogUtil_m
   use BooleanFactory_m
@@ -67,10 +68,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_basicAI => BasicAI_jcast(j_anyType)
             call j_basicAI%jm_processKeyAI_1(Canvas_jstatic_UP())
-        jresult => this%f_TRUE
+        jresult => JR_boxBoolean(this%f_TRUE)
         return
   end function
 end module ThrustAIVisitor_m

@@ -26,7 +26,7 @@ module InGameFeatureChoiceGroups_m
     procedure :: jm_add_2 => InGameFeatureChoiceGroups_jm_add_2
   end type
 
-  class(InGameFeatureChoiceGroups), pointer, save :: InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive => null()
+  class(InGameFeatureChoiceGroups), pointer, save :: InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroup_98898623 => null()
   logical, save :: InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive = .false.
   class(InGameFeatureChoiceGroups), pointer, save :: InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsMultiple => null()
   logical, save :: InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsMultiple = .false.
@@ -44,26 +44,26 @@ contains
     end select
   end function
 
-  function InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsExclusive() result(jresult)
+  function InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGro_ac869e57() result(jresult)
     class(InGameFeatureChoiceGroups), pointer :: jresult
     if (.not. InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive) then
       InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive = .true.
-      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive => InGameFeatureChoiceGroups_jnew_0()
+      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroup_98898623 => InGameFeatureChoiceGroups_jnew_0()
     end if
-    jresult => InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive
+    jresult => InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroup_98898623
   end function
 
-  subroutine InGameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGroupsExclusive(jvalue)
+  subroutine InGameFeatureChoiceGroups_jsetstatic_gameFeatureChoice_8b3be8d3(jvalue)
     class(InGameFeatureChoiceGroups), target, optional :: jvalue
     InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive = .true.
     if (present(jvalue)) then
-      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive => jvalue
+      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroup_98898623 => jvalue
     else
-      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive => null()
+      InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroup_98898623 => null()
     end if
   end subroutine
 
-  function InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsMultiple() result(jresult)
+  function InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGro_c6326b37() result(jresult)
     class(InGameFeatureChoiceGroups), pointer :: jresult
     if (.not. InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsMultiple) then
       InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsMultiple = .true.
@@ -72,7 +72,7 @@ contains
     jresult => InGameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsMultiple
   end function
 
-  subroutine InGameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGroupsMultiple(jvalue)
+  subroutine InGameFeatureChoiceGroups_jsetstatic_gameFeatureChoice_f6abe13b(jvalue)
     class(InGameFeatureChoiceGroups), target, optional :: jvalue
     InGameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsMultiple = .true.
     if (present(jvalue)) then
@@ -94,13 +94,13 @@ contains
 
   recursive function InGameFeatureChoiceGroups_jm_getExclusiveInstance_0() result(jresult)
     class(InGameFeatureChoiceGroups), pointer :: jresult
-        jresult => InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsExclusive()
+        jresult => InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGro_ac869e57()
         return
   end function
 
   recursive function InGameFeatureChoiceGroups_jm_getMultipleInstance_0() result(jresult)
     class(InGameFeatureChoiceGroups), pointer :: jresult
-        jresult => InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsMultiple()
+        jresult => InGameFeatureChoiceGroups_jstatic_gameFeatureChoiceGro_c6326b37()
         return
   end function
 
@@ -122,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_hashtable%jm_put_2(j_name, j_list)
   end subroutine
 end module InGameFeatureChoiceGroups_m

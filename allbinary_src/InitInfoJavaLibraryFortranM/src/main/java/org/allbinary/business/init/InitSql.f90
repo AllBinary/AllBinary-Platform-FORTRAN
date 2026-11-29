@@ -1,442 +1,510 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.init
+module InitSql_m
+  use JR_m
+  use Connection_m
+  use DriverManager_m
+  use ResultSet_m
+  use ResultSetMetaData_m
+  use SQLException_m
+  use Statement_m
+  use HashMap_m
+  use Set_m
+  use BasicArrayList_m
+  use DatabaseConnectionInfoInterface_m
+  use DbConnectionInfo_m
+  use StdUtil_m
+  use PreLogUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use SqlStrings_m
+  use SqlTypeStrings_m
+  use StringMaker_m
+  use StringUtil_m
+  use StringValidationUtil_m
+  use CommonSeps_m
+  use CommonStrings_m
+  use Class_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.init
-unit InitSql;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, DatabaseConnectionInfoInterface, DbConnectionInfo, StdUtil, SqlStrings, SqlTypeStrings, StringUtil, CommonSeps, CommonStrings;
-
-type
-  {AB:TYPES}
-  TInitSql = class(TObject)
-  public
-    stringUtil: TStringUtil;
-    commonSeps: TCommonSeps;
-    sqlTypeStrings: TSqlTypeStrings;
-    sqlStrings: TSqlStrings;
-    stdUtil: TStdUtil;
-    INSERT_: string;
-    UPDATE: string;
-    databaseConnectionInfoInterface: TDbConnectionInfo;
-    userid: string;
-    password: string;
-    tableName: string;
-    conn: IConnection;
-    useridAndPassword: Boolean;
-    SUCCESS_SQL_STATEMENT: string;
-    FAILED_SQL_STATEMENT: string;
-    INIT_SQL: string;
-    commonStrings: TCommonStrings;
-    EQUAL_QUOTE: string;
-    METHOD_GET_ROW: string;
-    METHOD_UPDATE_WHERE: string;
-    ROW_VALUE_LABEL: string;
-    NO_RESULTS_IN_RESULT_SET: string;
-    INSERT_END: string;
-    procedure InitFields;
-        constructor Create(databaseConnectionInfoInterface_: TDbConnectionInfo);
-        procedure setTable(tableName: string); virtual;
-        procedure setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface_: TDbConnectionInfo); virtual;
-        function createTable(tableData: string): Boolean; virtual;
-        function dropTable: Boolean; virtual;
-        function getRow(keysAndValues: TJavaHashMap<TObject, TObject>): TJavaHashMap<TObject, TObject>; virtual;
-        procedure updateWhere(key: string; value: string; updatedKeyValuePairs: TJavaHashMap<TObject, TObject>); virtual;
-        procedure insert(values: TBasicArrayList); virtual;
-        function getValue(value: string): string;
-        function executeSQLStatement(statement_: string): TResultSet; virtual;
-        procedure createConnection;
-        procedure initialize;
-        function getDatabaseConnectionInfoInterface: IDatabaseConnectionInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD, PreLogUtil, LogConfigTypeFactory, LogConfigTypes, StringMaker;
+  type, extends(JObject) :: InitSql
+    class(StringUtil), pointer :: f_stringUtil => null()
+    class(CommonSeps), pointer :: f_commonSeps => null()
+    class(SqlTypeStrings), pointer :: f_sqlTypeStrings => null()
+    class(SqlStrings), pointer :: f_sqlStrings => null()
+    class(StdUtil), pointer :: f_stdUtil => null()
+    character(len=:), allocatable :: f_INSERT
+    character(len=:), allocatable :: f_UPDATE
+    class(DbConnectionInfo), pointer :: f_databaseConnectionInfoInterface => null()
+    character(len=:), allocatable :: f_userid
+    character(len=:), allocatable :: f_password
+    character(len=:), allocatable :: f_tableName
+    class(Connection), pointer :: f_conn => null()
+    logical :: f_useridAndPassword = .false.
+    character(len=:), allocatable :: f_SUCCESS_SQL_STATEMENT
+    character(len=:), allocatable :: f_FAILED_SQL_STATEMENT
+    character(len=:), allocatable :: f_INIT_SQL
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_EQUAL_QUOTE
+    character(len=:), allocatable :: f_METHOD_GET_ROW
+    character(len=:), allocatable :: f_METHOD_UPDATE_WHERE
+    character(len=:), allocatable :: f_ROW_VALUE_LABEL
+    character(len=:), allocatable :: f_NO_RESULTS_IN_RESULT_SET
+    character(len=:), allocatable :: f_INSERT_END
+  contains
+    procedure :: jm_setTable_1 => InitSql_jm_setTable_1
+    procedure :: jm_setDatabaseConnectionInfoInterface_1 => InitSql_jm_setDatabaseConnectionInfoInterface_1
+    procedure :: jm_createTable_1 => InitSql_jm_createTable_1
+    procedure :: jm_dropTable_0 => InitSql_jm_dropTable_0
+    procedure :: jm_getRow_1 => InitSql_jm_getRow_1
+    procedure :: jm_updateWhere_3 => InitSql_jm_updateWhere_3
+    procedure :: jm_insert_1 => InitSql_jm_insert_1
+    procedure :: jm_getValue_1 => InitSql_jm_getValue_1
+    procedure :: jm_executeSQLStatement_1 => InitSql_jm_executeSQLStatement_1
+    procedure :: jm_createConnection_0 => InitSql_jm_createConnection_0
+    procedure :: jm_initialize_0 => InitSql_jm_initialize_0
+    procedure :: jm_getDatabaseConnectionInfoInterface_0 => InitSql_jm_getDatabaseConnectionInfoInterface_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInitSql.InitFields;
-begin
-  Self.stringUtil := TStringUtil.getInstance();
-  Self.commonSeps := TCommonSeps.getInstance();
-  Self.sqlTypeStrings := TSqlTypeStrings.getInstance();
-  Self.sqlStrings := TSqlStrings.getInstance();
-  Self.stdUtil := TStdUtil.getInstance();
-  Self.INSERT_ := 'insert';
-  Self.UPDATE := 'update';
-  
-  
-  
-  
-  
-  
-  Self.SUCCESS_SQL_STATEMENT := 'Success'#10'SQL Statement: ';
-  Self.FAILED_SQL_STATEMENT := 'Failed'#10'SQL Statement: ';
-  Self.INIT_SQL := 'InitSql';
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.EQUAL_QUOTE := '="';
-  Self.METHOD_GET_ROW := 'getRow()';
-  Self.METHOD_UPDATE_WHERE := 'updateWhere()';
-  Self.ROW_VALUE_LABEL := 'Row Value: ';
-  Self.NO_RESULTS_IN_RESULT_SET := 'No Results in ResultSet';
-  Self.INSERT_END := ''')';
-end;
+  function InitSql_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InitSql), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InitSql)
+      jresult => object
+    end select
+  end function
+
+  recursive function InitSql_jnew_1(j_databaseConnectionInfoInterface) result(this)
+    class(DbConnectionInfo), target, optional :: j_databaseConnectionInfoInterface
+    class(InitSql), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'InitSql'
+    this%f_INSERT = ''
+    this%f_UPDATE = ''
+    this%f_userid = ''
+    this%f_password = ''
+    this%f_tableName = ''
+    this%f_SUCCESS_SQL_STATEMENT = ''
+    this%f_FAILED_SQL_STATEMENT = ''
+    this%f_INIT_SQL = ''
+    this%f_EQUAL_QUOTE = ''
+    this%f_METHOD_GET_ROW = ''
+    this%f_METHOD_UPDATE_WHERE = ''
+    this%f_ROW_VALUE_LABEL = ''
+    this%f_NO_RESULTS_IN_RESULT_SET = ''
+    this%f_INSERT_END = ''
+    this%f_stringUtil => StringUtil_jm_getInstance_0()
+    this%f_commonSeps => CommonSeps_jm_getInstance_0()
+    this%f_sqlTypeStrings => SqlTypeStrings_jm_getInstance_0()
+    this%f_sqlStrings => SqlStrings_jm_getInstance_0()
+    this%f_stdUtil => StdUtil_jm_getInstance_0()
+    this%f_INSERT = 'insert'
+    this%f_UPDATE = 'update'
     
-
-constructor TInitSql.Create(databaseConnectionInfoInterface_: TDbConnectionInfo);
-begin
-    inherited Create;
-    InitFields;
-        Self.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface_);
-end;
     
-
-procedure TInitSql.setTable(tableName: string);
-begin
-        Self.tableName := tableName;
-end;
     
-
-procedure TInitSql.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface_: TDbConnectionInfo);
-begin
-        Self.databaseConnectionInfoInterface := databaseConnectionInfoInterface_;
-end;
     
-
-function TInitSql.createTable(tableData: string): Boolean;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append('Creating Table: ');
-            stringBuffer.append(tableData);
-            TPreLogUtil.put(stringBuffer.toString(), TJava.Box(Self.INIT_SQL), 'createTable()');
-            Self.executeSQLStatement(tableData);
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'createTable()', TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
     
-
-function TInitSql.dropTable: Boolean;
-var
-  sqlStatement: string;
-begin
-        sqlStatement := TJava.ToString(Self.sqlStrings.DROP_TABLE) + Self.tableName;
-        try
-            Self.executeSQLStatement(sqlStatement);
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'dropTables()', TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
     
+    this%f_SUCCESS_SQL_STATEMENT = JR_unescape('Success\nSQL Statement: ')
+    this%f_FAILED_SQL_STATEMENT = JR_unescape('Failed\nSQL Statement: ')
+    this%f_INIT_SQL = 'InitSql'
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_EQUAL_QUOTE = JR_unescape('=\"')
+    this%f_METHOD_GET_ROW = 'getRow()'
+    this%f_METHOD_UPDATE_WHERE = 'updateWhere()'
+    this%f_ROW_VALUE_LABEL = 'Row Value: '
+    this%f_NO_RESULTS_IN_RESULT_SET = 'No Results in ResultSet'
+    this%f_INSERT_END = ''')'
+        call this%jm_setDatabaseConnectionInfoInterface_1(j_databaseConnectionInfoInterface)
+  end function
 
-function TInitSql.getRow(keysAndValues: TJavaHashMap<TObject, TObject>): TJavaHashMap<TObject, TObject>;
-var
-  stringBuffer: TStringMaker;
-  result_: TJavaHashMap<TObject, TObject>;
-  set_: ISet;
-  keyArray: TArray<TObject>;
-  size: Integer;
-  key: string;
-  value: string;
-  i: Integer;
-  sqlStatement: string;
-  rset: TResultSet;
-  resultSetMetaData_: TResultSetMetaData;
-  columnCount: Integer;
-  columnName: string;
-  field: string;
-  index: Integer;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(Self.sqlStrings.SELECT_ALL_FROM);
-        stringBuffer.append(Self.tableName);
-        stringBuffer.append(Self.sqlStrings.WHERE);
-        try
-            result_ := nil;
-            set_ := keysAndValues.keySet();
-            keyArray := set_.toArray();
-            size := System.Length(keyArray);
-            for i := 0 to size - 1 do begin
-                key := TJava.UnboxString(TJava.ToObject(keyArray[i]));
-                value := TJava.NewString(TJava.UnboxString(TJava.ToObject(keysAndValues.get(TJava.Box(key)))));
-                stringBuffer.append(key);
-                stringBuffer.append(Self.sqlStrings.EQUAL_QUOTE);
-                stringBuffer.append(Self.getValue(value));
-                stringBuffer.append(Self.sqlStrings.CLOSE_QUOTE);
-                if (i) < ((size) - (1)) then begin
-                    stringBuffer.append(Self.sqlStrings.AND_);
-                end;
-            end;
-            sqlStatement := stringBuffer.toString();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                TPreLogUtil.put(TJava.ToString(Self.sqlStrings.SQL_STATEMENT_LABEL) + sqlStatement, TJava.Box(Self.INIT_SQL), Self.METHOD_GET_ROW);
-            end;
-            rset := Self.executeSQLStatement(sqlStatement);
-            resultSetMetaData_ := rset.getMetaData();
-            while rset.next() do begin
-                result_ := Self.stdUtil.createHashMap();
-                columnCount := resultSetMetaData_.getColumnCount();
-                for index := 1 to columnCount do begin
-                    columnName := resultSetMetaData_.getColumnName(index);
-                    field := rset.getString(columnName);
-                    result_.put(TJava.Box(columnName), TJava.Box(field));
-                end;
-                if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                    TPreLogUtil.put(Self.ROW_VALUE_LABEL + result_.toString(), TJava.Box(Self.INIT_SQL), Self.METHOD_GET_ROW);
-                end;
-                Exit(result_);
-            end;
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.put(Self.NO_RESULTS_IN_RESULT_SET, TJava.Box(Self.INIT_SQL), Self.METHOD_GET_ROW);
-            end;
-            Exit(nil);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.FAILED_SQL_STATEMENT + TJava.ToString(stringBuffer), TJava.Box(Self.INIT_SQL), Self.METHOD_GET_ROW, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-    
+  recursive subroutine InitSql_jm_setTable_1(this, j_tableName)
+    class(InitSql), target :: this
+    character(len=*), intent(in) :: j_tableName
+        this%f_tableName = j_tableName
+  end subroutine
 
-procedure TInitSql.updateWhere(key: string; value: string; updatedKeyValuePairs: TJavaHashMap<TObject, TObject>);
-var
-  stringBuffer: TStringMaker;
-  columnArray: TArray<TObject>;
-  size: Integer;
-  columnName: string;
-  columnValue: string;
-  i: Integer;
-  sqlStatement: string;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(Self.sqlStrings.UPDATE);
-        stringBuffer.append(Self.tableName);
-        stringBuffer.append(Self.sqlStrings.SET_);
-        try
-            columnArray := updatedKeyValuePairs.keySet().toArray();
-            size := System.Length(columnArray);
-            for i := 0 to size - 1 do begin
-                columnName := columnArray[i].toString();
-                stringBuffer.append(Self.commonSeps.SPACE);
-                stringBuffer.append(columnName);
-                stringBuffer.append(Self.EQUAL_QUOTE);
-                columnValue := TJava.UnboxString(TJava.ToObject(updatedKeyValuePairs.get(TJava.Box(columnName))));
-                if (columnValue) = ('') then begin
-                    columnValue := Self.stringUtil.EMPTY_STRING;
-                end else begin
-                end;
-                stringBuffer.append(Self.getValue(columnValue));
-                stringBuffer.append(Self.sqlStrings.CLOSE_QUOTE);
-                if (i) < ((size) - (1)) then begin
-                    stringBuffer.append(Self.commonSeps.COMMA);
-                end;
-            end;
-            stringBuffer.append(Self.sqlStrings.WHERE);
-            stringBuffer.append(key);
-            stringBuffer.append(Self.sqlStrings.EQUAL_QUOTE);
-            stringBuffer.append(Self.getValue(value));
-            stringBuffer.append(Self.sqlStrings.CLOSE_QUOTE);
-            sqlStatement := stringBuffer.toString();
-            Self.executeSQLStatement(sqlStatement);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                TPreLogUtil.put(Self.SUCCESS_SQL_STATEMENT + sqlStatement, TJava.Box(Self.INIT_SQL), Self.METHOD_UPDATE_WHERE);
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.FAILED_SQL_STATEMENT + TJava.ToString(stringBuffer), TJava.Box(Self.INIT_SQL), Self.METHOD_UPDATE_WHERE, TJava.Box(e));
-            end;
-            end;
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive subroutine InitSql_jm_setDatabaseConnectionInfoInterface_1(this, j_databaseConnectionInfoInterface)
+    class(InitSql), target :: this
+    class(DbConnectionInfo), target, optional :: j_databaseConnectionInfoInterface
+        this%f_databaseConnectionInfoInterface => j_databaseConnectionInfoInterface
+  end subroutine
 
-procedure TInitSql.insert(values: TBasicArrayList);
-var
-  stringBuffer: TStringMaker;
-  size: Integer;
-  value: string;
-  i: Integer;
-  sqlStatement: string;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(Self.sqlStrings.INSERT_INTO);
-        stringBuffer.append(Self.tableName);
-        stringBuffer.append(Self.sqlStrings.VALUES);
-        try
-            size := values.size();
-            for i := 0 to (size) - (1) - 1 do begin
-                value := Self.getValue(TJava.UnboxString(TJava.ToObject(values.get(i))));
-                stringBuffer.append(value);
-                stringBuffer.append(Self.sqlStrings.SINGLE_QUOTE_COMMA_SEP);
-            end;
-            value := Self.getValue(TJava.UnboxString(TJava.ToObject(values.get((values.size()) - (1)))));
-            stringBuffer.append(value);
-            stringBuffer.append(Self.INSERT_END);
-            sqlStatement := stringBuffer.toString();
-            Self.executeSQLStatement(sqlStatement);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGING) then begin
-                TPreLogUtil.put(Self.SUCCESS_SQL_STATEMENT + sqlStatement, TJava.Box(Self.INIT_SQL), Self.INSERT_);
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.FAILED_SQL_STATEMENT + stringBuffer.toString(), TJava.Box(Self.INIT_SQL), Self.INSERT_, TJava.Box(e));
-            end;
-            end;
-        end;
-end;
-    
+  recursive function InitSql_jm_createTable_1(this, j_tableData) result(jresult)
+    class(InitSql), target :: this
+    character(len=*), intent(in) :: j_tableData
+    logical :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1('Creating Table: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_tableData)
+            call PreLogUtil_jm_put_3(j_stringBuffer%jm_toString_0(), this%f_INIT_SQL, 'createTable()')
+            jdiscardRef => this%jm_executeSQLStatement_1(j_tableData)
+            jresult = .true.
+            return
+  end function
 
-function TInitSql.getValue(value: string): string;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        if (value = '') then begin
-            Exit(Self.stringUtil.EMPTY_STRING);
-        end else begin
-            Exit(value);
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function InitSql_jm_dropTable_0(this) result(jresult)
+    class(InitSql), target :: this
+    logical :: jresult
+    character(len=:), allocatable :: j_sqlStatement
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_sqlStatement = (this%f_sqlStrings%f_DROP_TABLE // this%f_tableName)
+        continue ! try
+            jdiscardRef => this%jm_executeSQLStatement_1(j_sqlStatement)
+            jresult = .true.
+            return
+  end function
 
-// throws Exception, SQLException
-function TInitSql.executeSQLStatement(statement_: string): TResultSet;
-var
-  stmt: TStatement;
-  rset: TResultSet;
-begin
-        try
-            if (Self.conn) = (nil) then begin
-                Self.initialize();
-            end;
-            stmt := Self.conn.createStatement();
-            stmt.execute(statement_);
-            rset := stmt.getResultSet();
-            stmt.close();
-            Exit(rset);
-        except
-            on e: TSQLException do begin
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'executeSQLStatement()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'executeSQLStatement()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-    
+  recursive function InitSql_jm_getRow_1(this, j_keysAndValues) result(jresult)
+    class(InitSql), target :: this
+    class(HashMap), target, optional :: j_keysAndValues
+    class(HashMap), pointer :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(HashMap), pointer :: j_result
+    class(JObject), pointer :: j_set
+    type(JRef), allocatable :: j_keyArray(:)
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_key
+    character(len=:), allocatable :: j_value
+    integer(4) :: j_i
+    character(len=:), allocatable :: j_sqlStatement
+    class(ResultSet), pointer :: j_rset
+    class(ResultSetMetaData), pointer :: j_resultSetMetaData
+    integer(4) :: j_columnCount
+    character(len=:), allocatable :: j_columnName
+    character(len=:), allocatable :: j_field
+    integer(4) :: j_index
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_SELECT_ALL_FROM)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_tableName)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_WHERE)
+        continue ! try
+            j_result => null()
+            j_set => j_keysAndValues%jm_keySet_0()
+            j_keyArray = j_set%jm_toArray_0()
+            j_size = size(j_keyArray, 1)
+            j_i = 0
+            do while ((j_i < j_size))
+                j_key = JR_toString(j_keyArray((j_i) + 1)%v)
+                j_value = JR_toString(j_keysAndValues%jm_get_1(j_key))
+                jdiscardRef => j_stringBuffer%jm_append_1(j_key)
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_EQUAL_QUOTE)
+                jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getValue_1(j_value))
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_CLOSE_QUOTE)
+                if ((j_i < (j_size - 1))) then
+                    jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_AND)
+                end if
+                j_i = j_i + 1
+            end do
+            j_sqlStatement = j_stringBuffer%jm_toString_0()
+            associate (jstatic_N77082 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N77082%jm_contains_1(jtemp3%f_SQLLOGGING)) then
+                call PreLogUtil_jm_put_3((this%f_sqlStrings%f_SQL_STATEMENT_LABEL // j_sqlStatement), this%f_INIT_SQL, this%f_METHOD_GET_ROW)
+            end if
+            end associate
+            j_rset => this%jm_executeSQLStatement_1(j_sqlStatement)
+            j_resultSetMetaData => j_rset%jm_getMetaData_0()
+            do while (j_rset%jm_next_0())
+                j_result => this%f_stdUtil%jm_createHashMap_0()
+                j_columnCount = j_resultSetMetaData%jm_getColumnCount_0()
+                j_index = 1
+                do while ((j_index <= j_columnCount))
+                    j_columnName = j_resultSetMetaData%jm_getColumnName_1(j_index)
+                    j_field = j_rset%jm_getString_1(j_columnName)
+                    jdiscardRef => j_result%jm_put_2(j_columnName, j_field)
+                    j_index = j_index + 1
+                end do
+                associate (jstatic_N77618 => LogConfigTypes_jstatic_LOGGING())
+                jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+                if (jstatic_N77618%jm_contains_1(jtemp4%f_SQLLOGGING)) then
+                    call PreLogUtil_jm_put_3((this%f_ROW_VALUE_LABEL // j_result%jm_toString_0()), this%f_INIT_SQL, this%f_METHOD_GET_ROW)
+                end if
+                end associate
+                jresult => j_result
+                return
+            end do
+            associate (jstatic_N77788 => LogConfigTypes_jstatic_LOGGING())
+            jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N77788%jm_contains_1(jtemp5%f_SQLLOGGINGERROR)) then
+                call PreLogUtil_jm_put_3(this%f_NO_RESULTS_IN_RESULT_SET, this%f_INIT_SQL, this%f_METHOD_GET_ROW)
+            end if
+            end associate
+            jresult => null()
+            return
+  end function
 
-// throws SQLException
-procedure TInitSql.createConnection;
-begin
-        try
-            if (Self.useridAndPassword) = (True) then begin
-                Self.conn := TDriverManager.getConnection(Self.databaseConnectionInfoInterface.getUrl(), Self.userid, Self.password);
-            end else begin
-                Self.conn := TDriverManager.getConnection(Self.databaseConnectionInfoInterface.getUrl());
-            end;
-        except
-            on se: TSQLException do begin
-            TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'createConnection()', TJava.Box(se));
-            raise se;
-            end;
-        end;
-end;
-    
+  recursive subroutine InitSql_jm_updateWhere_3(this, j_key, j_value, j_updatedKeyValuePairs)
+    class(InitSql), target :: this
+    character(len=*), intent(in) :: j_key
+    character(len=*), intent(in) :: j_value
+    class(HashMap), target, optional :: j_updatedKeyValuePairs
+    class(StringMaker), pointer :: j_stringBuffer
+    type(JRef), allocatable :: j_columnArray(:)
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_columnName
+    character(len=:), allocatable :: j_columnValue
+    integer(4) :: j_i
+    character(len=:), allocatable :: j_sqlStatement
+    class(JObject), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_UPDATE)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_tableName)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_SET)
+        continue ! try
+            jtemp7 => j_updatedKeyValuePairs%jm_keySet_0()
+            j_columnArray = jtemp7%jm_toArray_0()
+            j_size = size(j_columnArray, 1)
+            j_i = 0
+            do while ((j_i < j_size))
+                j_columnName = JR_toString(j_columnArray((j_i) + 1)%v)
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_commonSeps%f_SPACE)
+                jdiscardRef => j_stringBuffer%jm_append_1(j_columnName)
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_EQUAL_QUOTE)
+                j_columnValue = JR_toString(j_updatedKeyValuePairs%jm_get_1(j_columnName))
+                if (.false.) then
+                    j_columnValue = this%f_stringUtil%f_EMPTY_STRING
+                else
+                    continue
+                end if
+                jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getValue_1(j_columnValue))
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_CLOSE_QUOTE)
+                if ((j_i < (j_size - 1))) then
+                    jdiscardRef => j_stringBuffer%jm_append_1(this%f_commonSeps%f_COMMA)
+                end if
+                j_i = j_i + 1
+            end do
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_WHERE)
+            jdiscardRef => j_stringBuffer%jm_append_1(j_key)
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_EQUAL_QUOTE)
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getValue_1(j_value))
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_CLOSE_QUOTE)
+            j_sqlStatement = j_stringBuffer%jm_toString_0()
+            jdiscardRef => this%jm_executeSQLStatement_1(j_sqlStatement)
+            associate (jstatic_N79212 => LogConfigTypes_jstatic_LOGGING())
+            jtemp8 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N79212%jm_contains_1(jtemp8%f_SQLLOGGING)) then
+                call PreLogUtil_jm_put_3((this%f_SUCCESS_SQL_STATEMENT // j_sqlStatement), this%f_INIT_SQL, this%f_METHOD_UPDATE_WHERE)
+            end if
+            end associate
+  end subroutine
 
-// throws Exception
-procedure TInitSql.initialize;
-var
-  jdbcDriver: string;
-begin
-        try
-            try
-                jdbcDriver := Self.databaseConnectionInfoInterface.getJdbcDriver();
-                TPreLogUtil.put(TStringMaker.Create().append('Loading DbConnnectionInfo: ').append(TJava.ToObject(Self.databaseConnectionInfoInterface).ClassType.ClassName).append(' Driver: ').append(jdbcDriver).toString(), TJava.Box(Self.INIT_SQL), 'initialize()');
-                TClass.forName(jdbcDriver).newInstance();
-            except
-                on e: SysUtils.Exception do begin
-                if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                    TPreLogUtil.putOE('LoadDriver Failed: ' + TJava.ToString(Self.databaseConnectionInfoInterface.getJdbcDriver()), TJava.Box(Self.INIT_SQL), 'initialize()', TJava.Box(e));
-                end;
-                raise e;
-                end;
-            end;
-            if ((Self.userid) = ('')) and ((Self.password) = ('')) then begin
-                Self.useridAndPassword := True;
-            end;
-            Self.createConnection();
-        except
-            on se: SysUtils.Exception do begin
-            if TLogConfigTypes.LOGGING.contains(TLogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then begin
-                TPreLogUtil.putOE(Self.commonStrings.EXCEPTION, TJava.Box(Self.INIT_SQL), 'initialize()', TJava.Box(se));
-            end;
-            raise se;
-            end;
-        end;
-end;
-    
+  recursive subroutine InitSql_jm_insert_1(this, j_values)
+    class(InitSql), target :: this
+    class(BasicArrayList), target, optional :: j_values
+    class(StringMaker), pointer :: j_stringBuffer
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_value
+    integer(4) :: j_i
+    character(len=:), allocatable :: j_sqlStatement
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(LogConfigTypeFactory), pointer :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_INSERT_INTO)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_tableName)
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_VALUES)
+        continue ! try
+            j_size = j_values%jm_size_0()
+            j_i = 0
+            do while ((j_i < (j_size - 1)))
+                j_value = this%jm_getValue_1(JR_toString(j_values%jm_get_1(j_i)))
+                jdiscardRef => j_stringBuffer%jm_append_1(j_value)
+                jdiscardRef => j_stringBuffer%jm_append_1(this%f_sqlStrings%f_SINGLE_QUOTE_COMMA_SEP)
+                j_i = j_i + 1
+            end do
+            j_value = this%jm_getValue_1(JR_toString(j_values%jm_get_1((j_values%jm_size_0() - 1))))
+            jdiscardRef => j_stringBuffer%jm_append_1(j_value)
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_INSERT_END)
+            j_sqlStatement = j_stringBuffer%jm_toString_0()
+            jdiscardRef => this%jm_executeSQLStatement_1(j_sqlStatement)
+            associate (jstatic_N80300 => LogConfigTypes_jstatic_LOGGING())
+            jtemp10 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N80300%jm_contains_1(jtemp10%f_SQLLOGGING)) then
+                call PreLogUtil_jm_put_3((this%f_SUCCESS_SQL_STATEMENT // j_sqlStatement), this%f_INIT_SQL, this%f_INSERT)
+            end if
+            end associate
+  end subroutine
 
-function TInitSql.getDatabaseConnectionInfoInterface: IDatabaseConnectionInfoInterface;
-begin
-        Exit(Self.databaseConnectionInfoInterface);
-end;
+  recursive function InitSql_jm_getValue_1(this, j_value) result(jresult)
+    class(InitSql), target :: this
+    character(len=*), intent(in) :: j_value
+    character(len=:), allocatable :: jresult
+    class(StringValidationUtil), pointer :: jtemp12
+        jtemp12 => StringValidationUtil_jm_getInstance_0()
+        if (jtemp12%jm_isEmpty_1(j_value)) then
+            jresult = this%f_stringUtil%f_EMPTY_STRING
+            return
+        else
+            jresult = j_value
+            return
+        end if
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function InitSql_jm_executeSQLStatement_1(this, j_statement) result(jresult)
+    class(InitSql), target :: this
+    character(len=*), intent(in) :: j_statement
+    class(ResultSet), pointer :: jresult
+    class(Statement), pointer :: j_stmt
+    class(ResultSet), pointer :: j_rset
+    class(LogConfigTypeFactory), pointer :: jtemp13
+    class(LogConfigTypeFactory), pointer :: jtemp14
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            if ((.not. associated(this%f_conn))) then
+                call this%jm_initialize_0()
+            end if
+            j_stmt => this%f_conn%jm_createStatement_0()
+            call j_stmt%jm_execute_1(j_statement)
+            j_rset => j_stmt%jm_getResultSet_0()
+            call j_stmt%jm_close_0()
+            jresult => j_rset
+            return
+  end function
 
-end.
+  recursive subroutine InitSql_jm_createConnection_0(this)
+    class(InitSql), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            if ((this%f_useridAndPassword .eqv. .true.)) then
+                this%f_conn => DriverManager_jm_getConnection_3(this%f_databaseConnectionInfoInterface%jm_getUrl_0(), this%f_userid, this%f_password)
+            else
+                this%f_conn => DriverManager_jm_getConnection_1(this%f_databaseConnectionInfoInterface%jm_getUrl_0())
+            end if
+  end subroutine
+
+  recursive subroutine InitSql_jm_initialize_0(this)
+    class(InitSql), target :: this
+    character(len=:), allocatable :: j_jdbcDriver
+    class(StringMaker), pointer :: jtemp15
+    class(StringMaker), pointer :: jtemp16
+    class(StringMaker), pointer :: jtemp17
+    class(StringMaker), pointer :: jtemp18
+    class(StringMaker), pointer :: jtemp19
+    character(len=:), allocatable :: jtemp20
+    class(String), pointer :: jtemp21
+    class(LogConfigTypeFactory), pointer :: jtemp22
+    class(LogConfigTypeFactory), pointer :: jtemp23
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            continue ! try
+                j_jdbcDriver = this%f_databaseConnectionInfoInterface%jm_getJdbcDriver_0()
+                jtemp20 = JR_className(this%f_databaseConnectionInfoInterface)
+                jtemp19 => StringMaker_jnew_0()
+                jtemp18 => jtemp19%jm_append_1('Loading DbConnnectionInfo: ')
+                jtemp17 => jtemp18%jm_append_1(jtemp20)
+                jtemp16 => jtemp17%jm_append_1(' Driver: ')
+                jtemp15 => jtemp16%jm_append_1(j_jdbcDriver)
+                call PreLogUtil_jm_put_3(jtemp15%jm_toString_0(), this%f_INIT_SQL, 'initialize()')
+                jtemp21 => Class_jm_forName_1(j_jdbcDriver)
+                jdiscardRef => jtemp21%jm_newInstance_0()
+            if ((.false. .and. .false.)) then
+                this%f_useridAndPassword = .true.
+            end if
+            call this%jm_createConnection_0()
+  end subroutine
+
+  recursive function InitSql_jm_getDatabaseConnectionInfoInterface_0(this) result(jresult)
+    class(InitSql), target :: this
+    class(DatabaseConnectionInfoInterface), pointer :: jresult
+        jresult => this%f_databaseConnectionInfoInterface
+        return
+  end function
+end module InitSql_m
 

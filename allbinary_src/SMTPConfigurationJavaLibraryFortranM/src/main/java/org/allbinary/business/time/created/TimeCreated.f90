@@ -1,57 +1,62 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.time.created
+module TimeCreated_m
+  use JR_m
+  use Time_m
+  use Long_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.time.created
-unit TimeCreated;
+  type, extends(Time) :: TimeCreated
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Time;
+  function TimeCreated_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TimeCreated), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TimeCreated)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTimeCreated = class(TTime)
-  public
-        constructor Create(time: string); overload;
-        constructor Create(time: Int64); overload;
-  end;
+  recursive function TimeCreated_jnew_1(j_time) result(this)
+    character(len=*), intent(in) :: j_time
+    class(TimeCreated), pointer :: this
+    allocate(this)
+    this%jclass = 'TimeCreated'
+        continue ! super()
+  end function
 
-implementation
+  recursive function TimeCreated_jnew_1b(j_time) result(this)
+    integer(8), value :: j_time
+    class(TimeCreated), pointer :: this
+    allocate(this)
+    this%jclass = 'TimeCreated'
+        continue ! super()
+  end function
+end module TimeCreated_m
 
-{AB:CODE}
-    
-
-constructor TTimeCreated.Create(time: string);
-begin
-        inherited Create(time);
-end;
-    
-
-constructor TTimeCreated.Create(time: Int64);
-begin
-        inherited Create(time);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function TimeCreated_jnew_1_jext(p1) result(this)
+  use TimeCreated_m, only: JObject, TimeCreated_jnew_1
+  implicit none
+      character(len=*), intent(in) :: p1
+  class(JObject), pointer :: this
+  this => TimeCreated_jnew_1(p1)
+end function
 

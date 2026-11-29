@@ -14,6 +14,9 @@
 ! package org.allbinary.game.displayable.canvas
 module GameCommandCanvas_m
   use JR_m
+  use CommandListener_m
+  use Font_m
+  use Graphics_m
   use NullCommandListener_m
   use Processor_m
   use GameCommandsFactory_m
@@ -66,6 +69,9 @@ module GameCommandCanvas_m
   use NoMenuInputProcessor_m
   use BasicMenuInputProcessor_m
   use ImmediateCommandFormInputProcessor_m
+  use PersistentInputMapping_m
+  use DownGameKeyEventHandlerBase_m
+  use UpGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(MyCanvas) :: GameCommandCanvas
@@ -125,14 +131,14 @@ module GameCommandCanvas_m
   type, extends(DisplayChangeEventListener) :: GameCommandCanvas_jas_DisplayChangeEventListener
     class(GameCommandCanvas), pointer :: jtarget => null()
   contains
-    procedure :: jm_onDisplayChangeEvent_1 => GameCommandCanvas_jas_DisplayChangeEventListener_jm_onDisplayChangeEvent_1
+    procedure :: jm_onDisplayChangeEvent_1 => GameCommandCanvas_jas_DisplayChangeEventListener_jm_on_129c51a3
   end type
 
   ! GameCommandCanvas used as a UpdateMyFontInterface
   type, extends(UpdateMyFontInterface) :: GameCommandCanvas_jas_UpdateMyFontInterface
     class(GameCommandCanvas), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => GameCommandCanvas_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => GameCommandCanvas_jas_UpdateMyFontInterface_jm_updateM_aaf82ba4
   end type
 
   integer(4), save :: GameCommandCanvas_jcell_id
@@ -148,6 +154,12 @@ contains
     select type (object)
     class is (GameCommandCanvas)
       jresult => object
+    class is (GameCommandCanvas_jas_MenuListener)
+      jresult => object%jtarget
+    class is (GameCommandCanvas_jas_DisplayChangeEventListener)
+      jresult => object%jtarget
+    class is (GameCommandCanvas_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -177,7 +189,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GameCommandCanvas_jas_DisplayChangeEventListener_jm_onDisplayChangeEvent_1(this, j_displayChangeEvent)
+  recursive subroutine GameCommandCanvas_jas_DisplayChangeEventListener_jm_on_129c51a3(this, j_displayChangeEvent)
     class(GameCommandCanvas_jas_DisplayChangeEventListener), target :: this
     class(DisplayChangeEvent), target, optional :: j_displayChangeEvent
     call this%jtarget%jm_onDisplayChangeEvent_1(j_displayChangeEvent)
@@ -191,7 +203,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GameCommandCanvas_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine GameCommandCanvas_jas_UpdateMyFontInterface_jm_updateM_aaf82ba4(this, j_graphics)
     class(GameCommandCanvas_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -231,6 +243,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameCommandCanvas'
     jtemp1 => ScreenRepaintProcessorFactory_jm_getInstance_0()
@@ -246,7 +259,7 @@ contains
     this%f_downGameKeyEventHandler => DownGameKeyEventHandler_jm_getInstance_0()
     this%f_upGameKeyEventHandler => UpGameKeyEventHandler_jm_getInstance_0()
     
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(GameCommandCanvas_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     
     
@@ -291,6 +304,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_font => j_graphics%jm_getFont_0()
             jtemp12 => StringMaker_jnew_0()
@@ -319,6 +333,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp14 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp14%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -337,6 +352,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp18 => DisplayInfoSingleton_jm_getInstance_0()
         jtemp17 => StringMaker_jnew_0()
         jtemp16 => jtemp17%jm_append_1(this%f_commonStrings%f_START)
@@ -356,6 +372,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         jtemp19 => GameCommandsFactory_jm_getInstance_0()
         call this%jm_addCommand_1(jtemp19%f_CLOSE_AND_SHOW_GAME_CANVAS)
@@ -372,6 +389,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_form => this%jm_createForm_0()
         this%f_menuForm => j_form
         if ((.not. JR_same(j_form, ScrollSelectionFormNoneFactory_jm_getInstance_0()))) then
@@ -426,13 +444,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'open')
         jtemp23 => BasicMotionGesturesHandler_jm_getInstance_0()
-        call jtemp23%jm_addListenerInterface_1(this%jm_getMenuInputProcessor_0())
+        call jtemp23%jm_addListenerInterface_1(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jnew(this%jm_getMenuInputProcessor_0()))
         jtemp24 => GameKeyEventHandler_jm_getInstance_0()
-        call jtemp24%jm_addListener_1(this%jm_getMenuInputProcessor_0())
+        call jtemp24%jm_addListener_1(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jnew(this%jm_getMenuInputProcessor_0()))
         jtemp25 => DisplayChangeEventHandler_jm_getInstance_0()
-        call jtemp25%jm_addListenerInterface_1(this)
+        call jtemp25%jm_addListenerInterface_1(GameCommandCanvas_jas_DisplayChangeEventListener_jnew(this))
   end subroutine
 
   recursive subroutine GameCommandCanvas_jm_close_0(this)
@@ -447,13 +466,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CLOSE)
         jtemp26 => BasicMotionGesturesHandler_jm_getInstance_0()
-        call jtemp26%jm_removeListener_1(this%jm_getMenuInputProcessor_0())
+        call jtemp26%jm_removeListener_1(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jnew(this%jm_getMenuInputProcessor_0()))
         jtemp27 => GameKeyEventHandler_jm_getInstance_0()
-        call jtemp27%jm_removeListener_1(this%jm_getMenuInputProcessor_0())
+        call jtemp27%jm_removeListener_1(BasicMenuInputProcessor_jas_BaseMotionGestureEventListener_jnew(this%jm_getMenuInputProcessor_0()))
         jtemp28 => DisplayChangeEventHandler_jm_getInstance_0()
-        call jtemp28%jm_removeListener_1(this)
+        call jtemp28%jm_removeListener_1(GameCommandCanvas_jas_DisplayChangeEventListener_jnew(this))
   end subroutine
 
   recursive subroutine GameCommandCanvas_jm_update_0(this)
@@ -465,6 +485,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_repaintProcessor%jm_process_0()
   end subroutine
 
@@ -485,6 +506,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyPressedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -498,6 +520,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyReleasedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -511,6 +534,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyRepeatedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -529,6 +553,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp32 => CommonSeps_jm_getInstance_0()
         jtemp31 => StringMaker_jnew_0()
         jtemp30 => jtemp31%jm_append_1(jtemp32%f_SPACE)
@@ -548,6 +573,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeGameKeyEvent_3(j_keyCode, j_deviceId, .false.)
   end subroutine
 
@@ -562,6 +588,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_isSingleKeyRepeatableProcessing) then
             call this%jm_addGameKeyEvent_3(j_keyCode, j_deviceId, .true.)
         end if
@@ -585,10 +612,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKey => this%f_inputToGameKeyMapping%jm_getInstanceForCanvas_2(this, j_keyCode)
             if ((.not. JR_same(j_gameKey, this%f_gameKeyFactory%f_NONE))) then
-                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(this, j_gameKey)
+                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(GameCommandCanvas_jas_MenuListener_jnew(this), j_gameKey)
                 call this%f_downGameKeyEventHandler%jm_fireEvent_1(j_gameKeyEvent)
                 jtemp36 => this%f_downGameKeyEventHandler%jm_getInstanceForDevice_1(j_deviceId)
                 call jtemp36%jm_fireEvent_1(j_gameKeyEvent)
@@ -618,10 +646,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_gameKey => this%f_inputToGameKeyMapping%jm_getInstanceForCanvas_2(this, j_keyCode)
             if ((.not. JR_same(j_gameKey, this%f_gameKeyFactory%f_NONE))) then
-                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(this, j_gameKey)
+                j_gameKeyEvent => this%f_gameKeyEventFactory%jm_getInstanceForInput_2(GameCommandCanvas_jas_MenuListener_jnew(this), j_gameKey)
                 call this%f_upGameKeyEventHandler%jm_fireEvent_1(j_gameKeyEvent)
                 jtemp40 => this%f_upGameKeyEventHandler%jm_getInstanceForDevice_1(j_deviceId)
                 call jtemp40%jm_fireEvent_1(j_gameKeyEvent)
@@ -633,9 +662,9 @@ contains
             end if
   end subroutine
 
-  recursive subroutine GameCommandCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine GameCommandCanvas_jm_paint_1(this, j_g)
     class(GameCommandCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -643,8 +672,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_myFontProcessor%jm_process_1(j_graphics)
-        call this%f_menuPaintable%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_myFontProcessor%jm_process_1(j_g)
+        call this%f_menuPaintable%jm_paint_1(j_g)
         call this%f_repaintBehavior%jm_repaint_1(this)
   end subroutine
 

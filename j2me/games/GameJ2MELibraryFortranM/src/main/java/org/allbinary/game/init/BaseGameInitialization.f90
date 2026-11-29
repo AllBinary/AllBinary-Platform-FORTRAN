@@ -14,6 +14,7 @@
 ! package org.allbinary.game.init
 module BaseGameInitialization_m
   use JR_m
+  use CommandListener_m
   use FeaturedAnimationInterfaceFactoryInterfaceFactory_m
   use GameConfigurationCentral_m
   use ChangedGameFeatureListener_m
@@ -32,6 +33,8 @@ module BaseGameInitialization_m
   use CancelTouchButtonInputFactory_m
   use AbeClientInformationInterface_m
   use GameInitializationInterface_m
+  use PersistentInputMapping_m
+  use BasicArrayList_m
   implicit none
 
   type, extends(GameInitializationInterface) :: BaseGameInitialization
@@ -126,7 +129,7 @@ contains
     class(InputFeatureFactory), pointer :: jtemp2
     class(PersistentInputMapping), pointer :: jtemp3
     class(PlatformInputMappingFactory), pointer :: jtemp4
-    class(ProgressCanvasFactory), pointer :: jtemp5
+    class(ProgressCanvas), pointer :: jtemp5
     class(ChangedGameFeatureListener), pointer :: jtemp6
     class(InputFeatureFactory), pointer :: jtemp7
     class(JObject), pointer :: jdiscardRef
@@ -136,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => InputFeatureFactory_jm_getInstance_0()
         jtemp1 => ChangedGameFeatureListener_jm_getInstance_0()
         if (jtemp1%jm_isChangedFeature_1(jtemp2%f_INPUT_MAPPING)) then
@@ -163,6 +167,8 @@ contains
     class(PersistentInputMapping), pointer :: jtemp10
     class(PlatformInputMappingFactory), pointer :: jtemp11
     class(CompleteMotionGestureInputToGameMotionGestureInput), pointer :: jtemp12
+    logical :: jsc_N73540
+    logical :: jsc_N73563
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -170,8 +176,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_resourceLoadingLevelFactory => ResourceLoadingLevelFactory_jm_getInstance_0()
-        if (((.not. this%jm_isInitialized_0()) .and. (((j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0()) .or. (j_level == j_resourceLoadingLevelFactory%f_LOAD_EARLY%jm_getLevel_0()))))) then
+        jsc_N73540 = (.not. this%jm_isInitialized_0())
+        if (jsc_N73540) then
+            jsc_N73563 = (j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0())
+            if (.not. jsc_N73563) then
+                jsc_N73563 = (j_level == j_resourceLoadingLevelFactory%f_LOAD_EARLY%jm_getLevel_0())
+            end if
+            jsc_N73540 = (jsc_N73563)
+        end if
+        if (jsc_N73540) then
             j_localPortion = 40
             if ((j_level == j_resourceLoadingLevelFactory%f_LOAD_EARLY%jm_getLevel_0())) then
                 j_localPortion = 8
@@ -187,9 +202,9 @@ contains
             jtemp10 => jtemp11%jm_getPersistentInputMappingInstance_0()
             jtemp9 => BasicTouchInputFactory_jm_getInstance_0()
             call jtemp9%jm_init_1(jtemp10%jm_getInputMapping_0())
-            call CancelTouchButtonInputFactory_jm_getInstance_0()
+            jdiscardRef => CancelTouchButtonInputFactory_jm_getInstance_0()
             call j_progressCanvas%jm_addNormalPortion_2(j_localPortion, 'Touch Input')
-            jtemp12 => CompleteMotionGestureInputToGameMotionGestureInput_jm_getInstance_0()
+            jtemp12 => CompleteMotionGestureInputToGameMotionGestureInput_jm__b101caeb()
             call jtemp12%jm_init_0()
             call j_progressCanvas%jm_addNormalPortion_2(j_localPortion, 'Motion Input')
             call GameFeatureImageCacheFactory_jm_init_0()
@@ -206,6 +221,8 @@ contains
     class(ResourceLoadingLevelFactory), pointer :: j_resourceLoadingLevelFactory
     class(BasicArrayList), pointer :: jtemp13
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jtemp14
+    logical :: jsc_N74459
+    logical :: jsc_N74576
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -213,18 +230,27 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_resourceLoadingLevelFactory => ResourceLoadingLevelFactory_jm_getInstance_0()
-        if ((this%jm_resourceAnimationChange_0() .and. (j_level == j_resourceLoadingLevelFactory%f_LOAD_EARLY%jm_getLevel_0()))) then
+        jsc_N74459 = this%jm_resourceAnimationChange_0()
+        if (jsc_N74459) then
+            jsc_N74459 = (j_level == j_resourceLoadingLevelFactory%f_LOAD_EARLY%jm_getLevel_0())
+        end if
+        if (jsc_N74459) then
             call this%jm_clearResources_0()
             associate (jstaticref2 => ResourceInitialization_jcast(this%f_resourceInitializationArray((this%f_EARLY_CHANGABLE_RESOURCES) + 1)%v))
             call jstaticref2%jm_init_0()
             end associate
         end if
-        if ((this%jm_resourceAnimationChange_0() .and. (j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0()))) then
+        jsc_N74576 = this%jm_resourceAnimationChange_0()
+        if (jsc_N74576) then
+            jsc_N74576 = (j_level == j_resourceLoadingLevelFactory%f_LOAD_ALL%jm_getLevel_0())
+        end if
+        if (jsc_N74576) then
             if (this%f_allLoaded) then
                 call this%jm_clearResources_0()
             end if
-            jtemp14 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+            jtemp14 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
             jtemp13 => jtemp14%jm_getList_0()
             if ((jtemp13%jm_size_0() == 0)) then
                 associate (jstaticref3 => ResourceInitialization_jcast(this%f_resourceInitializationArray((this%f_EARLY_CHANGABLE_RESOURCES) + 1)%v))
@@ -272,9 +298,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_allLoaded = .false.
         call GameFeatureImageCacheFactory_jm_releaseAll_0()
-        j_featuredAnimationInterfaceFactoryInterfaceFactory => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        j_featuredAnimationInterfaceFactoryInterfaceFactory => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         call j_featuredAnimationInterfaceFactoryInterfaceFactory%jm_clear_0()
         jtemp17 => FeaturedResourceRelativeRelationshipFactory_jm_getInstance_0()
         call jtemp17%jm_clear_0()

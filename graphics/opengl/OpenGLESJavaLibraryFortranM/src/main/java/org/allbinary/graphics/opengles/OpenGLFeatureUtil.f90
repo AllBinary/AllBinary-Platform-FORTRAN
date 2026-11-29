@@ -1,85 +1,100 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles
+module OpenGLFeatureUtil_m
+  use JR_m
+  use Features_m
+  use OpenGLConfiguration_m
+  use OpenGLFeatureFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-unit OpenGLFeatureUtil;
+  type, extends(JObject) :: OpenGLFeatureUtil
+    logical :: f_anyThreed = .false.
+  contains
+    procedure :: jm_isAnyThreed_0 => OpenGLFeatureUtil_jm_isAnyThreed_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(OpenGLFeatureUtil), pointer, save :: OpenGLFeatureUtil_jcell_instance => null()
+  logical, save :: OpenGLFeatureUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function OpenGLFeatureUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLFeatureUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLFeatureUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TOpenGLFeatureUtil = class(TObject)
-  public
-    anyThreed: Boolean;
-    class var instance: TOpenGLFeatureUtil;
-    procedure InitFields;
-        class function getInstance: TOpenGLFeatureUtil; static;
-        constructor Create;
-        function isAnyThreed: Boolean; virtual;
-  end;
+  function OpenGLFeatureUtil_jstatic_instance() result(jresult)
+    class(OpenGLFeatureUtil), pointer :: jresult
+    if (.not. OpenGLFeatureUtil_jset_instance) then
+      OpenGLFeatureUtil_jset_instance = .true.
+      OpenGLFeatureUtil_jcell_instance => OpenGLFeatureUtil_jnew_0()
+    end if
+    jresult => OpenGLFeatureUtil_jcell_instance
+  end function
 
-implementation
-uses
-  OpenGLConfiguration, OpenGLFeatureFactory, Features;
+  subroutine OpenGLFeatureUtil_jsetstatic_instance(jvalue)
+    class(OpenGLFeatureUtil), target, optional :: jvalue
+    OpenGLFeatureUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLFeatureUtil_jcell_instance => jvalue
+    else
+      OpenGLFeatureUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-
-{AB:CODE}
-
-procedure TOpenGLFeatureUtil.InitFields;
-begin
-  
-end;
+  recursive function OpenGLFeatureUtil_jnew_0() result(this)
+    class(OpenGLFeatureUtil), pointer :: this
+    class(OpenGLConfiguration), pointer :: j_openGLConfiguration
+    class(Features), pointer :: j_features
+    class(OpenGLFeatureFactory), pointer :: j_openGLFeatureFactory
+    logical :: jsc_N67414
+    logical :: jsc_N67437
+    allocate(this)
+    this%jclass = 'OpenGLFeatureUtil'
     
+        j_openGLConfiguration => OpenGLConfiguration_jm_getInstance_0()
+        j_features => Features_jm_getInstance_0()
+        j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
+        jsc_N67414 = j_openGLConfiguration%jm_isOpenGL_0()
+        if (jsc_N67414) then
+            jsc_N67437 = j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL_2D_AND_3D)
+            if (.not. jsc_N67437) then
+                jsc_N67437 = j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL_3D)
+            end if
+            jsc_N67414 = (jsc_N67437)
+        end if
+        this%f_anyThreed = jsc_N67414
+  end function
 
-class function TOpenGLFeatureUtil.getInstance: TOpenGLFeatureUtil;
-begin
-        Exit(TOpenGLFeatureUtil.instance);
-end;
-    
+  recursive function OpenGLFeatureUtil_jm_getInstance_0() result(jresult)
+    class(OpenGLFeatureUtil), pointer :: jresult
+        jresult => OpenGLFeatureUtil_jstatic_instance()
+        return
+  end function
 
-constructor TOpenGLFeatureUtil.Create;
-var
-  openGLConfiguration_: TOpenGLConfiguration;
-  features_: TFeatures;
-  openGLFeatureFactory_: TOpenGLFeatureFactory;
-begin
-    inherited Create;
-    InitFields;
-        openGLConfiguration_ := TOpenGLConfiguration.getInstance();
-        features_ := TFeatures.getInstance();
-        openGLFeatureFactory_ := TOpenGLFeatureFactory.getInstance();
-        Self.anyThreed := (openGLConfiguration_.isOpenGL()) and (((features_.isFeature(openGLFeatureFactory_.OPENGL_2D_AND_3D)) or (features_.isFeature(openGLFeatureFactory_.OPENGL_3D))));
-end;
-    
-
-function TOpenGLFeatureUtil.isAnyThreed: Boolean;
-begin
-        Exit(Self.anyThreed);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLFeatureUtil.instance := TOpenGLFeatureUtil.Create();
-  {AB:END}
-
-end.
+  recursive function OpenGLFeatureUtil_jm_isAnyThreed_0(this) result(jresult)
+    class(OpenGLFeatureUtil), target :: this
+    logical :: jresult
+        jresult = this%f_anyThreed
+        return
+  end function
+end module OpenGLFeatureUtil_m
 

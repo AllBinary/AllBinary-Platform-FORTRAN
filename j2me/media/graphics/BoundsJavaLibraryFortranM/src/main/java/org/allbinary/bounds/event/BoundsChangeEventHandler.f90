@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_boundsChangeEventListener => BoundsChangeEventListener_jcast(j_eventListenerInterface)
         call j_boundsChangeEventListener%jm_onBoundsChangeEvent_1(BoundsChangeEvent_jcast(j_eventObject))
   end subroutine

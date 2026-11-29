@@ -24,8 +24,8 @@ module BasicVelocityInterface_m
     procedure :: jm_getVelocityXBasicDecimalP_0 => BasicVelocityInterface_jm_getVelocityXBasicDecimalP_0
     procedure :: jm_getVelocityYBasicDecimalP_0 => BasicVelocityInterface_jm_getVelocityYBasicDecimalP_0
     procedure :: jm_zero_0 => BasicVelocityInterface_jm_zero_0
-    procedure :: jm_setVelocityWithBigDecimalAndDirection_3 => BasicVelocityInterface_jm_setVelocityWithBigDecimalAndDirection_3
-    procedure :: jm_addVelocityWithBigDecimalAndDirection_3 => BasicVelocityInterface_jm_addVelocityWithBigDecimalAndDirection_3
+    procedure :: jm_setVelocityWithBigDecimalAndDirection_3 => BasicVelocityInterface_jm_setVelocityWithBigDecimalAnd_6be68f07
+    procedure :: jm_addVelocityWithBigDecimalAndDirection_3 => BasicVelocityInterface_jm_addVelocityWithBigDecimalAnd_ae0557c6
     procedure :: jm_setVelocityWithDirection_3 => BasicVelocityInterface_jm_setVelocityWithDirection_3
     procedure :: jm_addVelocityWithDirection_3 => BasicVelocityInterface_jm_addVelocityWithDirection_3
     procedure :: jm_setVelocityWithBigDecimal_3 => BasicVelocityInterface_jm_setVelocityWithBigDecimal_3
@@ -72,7 +72,7 @@ contains
     error stop 'AbstractMethodError: BasicVelocityInterface.zero'
   end subroutine
 
-  recursive subroutine BasicVelocityInterface_jm_setVelocityWithBigDecimalAndDirection_3(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
+  recursive subroutine BasicVelocityInterface_jm_setVelocityWithBigDecimalAnd_6be68f07(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
     class(BasicVelocityInterface), target :: this
     class(BasicDecimal), target, optional :: j_magnitudeBasicDecimal
     class(Direction), target, optional :: j_direction
@@ -80,7 +80,7 @@ contains
     error stop 'AbstractMethodError: BasicVelocityInterface.setVelocityWithBigDecimalAndDirection'
   end subroutine
 
-  recursive subroutine BasicVelocityInterface_jm_addVelocityWithBigDecimalAndDirection_3(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
+  recursive subroutine BasicVelocityInterface_jm_addVelocityWithBigDecimalAnd_ae0557c6(this, j_magnitudeBasicDecimal, j_direction, j_otherDirection)
     class(BasicVelocityInterface), target :: this
     class(BasicDecimal), target, optional :: j_magnitudeBasicDecimal
     class(Direction), target, optional :: j_direction

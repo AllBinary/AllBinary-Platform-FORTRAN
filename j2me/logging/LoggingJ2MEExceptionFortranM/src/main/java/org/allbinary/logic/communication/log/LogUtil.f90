@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (JR_same(j_log, LogFactory_jstatic_LOG())) then
             return
         end if
@@ -143,6 +144,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => CommonStrings_jm_getInstance_0()
         j_className = jtemp1%f_EMPTY
         jtemp2 = JR_className(j_anyType)

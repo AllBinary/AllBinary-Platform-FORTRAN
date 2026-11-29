@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration.persistance
 module BasicPersitance_m
   use JR_m
+  use RecordStore_m
   use LogUtil_m
   use PreLogUtil_m
   use StringMaker_m
@@ -85,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call RecordStore_jm_deleteRecordStore_1(this%jm_getRecordId_1(j_abeClientInformation))
   end subroutine
 
@@ -101,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_idList%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
@@ -126,16 +129,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp3 => StringMaker_jnew_0()
             jtemp2 => jtemp3%jm_append_1(this%f_persistanceStrings%f_DELETING_WITH_ID)
             jtemp1 => jtemp2%jm_appendint_1(j_deleteId)
-            call this%f_logUtil%jm_putF_3(jtemp1%jm_toString_0(), this, this%f_commonStrings%f_delete)
+            call this%f_logUtil%jm_putF_3(jtemp1%jm_toString_0(), this, this%f_commonStrings%f_delete_u0)
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(j_abeClientInformation), .true.)
             call j_recordStore%jm_deleteRecord_1(j_deleteId)
             if (associated(j_recordStore)) then
-                call PreLogUtil_jm_put_3(this%f_persistanceStrings%f_CLOSING_RECORDSTORE, this, this%f_commonStrings%f_delete)
+                call PreLogUtil_jm_put_3(this%f_persistanceStrings%f_CLOSING_RECORDSTORE, this, this%f_commonStrings%f_delete_u0)
                 call j_recordStore%jm_closeRecordStore_0()
             end if
   end subroutine
@@ -171,6 +175,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_valueList%jm_clear_0()
         call this%f_idList%jm_clear_0()
   end subroutine

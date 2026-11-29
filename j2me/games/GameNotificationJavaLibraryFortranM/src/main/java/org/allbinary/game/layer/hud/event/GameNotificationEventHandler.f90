@@ -84,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_eventListenerInterface => NullEventListener_jstatic_NULL_EVENT_LISTENER()
         j_list => this%f_eventListenerInterfaceList
         if ((j_list%jm_size_0() > 0)) then
@@ -113,6 +114,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_enabled)) then
             return
         end if

@@ -14,6 +14,9 @@
 ! package org.allbinary.game.score.displayable
 module HighScoresCanvas_m
   use JR_m
+  use Command_m
+  use CommandListener_m
+  use Graphics_m
   use GameInfo_m
   use GameCommandsFactory_m
   use GameCommandCanvas_m
@@ -37,6 +40,7 @@ module HighScoresCanvas_m
   use StringMaker_m
   use SecondaryThreadPool_m
   use HighScoreRunnable_m
+  use ThreadPool_m
   implicit none
 
   type, extends(GameCommandCanvas) :: HighScoresCanvas
@@ -68,7 +72,7 @@ module HighScoresCanvas_m
   type, extends(HighScoresResultsListener) :: HighScoresCanvas_jas_HighScoresResultsListener
     class(HighScoresCanvas), pointer :: jtarget => null()
   contains
-    procedure :: jm_setHighScoresArray_1 => HighScoresCanvas_jas_HighScoresResultsListener_jm_setHighScoresArray_1
+    procedure :: jm_setHighScoresArray_1 => HighScoresCanvas_jas_HighScoresResultsListener_jm_setH_c87a21c3
   end type
 
   character(len=:), allocatable, save :: HighScoresCanvas_jcell_NAME
@@ -84,6 +88,8 @@ contains
     select type (object)
     class is (HighScoresCanvas)
       jresult => object
+    class is (HighScoresCanvas_jas_HighScoresResultsListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -95,7 +101,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine HighScoresCanvas_jas_HighScoresResultsListener_jm_setHighScoresArray_1(this, j_highScoresArrayP)
+  recursive subroutine HighScoresCanvas_jas_HighScoresResultsListener_jm_setH_c87a21c3(this, j_highScoresArrayP)
     class(HighScoresCanvas_jas_HighScoresResultsListener), target :: this
     type(JRef) :: j_highScoresArrayP(:)
     call this%jtarget%jm_setHighScoresArray_1(j_highScoresArrayP)
@@ -126,9 +132,9 @@ contains
     class(HighScoresCanvas), pointer :: this
     class(HighScoresPaintable), pointer :: jtemp2
     class(ColorFillPaintableFactory), pointer :: jtemp3
-    class(JObject), pointer :: jtemp4
+    type(JRef), allocatable :: jtemp4(:)
     class(NoHighScoresFactory), pointer :: jtemp5
-    class(SecondaryThreadPool), pointer :: jtemp6
+    class(ThreadPool), pointer :: jtemp6
     class(BasicColorFactory), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -137,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HighScoresCanvas'
     this%f_paintable => NullPaintable_jm_getInstance_0()
@@ -163,7 +170,7 @@ contains
         jtemp3 => ColorFillPaintableFactory_jm_getInstance_0()
         this%f_colorFillPaintable => jtemp3%jm_getInstance_2(j_allBinaryGameLayerManager%jm_getBackgroundBasicColor_0(), .false.)
         jtemp5 => NoHighScoresFactory_jm_getInstance_0()
-        jtemp4 => this%f_highScoresHelper%jm_getHighScoresArray_0()
+        jtemp4 = this%f_highScoresHelper%jm_getHighScoresArray_0()
         if ((size(jtemp4, 1) == size(jtemp5%f_NO_HIGH_SCORES, 1))) then
             call this%jm_setPaintable_1(this%f_waitPaintable)
         else
@@ -186,6 +193,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         jtemp7 => GameCommandsFactory_jm_getInstance_0()
         call this%jm_addCommand_1(jtemp7%f_CLOSE_AND_SHOW_GAME_CANVAS)
@@ -201,6 +209,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%GameCommandCanvas%jm_open_0()
         call this%f_highScoresCanvasInputProcessor%jm_open_0()
   end subroutine
@@ -214,13 +223,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%GameCommandCanvas%jm_close_0()
         call this%f_highScoresCanvasInputProcessor%jm_close_0()
   end subroutine
 
-  recursive subroutine HighScoresCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine HighScoresCanvas_jm_paint_1(this, j_g)
     class(HighScoresCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -228,12 +238,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_colorFillPaintable%jm_paint_1(j_graphics)
-        call this%f_paintable%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_colorFillPaintable%jm_paint_1(j_g)
+        call this%f_paintable%jm_paint_1(j_g)
         if ((.not. JR_same(this%f_waitPaintable, this%f_paintable))) then
-            call this%f_highScoresCanvasInputProcessor%jm_paint_1(j_graphics)
+            call this%f_highScoresCanvasInputProcessor%jm_paint_1(j_g)
         end if
-        call this%GameCommandCanvas%jm_paint_1(j_graphics)
+        call this%GameCommandCanvas%jm_paint_1(j_g)
         this%f_hasPainted = .true.
   end subroutine
 
@@ -246,6 +257,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_highScoresFactoryInterface%jm_fetchHighScores_2(this%jm_getGameInfo_0(), HighScoresCanvas_jas_HighScoresResultsListener_jnew(this))
   end subroutine
@@ -270,6 +282,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (.true.) then
                 jtemp10 => StringMaker_jnew_0()
@@ -303,9 +316,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp13 => StringMaker_jnew_0()
         jtemp12 => jtemp13%jm_append_1(this%f_commonStrings%f_START)
-        jtemp11 => jtemp12%jm_append_1(JR_toString(this%f_stringUtil))
+        jtemp11 => jtemp12%jm_append_1(this%f_stringUtil%jm_toString_1(j_command))
         call this%f_logUtil%jm_putF_3(jtemp11%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         if (this%f_highScoreCommandsFactory%jm_isHighScoreCommand_1(j_command)) then
@@ -352,6 +366,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_paintable => j_paintable
         call this%f_repaintBehavior%jm_onChangeRepaint_1(this)
   end subroutine

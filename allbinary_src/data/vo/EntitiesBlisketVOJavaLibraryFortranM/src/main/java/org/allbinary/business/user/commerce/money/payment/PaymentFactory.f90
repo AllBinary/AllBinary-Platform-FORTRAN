@@ -1,74 +1,69 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.commerce.money.payment
+module PaymentFactory_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Payment_m
+  use PaymentInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.commerce.money.payment
-unit PaymentFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PaymentInterface;
-
-type
-  {AB:TYPES}
-  TPaymentFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(request: TServletRequest): IPaymentInterface; static;
-  end;
-
-implementation
-uses
-  Payment, LogUtil, CommonStrings;
+  type, extends(JObject) :: PaymentFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TPaymentFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function PaymentFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PaymentFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PaymentFactory)
+      jresult => object
+    end select
+  end function
 
-class function TPaymentFactory.getInstance(request: TServletRequest): IPaymentInterface;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        try
-            Exit((TJava.ToObject(TPayment.Create(request)) as IPaymentInterface));
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().FACTORYERROR) then begin
-                logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('PaymentFactory'), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
+  recursive function PaymentFactory_jnew_0() result(this)
+    class(PaymentFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'PaymentFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PaymentFactory_jm_getInstance_1(j_request) result(jresult)
+    class(ServletRequest), target, optional :: j_request
+    class(PaymentInterface), pointer :: jresult
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        continue ! try
+            jresult => PaymentInterface_jcast(Payment_jnew_1(j_request))
+            return
+  end function
+end module PaymentFactory_m
 

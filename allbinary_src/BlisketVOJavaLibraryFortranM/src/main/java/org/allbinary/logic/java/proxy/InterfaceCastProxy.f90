@@ -1,88 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.proxy
+module InterfaceCastProxy_m
+  use JR_m
+  use Class_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.proxy
-unit InterfaceCastProxy;
+  type, extends(InvocationHandler) :: InterfaceCastProxy
+    class(JObject), pointer :: f_anyType => null()
+  contains
+    procedure :: jm_invoke_3 => InterfaceCastProxy_jm_invoke_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, InvocationHandler;
+  function InterfaceCastProxy_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InterfaceCastProxy), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InterfaceCastProxy)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInterfaceCastProxy = class(TInterfacedObject, IInvocationHandler)
-  public
-    anyType: TObject;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(anyType: TObject);
-        class function newInstance(anyType: TObject): TObject; static;
-        function invoke(proxyObject: TObject; proxyMethod: TMethod; proxyArgs: TArray<TObject>): TObject; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TInterfaceCastProxy.InitFields;
-begin
-  
-end;
-
-function TInterfaceCastProxy.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function InterfaceCastProxy_jnew_1(j_anyType) result(this)
+    class(JObject), target, optional :: j_anyType
+    class(InterfaceCastProxy), pointer :: this
+    allocate(this)
+    this%jclass = 'InterfaceCastProxy'
     
+        this%f_anyType => j_anyType
+  end function
 
-constructor TInterfaceCastProxy.Create(anyType: TObject);
-begin
-    inherited Create;
-    InitFields;
-        Self.anyType := TJava.Box(anyType);
-end;
-    
+  recursive function InterfaceCastProxy_jm_newInstance_1(j_anyType) result(jresult)
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+    character(len=:), allocatable :: jtemp1
+    character(len=:), allocatable :: jtemp2
+        jtemp1 = JR_className(j_anyType)
+        jtemp2 = JR_className(j_anyType)
+        jresult => Proxy_jm_newProxyInstance_3(jtemp1%jm_getClassLoader_0(), jtemp2%jm_getInterfaces_0(), InterfaceCastProxy_jnew_1(j_anyType))
+        return
+  end function
 
-class function TInterfaceCastProxy.newInstance(anyType: TObject): TObject;
-begin
-        Exit(TJava.Box(TProxy.newProxyInstance(TClassLoader.getSystemClassLoader(), TJava.ToObject(anyType).ClassType.getInterfaces(), TInterfaceCastProxy.Create(anyType))));
-end;
-    
-
-// throws Throwable
-function TInterfaceCastProxy.invoke(proxyObject: TObject; proxyMethod: TMethod; proxyArgs: TArray<TObject>): TObject;
-var
-  methodName: string;
-  realMethod: TMethod;
-begin
-        methodName := proxyMethod.getName();
-        realMethod := TJava.ToObject(Self.anyType).ClassType.getMethod(methodName, proxyMethod.getParameterTypes());
-        if not (realMethod.isAccessible()) then begin
-            realMethod.setAccessible(True);
-        end;
-        Exit(TJava.Box(proxyMethod.invoke(Self.anyType, proxyArgs)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InterfaceCastProxy_jm_invoke_3(this, j_proxyObject, j_proxyMethod, j_proxyArgs) result(jresult)
+    class(InterfaceCastProxy), target :: this
+    class(JObject), target, optional :: j_proxyObject
+    class(Method), target, optional :: j_proxyMethod
+    type(JRef) :: j_proxyArgs(:)
+    class(JObject), pointer :: jresult
+    character(len=:), allocatable :: j_methodName
+    class(Method), pointer :: j_realMethod
+    character(len=:), allocatable :: jtemp3
+        j_methodName = j_proxyMethod%jm_getName_0()
+        jtemp3 = JR_className(this%f_anyType)
+        j_realMethod => jtemp3%jm_getMethod_2(j_methodName, j_proxyMethod%jm_getParameterTypes_0())
+        if ((.not. j_realMethod%jm_isAccessible_0())) then
+            call j_realMethod%jm_setAccessible_1(.true.)
+        end if
+        jresult => j_proxyMethod%jm_invoke_2(this%f_anyType, j_proxyArgs)
+        return
+  end function
+end module InterfaceCastProxy_m
 

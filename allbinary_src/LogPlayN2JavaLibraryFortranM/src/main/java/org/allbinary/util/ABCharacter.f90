@@ -1,59 +1,50 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2026 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.util
-unit ABCharacter;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2026 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.util
+module ABCharacter_m
+  use JR_m
+  use Character_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TABCharacter = class(TObject)
-  public
-    constructor Create;
-        class function toString(ch: WideChar): string; static;
-  end;
-
-implementation
-uses
-  JsType;
+  type, extends(JObject) :: ABCharacter
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TABCharacter.Create;
-begin
-  inherited Create;
-end;
-    
+  function ABCharacter_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ABCharacter), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ABCharacter)
+      jresult => object
+    end select
+  end function
 
-class function TABCharacter.toString(ch: WideChar): string;
-begin
-        Exit(TJava.ToString(ch));
-end;
+  function ABCharacter_jnew_0() result(this)
+    class(ABCharacter), pointer :: this
+    allocate(this)
+    this%jclass = 'ABCharacter'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ABCharacter_jm_toString_1(j_ch) result(jresult)
+    integer(4), value :: j_ch
+    character(len=:), allocatable :: jresult
+        jresult = JR_charString(j_ch)
+        return
+  end function
+end module ABCharacter_m
 

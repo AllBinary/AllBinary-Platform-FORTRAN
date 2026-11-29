@@ -1,64 +1,61 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.anyType.clazz.loader
+module ClassLoaderUtil_m
+  use JR_m
+  use ClassLoader_m
+  use Class_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.anyType.clazz.loader
-unit ClassLoaderUtil;
+  type, extends(JObject) :: ClassLoaderUtil
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ClassLoaderUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ClassLoaderUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ClassLoaderUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TClassLoaderUtil = class(TObject)
-  public
-        constructor Create;
-        class function getName(anyType: TObject): string; static;
-  end;
+  recursive function ClassLoaderUtil_jnew_0() result(this)
+    class(ClassLoaderUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ClassLoaderUtil'
+        continue
+  end function
 
-implementation
-
-{AB:CODE}
-    
-
-constructor TClassLoaderUtil.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws Exception
-class function TClassLoaderUtil.getName(anyType: TObject): string;
-var
-  classLoader: TClassLoader;
-begin
-        classLoader := TClassLoader.getSystemClassLoader();
-        if (classLoader) <> (nil) then begin
-            Exit('ClassLoader: ' + TJava.ToObject(classLoader).ClassType.ClassName);
-        end;
-        raise SysUtils.Exception.Create('Unable to get ClassLoader');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ClassLoaderUtil_jm_getName_1(j_anyType) result(jresult)
+    class(JObject), target, optional :: j_anyType
+    character(len=:), allocatable :: jresult
+    class(ClassLoader), pointer :: j_classLoader
+    character(len=:), allocatable :: jtemp1
+    character(len=:), allocatable :: jtemp2
+        jtemp1 = JR_className(j_anyType)
+        j_classLoader => jtemp1%jm_getClassLoader_0()
+        if (associated(j_classLoader)) then
+            jtemp2 = JR_className(j_classLoader)
+            jresult = ('ClassLoader: ' // jtemp2)
+            return
+        end if
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module ClassLoaderUtil_m
 

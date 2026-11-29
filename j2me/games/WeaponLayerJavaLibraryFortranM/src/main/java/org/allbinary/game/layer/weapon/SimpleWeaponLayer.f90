@@ -24,6 +24,7 @@ module SimpleWeaponLayer_m
   use ViewPositionBase_m
   use WeaponLayer_m
   use CollidableWeaponBehavior_m
+  use ProceduralAnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(WeaponLayer) :: SimpleWeaponLayer
@@ -60,6 +61,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'SimpleWeaponLayer'
         continue ! super()
@@ -74,7 +76,7 @@ contains
     class(NullIndexedAnimationFactory), pointer :: jtemp4
         jtemp3 => ExplosionResources_jm_getInstance_0()
         jtemp4 => NullIndexedAnimationFactory_jm_getFactoryInstance_0()
-        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp1 => jtemp2%jm_getProcedural_1(jtemp3%f_THIRD_EXPLOSION_RESOURCE)
         jresult => jtemp1%jm_getInstanceAnimation_1(jtemp4%jm_getInstance_1(0))
         return

@@ -1,71 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.campaign
+module AdvertisementCampaignData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.campaign
-unit AdvertisementCampaignData;
+  type, extends(JObject) :: AdvertisementCampaignData
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_DESCRIPTION
+    character(len=:), allocatable :: f_CONFIG
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AdvertisementCampaignData), pointer, save :: AdvertisementCampaignData_jcell_instance => null()
+  logical, save :: AdvertisementCampaignData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function AdvertisementCampaignData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementCampaignData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementCampaignData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAdvertisementCampaignData = class(TObject)
-  public
-    NAME: string;
-    DESCRIPTION: string;
-    CONFIG: string;
-    class var instance: TAdvertisementCampaignData;
-    procedure InitFields;
-        class function getInstance: TAdvertisementCampaignData; static;
-        constructor Create;
-  end;
+  function AdvertisementCampaignData_jstatic_instance() result(jresult)
+    class(AdvertisementCampaignData), pointer :: jresult
+    if (.not. AdvertisementCampaignData_jset_instance) then
+      AdvertisementCampaignData_jset_instance = .true.
+      AdvertisementCampaignData_jcell_instance => AdvertisementCampaignData_jnew_0()
+    end if
+    jresult => AdvertisementCampaignData_jcell_instance
+  end function
 
-implementation
+  subroutine AdvertisementCampaignData_jsetstatic_instance(jvalue)
+    class(AdvertisementCampaignData), target, optional :: jvalue
+    AdvertisementCampaignData_jset_instance = .true.
+    if (present(jvalue)) then
+      AdvertisementCampaignData_jcell_instance => jvalue
+    else
+      AdvertisementCampaignData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function AdvertisementCampaignData_jnew_0() result(this)
+    class(AdvertisementCampaignData), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementCampaignData'
+    this%f_NAME = ''
+    this%f_DESCRIPTION = ''
+    this%f_CONFIG = ''
+    this%f_NAME = 'ADVERTISEMENTCAMPAIGN_NAME'
+    this%f_DESCRIPTION = 'ADVERTISEMENTCAMPAIGN_DESCRIPTION'
+    this%f_CONFIG = 'ADVERTISEMENTCAMPAIGN_CONFIG'
+        continue
+  end function
 
-procedure TAdvertisementCampaignData.InitFields;
-begin
-  Self.NAME := 'ADVERTISEMENTCAMPAIGN_NAME';
-  Self.DESCRIPTION := 'ADVERTISEMENTCAMPAIGN_DESCRIPTION';
-  Self.CONFIG := 'ADVERTISEMENTCAMPAIGN_CONFIG';
-end;
-    
-
-class function TAdvertisementCampaignData.getInstance: TAdvertisementCampaignData;
-begin
-        Exit(TAdvertisementCampaignData.instance);
-end;
-    
-
-constructor TAdvertisementCampaignData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAdvertisementCampaignData.instance := TAdvertisementCampaignData.Create();
-  {AB:END}
-
-end.
+  recursive function AdvertisementCampaignData_jm_getInstance_0() result(jresult)
+    class(AdvertisementCampaignData), pointer :: jresult
+        jresult => AdvertisementCampaignData_jstatic_instance()
+        return
+  end function
+end module AdvertisementCampaignData_m
 

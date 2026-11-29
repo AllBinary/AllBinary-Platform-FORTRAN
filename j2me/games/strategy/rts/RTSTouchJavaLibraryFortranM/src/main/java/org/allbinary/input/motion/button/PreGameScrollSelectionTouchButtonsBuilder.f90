@@ -1,93 +1,107 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2007 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.motion.button
-unit PreGameScrollSelectionTouchButtonsBuilder;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2007 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.input.motion.button
+module PreGameScrollSelectionTouchButtonsBuilder_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use BasicArrayListUtil_m
+  use LogUtil_m
+  use BaseTouchInput_m
+  use TouchButtonLocationHelper_m
+  use CommonButtons_m
+  use BasicTouchButtonCellPositionFactory_m
+  use TouchButton_m
+  use BasicTouchInputFactory_m
+  use TouchButtonStrafeLeftResource_m
+  use TouchButtonStrafeRightResource_m
+  use TouchButtonStartResource_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, LogUtil, BaseTouchInput;
-
-type
-  {AB:TYPES}
-  TPreGameScrollSelectionTouchButtonsBuilder = class(TBaseTouchInput)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    constructor Create;
-        function getList: TBasicArrayList; override;
-  end;
-
-implementation
-uses
-  TouchButtonLocationHelper, CommonButtons, BasicTouchButtonCellPositionFactory, BasicTouchInputFactory, TouchButtonStrafeLeftResource, TouchButton, TouchButtonStrafeRightResource, TouchButtonStartResource, BasicArrayListD, BasicArrayListUtil;
+  type, extends(BaseTouchInput) :: PreGameScrollSelectionTouchButtonsBuilder
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getList_0 => PreGameScrollSelectionTouchButtonsBuilder_jm_getList_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPreGameScrollSelectionTouchButtonsBuilder.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function PreGameScrollSelectionTouchButtonsBuilder_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PreGameScrollSelectionTouchButtonsBuilder), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PreGameScrollSelectionTouchButtonsBuilder)
+      jresult => object
+    end select
+  end function
 
-constructor TPreGameScrollSelectionTouchButtonsBuilder.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  function PreGameScrollSelectionTouchButtonsBuilder_jnew_0() result(this)
+    class(PreGameScrollSelectionTouchButtonsBuilder), pointer :: this
+    allocate(this)
+    this%jclass = 'PreGameScrollSelectionTouchButtonsBuilder'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+  end function
 
-function TPreGameScrollSelectionTouchButtonsBuilder.getList: TBasicArrayList;
-var
-  list: TBasicArrayList;
-  touchButtonLocationHelper_: TTouchButtonLocationHelper;
-  commonButtons_: TCommonButtons;
-  basicTouchButtonCellPositionFactory_: TBasicTouchButtonCellPositionFactory;
-  LEFT: TTouchButton;
-  RIGHT: TTouchButton;
-  START: TTouchButton;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.GET_LIST);
-            list := TBasicArrayListD.Create();
-            touchButtonLocationHelper_ := TTouchButtonLocationHelper.Create();
-            commonButtons_ := TCommonButtons.getInstance();
-            basicTouchButtonCellPositionFactory_ := TBasicTouchButtonCellPositionFactory.Create();
-            LEFT := TTouchButton.createButton(TBasicTouchInputFactory.getInstance().LEFT, TTouchButtonStrafeLeftResource.getInstance(), commonButtons_.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.TOP_LEFT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf());
-            RIGHT := TTouchButton.createButton(TBasicTouchInputFactory.getInstance().RIGHT, TTouchButtonStrafeRightResource.getInstance(), commonButtons_.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.TOP_RIGHT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf());
-            START := TTouchButton.createButton(TBasicTouchInputFactory.getInstance().SPECIAL_BUTTON_FIVE, TTouchButtonStartResource.getInstance(), commonButtons_.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_.BOTTOM_RIGHT, touchButtonLocationHelper_.getColumnsRemainderHalf(), touchButtonLocationHelper_.getRowsRemainderHalf());
-            list.add(TJava.Box(LEFT));
-            list.add(TJava.Box(RIGHT));
-            list.add(TJava.Box(START));
-            Exit(list);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.GET_LIST, TJava.Box(e));
-            Exit(TBasicArrayListUtil.getInstance().getImmutableInstance());
-            end;
-        end;
-end;
+  recursive function PreGameScrollSelectionTouchButtonsBuilder_jm_getList_0(this) result(jresult)
+    class(PreGameScrollSelectionTouchButtonsBuilder), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_list
+    class(TouchButtonLocationHelper), pointer :: j_touchButtonLocationHelper
+    class(CommonButtons), pointer :: j_commonButtons
+    class(BasicTouchButtonCellPositionFactory), pointer :: j_basicTouchButtonCellPositionFactory
+    class(TouchButton), pointer :: j_LEFT
+    class(TouchButton), pointer :: j_RIGHT
+    class(TouchButton), pointer :: j_START
+    class(BasicTouchInputFactory), pointer :: jtemp1
+    class(BasicTouchInputFactory), pointer :: jtemp2
+    class(BasicTouchInputFactory), pointer :: jtemp3
+    class(BasicArrayListUtil), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_GET_LIST)
+            j_list => BasicArrayListD_jnew_0()
+            j_touchButtonLocationHelper => TouchButtonLocationHelper_jnew_0()
+            j_commonButtons => CommonButtons_jm_getInstance_0()
+            j_basicTouchButtonCellPositionFactory => BasicTouchButtonCellPositionFactory_jnew_0()
+            jtemp1 => BasicTouchInputFactory_jm_getInstance_0()
+            j_LEFT => TouchButton_jm_createButton_6(jtemp1%f_LEFT, TouchButtonStrafeLeftResource_jm_getInstance_0(), j_commonButtons%f_NORMAL_BUTTON, j_basicTouchButtonCellPositionFactory%f_TOP_LEFT, j_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0(), j_touchButtonLocationHelper%jm_getRowsRemainderHalf_0())
+            jtemp2 => BasicTouchInputFactory_jm_getInstance_0()
+            j_RIGHT => TouchButton_jm_createButton_6(jtemp2%f_RIGHT, TouchButtonStrafeRightResource_jm_getInstance_0(), j_commonButtons%f_NORMAL_BUTTON, j_basicTouchButtonCellPositionFactory%f_TOP_RIGHT, j_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0(), j_touchButtonLocationHelper%jm_getRowsRemainderHalf_0())
+            jtemp3 => BasicTouchInputFactory_jm_getInstance_0()
+            j_START => TouchButton_jm_createButton_6(jtemp3%f_SPECIAL_BUTTON_FIVE, TouchButtonStartResource_jm_getInstance_0(), j_commonButtons%f_NORMAL_BUTTON, j_basicTouchButtonCellPositionFactory%f_BOTTOM_RIGHT, j_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0(), j_touchButtonLocationHelper%jm_getRowsRemainderHalf_0())
+            jdiscardBoolean = j_list%jm_add_1(j_LEFT)
+            jdiscardBoolean = j_list%jm_add_1(j_RIGHT)
+            jdiscardBoolean = j_list%jm_add_1(j_START)
+            jresult => j_list
+            return
+  end function
+end module PreGameScrollSelectionTouchButtonsBuilder_m
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function PreGameScrollSelectionTouchButtonsBuilder_jnew_0_jext() result(this)
+  use PreGameScrollSelectionTouchButtonsBuilder_m, only: JObject, PreGameScrollSelectionTouchButtonsBuilder_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => PreGameScrollSelectionTouchButtonsBuilder_jnew_0()
+end function
 

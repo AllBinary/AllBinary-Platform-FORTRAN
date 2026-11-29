@@ -14,6 +14,9 @@
 ! package org.allbinary.graphics.form.item
 module CustomTextBox_m
   use JR_m
+  use CommandListener_m
+  use Font_m
+  use Graphics_m
   use J2MEUtil_m
   use GameCommandCanvas_m
   use Input_m
@@ -62,6 +65,8 @@ contains
     select type (object)
     class is (CustomTextBox)
       jresult => object
+    class is (CustomTextBox_jas_RawKeyEventListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -100,6 +105,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CustomTextBox'
     
@@ -132,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => StringMaker_jnew_0()
         jtemp2 => jtemp3%jm_append_1(this%f_commonStrings%f_START)
         jtemp1 => jtemp2%jm_appendint_1(j_keyCode)
@@ -149,6 +156,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyPressedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -162,6 +170,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyReleasedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -175,6 +184,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyRepeatedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -195,6 +205,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp7 => CommonSeps_jm_getInstance_0()
             jtemp6 => StringMaker_jnew_0()
@@ -217,10 +228,10 @@ contains
     continue
   end subroutine
 
-  recursive subroutine CustomTextBox_jm_paint_1(this, j_graphics)
+  recursive subroutine CustomTextBox_jm_paint_1(this, j_g)
     class(CustomTextBox), target :: this
-    class(Graphics), target, optional :: j_graphics
-    class(JObject), pointer :: jtemp8
+    class(Graphics), target, optional :: j_g
+    class(Font), pointer :: jtemp8
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -228,15 +239,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call j_graphics%jm_setColor_1(this%f_backgroundColor)
-        call j_graphics%jm_fillRect_4(0, 0, this%f_displayInfo%jm_getLastWidth_0(), this%f_displayInfo%jm_getLastHeight_0())
-        call j_graphics%jm_setColor_1(this%f_foregroundColor)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_g%jm_setColor_1(this%f_backgroundColor)
+        call j_g%jm_fillRect_4(0, 0, this%f_displayInfo%jm_getLastWidth_0(), this%f_displayInfo%jm_getLastHeight_0())
+        call j_g%jm_setColor_1(this%f_foregroundColor)
         if ((.not. J2MEUtil_jm_isJ2ME_0())) then
-            call j_graphics%jm_drawString_4(this%jm_getTitle_0(), 8, 1, 0)
+            call j_g%jm_drawString_4(this%jm_getTitle_0(), 8, 1, 0)
         end if
-        jtemp8 => j_graphics%jm_getFont_0()
-        call this%jm_paintXY_3(j_graphics, 8, (jtemp8%jm_getHeight_0() + 2))
-        call this%GameCommandCanvas%jm_paint_1(j_graphics)
+        jtemp8 => j_g%jm_getFont_0()
+        call this%jm_paintXY_3(j_g, 8, (jtemp8%jm_getHeight_0() + 2))
+        call this%GameCommandCanvas%jm_paint_1(j_g)
   end subroutine
 
   recursive subroutine CustomTextBox_jm_paintXY_3(this, j_graphics, j_x, j_y)
@@ -251,6 +263,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_textFieldItem%jm_paintXY_3(j_graphics, j_x, j_y)
   end subroutine
 

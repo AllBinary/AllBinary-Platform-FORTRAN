@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_smallIntegerSingletonFactory => SmallIntegerSingletonFactory_jm_getInstance_0()
         j_list => BasicArrayListD_jnew_0()
         j_enumeration => j_hashtable%jm_keys_0()
@@ -105,8 +106,8 @@ contains
             j_layerHashtableCanBeNull => ABHashtable_jcast(j_hashtable%jm_get_1(this%f_enumerationUtil%jm_nextElement_1(j_enumeration)))
             j_integerCanBeNull = JR_unboxInt(j_layerHashtableCanBeNull%jm_get_1(ABLayer_jstatic_ID()))
             j_cachedIntegerCanBeNull = j_smallIntegerSingletonFactory%jm_getAt_1(int(j_integerCanBeNull, 4))
-            if ((.not. j_list%jm_contains_1(j_cachedIntegerCanBeNull))) then
-                jdiscardBoolean = j_list%jm_add_1(j_cachedIntegerCanBeNull)
+            if ((.not. j_list%jm_contains_1(JR_boxInt(j_cachedIntegerCanBeNull)))) then
+                jdiscardBoolean = j_list%jm_add_1(JR_boxInt(j_cachedIntegerCanBeNull))
             end if
         end do
         jresult => j_list

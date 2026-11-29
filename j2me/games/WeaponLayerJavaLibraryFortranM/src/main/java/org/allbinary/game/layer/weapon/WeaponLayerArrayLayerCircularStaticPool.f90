@@ -26,7 +26,7 @@ module WeaponLayerArrayLayerCircularStaticPool_m
     type(JRef), allocatable :: f_THREE_WEAPONLAYER_ARRAY(:,:)
   contains
     procedure :: jm_init_0 => WeaponLayerArrayLayerCircularStaticPool_jm_init_0
-    procedure :: jm_getWeaponLayerArrays_1 => WeaponLayerArrayLayerCircularStaticPool_jm_getWeaponLayerArrays_1
+    procedure :: jm_getWeaponLayerArrays_1 => WeaponLayerArrayLayerCircularStaticPool_jm_getWeaponLa_447269be
     procedure :: jm_getInstanceArray_1 => WeaponLayerArrayLayerCircularStaticPool_jm_getInstanceArray_1
   end type
 
@@ -71,9 +71,9 @@ contains
     this%jclass = 'WeaponLayerArrayLayerCircularStaticPool'
     this%f_MAX = 5
     this%f_circularIndexUtil => CircularIndexUtil_jm_createInstance_1(this%f_MAX)
-    
-    
-    
+    this%f_WEAPONLAYER_ARRAY = JR_newRefArray2((this%f_MAX * 2), 0)
+    this%f_TWO_WEAPONLAYER_ARRAY = JR_newRefArray2(this%f_MAX, 0)
+    this%f_THREE_WEAPONLAYER_ARRAY = JR_newRefArray2(this%f_MAX, 0)
   end function
 
   recursive function WeaponLayerArrayLayerCircularStaticPool_jm_getInstance_0() result(jresult)
@@ -84,26 +84,23 @@ contains
 
   recursive subroutine WeaponLayerArrayLayerCircularStaticPool_jm_init_0(this)
     class(WeaponLayerArrayLayerCircularStaticPool), target :: this
-    type(JRef), allocatable :: j_WEAPONLAYER_ARRAY(:,:)
-    type(JRef), allocatable :: j_TWO_WEAPONLAYER_ARRAY(:,:)
-    type(JRef), allocatable :: j_THREE_WEAPONLAYER_ARRAY(:,:)
     integer(4) :: j_index
-        j_WEAPONLAYER_ARRAY = JR_newRefArray2((this%f_MAX * 2), 0)
-        j_TWO_WEAPONLAYER_ARRAY = JR_newRefArray2(this%f_MAX, 0)
-        j_THREE_WEAPONLAYER_ARRAY = JR_newRefArray2(this%f_MAX, 0)
         j_index = 0
         do while ((j_index < this%f_MAX))
-            j_WEAPONLAYER_ARRAY((j_index) + 1, :) => JR_newRefArray(1)
-            j_TWO_WEAPONLAYER_ARRAY((j_index) + 1, :) => JR_newRefArray(2)
-            j_THREE_WEAPONLAYER_ARRAY((j_index) + 1, :) => JR_newRefArray(3)
+            if (size(this%f_WEAPONLAYER_ARRAY, 2) < (1)) this%f_WEAPONLAYER_ARRAY = reshape(this%f_WEAPONLAYER_ARRAY, [size(this%f_WEAPONLAYER_ARRAY, 1), int(1)], pad=[JRef()])
+            this%f_WEAPONLAYER_ARRAY((j_index) + 1, :) = JRef()
+            if (size(this%f_TWO_WEAPONLAYER_ARRAY, 2) < (2)) this%f_TWO_WEAPONLAYER_ARRAY = reshape(this%f_TWO_WEAPONLAYER_ARRAY, [size(this%f_TWO_WEAPONLAYER_ARRAY, 1), int(2)], pad=[JRef()])
+            this%f_TWO_WEAPONLAYER_ARRAY((j_index) + 1, :) = JRef()
+            if (size(this%f_THREE_WEAPONLAYER_ARRAY, 2) < (3)) this%f_THREE_WEAPONLAYER_ARRAY = reshape(this%f_THREE_WEAPONLAYER_ARRAY, [size(this%f_THREE_WEAPONLAYER_ARRAY, 1), int(3)], pad=[JRef()])
+            this%f_THREE_WEAPONLAYER_ARRAY((j_index) + 1, :) = JRef()
             j_index = j_index + 1
         end do
-        this%f_WEAPONLAYER_ARRAY = j_WEAPONLAYER_ARRAY
-        this%f_TWO_WEAPONLAYER_ARRAY = j_TWO_WEAPONLAYER_ARRAY
-        this%f_THREE_WEAPONLAYER_ARRAY = j_THREE_WEAPONLAYER_ARRAY
+        this%f_WEAPONLAYER_ARRAY = this%f_WEAPONLAYER_ARRAY
+        this%f_TWO_WEAPONLAYER_ARRAY = this%f_TWO_WEAPONLAYER_ARRAY
+        this%f_THREE_WEAPONLAYER_ARRAY = this%f_THREE_WEAPONLAYER_ARRAY
   end subroutine
 
-  recursive function WeaponLayerArrayLayerCircularStaticPool_jm_getWeaponLayerArrays_1(this, j_size) result(jresult)
+  recursive function WeaponLayerArrayLayerCircularStaticPool_jm_getWeaponLa_447269be(this, j_size) result(jresult)
     class(WeaponLayerArrayLayerCircularStaticPool), target :: this
     integer(4), value :: j_size
     type(JRef), allocatable :: jresult(:,:)
@@ -132,7 +129,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_weaponLayerArray = this%jm_getWeaponLayerArrays_1(j_size)((this%f_circularIndexUtil%jm_getIndex_0()) + 1)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstaticref1 => this%jm_getWeaponLayerArrays_1(j_size))
+        j_weaponLayerArray = jstaticref1((this%f_circularIndexUtil%jm_getIndex_0()) + 1, :)
+        end associate
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
         jresult = j_weaponLayerArray
         return

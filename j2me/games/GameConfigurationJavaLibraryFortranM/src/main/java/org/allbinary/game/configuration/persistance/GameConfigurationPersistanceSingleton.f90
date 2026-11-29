@@ -46,7 +46,7 @@ contains
     jresult => GameConfigurationPersistanceSingleton_jcell_GAME_PERSISTANCE
   end function
 
-  subroutine GameConfigurationPersistanceSingleton_jsetstatic_GAME_PERSISTANCE(jvalue)
+  subroutine GameConfigurationPersistanceSingleton_jsetstatic_GAME__62289bbc(jvalue)
     class(GameConfigurationPersistanceSingleton), target, optional :: jvalue
     GameConfigurationPersistanceSingleton_jset_GAME_PERSISTANCE = .true.
     if (present(jvalue)) then

@@ -14,6 +14,7 @@
 ! package org.allbinary.content
 module CommandUriAction_m
   use JR_m
+  use Command_m
   use LogUtil_m
   implicit none
 

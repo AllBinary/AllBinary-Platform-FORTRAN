@@ -1,81 +1,74 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package taghelpers
+module OrderHistoryHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LogUtil_m
+  use LicensingException_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use OrderHistoryHelper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package taghelpers
-unit OrderHistoryHelperFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil;
-
-type
-  {AB:TYPES}
-  TOrderHistoryHelperFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
-
-implementation
-uses
-  OrderHistoryHelper, LicensingException, CommonStrings;
+  type, extends(JObject) :: OrderHistoryHelperFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_2 => OrderHistoryHelperFactory_jm_getInstance_2
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TOrderHistoryHelperFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function OrderHistoryHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OrderHistoryHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OrderHistoryHelperFactory)
+      jresult => object
+    end select
+  end function
 
-constructor TOrderHistoryHelperFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function OrderHistoryHelperFactory_jnew_0() result(this)
+    class(OrderHistoryHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OrderHistoryHelperFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-// throws LicensingException
-function TOrderHistoryHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            Exit(TJava.Box(TOrderHistoryHelper.Create(hashMap_, pageContext_)));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function OrderHistoryHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(OrderHistoryHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => OrderHistoryHelper_jnew_2(j_hashMap, j_pageContext)
+            return
+  end function
+end module OrderHistoryHelperFactory_m
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module VectorToImageArrayRotationAnimationFactory_m
   use JR_m
+  use Image_m
   use NullImage_m
   use Animation_m
   use AnimationBehaviorFactory_m
@@ -37,7 +38,7 @@ module VectorToImageArrayRotationAnimationFactory_m
   contains
     procedure :: jm_init_0 => VectorToImageArrayRotationAnimationFactory_jm_init_0
     procedure :: jm_getInstance_1 => VectorToImageArrayRotationAnimationFactory_jm_getInstance_1
-    procedure :: jm_getAngleIncrement_0 => VectorToImageArrayRotationAnimationFactory_jm_getAngleIncrement_0
+    procedure :: jm_getAngleIncrement_0 => VectorToImageArrayRotationAnimationFactory_jm_getAngle_3f5ac9e6
     procedure :: jm_setInitialScale_1 => VectorToImageArrayRotationAnimationFactory_jm_setInitialScale_1
   end type
 
@@ -68,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'VectorToImageArrayRotationAnimationFactory'
     this%f_imageArray = NullImage_jstatic_NULL_IMAGE_ARRAY()
@@ -95,7 +97,12 @@ contains
     class(Animation), pointer :: jresult
     class(AngleFactory), pointer :: jtemp4
     class(AngleFactory), pointer :: jtemp5
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+    logical :: jsc_N69732
+        jsc_N69732 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N69732) then
+            jsc_N69732 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N69732) then
             jtemp5 => AngleFactory_jm_getInstance_0()
             jresult => AdjustedImageArrayRotationAnimation_jnew_6(this%f_imageArray, AngleInfo_jm_getInstance_1(JR_i16(this%jm_getAngleIncrement_0())), jtemp5%f_TOTAL_ANGLE, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())
             return
@@ -106,7 +113,7 @@ contains
         end if
   end function
 
-  recursive function VectorToImageArrayRotationAnimationFactory_jm_getAngleIncrement_0(this) result(jresult)
+  recursive function VectorToImageArrayRotationAnimationFactory_jm_getAngle_3f5ac9e6(this) result(jresult)
     class(VectorToImageArrayRotationAnimationFactory), target :: this
     integer(4) :: jresult
         jresult = this%f_angleIncrement

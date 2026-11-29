@@ -19,8 +19,8 @@ module LayerPlacementInterfaceBasicArrayListFactoryInterface_m
 
   type, extends(JObject) :: LayerPlacementInterfaceBasicArrayListFactoryInterface
   contains
-    procedure :: jm_getInstance_0 => LayerPlacementInterfaceBasicArrayListFactoryInterface_jm_getInstance_0
-    procedure :: jm_getOnDemandResources_0 => LayerPlacementInterfaceBasicArrayListFactoryInterface_jm_getOnDemandResources_0
+    procedure :: jm_getInstance_0 => LayerPlacementInterfaceBasicArrayListFactoryInterface__353c1d42
+    procedure :: jm_getOnDemandResources_0 => LayerPlacementInterfaceBasicArrayListFactoryInterface__9a978670
   end type
 
 
@@ -43,13 +43,13 @@ contains
     this%jclass = 'LayerPlacementInterfaceBasicArrayListFactoryInterface'
   end function
 
-  recursive function LayerPlacementInterfaceBasicArrayListFactoryInterface_jm_getInstance_0(this) result(jresult)
+  recursive function LayerPlacementInterfaceBasicArrayListFactoryInterface__353c1d42(this) result(jresult)
     class(LayerPlacementInterfaceBasicArrayListFactoryInterface), target :: this
     class(BasicArrayList), pointer :: jresult
     error stop 'AbstractMethodError: LayerPlacementInterfaceBasicArrayListFactoryInterface.getInstance'
   end function
 
-  recursive function LayerPlacementInterfaceBasicArrayListFactoryInterface_jm_getOnDemandResources_0(this) result(jresult)
+  recursive function LayerPlacementInterfaceBasicArrayListFactoryInterface__9a978670(this) result(jresult)
     class(LayerPlacementInterfaceBasicArrayListFactoryInterface), target :: this
     integer(4), allocatable :: jresult(:)
     error stop 'AbstractMethodError: LayerPlacementInterfaceBasicArrayListFactoryInterface.getOnDemandResources'

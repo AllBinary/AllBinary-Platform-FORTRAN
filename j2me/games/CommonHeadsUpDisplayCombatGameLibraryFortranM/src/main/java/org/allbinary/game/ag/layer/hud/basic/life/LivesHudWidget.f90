@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.hud.basic.life
 module LivesHudWidget_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use Life_m
   use BasicHud_m
@@ -54,6 +55,8 @@ contains
     select type (object)
     class is (LivesHudWidget)
       jresult => object
+    class is (LivesHudWidget_jas_PaintableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -115,6 +118,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_updateMeasurement_1(j_graphics)
         jtemp3 => this%jm_getLifeInterface_0()
         j_maxLives = jtemp3%jm_getMaxlives_0()
@@ -135,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_onDisplayChangeEvent_1(j_displayChangeEvent)
         this%f_myFontProcessor => this%f_updateMyFontProcessor
   end subroutine
@@ -149,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_setX_1(j_x)
         this%f_myFontProcessor => this%f_updateMyFontProcessor
   end subroutine
@@ -166,12 +172,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         jtemp5 => this%jm_getLifeInterface_0()
-        j_index = j_index - 1
-        jtemp4 = j_index
         j_index = jtemp5%jm_get_0()
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             call this%f_animationInterface%jm_paintXY_3(j_graphics, this%f_xArray((j_index) + 1), this%jm_getY_0())
         end do
   end subroutine

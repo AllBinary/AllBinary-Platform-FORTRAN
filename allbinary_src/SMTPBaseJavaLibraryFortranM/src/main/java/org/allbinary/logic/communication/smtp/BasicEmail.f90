@@ -1,124 +1,120 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.smtp
+module BasicEmail_m
+  use JR_m
+  use HashMap_m
+  use BasicEmailInfo_m
+  use EmailInfo_m
+  use Document_m
+  use Node_m
+  use EmailInterface_m
+  use AbEmail_m
+  use Email_m
+  use EmailServerConfigurationInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.smtp
-unit BasicEmail;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, EmailInfo, Document, Node, AbEmail, Email, EmailInterface;
-
-type
-  {AB:TYPES}
-  TBasicEmail = class(TInterfacedObject, IEmailInterface)
-  public
-    email: TAbEmail;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(emailInfo_: TEmailInfo; to_: string);
-        function getEmail: TEmail; virtual;
-        function getMimeMessage: TMimeMessage; virtual;
-        function getDebugInfo: string; virtual;
-        function log: string; virtual;
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function toXmlDoc: TDocument; virtual;
-  end;
-
-implementation
-uses
-  BasicEmailInfo;
+  type, extends(EmailInterface) :: BasicEmail
+    class(AbEmail), pointer :: f_email => null()
+  contains
+    procedure :: jm_getEmail_0 => BasicEmail_jm_getEmail_0
+    procedure :: jm_getMimeMessage_0 => BasicEmail_jm_getMimeMessage_0
+    procedure :: jm_getDebugInfo_0 => BasicEmail_jm_getDebugInfo_0
+    procedure :: jm_log_0 => BasicEmail_jm_log_0
+    procedure :: jm_toHashMap_0 => BasicEmail_jm_toHashMap_0
+    procedure :: jm_toXmlNode_1 => BasicEmail_jm_toXmlNode_1
+    procedure :: jm_toXmlDoc_0 => BasicEmail_jm_toXmlDoc_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TBasicEmail.InitFields;
-begin
-  
-end;
+  function BasicEmail_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicEmail), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicEmail)
+      jresult => object
+    end select
+  end function
 
-function TBasicEmail.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function BasicEmail_jnew_2(j_emailInfo, j_to) result(this)
+    class(EmailInfo), target, optional :: j_emailInfo
+    character(len=*), intent(in) :: j_to
+    class(BasicEmail), pointer :: this
+    class(BasicEmailInfo), pointer :: j_basicEmailInfo
+    class(EmailServerConfigurationInterface), pointer :: jtemp1
+    class(EmailServerConfigurationInterface), pointer :: jtemp2
+    allocate(this)
+    this%jclass = 'BasicEmail'
     
+        j_basicEmailInfo => j_emailInfo%jm_getBasicEmailInfo_0()
+        jtemp1 => j_basicEmailInfo%jm_getEmailServerConfigurationInterface_0()
+        jtemp2 => j_basicEmailInfo%jm_getEmailServerConfigurationInterface_0()
+        this%f_email => AbEmail_jnew_7(jtemp1%jm_getSmtpServer_0(), jtemp2%jm_getAccountName_0(), j_to, j_basicEmailInfo%jm_getSubject_0(), j_basicEmailInfo%jm_getTextBody_0(), j_emailInfo%jm_getHtmlAttachment_0(), j_emailInfo%jm_getContentBase_0())
+  end function
 
-constructor TBasicEmail.Create(emailInfo_: TEmailInfo; to_: string);
-var
-  basicEmailInfo_: TBasicEmailInfo;
-begin
-    inherited Create;
-    InitFields;
-        basicEmailInfo_ := emailInfo_.getBasicEmailInfo();
-        Self.email := TAbEmail.Create(basicEmailInfo_.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo_.getEmailServerConfigurationInterface().getAccountName(), to_, basicEmailInfo_.getSubject(), basicEmailInfo_.getTextBody(), emailInfo_.getHtmlAttachment(), emailInfo_.getContentBase());
-end;
-    
+  recursive function BasicEmail_jm_getEmail_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    class(Email), pointer :: jresult
+        jresult => Email_jcast(this%f_email%jm_getEmail_0())
+        return
+  end function
 
-function TBasicEmail.getEmail: TEmail;
-begin
-        Exit(TEmail(TJava.ToObject(Self.email.getEmail())));
-end;
-    
+  recursive function BasicEmail_jm_getMimeMessage_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    class(MimeMessage), pointer :: jresult
+        jresult => this%f_email%jm_getMimeMessage_0()
+        return
+  end function
 
-function TBasicEmail.getMimeMessage: TMimeMessage;
-begin
-        Exit(Self.email.getMimeMessage());
-end;
-    
+  recursive function BasicEmail_jm_getDebugInfo_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_email%jm_getDebugInfo_0()
+        return
+  end function
 
-function TBasicEmail.getDebugInfo: string;
-begin
-        Exit(Self.email.getDebugInfo());
-end;
-    
+  recursive function BasicEmail_jm_log_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_email%jm_log_0()
+        return
+  end function
 
-// throws Exception
-function TBasicEmail.log: string;
-begin
-        Exit(Self.email.log());
-end;
-    
+  recursive function BasicEmail_jm_toHashMap_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    class(HashMap), pointer :: jresult
+        jresult => this%f_email%jm_toHashMap_0()
+        return
+  end function
 
-// throws Exception
-function TBasicEmail.toHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        Exit(Self.email.toHashMap());
-end;
-    
+  recursive function BasicEmail_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(BasicEmail), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => this%f_email%jm_toXmlNode_1(j_document)
+        return
+  end function
 
-// throws Exception
-function TBasicEmail.toXmlNode(document_: TDocument): TNode;
-begin
-        Exit(Self.email.toXmlNode(document_));
-end;
-    
-
-// throws Exception
-function TBasicEmail.toXmlDoc: TDocument;
-begin
-        Exit(Self.email.toXmlDoc());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicEmail_jm_toXmlDoc_0(this) result(jresult)
+    class(BasicEmail), target :: this
+    class(Document), pointer :: jresult
+        jresult => this%f_email%jm_toXmlDoc_0()
+        return
+  end function
+end module BasicEmail_m
 

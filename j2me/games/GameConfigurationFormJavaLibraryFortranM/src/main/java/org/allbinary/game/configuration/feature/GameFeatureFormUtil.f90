@@ -14,6 +14,8 @@
 ! package org.allbinary.game.configuration.feature
 module GameFeatureFormUtil_m
   use JR_m
+  use ChoiceGroup_m
+  use Item_m
   use NullImage_m
   use MIDPUtil_m
   use GameConfigurationGauge_m
@@ -114,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         jtemp1 => StringUtil_jm_getInstance_0()
         j_choiceGroup => ChoiceGroup_jnew_4(j_name, j_option, jtemp1%jm_getArrayInstance_0(), NullImage_jstatic_NULL_IMAGE_ARRAY())
@@ -130,7 +133,7 @@ contains
             jtemp3 => jtemp4%jm_append_1(j_ADD_CHOICE)
             jtemp2 => jtemp3%jm_append_1(j_gameFeature%jm_toString_0())
             call this%f_logUtil%jm_putF_3(jtemp2%jm_toString_0(), this, j_GET_CHOICE_GROUP)
-            call j_choiceGroup%jm_append_2(j_gameFeature%jm_toString_0(), NullImage_jstatic_NULL_IMAGE())
+            jdiscardInt = j_choiceGroup%jm_append_2(j_gameFeature%jm_toString_0(), NullImage_jstatic_NULL_IMAGE())
             if (j_features%jm_isFeature_1(j_gameFeature)) then
                 call j_choiceGroup%jm_setSelectedIndex_2(j_index, .true.)
             end if
@@ -162,6 +165,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         j_ADDING_CHOICE_GROUP = 'Adding Choice Group: '
         j_ADD_CHOICE_GROUP = 'addChoiceGroup'
@@ -171,12 +175,12 @@ contains
         continue
         j_index = 0
         do while ((j_index < j_size))
-            j_name = j_objectArray((j_index) + 1)%v
+            j_name = JR_toString(j_objectArray((j_index) + 1)%v)
             jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
             jtemp7 => j_stringMaker%jm_append_1(j_ADDING_CHOICE_GROUP)
             jtemp6 => jtemp7%jm_append_1(j_name)
             call this%f_logUtil%jm_putF_3(jtemp6%jm_toString_0(), this, j_ADD_CHOICE_GROUP)
-            call this%f_meUtil%jm_appendItem_2(j_form, this%jm_getChoiceGroup_3(j_hashtable, j_name, j_option))
+            jdiscardInt = this%f_meUtil%jm_appendItem_2(j_form, this%jm_getChoiceGroup_3(j_hashtable, j_name, j_option))
             j_index = j_index + 1
         end do
   end subroutine
@@ -196,6 +200,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = j_form%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))

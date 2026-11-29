@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_scrollMapEventListenerInterface => ScrollMapEventListenerInterface_jcast(j_eventListenerInterface)
         call j_scrollMapEventListenerInterface%jm_onMoveEvent_1(ScrollMapEvent_jcast(j_eventObject))
   end subroutine

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module PaintableInterface_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: PaintableInterface

@@ -1,112 +1,137 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2006 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2006 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer.waypoint
+module WaypointInfoHudPaintable_m
+  use JR_m
+  use Font_m
+  use Graphics_m
+  use NullPathFindingLayer_m
+  use PathFindingLayerInterface_m
+  use RTSLayer_m
+  use SelectionHudPaintable_m
+  use KeyValueDrawString_m
+  use Animation_m
+  implicit none
+
+  type, extends(SelectionHudPaintable) :: WaypointInfoHudPaintable
+    class(KeyValueDrawString), pointer :: f_keyvalueDrawString => null()
+    class(PathFindingLayerInterface), pointer :: f_rtsLayerP => null()
+    integer(4) :: f_textLine2Y = 0
+  contains
+    procedure :: jm_updateMeasurement_1 => WaypointInfoHudPaintable_jm_updateMeasurement_1
+    procedure :: jm_updateSelectionInfo_0 => WaypointInfoHudPaintable_jm_updateSelectionInfo_0
+    procedure :: jm_setRtsLayer_1 => WaypointInfoHudPaintable_jm_setRtsLayer_1
+    procedure :: jm_getRtsLayer_0 => WaypointInfoHudPaintable_jm_getRtsLayer_0
+    procedure :: jm_paint_1 => WaypointInfoHudPaintable_jm_paint_1
+  end type
+
+
+contains
+
+  function WaypointInfoHudPaintable_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WaypointInfoHudPaintable), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WaypointInfoHudPaintable)
+      jresult => object
+    end select
+  end function
+
+  recursive function WaypointInfoHudPaintable_jnew_0() result(this)
+    class(WaypointInfoHudPaintable), pointer :: this
+    allocate(this)
+    this%jclass = 'WaypointInfoHudPaintable'
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-unit WaypointInfoHudPaintable;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, PathFindingLayerInterface, RTSLayer, SelectionHudPaintable, KeyValueDrawString;
-
-type
-  {AB:TYPES}
-  TWaypointInfoHudPaintable = class(TSelectionHudPaintable)
-  public
-    keyvalueDrawString: TKeyValueDrawString;
-    rtsLayerP: IPathFindingLayerInterface;
-    textLine2Y: Integer;
-    procedure InitFields;
-        constructor Create;
-        procedure updateMeasurement(graphics_: TGraphics); override;
-        procedure updateSelectionInfo; override;
-        procedure setRtsLayer(rtsLayer_: TRTSLayer); virtual;
-        function getRtsLayer: IPathFindingLayerInterface; virtual;
-        procedure paint(graphics_: TGraphics); override;
-  end;
-
-implementation
-uses
-  Font, NullPathFindingLayer;
-
-
-{AB:CODE}
-
-procedure TWaypointInfoHudPaintable.InitFields;
-begin
-  
-  Self.rtsLayerP := TNullPathFindingLayer.NULL_PATH_FINDING_LAYER;
-  
-end;
+    this%f_rtsLayerP => NullPathFindingLayer_jstatic_NULL_PATH_FINDING_LAYER()
     
+        this%f_keyvalueDrawString => KeyValueDrawString_jnew_2('Owner: ', this%f_textX)
+  end function
 
-constructor TWaypointInfoHudPaintable.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.keyvalueDrawString := TKeyValueDrawString.Create('Owner: ', Self.textX);
-end;
-    
+  recursive subroutine WaypointInfoHudPaintable_jm_updateMeasurement_1(this, j_graphics)
+    class(WaypointInfoHudPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(Font), pointer :: j_font
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%SelectionHudPaintable%jm_updateMeasurement_1(j_graphics)
+        j_font => j_graphics%jm_getFont_0()
+        this%f_textLine2Y = ((this%f_y + j_font%jm_getHeight_0()))
+  end subroutine
 
-procedure TWaypointInfoHudPaintable.updateMeasurement(graphics_: TGraphics);
-var
-  font_: TFont;
-begin
-        inherited updateMeasurement(graphics_);
-        font_ := graphics_.getFont();
-        Self.textLine2Y := ((Self.y) + (font_.getHeight()));
-end;
-    
+  recursive subroutine WaypointInfoHudPaintable_jm_updateSelectionInfo_0(this)
+    class(WaypointInfoHudPaintable), target :: this
+    class(RTSLayer), pointer :: j_rtsLayer
+    class(PathFindingLayerInterface), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_rtsLayer => RTSLayer_jcast(this%f_rtsLayerP)
+        call this%jm_setName_1(j_rtsLayer%jm_getName_0())
+        call this%jm_setAnimationInterface_1(j_rtsLayer%jm_getVerticleBuildAnimationInterface_0())
+        jtemp1 => j_rtsLayer%jm_getParentLayer_0()
+        call this%f_keyvalueDrawString%jm_update_1(jtemp1%jm_getName_0())
+  end subroutine
 
-procedure TWaypointInfoHudPaintable.updateSelectionInfo;
-var
-  rtsLayer_: TRTSLayer;
-begin
-        rtsLayer_ := TRTSLayer(TJava.ToObject(Self.rtsLayerP));
-        Self.setName(rtsLayer_.getName());
-        Self.setAnimationInterface(rtsLayer_.getVerticleBuildAnimationInterface());
-        Self.keyvalueDrawString.update(rtsLayer_.getParentLayer().getName());
-end;
-    
+  recursive subroutine WaypointInfoHudPaintable_jm_setRtsLayer_1(this, j_rtsLayer)
+    class(WaypointInfoHudPaintable), target :: this
+    class(RTSLayer), target, optional :: j_rtsLayer
+        this%f_rtsLayerP => j_rtsLayer
+  end subroutine
 
-procedure TWaypointInfoHudPaintable.setRtsLayer(rtsLayer_: TRTSLayer);
-begin
-        Self.rtsLayerP := rtsLayer_;
-end;
-    
+  recursive function WaypointInfoHudPaintable_jm_getRtsLayer_0(this) result(jresult)
+    class(WaypointInfoHudPaintable), target :: this
+    class(PathFindingLayerInterface), pointer :: jresult
+        jresult => this%f_rtsLayerP
+        return
+  end function
 
-function TWaypointInfoHudPaintable.getRtsLayer: IPathFindingLayerInterface;
-begin
-        Exit(Self.rtsLayerP);
-end;
-    
+  recursive subroutine WaypointInfoHudPaintable_jm_paint_1(this, j_graphics)
+    class(WaypointInfoHudPaintable), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(Animation), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%SelectionHudPaintable%jm_paint_1(j_graphics)
+        call this%f_keyvalueDrawString%jm_paint_2(j_graphics, this%f_textLine2Y)
+        jtemp2 => this%jm_getAnimationInterface_0()
+        call jtemp2%jm_paintXY_3(j_graphics, this%f_imageX, this%f_y)
+  end subroutine
+end module WaypointInfoHudPaintable_m
 
-procedure TWaypointInfoHudPaintable.paint(graphics_: TGraphics);
-begin
-        inherited paint(graphics_);
-        Self.keyvalueDrawString.paint(graphics_, Self.textLine2Y);
-        Self.getAnimationInterface().paintXY(graphics_, Self.imageX, Self.y);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function WaypointInfoHudPaintable_jnew_0_jext() result(this)
+  use WaypointInfoHudPaintable_m, only: JObject, WaypointInfoHudPaintable_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => WaypointInfoHudPaintable_jnew_0()
+end function
 

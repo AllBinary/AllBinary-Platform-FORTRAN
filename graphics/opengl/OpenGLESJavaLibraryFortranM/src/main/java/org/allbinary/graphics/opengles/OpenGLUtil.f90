@@ -1,211 +1,285 @@
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-unit OpenGLUtil;
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles
+module OpenGLUtil_m
+  use JR_m
+  use GL10_m
+  use Image_m
+  use LoadTextures_m
+  use OpenGLESGraphics_m
+  use ProgressCanvas_m
+  use ProgressCanvasFactory_m
+  use CanvasStrings_m
+  use DisplayInfoSingleton_m
+  use RendererStrings_m
+  use PreResourceImageUtil_m
+  use OpenGLESImage_m
+  use OpenGLImageCache_m
+  use OpenGLImageCacheFactory_m
+  use LogUtil_m
+  use PreLogUtil_m
+  use CommonLabels_m
+  use CommonStrings_m
+  use SynchObject_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use OpenGLCapabilities_m
+  use OpenGLLogUtil_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OpenGLUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(RendererStrings), pointer :: f_renderStrings => null()
+    class(CanvasStrings), pointer :: f_canvasStrings => null()
+    class(DisplayInfoSingleton), pointer :: f_displayInfoSingleton => null()
+    class(PreResourceImageUtil), pointer :: f_preResourceImageUtil => null()
+    class(SynchObject), pointer :: f_lockObject => null()
+    class(SynchObject), pointer :: f_anyType => null()
+    class(BasicArrayList), pointer :: f_list => null()
+    class(BasicArrayList), pointer :: f_runnableList => null()
+    logical :: f_created = .false.
+    logical :: f_surfaceCreatedAndInitialized = .false.
+  contains
+    procedure :: jm_onSurfaceCreated_1 => OpenGLUtil_jm_onSurfaceCreated_1
+    procedure :: jm_onSurfaceCreated_2 => OpenGLUtil_jm_onSurfaceCreated_2
+    procedure :: jm_onSurfaceChanged_2 => OpenGLUtil_jm_onSurfaceChanged_2
+    procedure :: jm_addImage_1 => OpenGLUtil_jm_addImage_1
+    procedure :: jm_clear_0 => OpenGLUtil_jm_clear_0
+    procedure :: jm_addRunnable_1 => OpenGLUtil_jm_addRunnable_1
+    procedure :: jm_processRunnables_0 => OpenGLUtil_jm_processRunnables_0
+    procedure :: jm_set_1 => OpenGLUtil_jm_set_1
+  end type
 
-interface
+  class(OpenGLUtil), pointer, save :: OpenGLUtil_jcell_instance => null()
+  logical, save :: OpenGLUtil_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL10, Image, LoadTextures, OpenGLESGraphics, CanvasStrings, DisplayInfoSingleton, RendererStrings, PreResourceImageUtil, LogUtil, CommonStrings, SynchObject, BasicArrayList;
+contains
 
-type
-  {AB:TYPES}
-  TOpenGLUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    renderStrings: TRendererStrings;
-    canvasStrings: TCanvasStrings;
-    displayInfoSingleton: TDisplayInfoSingleton;
-    preResourceImageUtil: TPreResourceImageUtil;
-    lockObject: TSynchObject;
-    anyType: TSynchObject;
-    list: TBasicArrayList;
-    runnableList: TBasicArrayList;
-    created: Boolean;
-    surfaceCreatedAndInitialized: Boolean;
-    class var instance: TOpenGLUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TOpenGLUtil; static;
-        procedure onSurfaceCreated(gl: IGL10); overload; virtual;
-        procedure onSurfaceCreated(gl: IGL10; loadTextures_: TLoadTextures); overload; virtual;
-        procedure onSurfaceChanged(gl: IGL10; graphics: TOpenGLESGraphics); virtual;
-        function addImage(image_: TImage): TImage; virtual;
-        procedure clear; virtual;
-        procedure addRunnable(runnable: IRunnable); virtual;
-        procedure processRunnables;
-        procedure set_(gl: IGL10);
-  end;
+  function OpenGLUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLUtil)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  OpenGLCapabilities, OpenGLLogUtil, ProgressCanvas, ProgressCanvasFactory, OpenGLESImage, OpenGLImageCache, OpenGLImageCacheFactory, PreLogUtil, CommonLabels, BasicArrayListD;
+  function OpenGLUtil_jstatic_instance() result(jresult)
+    class(OpenGLUtil), pointer :: jresult
+    if (.not. OpenGLUtil_jset_instance) then
+      OpenGLUtil_jset_instance = .true.
+      OpenGLUtil_jcell_instance => OpenGLUtil_jnew_0()
+    end if
+    jresult => OpenGLUtil_jcell_instance
+  end function
 
+  subroutine OpenGLUtil_jsetstatic_instance(jvalue)
+    class(OpenGLUtil), target, optional :: jvalue
+    OpenGLUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      OpenGLUtil_jcell_instance => jvalue
+    else
+      OpenGLUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function OpenGLUtil_jnew_0() result(this)
+    class(OpenGLUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_renderStrings => RendererStrings_jm_getInstance_0()
+    this%f_canvasStrings => CanvasStrings_jm_getInstance_0()
+    this%f_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
+    this%f_preResourceImageUtil => PreResourceImageUtil_jm_getInstance_0()
+    this%f_lockObject => SynchObject_jnew_0()
+    this%f_anyType => SynchObject_jnew_0()
+    this%f_list => BasicArrayListD_jnew_0()
+    this%f_runnableList => BasicArrayListD_jnew_0()
+    this%f_created = .false.
+    this%f_surfaceCreatedAndInitialized = .false.
+  end function
 
-procedure TOpenGLUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.renderStrings := TRendererStrings.getInstance();
-  Self.canvasStrings := TCanvasStrings.getInstance();
-  Self.displayInfoSingleton := TDisplayInfoSingleton.getInstance();
-  Self.preResourceImageUtil := TPreResourceImageUtil.getInstance();
-  Self.lockObject := TSynchObject.Create();
-  Self.anyType := TSynchObject.Create();
-  Self.list := TBasicArrayListD.Create();
-  Self.runnableList := TBasicArrayListD.Create();
-  Self.created := False;
-  Self.surfaceCreatedAndInitialized := False;
-end;
+  recursive function OpenGLUtil_jm_getInstance_0() result(jresult)
+    class(OpenGLUtil), pointer :: jresult
+        jresult => OpenGLUtil_jstatic_instance()
+        return
+  end function
 
-constructor TOpenGLUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive subroutine OpenGLUtil_jm_onSurfaceCreated_1(this, j_gl)
+    class(OpenGLUtil), target :: this
+    class(GL10), target, optional :: j_gl
+    class(CommonLabels), pointer :: jtemp1
+    class(OpenGLCapabilities), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            if ((.not. this%f_created)) then
+                this%f_created = .true.
+                jtemp1 => CommonLabels_jm_getInstance_0()
+                jtemp2 => OpenGLCapabilities_jm_getInstance_0()
+                call PreLogUtil_jm_put_3((jtemp1%f_START_LABEL // jtemp2%jm_toString_0()), this, this%f_renderStrings%f_ON_SURFACE_CREATED)
+            end if
+  end subroutine
 
-class function TOpenGLUtil.getInstance: TOpenGLUtil;
-begin
-        Exit(TOpenGLUtil.instance);
-end;
-    
+  recursive subroutine OpenGLUtil_jm_onSurfaceCreated_2(this, j_gl, j_loadTextures)
+    class(OpenGLUtil), target :: this
+    class(GL10), target, optional :: j_gl
+    class(LoadTextures), target, optional :: j_loadTextures
+    class(OpenGLLogUtil), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call j_loadTextures%jm_load_1(j_gl)
+            jtemp3 => OpenGLLogUtil_jm_getInstance_0()
+            call jtemp3%jm_logError_1(j_gl)
+  end subroutine
 
-procedure TOpenGLUtil.onSurfaceCreated(gl: IGL10);
-begin
-        try
-            if not (Self.created) then begin
-                Self.created := True;
-                TPreLogUtil.put(TJava.ToString(TCommonLabels.getInstance().START_LABEL) + TOpenGLCapabilities.getInstance().toString(), TJava.Box(Self), Self.renderStrings.ON_SURFACE_CREATED);
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.renderStrings.ON_SURFACE_CREATED, TJava.Box(e));
-            end;
-        end;
-end;
-    
+  recursive subroutine OpenGLUtil_jm_onSurfaceChanged_2(this, j_gl, j_graphics)
+    class(OpenGLUtil), target :: this
+    class(GL10), target, optional :: j_gl
+    class(OpenGLESGraphics), target, optional :: j_graphics
+    class(ProgressCanvas), pointer :: j_progressCanvas
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. this%f_surfaceCreatedAndInitialized)) then
+            call j_graphics%jm_init_0()
+            this%f_surfaceCreatedAndInitialized = .true.
+        end if
+        call j_graphics%jm_update_0()
+        j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
+        call j_progressCanvas%jm_update_1(j_graphics)
+        associate (jstatic_N88056 => OpenGLImageCache_jcast(OpenGLImageCacheFactory_jm_getInstance_0()))
+        call jstatic_N88056%jm_update_1(j_gl)
+        end associate
+        call this%jm_processRunnables_0()
+        call this%jm_set_1(j_gl)
+  end subroutine
 
-procedure TOpenGLUtil.onSurfaceCreated(gl: IGL10; loadTextures_: TLoadTextures);
-begin
-        try
-            loadTextures_.load(gl);
-            TOpenGLLogUtil.getInstance().logError(gl);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.renderStrings.ON_SURFACE_CREATED, TJava.Box(e));
-            end;
-        end;
-end;
-    
+  recursive function OpenGLUtil_jm_addImage_1(this, j_image) result(jresult)
+    class(OpenGLUtil), target :: this
+    class(Image), target, optional :: j_image
+    class(Image), pointer :: jresult
+    class(Image), pointer :: j_encapsulateImage
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_encapsulateImage => this%f_preResourceImageUtil%jm_encapsulate_1(j_image)
+        if ((.not. JR_same(j_encapsulateImage, j_image))) then
+            continue ! synchronized
+                jdiscardBoolean = this%f_list%jm_add_1(j_encapsulateImage)
+            jresult => j_encapsulateImage
+            return
+        end if
+        jresult => j_image
+        return
+  end function
 
-// throws Exception
-procedure TOpenGLUtil.onSurfaceChanged(gl: IGL10; graphics: TOpenGLESGraphics);
-var
-  progressCanvas_: TProgressCanvas;
-begin
-        if not (Self.surfaceCreatedAndInitialized) then begin
-            graphics.init();
-            Self.surfaceCreatedAndInitialized := True;
-        end;
-        graphics.update();
-        progressCanvas_ := TProgressCanvasFactory.getInstance();
-        progressCanvas_.update(graphics);
-        (TOpenGLImageCache(TJava.ToObject(TOpenGLImageCacheFactory.getInstance()))).update(gl);
-        Self.processRunnables();
-        Self.set_(gl);
-end;
-    
+  recursive subroutine OpenGLUtil_jm_clear_0(this)
+    class(OpenGLUtil), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! synchronized
+            call this%f_list%jm_clear_0()
+  end subroutine
 
-function TOpenGLUtil.addImage(image_: TImage): TImage;
-var
-  encapsulateImage: TImage;
-begin
-        encapsulateImage := Self.preResourceImageUtil.encapsulate(image_);
-        if (encapsulateImage) <> (image_) then begin
-            TJava.MonitorEnter(Self.anyType);
-            try
-                Self.list.add(TJava.Box(encapsulateImage));
-            finally
-                TJava.MonitorExit(Self.anyType);
-            end;
-            Exit(encapsulateImage);
-        end;
-        Exit(image_);
-end;
-    
+  recursive subroutine OpenGLUtil_jm_addRunnable_1(this, j_runnable)
+    class(OpenGLUtil), target :: this
+    class(JObject), target, optional :: j_runnable
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! synchronized
+            if ((.not. this%f_runnableList%jm_contains_1(j_runnable))) then
+                jdiscardBoolean = this%f_runnableList%jm_add_1(j_runnable)
+                call this%f_displayInfoSingleton%jm_add_1(this%f_canvasStrings%f_SCALED_IMAGES)
+            end if
+  end subroutine
 
-procedure TOpenGLUtil.clear;
-begin
-        TJava.MonitorEnter(Self.anyType);
-        try
-            Self.list.clear();
-        finally
-            TJava.MonitorExit(Self.anyType);
-        end;
-end;
-    
+  recursive subroutine OpenGLUtil_jm_processRunnables_0(this)
+    class(OpenGLUtil), target :: this
+    class(JObject), pointer :: j_runnable
+    integer(4) :: j_size
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! synchronized
+            continue
+            j_size = this%f_runnableList%jm_size_0()
+            j_index = 0
+            do while ((j_index < j_size))
+                j_runnable => this%f_runnableList%jm_get_1(j_index)
+                call j_runnable%jm_run_0()
+                j_index = j_index + 1
+            end do
+            call this%f_runnableList%jm_clear_0()
+  end subroutine
 
-procedure TOpenGLUtil.addRunnable(runnable: IRunnable);
-begin
-        TJava.MonitorEnter(Self.lockObject);
-        try
-            if not (Self.runnableList.contains(TJava.Box(runnable))) then begin
-                Self.runnableList.add(TJava.Box(runnable));
-                Self.displayInfoSingleton.add(Self.canvasStrings.SCALED_IMAGES);
-            end;
-        finally
-            TJava.MonitorExit(Self.lockObject);
-        end;
-end;
-    
-
-procedure TOpenGLUtil.processRunnables;
-var
-  runnable: IRunnable;
-  size: Integer;
-  index: Integer;
-begin
-        TJava.MonitorEnter(Self.lockObject);
-        try
-            
-            size := Self.runnableList.size();
-            for index := 0 to size - 1 do begin
-                runnable := (TJava.ToObject(Self.runnableList.get(index)) as IRunnable);
-                runnable.run();
-            end;
-            Self.runnableList.clear();
-        finally
-            TJava.MonitorExit(Self.lockObject);
-        end;
-end;
-    
-
-// throws Exception
-procedure TOpenGLUtil.set_(gl: IGL10);
-var
-  size: Integer;
-  image_: TOpenGLESImage;
-  index2: Integer;
-begin
-        size := Self.list.size();
-        
-        for index2 := 0 to size - 1 do begin
-            image_ := TOpenGLESImage(TJava.ToObject(Self.list.get(index2)));
-            image_.set_(gl);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLUtil.instance := TOpenGLUtil.Create();
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLUtil_jm_set_1(this, j_gl)
+    class(OpenGLUtil), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4) :: j_size
+    class(OpenGLESImage), pointer :: j_image
+    integer(4) :: j_index2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_size = this%f_list%jm_size_0()
+        continue
+        j_index2 = 0
+        do while ((j_index2 < j_size))
+            j_image => OpenGLESImage_jcast(this%f_list%jm_get_1(j_index2))
+            call j_image%jm_set_1(j_gl)
+            j_index2 = j_index2 + 1
+        end do
+  end subroutine
+end module OpenGLUtil_m
 

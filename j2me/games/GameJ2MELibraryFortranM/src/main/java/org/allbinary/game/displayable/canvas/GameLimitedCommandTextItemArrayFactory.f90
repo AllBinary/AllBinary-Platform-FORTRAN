@@ -21,7 +21,7 @@ module GameLimitedCommandTextItemArrayFactory_m
   type, extends(JObject) :: GameLimitedCommandTextItemArrayFactory
     class(CommandTextItemArrayFactory), pointer :: f_commandTextItemArrayFactory => null()
   contains
-    procedure :: jm_getCommandTextItemArrayFactory_0 => GameLimitedCommandTextItemArrayFactory_jm_getCommandTextItemArrayFactory_0
+    procedure :: jm_getCommandTextItemArrayFactory_0 => GameLimitedCommandTextItemArrayFactory_jm_getCommandTe_ad7b9828
   end type
 
   class(GameLimitedCommandTextItemArrayFactory), pointer, save :: GameLimitedCommandTextItemArrayFactory_jcell_instance => null()
@@ -72,7 +72,7 @@ contains
         return
   end function
 
-  recursive function GameLimitedCommandTextItemArrayFactory_jm_getCommandTextItemArrayFactory_0(this) result(jresult)
+  recursive function GameLimitedCommandTextItemArrayFactory_jm_getCommandTe_ad7b9828(this) result(jresult)
     class(GameLimitedCommandTextItemArrayFactory), target :: this
     class(CommandTextItemArrayFactory), pointer :: jresult
         jresult => this%f_commandTextItemArrayFactory

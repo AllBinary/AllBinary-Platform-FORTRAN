@@ -14,6 +14,9 @@
 ! package org.allbinary.graphics.displayable.screen
 module AboutCommandProcessor_m
   use JR_m
+  use Canvas_m
+  use Command_m
+  use CommandListener_m
   implicit none
 
   type, extends(JObject) :: AboutCommandProcessor
@@ -80,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_midletCommandListener%jm_commandAction_2(j_command, j_canvas)
   end subroutine
 end module AboutCommandProcessor_m

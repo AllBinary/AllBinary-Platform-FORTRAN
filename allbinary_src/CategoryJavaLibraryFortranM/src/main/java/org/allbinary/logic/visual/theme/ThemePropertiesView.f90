@@ -1,79 +1,66 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.theme
+module ThemePropertiesView_m
+  use JR_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use Document_m
+  use Node_m
+  use ThemeInterface_m
+  use ThemeData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.theme
-unit ThemePropertiesView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, ThemeInterface;
-
-type
-  {AB:TYPES}
-  TThemePropertiesView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    themeInterface: IThemeInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(themeInterface_: IThemeInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-  end;
-
-implementation
-uses
-  ThemeData, ModDomHelper;
+  type, extends(DomNodeInterface) :: ThemePropertiesView
+    class(ThemeInterface), pointer :: f_themeInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => ThemePropertiesView_jm_toXmlNode_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TThemePropertiesView.InitFields;
-begin
-  
-end;
+  function ThemePropertiesView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ThemePropertiesView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ThemePropertiesView)
+      jresult => object
+    end select
+  end function
 
-function TThemePropertiesView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function ThemePropertiesView_jnew_1(j_themeInterface) result(this)
+    class(ThemeInterface), target, optional :: j_themeInterface
+    class(ThemePropertiesView), pointer :: this
+    allocate(this)
+    this%jclass = 'ThemePropertiesView'
     
+        this%f_themeInterface => j_themeInterface
+  end function
 
-constructor TThemePropertiesView.Create(themeInterface_: IThemeInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.themeInterface := themeInterface_;
-end;
-    
-
-// throws Exception
-function TThemePropertiesView.toXmlNode(document_: TDocument): TNode;
-var
-  node_: TNode;
-begin
-        node_ := TModDomHelper.createNameValueNodes(document_, TThemeData.getInstance().NAME, Self.themeInterface.toHashMap());
-        Exit(node_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ThemePropertiesView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(ThemePropertiesView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(Node), pointer :: j_node
+    class(ThemeData), pointer :: jtemp1
+        jtemp1 => ThemeData_jm_getInstance_0()
+        j_node => ModDomHelper_jm_createNameValueNodes_3(j_document, jtemp1%f_NAME, this%f_themeInterface%jm_toHashMap_0())
+        jresult => j_node
+        return
+  end function
+end module ThemePropertiesView_m
 

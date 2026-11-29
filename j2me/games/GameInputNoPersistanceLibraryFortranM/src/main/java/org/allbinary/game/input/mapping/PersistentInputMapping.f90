@@ -49,8 +49,8 @@ module PersistentInputMapping_m
     procedure :: jm_update_1 => PersistentInputMapping_jm_update_1
     procedure :: jm_save_1 => PersistentInputMapping_jm_save_1
     procedure :: jm_init_1 => PersistentInputMapping_jm_init_1
-    procedure :: jm_setInputMappingEventListenerInterface_1 => PersistentInputMapping_jm_setInputMappingEventListenerInterface_1
-    procedure :: jm_getInputMappingEventListenerInterface_0 => PersistentInputMapping_jm_getInputMappingEventListenerInterface_0
+    procedure :: jm_setInputMappingEventListenerInterface_1 => PersistentInputMapping_jm_setInputMappingEventListener_06867b6b
+    procedure :: jm_getInputMappingEventListenerInterface_0 => PersistentInputMapping_jm_getInputMappingEventListener_9a7ae45e
     procedure :: jm_getInputMapping_0 => PersistentInputMapping_jm_getInputMapping_0
     procedure :: jm_isDelete_1 => PersistentInputMapping_jm_isDelete_1
     procedure :: jm_isSystemInput_1 => PersistentInputMapping_jm_isSystemInput_1
@@ -102,7 +102,7 @@ contains
     this%f_commonStrings => CommonStrings_jm_getInstance_0()
     this%f_enumerationUtil => EnumerationUtil_jm_getInstance_0()
     this%f_inputMapping => InputToGameKeyMapping_jnew_0()
-    this%f_inputMappingEventListenerInterface => NullInputMappingEventListener_jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER()
+    this%f_inputMappingEventListenerInterface => NullInputMappingEventListener_jstatic_NULL_INPUT_MAPPI_ce9b5254()
     
     this%f_inputMappingEvent => InputMappingEvent_jnew_1(this)
         this%f_inputPersistance => InputPersistance_jnew_1(j_name)
@@ -158,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => this%jm_getInputMapping_0()
         call jtemp6%jm_removeAll_0()
         jtemp7 => this%jm_getInputMapping_0()
@@ -175,6 +176,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_inputPersistance%jm_deleteAll_1(j_abeClientInformation)
         call this%jm_save_1(j_abeClientInformation)
   end subroutine
@@ -191,6 +193,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp8 => this%jm_getInputMapping_0()
         call this%f_inputPersistance%jm_save_2(j_abeClientInformation, jtemp8%jm_getHashtable_0())
         call this%f_inputMappingEvent%jm_setInputToGameKeyMapping_1(this%jm_getInputMapping_0())
@@ -220,6 +223,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_INIT)
         continue ! try
             call this%f_inputPersistance%jm_loadAll_1(j_abeClientInformation)
@@ -251,13 +255,13 @@ contains
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, this%f_commonStrings%f_INIT)
   end subroutine
 
-  recursive subroutine PersistentInputMapping_jm_setInputMappingEventListenerInterface_1(this, j_inputMappingEventListenerInterface)
+  recursive subroutine PersistentInputMapping_jm_setInputMappingEventListener_06867b6b(this, j_inputMappingEventListenerInterface)
     class(PersistentInputMapping), target :: this
     class(InputMappingEventListenerInterface), target, optional :: j_inputMappingEventListenerInterface
         this%f_inputMappingEventListenerInterface => j_inputMappingEventListenerInterface
   end subroutine
 
-  recursive function PersistentInputMapping_jm_getInputMappingEventListenerInterface_0(this) result(jresult)
+  recursive function PersistentInputMapping_jm_getInputMappingEventListener_9a7ae45e(this) result(jresult)
     class(PersistentInputMapping), target :: this
     class(InputMappingEventListenerInterface), pointer :: jresult
         jresult => this%f_inputMappingEventListenerInterface

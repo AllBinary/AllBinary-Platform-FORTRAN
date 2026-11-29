@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.pickup.points
 module PointsLayer_m
   use JR_m
+  use Graphics_m
   use ScoreableInterface_m
   use PointFactory_m
   use Rectangle_m
@@ -73,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_scoreableInterface%jm_addPoints_1(this%f_points)
   end subroutine
 end module PointsLayer_m

@@ -1,95 +1,78 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.comparison.motion
+module AllMotionRectanglesResultsCacheSingleton_m
+  use JR_m
+  use LogUtil_m
+  use CacheInterface_m
+  use CacheInterfaceFactory_m
+  use CachePolicyFactory_m
+  use CacheTypeFactory_m
+  use CommonStrings_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.comparison.motion
-unit AllMotionRectanglesResultsCacheSingleton;
+  type, extends(JObject) :: AllMotionRectanglesResultsCacheSingleton
+    class(LogUtil), pointer :: f_logUtil => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(CacheInterface), pointer, save :: AllMotionRectanglesResultsCacheSingleton_jcell_cacheInterface => null()
+  logical, save :: AllMotionRectanglesResultsCacheSingleton_jset_cacheInterface = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, CacheInterface;
+  function AllMotionRectanglesResultsCacheSingleton_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllMotionRectanglesResultsCacheSingleton), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllMotionRectanglesResultsCacheSingleton)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAllMotionRectanglesResultsCacheSingleton = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var cacheInterface: ICacheInterface;
-    procedure InitFields;
-    class procedure StaticInitializer; static;
-        constructor Create;
-        class function getInstance: ICacheInterface; static;
-  end;
+  function AllMotionRectanglesResultsCacheSingleton_jstatic_cacheInterface() result(jresult)
+    class(CacheInterface), pointer :: jresult
+    if (.not. AllMotionRectanglesResultsCacheSingleton_jset_cacheInterface) then
+      AllMotionRectanglesResultsCacheSingleton_jset_cacheInterface = .true.
+      AllMotionRectanglesResultsCacheSingleton_jcell_cacheInterface => null()
+    end if
+    jresult => AllMotionRectanglesResultsCacheSingleton_jcell_cacheInterface
+  end function
 
-implementation
-uses
-  CacheInterfaceFactory, CachePolicyFactory, CacheTypeFactory, CommonStrings;
+  subroutine AllMotionRectanglesResultsCacheSingleton_jsetstatic_ca_4370aeb5(jvalue)
+    class(CacheInterface), target, optional :: jvalue
+    AllMotionRectanglesResultsCacheSingleton_jset_cacheInterface = .true.
+    if (present(jvalue)) then
+      AllMotionRectanglesResultsCacheSingleton_jcell_cacheInterface => jvalue
+    else
+      AllMotionRectanglesResultsCacheSingleton_jcell_cacheInterface => null()
+    end if
+  end subroutine
 
+  recursive function AllMotionRectanglesResultsCacheSingleton_jnew_0() result(this)
+    class(AllMotionRectanglesResultsCacheSingleton), pointer :: this
+    allocate(this)
+    this%jclass = 'AllMotionRectanglesResultsCacheSingleton'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
-
-procedure TAllMotionRectanglesResultsCacheSingleton.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class procedure TAllMotionRectanglesResultsCacheSingleton.StaticInitializer;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  STATIC_BLOCK: string;
-  instance: string;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        STATIC_BLOCK := 'Static Block';
-        instance := 'MotionRectanglesResultsCacheSingleton';
-        try
-            logUtil_.putFS(commonStrings_.START, instance, STATIC_BLOCK);
-            TAllMotionRectanglesResultsCacheSingleton.cacheInterface := TCacheInterfaceFactory.getInstance(TCacheTypeFactory.getInstance().CACHE, TCachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX);
-            logUtil_.putFS(commonStrings_.END_, instance, STATIC_BLOCK);
-        except
-            on e: SysUtils.Exception do begin
-            logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(instance), STATIC_BLOCK, TJava.Box(e));
-            end;
-        end;
-end;
-    
-
-constructor TAllMotionRectanglesResultsCacheSingleton.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-class function TAllMotionRectanglesResultsCacheSingleton.getInstance: ICacheInterface;
-begin
-        Exit(TAllMotionRectanglesResultsCacheSingleton.cacheInterface);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAllMotionRectanglesResultsCacheSingleton.cacheInterface := nil;
-  TAllMotionRectanglesResultsCacheSingleton.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function AllMotionRectanglesResultsCacheSingleton_jm_getInstance_0() result(jresult)
+    class(CacheInterface), pointer :: jresult
+        jresult => AllMotionRectanglesResultsCacheSingleton_jstatic_cacheInterface()
+        return
+  end function
+end module AllMotionRectanglesResultsCacheSingleton_m
 

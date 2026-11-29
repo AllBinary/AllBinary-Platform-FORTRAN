@@ -35,7 +35,15 @@
 
 
     <dependencies>
-        
+        <!-- Fortran: one TsUtil for all of Fortran. Fortran compiles each module against one TsUtil layout, so the TempBase and NoneOnly TsUtil can not both be in a build (Mismatch in components of derived type tsutil_m). build-cygwin.sh uses the NoneOnly TsUtil source instead of this project's own. -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoneOnlyJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

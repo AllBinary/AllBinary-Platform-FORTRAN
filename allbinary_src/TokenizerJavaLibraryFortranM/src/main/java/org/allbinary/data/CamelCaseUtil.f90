@@ -99,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
         jdiscardRef => j_stringBuilder%jm_delete_2(0, j_stringBuilder%jm_length_0())
         j_list => BasicArrayListD_jnew_0()
@@ -108,7 +109,7 @@ contains
         continue
         j_i = 0
         do while ((j_i < j_size))
-            j_word = j_list%jm_get_1(j_i)
+            j_word = JR_toString(j_list%jm_get_1(j_i))
             jtemp4 = JR_substring(j_word, 1)
             jtemp3 => StringMaker_jnew_0()
             jtemp2 => jtemp3%jm_appendchar_1(Character_jm_toUpperCase_1(JR_charAt(j_word, 0)))

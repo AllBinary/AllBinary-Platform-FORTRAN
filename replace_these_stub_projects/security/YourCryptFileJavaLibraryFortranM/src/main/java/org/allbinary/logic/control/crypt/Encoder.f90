@@ -1,50 +1,45 @@
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.crypt
-unit Encoder;
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.crypt
+module Encoder_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: Encoder
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TEncoder = class(TObject)
-  public
-        constructor Create;
-        class function encode(value: TArray<ShortInt>): string; static;
-        class function decode(value: string): TArray<ShortInt>; static;
-  end;
+  function Encoder_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Encoder), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Encoder)
+      jresult => object
+    end select
+  end function
 
-implementation
+  recursive function Encoder_jnew_0() result(this)
+    class(Encoder), pointer :: this
+    allocate(this)
+    this%jclass = 'Encoder'
+        continue
+  end function
 
-{AB:CODE}
-    
+  recursive function Encoder_jm_encode_1(j_value) result(jresult)
+    integer(4) :: j_value(:)
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
 
-constructor TEncoder.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TEncoder.encode(value: TArray<ShortInt>): string;
-begin
-        Exit(nil);
-end;
-    
-
-class function TEncoder.decode(value: string): TArray<ShortInt>;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function Encoder_jm_decode_1(j_value) result(jresult)
+    character(len=*), intent(in) :: j_value
+    integer(4), allocatable :: jresult(:)
+        jresult = null()
+        return
+  end function
+end module Encoder_m
 

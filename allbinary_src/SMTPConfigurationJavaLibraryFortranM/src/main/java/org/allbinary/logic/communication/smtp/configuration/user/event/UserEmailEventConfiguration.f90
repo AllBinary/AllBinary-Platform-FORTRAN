@@ -1,124 +1,146 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.smtp.configuration.user.event
+module UserEmailEventConfiguration_m
+  use JR_m
+  use HashMap_m
+  use LogUtil_m
+  use StringUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use UserEmailEventConfigurationInterface_m
+  use UserEmailEventConfigurationData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.smtp.configuration.user.event
-unit UserEmailEventConfiguration;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, UserEmailEventConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TUserEmailEventConfiguration = class(TInterfacedObject, IUserEmailEventConfigurationInterface)
-  public
-    logUtil: TLogUtil;
-    name: string;
-    eventListenerClassPath: string;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        function getName: string; virtual;
-        procedure setName(name: string); virtual;
-        function getEventListenerClassPath: string; virtual;
-        procedure setEventListenerClassPath(eventListenerClassPath: string); virtual;
-        function log: string; virtual;
-  end;
-
-implementation
-uses
-  UserEmailEventConfigurationData, StringUtil;
+  type, extends(UserEmailEventConfigurationInterface) :: UserEmailEventConfiguration
+    class(LogUtil), pointer :: f_logUtil => null()
+    character(len=:), allocatable :: f_name
+    character(len=:), allocatable :: f_eventListenerClassPath
+  contains
+    procedure :: jm_getName_0 => UserEmailEventConfiguration_jm_getName_0
+    procedure :: jm_setName_1 => UserEmailEventConfiguration_jm_setName_1
+    procedure :: jm_getEventListenerClassPath_0 => UserEmailEventConfiguration_jm_getEventListenerClassPath_0
+    procedure :: jm_setEventListenerClassPath_1 => UserEmailEventConfiguration_jm_setEventListenerClassPath_1
+    procedure :: jm_log_0 => UserEmailEventConfiguration_jm_log_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserEmailEventConfiguration.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-end;
+  function UserEmailEventConfiguration_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserEmailEventConfiguration), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserEmailEventConfiguration)
+      jresult => object
+    end select
+  end function
 
-function TUserEmailEventConfiguration.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserEmailEventConfiguration_jnew_0() result(this)
+    class(UserEmailEventConfiguration), pointer :: this
+    class(StringUtil), pointer :: jtemp1
+    class(StringUtil), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'UserEmailEventConfiguration'
+    this%f_name = ''
+    this%f_eventListenerClassPath = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TUserEmailEventConfiguration.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.setName(TStringUtil.getInstance().EMPTY_STRING);
-        Self.setEventListenerClassPath(TStringUtil.getInstance().EMPTY_STRING);
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING) then begin
-            Self.logUtil.putF('New', TJava.Box(Self), ' Constructor');
-        end;
-end;
     
+        jtemp1 => StringUtil_jm_getInstance_0()
+        call this%jm_setName_1(jtemp1%f_EMPTY_STRING)
+        jtemp2 => StringUtil_jm_getInstance_0()
+        call this%jm_setEventListenerClassPath_1(jtemp2%f_EMPTY_STRING)
+        associate (jstatic_N68220 => LogConfigTypes_jstatic_LOGGING())
+        jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N68220%jm_contains_1(jtemp3%f_EMAILLOGGING)) then
+            call this%f_logUtil%jm_putF_3('New', this, ' Constructor')
+        end if
+        end associate
+  end function
 
-constructor TUserEmailEventConfiguration.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.setName(TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TUserEmailEventConfigurationData.NAME)))));
-        Self.setEventListenerClassPath(TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TUserEmailEventConfigurationData.LISTENER_CLASSPATH)))));
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING) then begin
-            Self.logUtil.putF('Log: ' + TJava.ToString(Self.log()), TJava.Box(Self), ' Constructor');
-        end;
-end;
+  recursive function UserEmailEventConfiguration_jnew_1(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(UserEmailEventConfiguration), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'UserEmailEventConfiguration'
+    this%f_name = ''
+    this%f_eventListenerClassPath = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-function TUserEmailEventConfiguration.getName: string;
-begin
-        Exit(Self.name);
-end;
     
+        call this%jm_setName_1(JR_toString(j_hashMap%jm_get_1(UserEmailEventConfigurationData_jstatic_NAME())))
+        call this%jm_setEventListenerClassPath_1(JR_toString(j_hashMap%jm_get_1(UserEmailEventConfigurationData_jstatic_LISTENER_CLASSPATH())))
+        associate (jstatic_N68471 => LogConfigTypes_jstatic_LOGGING())
+        jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N68471%jm_contains_1(jtemp4%f_EMAILLOGGING)) then
+            call this%f_logUtil%jm_putF_3(('Log: ' // JR_toString(this%jm_log_0())), this, ' Constructor')
+        end if
+        end associate
+  end function
 
-procedure TUserEmailEventConfiguration.setName(name: string);
-begin
-        Self.name := name;
-end;
-    
+  recursive function UserEmailEventConfiguration_jm_getName_0(this) result(jresult)
+    class(UserEmailEventConfiguration), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-function TUserEmailEventConfiguration.getEventListenerClassPath: string;
-begin
-        Exit(Self.eventListenerClassPath);
-end;
-    
+  recursive subroutine UserEmailEventConfiguration_jm_setName_1(this, j_name)
+    class(UserEmailEventConfiguration), target :: this
+    character(len=*), intent(in) :: j_name
+        this%f_name = j_name
+  end subroutine
 
-procedure TUserEmailEventConfiguration.setEventListenerClassPath(eventListenerClassPath: string);
-begin
-        Self.eventListenerClassPath := eventListenerClassPath;
-end;
-    
+  recursive function UserEmailEventConfiguration_jm_getEventListenerClassPath_0(this) result(jresult)
+    class(UserEmailEventConfiguration), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_eventListenerClassPath
+        return
+  end function
 
-function TUserEmailEventConfiguration.log: string;
-begin
-        Exit(''#10'User Email Event Log Info:' + ''#10'Name: ' + Self.getName() + ''#10'EventListenerClassPath: ' + TJava.ToString(Self.getEventListenerClassPath()));
-end;
+  recursive subroutine UserEmailEventConfiguration_jm_setEventListenerClassPath_1(this, j_eventListenerClassPath)
+    class(UserEmailEventConfiguration), target :: this
+    character(len=*), intent(in) :: j_eventListenerClassPath
+        this%f_eventListenerClassPath = j_eventListenerClassPath
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserEmailEventConfiguration_jm_log_0(this) result(jresult)
+    class(UserEmailEventConfiguration), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = ((((JR_unescape('\nUser Email Event Log Info:') // JR_unescape('\nName: ')) // this%jm_getName_0()) // JR_unescape('\nEventListenerClassPath: ')) // JR_toString(this%jm_getEventListenerClassPath_0()))
+        return
+  end function
+end module UserEmailEventConfiguration_m
 

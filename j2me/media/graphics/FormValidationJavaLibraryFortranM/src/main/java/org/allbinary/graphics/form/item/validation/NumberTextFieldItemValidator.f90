@@ -104,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => BooleanFactory_jm_getInstance_0()
         j_result = jtemp2%f_TRUE
         j_string = this%f_textFieldItem%jm_getString_0()
@@ -152,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => BasicArrayListD_jnew_0()
         j_string = this%f_textFieldItem%jm_getString_0()
         j_textLength = len(j_string)

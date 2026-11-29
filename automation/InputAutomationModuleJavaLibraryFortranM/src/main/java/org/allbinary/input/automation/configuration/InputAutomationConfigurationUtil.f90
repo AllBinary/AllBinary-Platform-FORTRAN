@@ -1,66 +1,57 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.configuration
+module InputAutomationConfigurationUtil_m
+  use JR_m
+  use InputAutomationModuleFactoryInterface_m
+  use InputAutomationModuleConfiguration_m
+  use InputAutomationConfigurationModuleChangeEvent_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.configuration
-unit InputAutomationConfigurationUtil;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, InputAutomationModuleFactoryInterface, InputAutomationConfigurationModuleChangeEvent;
-
-type
-  {AB:TYPES}
-  TInputAutomationConfigurationUtil = class(TObject)
-  public
-        constructor Create;
-        class function getChangeEvent(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface): TInputAutomationConfigurationModuleChangeEvent; static;
-  end;
-
-implementation
-uses
-  InputAutomationModuleConfiguration;
+  type, extends(JObject) :: InputAutomationConfigurationUtil
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TInputAutomationConfigurationUtil.Create;
-begin
-    inherited Create;
-end;
-    
+  function InputAutomationConfigurationUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InputAutomationConfigurationUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InputAutomationConfigurationUtil)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class function TInputAutomationConfigurationUtil.getChangeEvent(inputAutomationModuleInterface: IInputAutomationModuleFactoryInterface): TInputAutomationConfigurationModuleChangeEvent;
-var
-  inputAutomationModuleConfiguration_: TInputAutomationModuleConfiguration;
-  inputAutomationConfigurationModuleChangeEvent_: TInputAutomationConfigurationModuleChangeEvent;
-begin
-        inputAutomationModuleConfiguration_ := TInputAutomationModuleConfiguration.Create(inputAutomationModuleInterface);
-        inputAutomationConfigurationModuleChangeEvent_ := TInputAutomationConfigurationModuleChangeEvent.Create(inputAutomationModuleConfiguration_);
-        Exit(inputAutomationConfigurationModuleChangeEvent_);
-end;
+  recursive function InputAutomationConfigurationUtil_jnew_0() result(this)
+    class(InputAutomationConfigurationUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'InputAutomationConfigurationUtil'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InputAutomationConfigurationUtil_jm_getChangeEvent_1(j_inputAutomationModuleInterface) result(jresult)
+    class(InputAutomationModuleFactoryInterface), target, optional :: j_inputAutomationModuleInterface
+    class(InputAutomationConfigurationModuleChangeEvent), pointer :: jresult
+    class(InputAutomationModuleConfiguration), pointer :: j_inputAutomationModuleConfiguration
+    class(InputAutomationConfigurationModuleChangeEvent), pointer :: j_inputAutomationConfigurationModuleChangeEvent
+        j_inputAutomationModuleConfiguration => InputAutomationModuleConfiguration_jnew_1(j_inputAutomationModuleInterface)
+        j_inputAutomationConfigurationModuleChangeEvent => InputAutomationConfigurationModuleChangeEvent_jnew_1(j_inputAutomationModuleConfiguration)
+        jresult => j_inputAutomationConfigurationModuleChangeEvent
+        return
+  end function
+end module InputAutomationConfigurationUtil_m
 

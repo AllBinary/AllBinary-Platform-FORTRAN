@@ -1,178 +1,273 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.store.theme
+module StoreThemeCategory_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use Category_m
+  use CategoryInterface_m
+  use CategoryPropertiesFactoryInterface_m
+  use DomSearchHelper_m
+  use ThemeData_m
+  use ThemeValidation_m
+  use ThemesData_m
+  use TransformInfoInterface_m
+  use Node_m
+  use NodeList_m
+  use Boolean_m
+  use StoreThemeCategoryInterface_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.store.theme
-unit StoreThemeCategory;
+  type, extends(Category) :: StoreThemeCategory
+    class(TransformInfoInterface), pointer :: f_transformInfoInterface => null()
+    class(BasicArrayList), pointer :: f_themeVector => null()
+  contains
+    procedure :: jm_getTransformInfoInterface_0 => StoreThemeCategory_jm_getTransformInfoInterface_0
+    procedure :: jm_addThemes_1 => StoreThemeCategory_jm_addThemes_1
+    procedure :: jm_addTheme_1 => StoreThemeCategory_jm_addTheme_1
+    procedure :: jm_getThemes_0 => StoreThemeCategory_jm_getThemes_0
+    procedure :: jm_isValid_0 => StoreThemeCategory_jm_isValid_0
+    procedure :: jm_toHashMap_0 => StoreThemeCategory_jm_toHashMap_0
+    procedure :: jm_toVector_0 => StoreThemeCategory_jm_toVector_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, Category, CategoryInterface, CategoryPropertiesFactoryInterface, ThemeValidation, TransformInfoInterface, Node, StoreThemeCategoryInterface;
-
-type
-  {AB:TYPES}
-  TStoreThemeCategory = class(TCategory, IStoreThemeCategoryInterface)
-  public
-    transformInfoInterface: ITransformInfoInterface;
-    themeVector: TBasicArrayList;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode; rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface); overload;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-        procedure addThemes(node_: TNode); virtual;
-        procedure addTheme(themeValidation_: TThemeValidation); virtual;
-        function getThemes: TBasicArrayList; virtual;
-        function isValid: Boolean; virtual;
-        function toHashMap: TJavaHashMap<TObject, TObject>; virtual;
-        function toVector: TBasicArrayList; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD, DomSearchHelper, StdUtil, ThemeData, ThemesData, NodeList;
+  ! StoreThemeCategory used as a StoreThemeCategoryInterface
+  type, extends(StoreThemeCategoryInterface) :: StoreThemeCategory_jas_StoreThemeCategoryInterface
+    class(StoreThemeCategory), pointer :: jtarget => null()
+  contains
+    procedure :: jm_addTheme_1 => StoreThemeCategory_jas_StoreThemeCategoryInterface_jm__4fbca98e
+    procedure :: jm_getThemes_0 => StoreThemeCategory_jas_StoreThemeCategoryInterface_jm__5dc56abd
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreThemeCategory.InitFields;
-begin
-  
-  
-end;
+  function StoreThemeCategory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreThemeCategory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreThemeCategory)
+      jresult => object
+    class is (StoreThemeCategory_jas_StoreThemeCategoryInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TStoreThemeCategory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  function StoreThemeCategory_jas_StoreThemeCategoryInterface_jnew(object) result(jresult)
+    class(StoreThemeCategory), target :: object
+    class(StoreThemeCategory_jas_StoreThemeCategoryInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'StoreThemeCategory'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine StoreThemeCategory_jas_StoreThemeCategoryInterface_jm__4fbca98e(this, j_themeValidation)
+    class(StoreThemeCategory_jas_StoreThemeCategoryInterface), target :: this
+    class(ThemeValidation), target, optional :: j_themeValidation
+    call this%jtarget%jm_addTheme_1(j_themeValidation)
+  end subroutine
+
+  recursive function StoreThemeCategory_jas_StoreThemeCategoryInterface_jm__5dc56abd(this) result(jresult)
+    class(StoreThemeCategory_jas_StoreThemeCategoryInterface), target :: this
+    class(BasicArrayList), pointer :: jresult
+    jresult => this%jtarget%jm_getThemes_0()
+  end function
+
+  recursive function StoreThemeCategory_jnew_3(j_transformInfoInterface, j_categoryPropertiesFactoryInterface, j_level) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    integer(4), value :: j_level
+    class(StoreThemeCategory), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreThemeCategory'
     
-
-constructor TStoreThemeCategory.Create(transformInfoInterface_: ITransformInfoInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer);
-begin
-        inherited Create(categoryPropertiesFactoryInterface_, level);
-        InitFields;
-        Self.transformInfoInterface := transformInfoInterface_;
-        Self.themeVector := TBasicArrayListD.Create();
-end;
     
+        continue ! super()
+        this%f_transformInfoInterface => j_transformInfoInterface
+        this%f_themeVector => BasicArrayListD_jnew_0()
+  end function
 
-constructor TStoreThemeCategory.Create(transformInfoInterface_: ITransformInfoInterface; rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface);
-begin
-        inherited Create(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_);
-        InitFields;
-        Self.transformInfoInterface := transformInfoInterface_;
-        Self.themeVector := TBasicArrayListD.Create();
-end;
+  recursive function StoreThemeCategory_jnew_4(j_transformInfoInterface, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    class(StoreThemeCategory), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreThemeCategory'
     
-
-constructor TStoreThemeCategory.Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface; level: Integer);
-begin
-        inherited Create(categoryPropertiesFactoryInterface_, level);
-        InitFields;
-        Self.transformInfoInterface := transformInfoInterface_;
-        Self.themeVector := TBasicArrayListD.Create();
-        Self.addThemes(node_);
-end;
     
+        continue ! super()
+        this%f_transformInfoInterface => j_transformInfoInterface
+        this%f_themeVector => BasicArrayListD_jnew_0()
+  end function
 
-constructor TStoreThemeCategory.Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode; rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesFactoryInterface_: ICategoryPropertiesFactoryInterface);
-begin
-        inherited Create(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface_);
-        InitFields;
-        Self.transformInfoInterface := transformInfoInterface_;
-        Self.themeVector := TBasicArrayListD.Create();
-        Self.addThemes(node_);
-end;
+  recursive function StoreThemeCategory_jnew_4b(j_transformInfoInterface, j_node, j_categoryPropertiesFactoryInterface, j_level) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(Node), target, optional :: j_node
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    integer(4), value :: j_level
+    class(StoreThemeCategory), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'StoreThemeCategory'
     
-
-function TStoreThemeCategory.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(Self.transformInfoInterface);
-end;
     
+        continue ! super()
+        this%f_transformInfoInterface => j_transformInfoInterface
+        this%f_themeVector => BasicArrayListD_jnew_0()
+        call this%jm_addThemes_1(j_node)
+  end function
 
-// throws Exception
-procedure TStoreThemeCategory.addThemes(node_: TNode);
-var
-  themesNode: TNode;
-  nodeList_: TNodeList;
-  themeNode: TNode;
-  index: Integer;
-begin
-        themesNode := TDomSearchHelper.getNode(TThemesData.getInstance().NAME, node_.getChildNodes());
-        nodeList_ := themesNode.getChildNodes();
-        for index := 0 to nodeList_.getLength() - 1 do begin
-            themeNode := nodeList_.item(index);
-            if (themeNode.getNodeName().compareTo(TThemeData.getInstance().NAME)) = (0) then begin
-                Self.themeVector.add(TJava.Box(TThemeValidation.Create(Self, themeNode)));
-            end;
-        end;
-end;
+  recursive function StoreThemeCategory_jnew_5(j_transformInfoInterface, j_node, j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesFactoryInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(Node), target, optional :: j_node
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(CategoryPropertiesFactoryInterface), target, optional :: j_categoryPropertiesFactoryInterface
+    class(StoreThemeCategory), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'StoreThemeCategory'
     
-
-procedure TStoreThemeCategory.addTheme(themeValidation_: TThemeValidation);
-begin
-        Self.themeVector.add(TJava.Box(themeValidation_));
-end;
     
+        continue ! super()
+        this%f_transformInfoInterface => j_transformInfoInterface
+        this%f_themeVector => BasicArrayListD_jnew_0()
+        call this%jm_addThemes_1(j_node)
+  end function
 
-function TStoreThemeCategory.getThemes: TBasicArrayList;
-begin
-        Exit(Self.themeVector);
-end;
-    
+  recursive function StoreThemeCategory_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(StoreThemeCategory), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%f_transformInfoInterface
+        return
+  end function
 
-// throws Exception
-function TStoreThemeCategory.isValid: Boolean;
-begin
-        if not ((inherited isValid())) then begin
-            Exit(False);
-        end;
-        Exit(True);
-end;
-    
+  recursive subroutine StoreThemeCategory_jm_addThemes_1(this, j_node)
+    class(StoreThemeCategory), target :: this
+    class(Node), target, optional :: j_node
+    class(Node), pointer :: j_themesNode
+    class(NodeList), pointer :: j_nodeList
+    class(Node), pointer :: j_themeNode
+    integer(4) :: j_index
+    class(ThemesData), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(ThemeData), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => ThemesData_jm_getInstance_0()
+        j_themesNode => DomSearchHelper_jm_getNode_2(jtemp1%f_NAME, j_node%jm_getChildNodes_0())
+        j_nodeList => j_themesNode%jm_getChildNodes_0()
+        j_index = 0
+        do while ((j_index < j_nodeList%jm_getLength_0()))
+            j_themeNode => j_nodeList%jm_item_1(j_index)
+            jtemp3 => ThemeData_jm_getInstance_0()
+            jtemp2 => j_themeNode%jm_getNodeName_0()
+            if ((jtemp2%jm_compareTo_1(jtemp3%f_NAME) == 0)) then
+                jdiscardBoolean = this%f_themeVector%jm_add_1(ThemeValidation_jnew_2(this, j_themeNode))
+            end if
+            j_index = j_index + 1
+        end do
+  end subroutine
 
-// throws Exception
-function TStoreThemeCategory.toHashMap: TJavaHashMap<TObject, TObject>;
-var
-  categoryHashMap: TJavaHashMap<TObject, TObject>;
-begin
-        categoryHashMap := inherited toHashMap();
-        categoryHashMap.put(TJava.Box(TThemesData.getInstance().NAME), TJava.Box(Self.themeVector));
-        Exit(categoryHashMap);
-end;
-    
+  recursive subroutine StoreThemeCategory_jm_addTheme_1(this, j_themeValidation)
+    class(StoreThemeCategory), target :: this
+    class(ThemeValidation), target, optional :: j_themeValidation
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_themeVector%jm_add_1(j_themeValidation)
+  end subroutine
 
-// throws Exception
-function TStoreThemeCategory.toVector: TBasicArrayList;
-var
-  categoryVector: TBasicArrayList;
-begin
-        categoryVector := inherited toVector();
-        Exit(categoryVector);
-end;
+  recursive function StoreThemeCategory_jm_getThemes_0(this) result(jresult)
+    class(StoreThemeCategory), target :: this
+    class(BasicArrayList), pointer :: jresult
+        jresult => this%f_themeVector
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function StoreThemeCategory_jm_isValid_0(this) result(jresult)
+    class(StoreThemeCategory), target :: this
+    logical :: jresult
+    logical :: jtemp4
+        jtemp4 = this%Category%jm_isValid_0()
+        if ((.not. jtemp4)) then
+            jresult = .false.
+            return
+        end if
+        jresult = .true.
+        return
+  end function
 
-end.
+  recursive function StoreThemeCategory_jm_toHashMap_0(this) result(jresult)
+    class(StoreThemeCategory), target :: this
+    class(HashMap), pointer :: jresult
+    class(HashMap), pointer :: j_categoryHashMap
+    class(ThemesData), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_categoryHashMap => this%Category%jm_toHashMap_0()
+        jtemp5 => ThemesData_jm_getInstance_0()
+        jdiscardRef => j_categoryHashMap%jm_put_2(jtemp5%f_NAME, this%f_themeVector)
+        jresult => j_categoryHashMap
+        return
+  end function
+
+  recursive function StoreThemeCategory_jm_toVector_0(this) result(jresult)
+    class(StoreThemeCategory), target :: this
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_categoryVector
+        j_categoryVector => this%Category%jm_toVector_0()
+        jresult => j_categoryVector
+        return
+  end function
+end module StoreThemeCategory_m
 

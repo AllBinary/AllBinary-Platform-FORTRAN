@@ -1,127 +1,121 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.configuration
+module UserConfiguration_m
+  use JR_m
+  use HashMap_m
+  use EntryData_m
+  use TimeCreated_m
+  use TimeLastModified_m
+  use UserEmailConfiguration_m
+  use UserEmailConfigurationInterface_m
+  use UserConfigurationInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.configuration
-unit UserConfiguration;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TimeCreated, TimeLastModified, UserEmailConfigurationInterface, UserConfigurationInterface;
-
-type
-  {AB:TYPES}
-  TUserConfiguration = class(TInterfacedObject, IUserConfigurationInterface)
-  public
-    userEmailConfigurationInterface: IUserEmailConfigurationInterface;
-    timeCreated: TTimeCreated;
-    timeLastModified: TTimeLastModified;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create; overload;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>); overload;
-        function getUserEmailConfigurationInterface: IUserEmailConfigurationInterface; virtual;
-        procedure setUserEmailConfigurationInterface(userEmailConfigurationInterface_: IUserEmailConfigurationInterface); virtual;
-        function getTimeCreated: TTimeCreated; virtual;
-        function getTimeLastModified: TTimeLastModified; virtual;
-        procedure setTimeCreated(timeCreated_: TTimeCreated); virtual;
-        procedure setTimeLastModified(timeLastModified_: TTimeLastModified); virtual;
-  end;
-
-implementation
-uses
-  EntryData, UserEmailConfiguration;
+  type, extends(UserConfigurationInterface) :: UserConfiguration
+    class(UserEmailConfigurationInterface), pointer :: f_userEmailConfigurationInterface => null()
+    class(TimeCreated), pointer :: f_timeCreated => null()
+    class(TimeLastModified), pointer :: f_timeLastModified => null()
+  contains
+    procedure :: jm_getUserEmailConfigurationInterface_0 => UserConfiguration_jm_getUserEmailConfigurationInterface_0
+    procedure :: jm_setUserEmailConfigurationInterface_1 => UserConfiguration_jm_setUserEmailConfigurationInterface_1
+    procedure :: jm_getTimeCreated_0 => UserConfiguration_jm_getTimeCreated_0
+    procedure :: jm_getTimeLastModified_0 => UserConfiguration_jm_getTimeLastModified_0
+    procedure :: jm_setTimeCreated_1 => UserConfiguration_jm_setTimeCreated_1
+    procedure :: jm_setTimeLastModified_1 => UserConfiguration_jm_setTimeLastModified_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserConfiguration.InitFields;
-begin
-  
-  
-  
-end;
+  function UserConfiguration_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserConfiguration), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserConfiguration)
+      jresult => object
+    end select
+  end function
 
-function TUserConfiguration.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserConfiguration_jnew_0() result(this)
+    class(UserConfiguration), pointer :: this
+    allocate(this)
+    this%jclass = 'UserConfiguration'
     
-
-constructor TUserConfiguration.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.userEmailConfigurationInterface := (TJava.ToObject(TUserEmailConfiguration.Create()) as IUserEmailConfigurationInterface);
-        Self.timeCreated := TTimeCreated.Create(0);
-        Self.timeLastModified := TTimeLastModified.Create(0);
-end;
     
-
-constructor TUserConfiguration.Create(hashMap_: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.userEmailConfigurationInterface := (TJava.ToObject(TUserEmailConfiguration.Create(hashMap_)) as IUserEmailConfigurationInterface);
-        Self.timeCreated := TTimeCreated.Create(TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TEntryData.getInstance().TIMECREATED)))));
-        Self.timeLastModified := TTimeLastModified.Create(TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TEntryData.getInstance().LASTMODIFIED)))));
-end;
     
+        this%f_userEmailConfigurationInterface => UserEmailConfigurationInterface_jcast(UserEmailConfiguration_jnew_0())
+        this%f_timeCreated => TimeCreated_jnew_1(0)
+        this%f_timeLastModified => TimeLastModified_jnew_1(0)
+  end function
 
-function TUserConfiguration.getUserEmailConfigurationInterface: IUserEmailConfigurationInterface;
-begin
-        Exit(Self.userEmailConfigurationInterface);
-end;
+  recursive function UserConfiguration_jnew_1(j_hashMap) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(UserConfiguration), pointer :: this
+    class(EntryData), pointer :: jtemp1
+    class(EntryData), pointer :: jtemp2
+    allocate(this)
+    this%jclass = 'UserConfiguration'
     
-
-procedure TUserConfiguration.setUserEmailConfigurationInterface(userEmailConfigurationInterface_: IUserEmailConfigurationInterface);
-begin
-        Self.userEmailConfigurationInterface := userEmailConfigurationInterface_;
-end;
     
-
-function TUserConfiguration.getTimeCreated: TTimeCreated;
-begin
-        Exit(Self.timeCreated);
-end;
     
+        this%f_userEmailConfigurationInterface => UserEmailConfigurationInterface_jcast(UserEmailConfiguration_jnew_1(j_hashMap))
+        jtemp1 => EntryData_jm_getInstance_0()
+        this%f_timeCreated => TimeCreated_jnew_1(JR_toString(j_hashMap%jm_get_1(jtemp1%f_TIMECREATED)))
+        jtemp2 => EntryData_jm_getInstance_0()
+        this%f_timeLastModified => TimeLastModified_jnew_1(JR_toString(j_hashMap%jm_get_1(jtemp2%f_LASTMODIFIED)))
+  end function
 
-function TUserConfiguration.getTimeLastModified: TTimeLastModified;
-begin
-        Exit(Self.timeLastModified);
-end;
-    
+  recursive function UserConfiguration_jm_getUserEmailConfigurationInterface_0(this) result(jresult)
+    class(UserConfiguration), target :: this
+    class(UserEmailConfigurationInterface), pointer :: jresult
+        jresult => this%f_userEmailConfigurationInterface
+        return
+  end function
 
-procedure TUserConfiguration.setTimeCreated(timeCreated_: TTimeCreated);
-begin
-        Self.timeCreated := timeCreated_;
-end;
-    
+  recursive subroutine UserConfiguration_jm_setUserEmailConfigurationInterface_1(this, j_userEmailConfigurationInterface)
+    class(UserConfiguration), target :: this
+    class(UserEmailConfigurationInterface), target, optional :: j_userEmailConfigurationInterface
+        this%f_userEmailConfigurationInterface => j_userEmailConfigurationInterface
+  end subroutine
 
-procedure TUserConfiguration.setTimeLastModified(timeLastModified_: TTimeLastModified);
-begin
-        Self.timeLastModified := timeLastModified_;
-end;
+  recursive function UserConfiguration_jm_getTimeCreated_0(this) result(jresult)
+    class(UserConfiguration), target :: this
+    class(TimeCreated), pointer :: jresult
+        jresult => this%f_timeCreated
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function UserConfiguration_jm_getTimeLastModified_0(this) result(jresult)
+    class(UserConfiguration), target :: this
+    class(TimeLastModified), pointer :: jresult
+        jresult => this%f_timeLastModified
+        return
+  end function
 
-end.
+  recursive subroutine UserConfiguration_jm_setTimeCreated_1(this, j_timeCreated)
+    class(UserConfiguration), target :: this
+    class(TimeCreated), target, optional :: j_timeCreated
+        this%f_timeCreated => j_timeCreated
+  end subroutine
+
+  recursive subroutine UserConfiguration_jm_setTimeLastModified_1(this, j_timeLastModified)
+    class(UserConfiguration), target :: this
+    class(TimeLastModified), target, optional :: j_timeLastModified
+        this%f_timeLastModified => j_timeLastModified
+  end subroutine
+end module UserConfiguration_m
 

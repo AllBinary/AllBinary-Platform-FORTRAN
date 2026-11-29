@@ -100,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newRefArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -119,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newIntArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -138,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newIntArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -157,6 +160,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newIntArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -176,6 +180,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newLongArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -195,6 +200,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newIntArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -214,6 +220,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newFloatArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -233,6 +240,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newDoubleArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -252,6 +260,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_copy = JR_newBoolArray(j_newLength)
         call JR_arraycopy(j_original, 0, j_copy, 0, this%f_mathUtil%jm_min_2(size(j_original, 1), j_newLength))
         jresult = j_copy
@@ -324,6 +333,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_endIndex = size(j_twoDimensionalIntArray, 1)
@@ -360,6 +370,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_index = 0
@@ -387,6 +398,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_index = 0

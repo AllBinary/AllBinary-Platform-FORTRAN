@@ -29,7 +29,7 @@ module ResolveCompleteMotionGestureListener_m
   type, extends(CompleteMotionGestureListenerInterface) :: ResolveCompleteMotionGestureListener
     class(LogUtil), pointer :: f_logUtil => null()
   contains
-    procedure :: jm_onMotionGestureCompleted_1 => ResolveCompleteMotionGestureListener_jm_onMotionGestureCompleted_1
+    procedure :: jm_onMotionGestureCompleted_1 => ResolveCompleteMotionGestureListener_jm_onMotionGestur_7af3c6e8
   end type
 
 
@@ -57,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ResolveCompleteMotionGestureListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -66,7 +67,7 @@ contains
         call jtemp1%jm_addListener_1(GameKeyFromMotionGestureEventListener_jnew_0())
   end function
 
-  recursive subroutine ResolveCompleteMotionGestureListener_jm_onMotionGestureCompleted_1(this, j_list)
+  recursive subroutine ResolveCompleteMotionGestureListener_jm_onMotionGestur_7af3c6e8(this, j_list)
     class(ResolveCompleteMotionGestureListener), target :: this
     class(BasicArrayList), target, optional :: j_list
     class(MotionGestureConfiguration), pointer :: j_configuration
@@ -83,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_configuration => MotionGestureConfigurationFactory_jm_getInstance_0()
         j_commandActionsList => j_configuration%jm_getAssociateCommandActionsList_0()
         j_size = j_commandActionsList%jm_size_0()

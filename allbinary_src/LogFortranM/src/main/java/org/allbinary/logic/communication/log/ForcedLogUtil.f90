@@ -52,6 +52,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             error stop JR_toString(JR_newJObject('Exception'))
   end subroutine

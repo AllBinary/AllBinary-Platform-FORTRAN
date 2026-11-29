@@ -58,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerManager => this%jm_getLayerManager_0()
         call this%jm_processAt_3(j_allBinaryLayerManager, AllBinaryLayer_jcast(j_layerManager%jm_getLayerAt_1(0)), 0)
   end subroutine

@@ -1,102 +1,120 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script.condition.processors.input
+module KeyboardInputAutomationProcessor_m
+  use JR_m
+  use InputRobotInterface_m
+  use LogUtil_m
+  use CommonLabels_m
+  use CommonStrings_m
+  use TimeDelayHelper_m
+  use Integer_m
+  use Thread_m
+  use KeyboardActionScriptInputInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script.condition.processors.input
-unit KeyboardInputAutomationProcessor;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, KeyboardActionScriptInputInterface;
-
-type
-  {AB:TYPES}
-  TKeyboardInputAutomationProcessor = class(TObject)
-  public
-        constructor Create;
-        class procedure process(keyActionScriptInputInterface: IKeyboardActionScriptInputInterface); static;
-  end;
-
-implementation
-uses
-  InputRobotInterface, LogUtil, CommonLabels, CommonStrings, TimeDelayHelper;
+  type, extends(JObject) :: KeyboardInputAutomationProcessor
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TKeyboardInputAutomationProcessor.Create;
-begin
-    inherited Create;
-end;
-    
+  function KeyboardInputAutomationProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(KeyboardInputAutomationProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (KeyboardInputAutomationProcessor)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class procedure TKeyboardInputAutomationProcessor.process(keyActionScriptInputInterface: IKeyboardActionScriptInputInterface);
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  inputRobotInterface_: IInputRobotInterface;
-  integer_: TArray<Integer>;
-  timeHelper: TTimeDelayHelper;
-  toLong: Integer;
-  index: Integer;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        logUtil_.putFS(TJava.ToString(TCommonLabels.getInstance().START) + TJava.ToString(TJava.ToObject(keyActionScriptInputInterface)), 'KeyInputAutomationProcessor', commonStrings_.PROCESS);
-        inputRobotInterface_ := keyActionScriptInputInterface.getInputRobotInterface();
-        integer_ := keyActionScriptInputInterface.getKeyArray();
-        if (keyActionScriptInputInterface.getDelayBetweenKeys()) = (0) then begin
-            for index := 0 to System.Length(keyActionScriptInputInterface.getKeyArray()) - 1 do begin
-                if keyActionScriptInputInterface.isPress() then begin
-                    inputRobotInterface_.keyPress(integer_[index]);
-                end;
-            end;
-            SysUtils.Sleep(keyActionScriptInputInterface.getTime());
-            for index := (System.Length(keyActionScriptInputInterface.getKeyArray())) - (1) downto 0 do begin
-                if keyActionScriptInputInterface.isRelease() then begin
-                    inputRobotInterface_.keyRelease(integer_[index]);
-                end;
-            end;
-        end else begin
-            for index := 0 to System.Length(keyActionScriptInputInterface.getKeyArray()) - 1 do begin
-                if keyActionScriptInputInterface.isPress() then begin
-                    inputRobotInterface_.keyPress(integer_[index]);
-                end;
-                SysUtils.Sleep(keyActionScriptInputInterface.getTime());
-                if keyActionScriptInputInterface.isRelease() then begin
-                    inputRobotInterface_.keyRelease(integer_[index]);
-                end;
-                timeHelper := TTimeDelayHelper.Create(keyActionScriptInputInterface.getDelayBetweenKeys());
-                toLong := 0;
-                while (not (timeHelper.isTimeTNT())) or ((toLong) > (6000)) do begin
-                    Inc(toLong);
-                    SysUtils.Sleep(50);
-                end;
-            end;
-        end;
-end;
+  recursive function KeyboardInputAutomationProcessor_jnew_0() result(this)
+    class(KeyboardInputAutomationProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'KeyboardInputAutomationProcessor'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine KeyboardInputAutomationProcessor_jm_process_1(j_keyActionScriptInputInterface)
+    class(KeyboardActionScriptInputInterface), target, optional :: j_keyActionScriptInputInterface
+    class(LogUtil), pointer :: j_logUtil
+    class(CommonStrings), pointer :: j_commonStrings
+    class(InputRobotInterface), pointer :: j_inputRobotInterface
+    integer(4), allocatable :: j_integer(:)
+    class(TimeDelayHelper), pointer :: j_timeHelper
+    integer(4) :: j_toLong
+    integer(4) :: j_index
+    class(CommonLabels), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jtemp3
+    class(JObject), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_logUtil => LogUtil_jm_getInstance_0()
+        j_commonStrings => CommonStrings_jm_getInstance_0()
+        jtemp1 => CommonLabels_jm_getInstance_0()
+        call j_logUtil%jm_putF_3((jtemp1%f_START // j_keyActionScriptInputInterface%jm_toString_0()), JR_boxString('KeyInputAutomationProcessor'), j_commonStrings%f_PROCESS)
+        j_inputRobotInterface => j_keyActionScriptInputInterface%jm_getInputRobotInterface_0()
+        j_integer = j_keyActionScriptInputInterface%jm_getKeyArray_0()
+        if ((j_keyActionScriptInputInterface%jm_getDelayBetweenKeys_0() == 0)) then
+            j_index = 0
+            do
+                jtemp3 => j_keyActionScriptInputInterface%jm_getKeyArray_0()
+                if (.not. ((j_index < size(jtemp3, 1)))) exit
+                if (j_keyActionScriptInputInterface%jm_isPress_0()) then
+                    call j_inputRobotInterface%jm_keyPress_1(j_integer((j_index) + 1))
+                end if
+                j_index = j_index + 1
+            end do
+            call Thread_jm_sleep_1(j_keyActionScriptInputInterface%jm_getTime_0())
+            jtemp4 => j_keyActionScriptInputInterface%jm_getKeyArray_0()
+            j_index = (size(jtemp4, 1) - 1)
+            do while ((j_index >= 0))
+                if (j_keyActionScriptInputInterface%jm_isRelease_0()) then
+                    call j_inputRobotInterface%jm_keyRelease_1(j_integer((j_index) + 1))
+                end if
+                j_index = j_index - 1
+            end do
+        else
+            j_index = 0
+            do
+                jtemp2 => j_keyActionScriptInputInterface%jm_getKeyArray_0()
+                if (.not. ((j_index < size(jtemp2, 1)))) exit
+                if (j_keyActionScriptInputInterface%jm_isPress_0()) then
+                    call j_inputRobotInterface%jm_keyPress_1(j_integer((j_index) + 1))
+                end if
+                call Thread_jm_sleep_1(j_keyActionScriptInputInterface%jm_getTime_0())
+                if (j_keyActionScriptInputInterface%jm_isRelease_0()) then
+                    call j_inputRobotInterface%jm_keyRelease_1(j_integer((j_index) + 1))
+                end if
+                j_timeHelper => TimeDelayHelper_jnew_1(j_keyActionScriptInputInterface%jm_getDelayBetweenKeys_0())
+                j_toLong = 0
+                do while (((.not. j_timeHelper%jm_isTimeTNT_0()) .or. (j_toLong > 6000)))
+                    j_toLong = j_toLong + 1
+                    call Thread_jm_sleep_1(50)
+                end do
+                j_index = j_index + 1
+            end do
+        end if
+  end subroutine
+end module KeyboardInputAutomationProcessor_m
 

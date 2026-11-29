@@ -75,9 +75,9 @@ contains
         continue
   end function
 
-  recursive subroutine NullCanvas_jm_setFullScreenMode_1(this, j_mode)
+  recursive subroutine NullCanvas_jm_setFullScreenMode_1(this, j_fullScreenMode)
     class(NullCanvas), target :: this
-    logical, value :: j_mode
+    logical, value :: j_fullScreenMode
     continue
   end subroutine
 
@@ -101,15 +101,15 @@ contains
         error stop JR_toString(JR_newJObject('RuntimeException'))
   end function
 
-  recursive subroutine NullCanvas_jm_addCommand_1(this, j_command)
+  recursive subroutine NullCanvas_jm_addCommand_1(this, j_cmd)
     class(NullCanvas), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_cmd
     continue
   end subroutine
 
-  recursive subroutine NullCanvas_jm_removeCommand_1(this, j_command)
+  recursive subroutine NullCanvas_jm_removeCommand_1(this, j_cmd)
     class(NullCanvas), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_cmd
     continue
   end subroutine
 
@@ -156,9 +156,9 @@ contains
     continue
   end subroutine
 
-  recursive subroutine NullCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine NullCanvas_jm_paint_1(this, j_g)
     class(NullCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     continue
   end subroutine
 

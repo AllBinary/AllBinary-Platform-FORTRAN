@@ -1,87 +1,77 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.cache
+module BufferedImagePoolSingleton_m
+  use JR_m
+  use LogUtil_m
+  use CachePolicyFactory_m
+  use PoolInterface_m
+  use PoolInterfaceFactory_m
+  use PoolTypeFactory_m
+  use CommonStrings_m
+  use BufferedImageCacheableFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.cache
-unit BufferedImagePoolSingleton;
+  type, extends(JObject) :: BufferedImagePoolSingleton
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(PoolInterface), pointer, save :: BufferedImagePoolSingleton_jcell_poolInterface => null()
+  logical, save :: BufferedImagePoolSingleton_jset_poolInterface = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, PoolInterface;
+  function BufferedImagePoolSingleton_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BufferedImagePoolSingleton), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BufferedImagePoolSingleton)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TBufferedImagePoolSingleton = class(TObject)
-  public
-    class var poolInterface: IPoolInterface;
-    class procedure StaticInitializer; static;
-        constructor Create;
-        class function getInstance: IPoolInterface; static;
-  end;
+  function BufferedImagePoolSingleton_jstatic_poolInterface() result(jresult)
+    class(PoolInterface), pointer :: jresult
+    if (.not. BufferedImagePoolSingleton_jset_poolInterface) then
+      BufferedImagePoolSingleton_jset_poolInterface = .true.
+      BufferedImagePoolSingleton_jcell_poolInterface => null()
+    end if
+    jresult => BufferedImagePoolSingleton_jcell_poolInterface
+  end function
 
-implementation
-uses
-  BufferedImageCacheableFactory, LogUtil, CachePolicyFactory, PoolInterfaceFactory, PoolTypeFactory, CommonStrings;
+  subroutine BufferedImagePoolSingleton_jsetstatic_poolInterface(jvalue)
+    class(PoolInterface), target, optional :: jvalue
+    BufferedImagePoolSingleton_jset_poolInterface = .true.
+    if (present(jvalue)) then
+      BufferedImagePoolSingleton_jcell_poolInterface => jvalue
+    else
+      BufferedImagePoolSingleton_jcell_poolInterface => null()
+    end if
+  end subroutine
 
+  recursive function BufferedImagePoolSingleton_jnew_0() result(this)
+    class(BufferedImagePoolSingleton), pointer :: this
+    allocate(this)
+    this%jclass = 'BufferedImagePoolSingleton'
+        continue
+  end function
 
-{AB:CODE}
-    
-
-class procedure TBufferedImagePoolSingleton.StaticInitializer;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  STATIC_BLOCK: string;
-  instance: string;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        STATIC_BLOCK := 'Static Block';
-        instance := 'BufferedImagePoolSingleton';
-        try
-            logUtil_.putFS(commonStrings_.START, instance, STATIC_BLOCK);
-            TBufferedImagePoolSingleton.poolInterface := TPoolInterfaceFactory.getInstance(TBufferedImageCacheableFactory.Create(), TPoolTypeFactory.getInstance().VECTOR_POOL, TCachePolicyFactory.getInstance().MAX_TIME_THOUSAND_MAX);
-            logUtil_.putFS(commonStrings_.END_, instance, STATIC_BLOCK);
-        except
-            on e: SysUtils.Exception do begin
-            logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(instance), STATIC_BLOCK, TJava.Box(e));
-            end;
-        end;
-end;
-    
-
-constructor TBufferedImagePoolSingleton.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TBufferedImagePoolSingleton.getInstance: IPoolInterface;
-begin
-        Exit(TBufferedImagePoolSingleton.poolInterface);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TBufferedImagePoolSingleton.poolInterface := nil;
-  TBufferedImagePoolSingleton.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function BufferedImagePoolSingleton_jm_getInstance_0() result(jresult)
+    class(PoolInterface), pointer :: jresult
+        jresult => BufferedImagePoolSingleton_jstatic_poolInterface()
+        return
+  end function
+end module BufferedImagePoolSingleton_m
 

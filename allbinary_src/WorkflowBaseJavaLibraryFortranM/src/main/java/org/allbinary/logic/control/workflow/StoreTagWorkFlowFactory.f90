@@ -1,129 +1,139 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.workflow
+module StoreTagWorkFlowFactory_m
+  use JR_m
+  use HashMap_m
+  use DynamicObjectData_m
+  use LogUtil_m
+  use StringMaker_m
+  use AbeFactory_m
+  use AbeClientInformationInterface_m
+  use LicensingException_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use StoreWorkFlowInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.workflow
-unit StoreTagWorkFlowFactory;
+  type, extends(JObject) :: StoreTagWorkFlowFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_3 => StoreTagWorkFlowFactory_jm_getInstance_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(StoreTagWorkFlowFactory), pointer, save :: StoreTagWorkFlowFactory_jcell_instance => null()
+  logical, save :: StoreTagWorkFlowFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface, StoreWorkFlowInterface;
+  function StoreTagWorkFlowFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreTagWorkFlowFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreTagWorkFlowFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStoreTagWorkFlowFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TStoreTagWorkFlowFactory;
-    procedure InitFields;
-        class function getInstance: TStoreTagWorkFlowFactory; overload; static;
-        constructor Create;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): IStoreWorkFlowInterface; overload; virtual;
-  end;
+  function StoreTagWorkFlowFactory_jstatic_instance() result(jresult)
+    class(StoreTagWorkFlowFactory), pointer :: jresult
+    if (.not. StoreTagWorkFlowFactory_jset_instance) then
+      StoreTagWorkFlowFactory_jset_instance = .true.
+      StoreTagWorkFlowFactory_jcell_instance => StoreTagWorkFlowFactory_jnew_0()
+    end if
+    jresult => StoreTagWorkFlowFactory_jcell_instance
+  end function
 
-implementation
-uses
-  DynamicObjectData, StringMaker, AbeFactory, LicensingException, CommonStrings;
+  subroutine StoreTagWorkFlowFactory_jsetstatic_instance(jvalue)
+    class(StoreTagWorkFlowFactory), target, optional :: jvalue
+    StoreTagWorkFlowFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      StoreTagWorkFlowFactory_jcell_instance => jvalue
+    else
+      StoreTagWorkFlowFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function StoreTagWorkFlowFactory_jnew_0() result(this)
+    class(StoreTagWorkFlowFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreTagWorkFlowFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function StoreTagWorkFlowFactory_jm_getInstance_0() result(jresult)
+    class(StoreTagWorkFlowFactory), pointer :: jresult
+        jresult => StoreTagWorkFlowFactory_jstatic_instance()
+        return
+  end function
 
-procedure TStoreTagWorkFlowFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TStoreTagWorkFlowFactory.getInstance: TStoreTagWorkFlowFactory;
-begin
-        Exit(TStoreTagWorkFlowFactory.instance);
-end;
-    
-
-constructor TStoreTagWorkFlowFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception, LicensingException
-function TStoreTagWorkFlowFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): IStoreWorkFlowInterface;
-var
-  workFlowClassName: string;
-  stringBuffer: TStringMaker;
-  commonStrings_: TCommonStrings;
-  params: TArray<TObject>;
-  classes: TArray<TClass>;
-begin
-        try
-            workFlowClassName := TJava.UnboxString(TJava.ToObject(propertiesHashMap.get(TJava.Box(TDynamicObjectData.NAME))));
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Creating WorkFlow: ');
-                stringBuffer.append(workFlowClassName);
-                stringBuffer.append('->');
-                stringBuffer.append(TJava.ToObject(TStoreTagWorkFlowFactory.instance).ClassType.ClassName);
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), commonStrings_.GET_INSTANCE);
-            end;
-            params := TJava.NewArray<TObject>(2);
-            classes := TJava.NewArray<TClass>(2);
-            classes[0] := TJava.ToObject(propertiesHashMap).ClassType;
-            classes[1] := TAbeFactory.getInstance().getClass(abeClientInformation, 'javax.servlet.jsp.PageContext');
-            params[0] := TJava.Box(propertiesHashMap);
-            params[1] := TJava.Box(pageContext_);
-            Exit((TJava.ToObject(TAbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params)) as IStoreWorkFlowInterface));
-        except
-            on e: TLicensingException do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                workFlowClassName := TJava.UnboxString(TJava.ToObject(propertiesHashMap.get(TJava.Box(TDynamicObjectData.NAME))));
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Error Creating WorkFlow: ');
-                stringBuffer.append(workFlowClassName);
-                stringBuffer.append('->');
-                stringBuffer.append(TJava.ToObject(TStoreTagWorkFlowFactory.instance).ClassType.ClassName);
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(stringBuffer.toString(), TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                workFlowClassName := TJava.UnboxString(TJava.ToObject(propertiesHashMap.get(TJava.Box(TDynamicObjectData.NAME))));
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Error Creating WorkFlow: ');
-                stringBuffer.append(workFlowClassName);
-                stringBuffer.append('->');
-                stringBuffer.append(TJava.ToObject(TStoreTagWorkFlowFactory.instance).ClassType.ClassName);
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(stringBuffer.toString(), TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TStoreTagWorkFlowFactory.instance := TStoreTagWorkFlowFactory.Create();
-  {AB:END}
-
-end.
+  recursive function StoreTagWorkFlowFactory_jm_getInstance_3(this, j_abeClientInformation, j_propertiesHashMap, j_pageContext) result(jresult)
+    class(StoreTagWorkFlowFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(HashMap), target, optional :: j_propertiesHashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(StoreWorkFlowInterface), pointer :: jresult
+    character(len=:), allocatable :: j_workFlowClassName
+    class(StringMaker), pointer :: j_stringBuffer
+    class(CommonStrings), pointer :: j_commonStrings
+    type(JRef), allocatable :: j_params(:)
+    type(JRef), allocatable :: j_classes(:)
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    character(len=:), allocatable :: jtemp2
+    class(AbeFactory), pointer :: jtemp3
+    class(AbeFactory), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    character(len=:), allocatable :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    character(len=:), allocatable :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_workFlowClassName = JR_toString(j_propertiesHashMap%jm_get_1(DynamicObjectData_jstatic_NAME()))
+            associate (jstatic_N69801 => LogConfigTypes_jstatic_LOGGING())
+            jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69801%jm_contains_1(jtemp1%f_TAGHELPERFACTORY)) then
+                j_stringBuffer => StringMaker_jnew_0()
+                jdiscardRef => j_stringBuffer%jm_append_1('Creating WorkFlow: ')
+                jdiscardRef => j_stringBuffer%jm_append_1(j_workFlowClassName)
+                jdiscardRef => j_stringBuffer%jm_append_1('->')
+                jtemp2 = JR_className(StoreTagWorkFlowFactory_jstatic_instance())
+                jdiscardRef => j_stringBuffer%jm_append_1(jtemp2)
+                j_commonStrings => CommonStrings_jm_getInstance_0()
+                call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            j_params = JR_newRefArray(2)
+            j_classes = JR_newStringArray(2)
+            j_classes((0) + 1)%v => JR_className(j_propertiesHashMap)
+            jtemp3 => AbeFactory_jm_getInstance_0()
+            j_classes((1) + 1)%v => jtemp3%jm_getClass_2(j_abeClientInformation, 'javax.servlet.jsp.PageContext')
+            j_params((0) + 1)%v => j_propertiesHashMap
+            j_params((1) + 1)%v => j_pageContext
+            jtemp4 => AbeFactory_jm_getInstance_0()
+            jresult => StoreWorkFlowInterface_jcast(jtemp4%jm_getInstance_4(j_abeClientInformation, j_workFlowClassName, j_classes, j_params))
+            return
+  end function
+end module StoreTagWorkFlowFactory_m
 

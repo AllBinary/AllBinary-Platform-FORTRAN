@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer.special
 module AnalogInputBuilder_m
   use JR_m
+  use Canvas_m
   use GameInputProcessor_m
   use SpecialUpGameInputProcessor_m
   use SpecialDownGameInputProcessor_m

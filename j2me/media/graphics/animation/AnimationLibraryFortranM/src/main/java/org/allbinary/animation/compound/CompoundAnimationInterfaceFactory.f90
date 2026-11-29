@@ -28,7 +28,7 @@ module CompoundAnimationInterfaceFactory_m
     procedure :: jm_getInstance_1 => CompoundAnimationInterfaceFactory_jm_getInstance_1
     procedure :: jm_createArray_1 => CompoundAnimationInterfaceFactory_jm_createArray_1
     procedure :: jm_createAnimation_1 => CompoundAnimationInterfaceFactory_jm_createAnimation_1
-    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => CompoundAnimationInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0
+    procedure :: jm_getBasicAnimationInterfaceFactoryInterfaceArray_0 => CompoundAnimationInterfaceFactory_jm_getBasicAnimation_114def87
     procedure :: jm_setInitialScale_1 => CompoundAnimationInterfaceFactory_jm_setInitialScale_1
   end type
 
@@ -69,7 +69,9 @@ contains
         j_animationInterfaceArray = this%jm_createArray_1(j_size)
         j_index = 0
         do while ((j_index < j_size))
-            j_animationInterfaceArray((j_index) + 1)%v => AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArrayP((j_index) + 1)%v)%jm_getInstance_1(j_instanceId)
+            associate (jstaticref1 => AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArrayP((j_index) + 1)%v))
+            j_animationInterfaceArray((j_index) + 1)%v => jstaticref1%jm_getInstance_1(j_instanceId)
+            end associate
             j_index = j_index + 1
         end do
         jresult => this%jm_createAnimation_1(j_animationInterfaceArray)
@@ -96,7 +98,7 @@ contains
         return
   end function
 
-  recursive function CompoundAnimationInterfaceFactory_jm_getBasicAnimationInterfaceFactoryInterfaceArray_0(this) result(jresult)
+  recursive function CompoundAnimationInterfaceFactory_jm_getBasicAnimation_114def87(this) result(jresult)
     class(CompoundAnimationInterfaceFactory), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_basicAnimationInterfaceFactoryInterfaceArrayP
@@ -115,11 +117,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = size(this%f_basicAnimationInterfaceFactoryInterfaceArrayP, 1)
         j_index = 0
         do while ((j_index < j_size))
-            associate (jstaticref1 => AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArrayP((j_index) + 1)%v))
-            call jstaticref1%jm_setInitialScale_1(j_scaleProperties)
+            associate (jstaticref2 => AnimationInterfaceFactoryInterface_jcast(this%f_basicAnimationInterfaceFactoryInterfaceArrayP((j_index) + 1)%v))
+            call jstaticref2%jm_setInitialScale_1(j_scaleProperties)
             end associate
             j_index = j_index + 1
         end do

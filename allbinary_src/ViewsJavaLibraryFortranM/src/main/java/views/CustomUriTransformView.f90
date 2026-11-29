@@ -1,162 +1,192 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views
+module CustomUriTransformView_m
+  use JR_m
+  use XmlDocumentHelper_m
+  use LogUtil_m
+  use AbeClientInformationInterface_m
+  use ServiceClientInformationInterfaceFactory_m
+  use TransformInfoCustomUriTransformer_m
+  use TransformInterface_m
+  use TransformDocumentFactory_m
+  use TransformDocumentInterface_m
+  use TransformInfoInterface_m
+  use CommonStrings_m
+  use Document_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views
-unit CustomUriTransformView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface, TransformInterface, TransformDocumentInterface, TransformInfoInterface, CommonStrings, Document;
-
-type
-  {AB:TYPES}
-  TCustomUriTransformView = class(TInterfacedObject, ITransformInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    abeClientInformation: IAbeClientInformationInterface;
-    transformInfoInterface: ITransformInfoInterface;
-    transformDocumentInterface: ITransformDocumentInterface;
-    NO_TYPE: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function getTypeId: Integer; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-        procedure setTransformInfoInterface(transformInfoInterface_: ITransformInfoInterface); virtual;
-        function getTransformDocumentInterface: ITransformDocumentInterface; virtual;
-        procedure setTransformDocumentInterface(transformDocumentInterface_: ITransformDocumentInterface); virtual;
-        function toXmlDoc: TDocument; virtual;
-        function getDoc: TDocument; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  XmlDocumentHelper, ServiceClientInformationInterfaceFactory, TransformInfoCustomUriTransformer, TransformDocumentFactory, Node;
+  type, extends(TransformInterface) :: CustomUriTransformView
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(AbeClientInformationInterface), pointer :: f_abeClientInformation => null()
+    class(TransformInfoInterface), pointer :: f_transformInfoInterface => null()
+    class(TransformDocumentInterface), pointer :: f_transformDocumentInterface => null()
+    integer(4) :: f_NO_TYPE = 0
+  contains
+    procedure :: jm_getTypeId_0 => CustomUriTransformView_jm_getTypeId_0
+    procedure :: jm_getTransformInfoInterface_0 => CustomUriTransformView_jm_getTransformInfoInterface_0
+    procedure :: jm_setTransformInfoInterface_1 => CustomUriTransformView_jm_setTransformInfoInterface_1
+    procedure :: jm_getTransformDocumentInterface_0 => CustomUriTransformView_jm_getTransformDocumentInterface_0
+    procedure :: jm_setTransformDocumentInterface_1 => CustomUriTransformView_jm_setTransformDocumentInterface_1
+    procedure :: jm_toXmlDoc_0 => CustomUriTransformView_jm_toXmlDoc_0
+    procedure :: jm_getDoc_0 => CustomUriTransformView_jm_getDoc_0
+    procedure :: jm_view_0 => CustomUriTransformView_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TCustomUriTransformView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.abeClientInformation := TServiceClientInformationInterfaceFactory.getInstance();
-  
-  
-  Self.NO_TYPE := 0;
-end;
+  function CustomUriTransformView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CustomUriTransformView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CustomUriTransformView)
+      jresult => object
+    end select
+  end function
 
-function TCustomUriTransformView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function CustomUriTransformView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(CustomUriTransformView), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CustomUriTransformView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_abeClientInformation => ServiceClientInformationInterfaceFactory_jm_getInstance_0()
     
-
-constructor TCustomUriTransformView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-    inherited Create;
-    InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            Self.logUtil.putF('View Name: ' + transformInfoInterface_.getName(), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        end;
-        Self.setTransformInfoInterface(transformInfoInterface_);
-        Self.setTransformDocumentInterface(TTransformDocumentFactory.getInstance());
-end;
     
+    this%f_NO_TYPE = 0
+        associate (jstatic_N71219 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N71219%jm_contains_1(jtemp1%f_VIEW)) then
+            call this%f_logUtil%jm_putF_3(('View Name: ' // j_transformInfoInterface%jm_getName_0()), this, this%f_commonStrings%f_CONSTRUCTOR)
+        end if
+        end associate
+        call this%jm_setTransformInfoInterface_1(j_transformInfoInterface)
+        call this%jm_setTransformDocumentInterface_1(TransformDocumentFactory_jm_getInstance_0())
+  end function
 
-function TCustomUriTransformView.getTypeId: Integer;
-begin
-        Exit(Self.NO_TYPE);
-end;
-    
+  recursive function CustomUriTransformView_jm_getTypeId_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    integer(4) :: jresult
+        jresult = this%f_NO_TYPE
+        return
+  end function
 
-function TCustomUriTransformView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(Self.transformInfoInterface);
-end;
-    
+  recursive function CustomUriTransformView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%f_transformInfoInterface
+        return
+  end function
 
-procedure TCustomUriTransformView.setTransformInfoInterface(transformInfoInterface_: ITransformInfoInterface);
-begin
-        Self.transformInfoInterface := transformInfoInterface_;
-end;
-    
+  recursive subroutine CustomUriTransformView_jm_setTransformInfoInterface_1(this, j_transformInfoInterface)
+    class(CustomUriTransformView), target :: this
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+        this%f_transformInfoInterface => j_transformInfoInterface
+  end subroutine
 
-function TCustomUriTransformView.getTransformDocumentInterface: ITransformDocumentInterface;
-begin
-        Exit(Self.transformDocumentInterface);
-end;
-    
+  recursive function CustomUriTransformView_jm_getTransformDocumentInterface_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    class(TransformDocumentInterface), pointer :: jresult
+        jresult => this%f_transformDocumentInterface
+        return
+  end function
 
-procedure TCustomUriTransformView.setTransformDocumentInterface(transformDocumentInterface_: ITransformDocumentInterface);
-begin
-        Self.transformDocumentInterface := transformDocumentInterface_;
-end;
-    
+  recursive subroutine CustomUriTransformView_jm_setTransformDocumentInterface_1(this, j_viewDocumentInterface)
+    class(CustomUriTransformView), target :: this
+    class(TransformDocumentInterface), target, optional :: j_viewDocumentInterface
+        this%f_transformDocumentInterface => j_viewDocumentInterface
+  end subroutine
 
-function TCustomUriTransformView.toXmlDoc: TDocument;
-begin
-        Exit(Self.transformDocumentInterface.getDoc());
-end;
-    
+  recursive function CustomUriTransformView_jm_toXmlDoc_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    class(Document), pointer :: jresult
+        jresult => this%f_transformDocumentInterface%jm_getDoc_0()
+        return
+  end function
 
-// throws Exception
-function TCustomUriTransformView.getDoc: TDocument;
-var
-  document_: TDocument;
-  dataNode: TNode;
-begin
-        document_ := Self.getTransformInfoInterface().getDataDocument();
-        dataNode := Self.getTransformDocumentInterface().getDoc().importNode(document_.getFirstChild(), True);
-        if (dataNode) <> (nil) then begin
-            Self.getTransformDocumentInterface().getBaseNode().appendChild(dataNode);
-        end;
-        Exit(Self.getTransformDocumentInterface().getDoc());
-end;
-    
+  recursive function CustomUriTransformView_jm_getDoc_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    class(Document), pointer :: jresult
+    class(Document), pointer :: j_document
+    class(Node), pointer :: j_dataNode
+    class(TransformInfoInterface), pointer :: jtemp2
+    class(Document), pointer :: jtemp3
+    class(TransformDocumentInterface), pointer :: jtemp4
+    class(Node), pointer :: jtemp5
+    class(TransformDocumentInterface), pointer :: jtemp6
+    class(TransformDocumentInterface), pointer :: jtemp7
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp2 => this%jm_getTransformInfoInterface_0()
+        j_document => jtemp2%jm_getDataDocument_0()
+        jtemp4 => this%jm_getTransformDocumentInterface_0()
+        jtemp3 => jtemp4%jm_getDoc_0()
+        j_dataNode => jtemp3%jm_importNode_2(j_document%jm_getFirstChild_0(), .true.)
+        if (associated(j_dataNode)) then
+            jtemp6 => this%jm_getTransformDocumentInterface_0()
+            jtemp5 => jtemp6%jm_getBaseNode_0()
+            jdiscardRef => jtemp5%jm_appendChild_1(j_dataNode)
+        end if
+        jtemp7 => this%jm_getTransformDocumentInterface_0()
+        jresult => jtemp7%jm_getDoc_0()
+        return
+  end function
 
-// throws Exception
-function TCustomUriTransformView.view: string;
-var
-  success: string;
-  result_: string;
-begin
-        try
-            success := TXmlDocumentHelper.toString(Self.getDoc());
-            result_ := TTransformInfoCustomUriTransformer.Create(Self.abeClientInformation, Self.getTransformInfoInterface()).translate(success);
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function CustomUriTransformView_jm_view_0(this) result(jresult)
+    class(CustomUriTransformView), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    class(TransformInfoCustomUriTransformer), pointer :: jtemp8
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = XmlDocumentHelper_jm_toString_1(this%jm_getDoc_0())
+            jtemp8 => TransformInfoCustomUriTransformer_jnew_2(this%f_abeClientInformation, this%jm_getTransformInfoInterface_0())
+            j_result = jtemp8%jm_translate_1(j_success)
+            jresult = j_result
+            return
+  end function
+end module CustomUriTransformView_m
 

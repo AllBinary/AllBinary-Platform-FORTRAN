@@ -15,6 +15,7 @@
 module AllBinaryRendererBase3_m
   use JR_m
   use GL10_m
+  use Image_m
   use OpenGLESImage_m
   use BasicArrayList_m
   use BasicArrayListD_m
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         do while ((this%f_list%jm_size_0() > 0))
             j_openGLESImage => OpenGLESImage_jcast(this%f_list%jm_removeAt_1(0))
             if (associated(j_openGLESImage)) then
@@ -77,6 +79,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_image)
   end subroutine
 end module AllBinaryRendererBase3_m

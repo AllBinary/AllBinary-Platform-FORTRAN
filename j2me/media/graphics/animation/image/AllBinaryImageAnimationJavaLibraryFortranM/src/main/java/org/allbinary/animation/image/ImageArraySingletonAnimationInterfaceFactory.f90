@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module ImageArraySingletonAnimationInterfaceFactory_m
   use JR_m
+  use Image_m
   use AnimationBehavior_m
   use SingletonAnimationInterfaceFactory_m
   use ImageArrayAnimation_m

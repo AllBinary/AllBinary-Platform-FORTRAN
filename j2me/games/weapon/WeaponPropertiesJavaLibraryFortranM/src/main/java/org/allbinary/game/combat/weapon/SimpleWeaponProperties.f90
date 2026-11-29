@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setDamage_1(j_simpleWeaponProperties%jm_getDamage_0())
         call this%jm_setDissipation_1(j_simpleWeaponProperties%jm_getDissipation_0())
         call this%jm_setRange_1(j_simpleWeaponProperties%jm_getRange_0())

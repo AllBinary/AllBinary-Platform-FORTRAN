@@ -1,69 +1,76 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.dhtml.style.css.property
+module CssPropertyData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.dhtml.style.css.property
-unit CssPropertyData;
+  type, extends(JObject) :: CssPropertyData
+    character(len=:), allocatable :: f_NAME
+    character(len=:), allocatable :: f_VALUES
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(CssPropertyData), pointer, save :: CssPropertyData_jcell_instance => null()
+  logical, save :: CssPropertyData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function CssPropertyData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CssPropertyData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CssPropertyData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCssPropertyData = class(TObject)
-  public
-    NAME: string;
-    VALUES: string;
-    class var instance: TCssPropertyData;
-    procedure InitFields;
-        class function getInstance: TCssPropertyData; static;
-        constructor Create;
-  end;
+  function CssPropertyData_jstatic_instance() result(jresult)
+    class(CssPropertyData), pointer :: jresult
+    if (.not. CssPropertyData_jset_instance) then
+      CssPropertyData_jset_instance = .true.
+      CssPropertyData_jcell_instance => CssPropertyData_jnew_0()
+    end if
+    jresult => CssPropertyData_jcell_instance
+  end function
 
-implementation
+  subroutine CssPropertyData_jsetstatic_instance(jvalue)
+    class(CssPropertyData), target, optional :: jvalue
+    CssPropertyData_jset_instance = .true.
+    if (present(jvalue)) then
+      CssPropertyData_jcell_instance => jvalue
+    else
+      CssPropertyData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function CssPropertyData_jnew_0() result(this)
+    class(CssPropertyData), pointer :: this
+    allocate(this)
+    this%jclass = 'CssPropertyData'
+    this%f_NAME = ''
+    this%f_VALUES = ''
+    this%f_NAME = 'CSS_PROPERTY_NAME'
+    this%f_VALUES = 'CSS_PROPERTY_VALUES'
+        continue
+  end function
 
-procedure TCssPropertyData.InitFields;
-begin
-  Self.NAME := 'CSS_PROPERTY_NAME';
-  Self.VALUES := 'CSS_PROPERTY_VALUES';
-end;
-    
-
-class function TCssPropertyData.getInstance: TCssPropertyData;
-begin
-        Exit(TCssPropertyData.instance);
-end;
-    
-
-constructor TCssPropertyData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TCssPropertyData.instance := TCssPropertyData.Create();
-  {AB:END}
-
-end.
+  recursive function CssPropertyData_jm_getInstance_0() result(jresult)
+    class(CssPropertyData), pointer :: jresult
+        jresult => CssPropertyData_jstatic_instance()
+        return
+  end function
+end module CssPropertyData_m
 

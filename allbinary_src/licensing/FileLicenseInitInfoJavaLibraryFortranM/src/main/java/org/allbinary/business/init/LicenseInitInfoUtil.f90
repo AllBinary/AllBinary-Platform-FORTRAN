@@ -130,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (JR_strEquals(this%f_filePath, this%f_stringUtil%f_EMPTY_STRING)) then
             jtemp1 => PATH_GLOBALS_jm_getInstance_0()
             this%f_filePath = (URLGLOBALS_jm_getMainPath_0() // jtemp1%f_INIT_PATH)
@@ -189,6 +190,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'readAgain'
         if (JR_strEquals(this%f_filePath, this%f_stringUtil%f_EMPTY_STRING)) then
             jtemp6 => PATH_GLOBALS_jm_getInstance_0()
@@ -202,7 +204,7 @@ contains
                 j_iData => AbDataInputStream_jnew_1(j_iFile)
                 j_initInfo => LicenseInitInfo_jnew_0()
                 j_decodedByteArray = DatabaseEncoder_jm_decode_1(j_iData%jm_readUTF_0())
-                j_licenseIdDecoded = j_decodedByteArray
+                j_licenseIdDecoded = JR_fromBytes(j_decodedByteArray)
                 jtemp7 => WeakCrypt_jnew_1(1)
                 call j_initInfo%jm_setLicenseId_1(jtemp7%jm_decrypt_1(j_licenseIdDecoded))
                 j_numberOfLicenseServers = j_iData%jm_readInt_0()
@@ -215,7 +217,7 @@ contains
                 j_index = 0
                 do while ((j_index < j_numberOfLicenseServers))
                     j_decodedByteArray = DatabaseEncoder_jm_decode_1(j_iData%jm_readUTF_0())
-                    j_licenseServerDecoded = j_decodedByteArray
+                    j_licenseServerDecoded = JR_fromBytes(j_decodedByteArray)
                     jtemp12 => WeakCrypt_jnew_1(3)
                     call j_initInfo%jm_setServer_2(jtemp12%jm_decrypt_1(j_licenseServerDecoded), j_index)
                     call this%f_logUtil%jm_putF_3((j_NEXT_FILE // j_initInfo%jm_getServer_1(j_index)), this, j_METHOD_NAME)

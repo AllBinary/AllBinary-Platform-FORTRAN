@@ -78,6 +78,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = j_list%jm_size_0()
         continue
         j_index = 0
@@ -108,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_relativePoint => this%jm_getPoint_1(j_layerPlacementInterface)
         j_layerInterfaceFactory => LayerInterfaceFactory_jm_getInstance_0()
         j_hashtable => j_layerPlacementInterface%jm_getInstance_0()
@@ -151,7 +153,9 @@ contains
             j_y = ((((this%f_dimension%jm_getY_0() - j_height)) / 2))
             jresult => j_pointFactory%jm_createXY_2(j_x, j_y)
             return
-        else if (JR_same(j_layerPlacementType, jtemp2%f_UP)) then
+        else
+            jtemp2 => LayerPlacementTypeFactory_jm_getInstance_0()
+        if (JR_same(j_layerPlacementType, jtemp2%f_UP)) then
             j_width = j_layerPlacementInterface%jm_getWidth_0()
             j_height = j_layerPlacementInterface%jm_getHeight_0()
             j_x = ((((this%f_dimension%jm_getX_0() - j_width)) / 2))
@@ -160,6 +164,7 @@ contains
             return
         else
             error stop JR_toString(JR_newJObject('Exception'))
+        end if
         end if
   end function
 end module LayerPlacer_m

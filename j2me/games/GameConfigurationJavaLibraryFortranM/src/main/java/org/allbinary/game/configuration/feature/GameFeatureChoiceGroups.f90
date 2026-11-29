@@ -44,7 +44,7 @@ contains
     end select
   end function
 
-  function GameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsExclusive() result(jresult)
+  function GameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroup_fcb33d12() result(jresult)
     class(GameFeatureChoiceGroups), pointer :: jresult
     if (.not. GameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive) then
       GameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive = .true.
@@ -53,7 +53,7 @@ contains
     jresult => GameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsExclusive
   end function
 
-  subroutine GameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGroupsExclusive(jvalue)
+  subroutine GameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGr_83b78c38(jvalue)
     class(GameFeatureChoiceGroups), target, optional :: jvalue
     GameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsExclusive = .true.
     if (present(jvalue)) then
@@ -72,7 +72,7 @@ contains
     jresult => GameFeatureChoiceGroups_jcell_gameFeatureChoiceGroupsMultiple
   end function
 
-  subroutine GameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGroupsMultiple(jvalue)
+  subroutine GameFeatureChoiceGroups_jsetstatic_gameFeatureChoiceGr_ee2bbd36(jvalue)
     class(GameFeatureChoiceGroups), target, optional :: jvalue
     GameFeatureChoiceGroups_jset_gameFeatureChoiceGroupsMultiple = .true.
     if (present(jvalue)) then
@@ -94,7 +94,7 @@ contains
 
   recursive function GameFeatureChoiceGroups_jm_getExclusiveInstance_0() result(jresult)
     class(GameFeatureChoiceGroups), pointer :: jresult
-        jresult => GameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroupsExclusive()
+        jresult => GameFeatureChoiceGroups_jstatic_gameFeatureChoiceGroup_fcb33d12()
         return
   end function
 
@@ -122,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%f_hashtable%jm_put_2(j_name, j_list)
   end subroutine
 end module GameFeatureChoiceGroups_m

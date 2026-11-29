@@ -26,14 +26,14 @@ module IndependentVectorExplosionRotationAnimationFactory_m
   implicit none
 
   type, extends(ProceduralAnimationInterfaceFactoryInterface) :: IndependentVectorExplosionRotationAnimationFactory
-    integer(4), allocatable :: f_framePoints(:,:,:)
+    type(JIntArray2), allocatable :: f_framePoints(:)
     class(VectorInfo), pointer :: f_vectorInfo => null()
     class(BasicColor), pointer :: f_basicColor => null()
     class(VectorAnimationFactoryInterface), pointer :: f_vectorAnimationFactoryInterface => null()
     class(VectorExplosionGenerator), pointer :: f_vectorExplosionGenerator => null()
   contains
     procedure :: jm_init_0 => IndependentVectorExplosionRotationAnimationFactory_jm_init_0
-    procedure :: jm_getInstanceAnimation_1 => IndependentVectorExplosionRotationAnimationFactory_jm_getInstanceAnimation_1
+    procedure :: jm_getInstanceAnimation_1 => IndependentVectorExplosionRotationAnimationFactory_jm__3a74fe24
   end type
 
 
@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'IndependentVectorExplosionRotationAnimationFactory'
     jtemp1 => NullUtil_jm_getInstance_0()
@@ -84,19 +85,19 @@ contains
         this%f_framePoints = jtemp2%jm_getInstance_1(this%f_vectorInfo)
   end subroutine
 
-  recursive function IndependentVectorExplosionRotationAnimationFactory_jm_getInstanceAnimation_1(this, j_animationInterface) result(jresult)
+  recursive function IndependentVectorExplosionRotationAnimationFactory_jm__3a74fe24(this, j_animationInterface) result(jresult)
     class(IndependentVectorExplosionRotationAnimationFactory), target :: this
     class(Animation), target, optional :: j_animationInterface
     class(Animation), pointer :: jresult
     integer(4) :: j_frame
     class(IndexedAnimation), pointer :: j_rotationAnimationInterface
-    integer(4), allocatable :: j_points(:,:,:)
+    type(JIntArray2), allocatable :: j_points(:)
         j_frame = 0
         if (present(j_animationInterface)) then
             j_rotationAnimationInterface => IndexedAnimation_jcast(j_animationInterface)
             j_frame = j_rotationAnimationInterface%jm_getFrame_0()
         end if
-        j_points = this%f_vectorExplosionGenerator%jm_getInstance_3(this%f_framePoints((j_frame) + 1, :), 6, this%f_vectorExplosionGenerator%f_ROTATION)
+        j_points = this%f_vectorExplosionGenerator%jm_getInstance_3(this%f_framePoints((j_frame) + 1)%v, 6, this%f_vectorExplosionGenerator%f_ROTATION)
         jresult => this%f_vectorAnimationFactoryInterface%jm_getInstance_2(j_points, this%f_basicColor)
         return
   end function

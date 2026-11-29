@@ -35,7 +35,7 @@ module MultiPlayerGameLayer_m
   type, extends(MultiPlayerGameLayerInterface) :: MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface
     class(MultiPlayerGameLayer), pointer :: jtarget => null()
   contains
-    procedure :: jm_getMultiplayerBehavior_0 => MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface_jm_getMultiplayerBehavior_0
+    procedure :: jm_getMultiplayerBehavior_0 => MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface_7985f61b
   end type
 
 
@@ -49,6 +49,8 @@ contains
     select type (object)
     class is (MultiPlayerGameLayer)
       jresult => object
+    class is (MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -60,7 +62,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface_jm_getMultiplayerBehavior_0(this) result(jresult)
+  recursive function MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface_7985f61b(this) result(jresult)
     class(MultiPlayerGameLayer_jas_MultiPlayerGameLayerInterface), target :: this
     class(MultiplayerBehavior), pointer :: jresult
     jresult => this%jtarget%jm_getMultiplayerBehavior_0()

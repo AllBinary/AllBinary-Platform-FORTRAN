@@ -1,76 +1,91 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.state
-unit RaceGameStateFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.state
+module RaceGameStateFactory_m
+  use JR_m
+  use NullUtil_m
+  use GameStateFactory_m
+  use GameState_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: RaceGameStateFactory
+    class(GameState), pointer :: f_START_GAME_STATE => null()
+    class(GameState), pointer :: f_YELLOW_LIGHT_GAME_STATE => null()
+    class(GameState), pointer :: f_RED_LIGHT_GAME_STATE => null()
+  end type
 
-interface
+  class(JObject), pointer, save :: RaceGameStateFactory_jcell_instance => null()
+  logical, save :: RaceGameStateFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GameState;
+contains
 
-type
-  {AB:TYPES}
-  TRaceGameStateFactory = class(TObject)
-  public
-    START_GAME_STATE: TGameState;
-    YELLOW_LIGHT_GAME_STATE: TGameState;
-    RED_LIGHT_GAME_STATE: TGameState;
-    class var instance: TObject;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TRaceGameStateFactory; static;
-  end;
+  function RaceGameStateFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RaceGameStateFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RaceGameStateFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  GameStateFactory, NullUtil;
+  function RaceGameStateFactory_jstatic_instance() result(jresult)
+    class(JObject), pointer :: jresult
+    class(NullUtil), pointer :: jtemp1
+    if (.not. RaceGameStateFactory_jset_instance) then
+      RaceGameStateFactory_jset_instance = .true.
+      jtemp1 => NullUtil_jm_getInstance_0()
+    RaceGameStateFactory_jcell_instance => jtemp1%f_NULL_OBJECT
+    end if
+    jresult => RaceGameStateFactory_jcell_instance
+  end function
 
+  subroutine RaceGameStateFactory_jsetstatic_instance(jvalue)
+    class(JObject), target, optional :: jvalue
+    RaceGameStateFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      RaceGameStateFactory_jcell_instance => jvalue
+    else
+      RaceGameStateFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function RaceGameStateFactory_jnew_0() result(this)
+    class(RaceGameStateFactory), pointer :: this
+    class(GameStateFactory), pointer :: jtemp3
+    class(GameStateFactory), pointer :: jtemp4
+    class(GameStateFactory), pointer :: jtemp5
+    allocate(this)
+    this%jclass = 'RaceGameStateFactory'
+    jtemp3 => GameStateFactory_jm_getInstance_0()
+    this%f_START_GAME_STATE => jtemp3%jm_createGameState_1('START_GAME_STATE')
+    jtemp4 => GameStateFactory_jm_getInstance_0()
+    this%f_YELLOW_LIGHT_GAME_STATE => jtemp4%jm_createGameState_1('YELLOW_LIGHT_GAME_STATE')
+    jtemp5 => GameStateFactory_jm_getInstance_0()
+    this%f_RED_LIGHT_GAME_STATE => jtemp5%jm_createGameState_1('RED_LIGHT_GAME_STATE')
+  end function
 
-procedure TRaceGameStateFactory.InitFields;
-begin
-  Self.START_GAME_STATE := TGameStateFactory.getInstance().createGameState('START_GAME_STATE');
-  Self.YELLOW_LIGHT_GAME_STATE := TGameStateFactory.getInstance().createGameState('YELLOW_LIGHT_GAME_STATE');
-  Self.RED_LIGHT_GAME_STATE := TGameStateFactory.getInstance().createGameState('RED_LIGHT_GAME_STATE');
-end;
-
-constructor TRaceGameStateFactory.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TRaceGameStateFactory.getInstance: TRaceGameStateFactory;
-begin
-        if (TRaceGameStateFactory.instance) = (TNullUtil.getInstance().NULL_OBJECT) then begin
-            TRaceGameStateFactory.instance := TRaceGameStateFactory.Create();
-        end;
-        Exit(TRaceGameStateFactory(TJava.ToObject(TRaceGameStateFactory.instance)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TRaceGameStateFactory.instance := TJava.Box(TNullUtil.getInstance().NULL_OBJECT);
-  {AB:END}
-
-end.
+  recursive function RaceGameStateFactory_jm_getInstance_0() result(jresult)
+    class(RaceGameStateFactory), pointer :: jresult
+    class(NullUtil), pointer :: jtemp2
+        jtemp2 => NullUtil_jm_getInstance_0()
+        if (JR_same(RaceGameStateFactory_jstatic_instance(), jtemp2%f_NULL_OBJECT)) then
+            call RaceGameStateFactory_jsetstatic_instance(RaceGameStateFactory_jnew_0())
+        end if
+        jresult => RaceGameStateFactory_jcast(RaceGameStateFactory_jstatic_instance())
+        return
+  end function
+end module RaceGameStateFactory_m
 

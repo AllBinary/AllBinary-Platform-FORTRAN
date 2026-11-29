@@ -1,76 +1,87 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.score.remote
+module RemoteHighScoresData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.score.remote
-unit RemoteHighScoresData;
+  type, extends(JObject) :: RemoteHighScoresData
+    character(len=:), allocatable :: f_HIGH_SCORES
+    character(len=:), allocatable :: f_CUSTOMER_USER_NAME
+    character(len=:), allocatable :: f_DISPLAY_NAME
+    character(len=:), allocatable :: f_SCORE
+    character(len=:), allocatable :: f_GAME_INFO
+    character(len=:), allocatable :: f_GAME_CONFIGURATION
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(RemoteHighScoresData), pointer, save :: RemoteHighScoresData_jcell_SINGLETON => null()
+  logical, save :: RemoteHighScoresData_jset_SINGLETON = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function RemoteHighScoresData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RemoteHighScoresData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RemoteHighScoresData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TRemoteHighScoresData = class(TObject)
-  public
-    HIGH_SCORES: string;
-    CUSTOMER_USER_NAME: string;
-    DISPLAY_NAME: string;
-    SCORE: string;
-    GAME_INFO: string;
-    GAME_CONFIGURATION: string;
-    class var SINGLETON: TRemoteHighScoresData;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TRemoteHighScoresData; static;
-  end;
+  function RemoteHighScoresData_jstatic_SINGLETON() result(jresult)
+    class(RemoteHighScoresData), pointer :: jresult
+    if (.not. RemoteHighScoresData_jset_SINGLETON) then
+      RemoteHighScoresData_jset_SINGLETON = .true.
+      RemoteHighScoresData_jcell_SINGLETON => RemoteHighScoresData_jnew_0()
+    end if
+    jresult => RemoteHighScoresData_jcell_SINGLETON
+  end function
 
-implementation
+  subroutine RemoteHighScoresData_jsetstatic_SINGLETON(jvalue)
+    class(RemoteHighScoresData), target, optional :: jvalue
+    RemoteHighScoresData_jset_SINGLETON = .true.
+    if (present(jvalue)) then
+      RemoteHighScoresData_jcell_SINGLETON => jvalue
+    else
+      RemoteHighScoresData_jcell_SINGLETON => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function RemoteHighScoresData_jnew_0() result(this)
+    class(RemoteHighScoresData), pointer :: this
+    allocate(this)
+    this%jclass = 'RemoteHighScoresData'
+    this%f_HIGH_SCORES = ''
+    this%f_CUSTOMER_USER_NAME = ''
+    this%f_DISPLAY_NAME = ''
+    this%f_SCORE = ''
+    this%f_GAME_INFO = ''
+    this%f_GAME_CONFIGURATION = ''
+    this%f_HIGH_SCORES = 'HIGH_SCORES'
+    this%f_CUSTOMER_USER_NAME = 'CUSTOMER_USER_NAME'
+    this%f_DISPLAY_NAME = 'DISPLAY_NAME'
+    this%f_SCORE = 'SCORE'
+    this%f_GAME_INFO = 'GAME_INFO'
+    this%f_GAME_CONFIGURATION = 'GAME_CONFIGURATION'
+  end function
 
-procedure TRemoteHighScoresData.InitFields;
-begin
-  Self.HIGH_SCORES := 'HIGH_SCORES';
-  Self.CUSTOMER_USER_NAME := 'CUSTOMER_USER_NAME';
-  Self.DISPLAY_NAME := 'DISPLAY_NAME';
-  Self.SCORE := 'SCORE';
-  Self.GAME_INFO := 'GAME_INFO';
-  Self.GAME_CONFIGURATION := 'GAME_CONFIGURATION';
-end;
-
-constructor TRemoteHighScoresData.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TRemoteHighScoresData.getInstance: TRemoteHighScoresData;
-begin
-        Exit(TRemoteHighScoresData.SINGLETON);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TRemoteHighScoresData.SINGLETON := TRemoteHighScoresData.Create();
-  {AB:END}
-
-end.
+  recursive function RemoteHighScoresData_jm_getInstance_0() result(jresult)
+    class(RemoteHighScoresData), pointer :: jresult
+        jresult => RemoteHighScoresData_jstatic_SINGLETON()
+        return
+  end function
+end module RemoteHighScoresData_m
 

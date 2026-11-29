@@ -70,6 +70,8 @@ contains
     select type (object)
     class is (BasicAI)
       jresult => object
+    class is (BasicAI_jas_GameKeyEventSourceInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -153,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_key /= (-1))) then
             call this%f_gameInput%jm_add_1(this%f_gameKeyEventFactory%jm_getInstanceForKey_2(BasicAI_jas_GameKeyEventSourceInterface_jnew(this), j_key))
         end if
@@ -206,6 +209,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jtemp4 => CommonSeps_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1(jtemp4%f_NEW_LINE)

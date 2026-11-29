@@ -1,76 +1,70 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageProcessorInput_m
+  use JR_m
+  use BufferedImage_m
+  use File_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageProcessorInput;
+  type, extends(JObject) :: ImageProcessorInput
+    type(JRef), allocatable :: f_bufferedImageArray(:)
+    type(JRef), allocatable :: f_files(:)
+  contains
+    procedure :: jm_getBufferedImageArray_0 => ImageProcessorInput_jm_getBufferedImageArray_0
+    procedure :: jm_getFiles_0 => ImageProcessorInput_jm_getFiles_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ImageProcessorInput_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageProcessorInput), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageProcessorInput)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TImageProcessorInput = class(TObject)
-  public
-    bufferedImageArray: TArray<TBufferedImage>;
-    files: TArray<TFile>;
-    procedure InitFields;
-        constructor Create(files: TArray<TFile>; bufferedImageArray: TArray<TBufferedImage>);
-        function getBufferedImageArray: TArray<TBufferedImage>; virtual;
-        function getFiles: TArray<TFile>; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TImageProcessorInput.InitFields;
-begin
-  
-  
-end;
+  recursive function ImageProcessorInput_jnew_2(j_files, j_bufferedImageArray) result(this)
+    type(JRef) :: j_files(:)
+    type(JRef) :: j_bufferedImageArray(:)
+    class(ImageProcessorInput), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageProcessorInput'
     
-
-constructor TImageProcessorInput.Create(files: TArray<TFile>; bufferedImageArray: TArray<TBufferedImage>);
-begin
-        inherited Create();
-        InitFields;
-        Self.bufferedImageArray := bufferedImageArray;
-        Self.files := files;
-end;
     
+        continue ! super()
+        this%f_bufferedImageArray = j_bufferedImageArray
+        this%f_files = j_files
+  end function
 
-function TImageProcessorInput.getBufferedImageArray: TArray<TBufferedImage>;
-begin
-        Exit(Self.bufferedImageArray);
-end;
-    
+  recursive function ImageProcessorInput_jm_getBufferedImageArray_0(this) result(jresult)
+    class(ImageProcessorInput), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%f_bufferedImageArray
+        return
+  end function
 
-function TImageProcessorInput.getFiles: TArray<TFile>;
-begin
-        Exit(Self.files);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ImageProcessorInput_jm_getFiles_0(this) result(jresult)
+    class(ImageProcessorInput), target :: this
+    type(JRef), allocatable :: jresult(:)
+        jresult = this%f_files
+        return
+  end function
+end module ImageProcessorInput_m
 

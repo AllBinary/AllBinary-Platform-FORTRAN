@@ -14,6 +14,7 @@
 ! package org.allbinary.game.score
 module HighScoreCommandsBaseFactory_m
   use JR_m
+  use Command_m
   use LogUtil_m
   implicit none
 

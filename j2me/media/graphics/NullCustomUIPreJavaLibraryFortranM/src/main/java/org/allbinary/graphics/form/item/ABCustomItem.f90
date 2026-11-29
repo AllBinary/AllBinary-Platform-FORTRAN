@@ -2,6 +2,8 @@
 ! package org.allbinary.graphics.form.item
 module ABCustomItem_m
   use JR_m
+  use Graphics_m
+  use Screen_m
   use BasicColor_m
   use BasicColorFactory_m
   use NullUtil_m

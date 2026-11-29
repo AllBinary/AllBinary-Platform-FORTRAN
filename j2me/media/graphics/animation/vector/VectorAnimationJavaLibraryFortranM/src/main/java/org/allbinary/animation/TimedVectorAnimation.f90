@@ -19,6 +19,7 @@ module TimedVectorAnimation_m
   use TimeDelayHelper_m
   use VectorAnimation_m
   use AnimationBehavior_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(VectorAnimation) :: TimedVectorAnimation
@@ -42,7 +43,7 @@ contains
   end function
 
   recursive function TimedVectorAnimation_jnew_3(j_currentPoints, j_basicColor, j_animationBehavior) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     class(AnimationBehavior), target, optional :: j_animationBehavior
     class(TimedVectorAnimation), pointer :: this
@@ -54,7 +55,7 @@ contains
 
   recursive subroutine TimedVectorAnimation_jm_nextFrame_0(this)
     class(TimedVectorAnimation), target :: this
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp1
+    class(GameTickTimeDelayHelper), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -62,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         if (this%f_timeElapsedHelper%jm_isTime_1(jtemp1%f_startTime)) then
             call this%VectorAnimation%jm_nextFrame_0()

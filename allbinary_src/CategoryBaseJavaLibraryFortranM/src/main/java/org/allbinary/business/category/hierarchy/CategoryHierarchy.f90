@@ -1,148 +1,176 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.hierarchy
+module CategoryHierarchy_m
+  use JR_m
+  use HashMap_m
+  use CategoryData_m
+  use CategoryInterface_m
+  use StringUtil_m
+  use Integer_m
+  use CategoryHierarchyInterface_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.hierarchy
-unit CategoryHierarchy;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CategoryInterface, CategoryHierarchyInterface;
-
-type
-  {AB:TYPES}
-  TCategoryHierarchy = class(TInterfacedObject, ICategoryHierarchyInterface)
-  public
-    rootCategoryInterface: ICategoryInterface;
-    parentCategoryInterface: ICategoryInterface;
-    level: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface); overload;
-        constructor Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; level: Integer); overload;
-        constructor Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>); overload;
-        function getLevel: Integer; virtual;
-        function getLevelString: string; virtual;
-        procedure setLevel(level: Integer); virtual;
-        procedure setParent(categoryInterface_: ICategoryInterface); virtual;
-        procedure setRoot(categoryInterface_: ICategoryInterface); virtual;
-        function getRoot: ICategoryInterface; virtual;
-        function getParent: ICategoryInterface; virtual;
-  end;
-
-implementation
-uses
-  CategoryData, StringUtil;
+  type, extends(CategoryHierarchyInterface) :: CategoryHierarchy
+    class(CategoryInterface), pointer :: f_rootCategoryInterface => null()
+    class(CategoryInterface), pointer :: f_parentCategoryInterface => null()
+    integer(4) :: f_level = 0
+  contains
+    procedure :: jm_getLevel_0 => CategoryHierarchy_jm_getLevel_0
+    procedure :: jm_getLevelString_0 => CategoryHierarchy_jm_getLevelString_0
+    procedure :: jm_setLevel_1 => CategoryHierarchy_jm_setLevel_1
+    procedure :: jm_setParent_1 => CategoryHierarchy_jm_setParent_1
+    procedure :: jm_setRoot_1 => CategoryHierarchy_jm_setRoot_1
+    procedure :: jm_getRoot_0 => CategoryHierarchy_jm_getRoot_0
+    procedure :: jm_getParent_0 => CategoryHierarchy_jm_getParent_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TCategoryHierarchy.InitFields;
-begin
-  
-  
-  
-end;
+  function CategoryHierarchy_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CategoryHierarchy), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CategoryHierarchy)
+      jresult => object
+    end select
+  end function
 
-function TCategoryHierarchy.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function CategoryHierarchy_jnew_2(j_rootCategoryInterface, j_parentCategoryInterface) result(this)
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(CategoryHierarchy), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CategoryHierarchy'
     
-
-constructor TCategoryHierarchy.Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.level := 0;
-        Self.setRoot(rootCategoryInterface);
-        Self.setParent(parentCategoryInterface);
-end;
     
-
-constructor TCategoryHierarchy.Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; level: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.level := level;
-        Self.setRoot(rootCategoryInterface);
-        Self.setParent(parentCategoryInterface);
-end;
     
+        this%f_level = 0
+        call this%jm_setRoot_1(j_rootCategoryInterface)
+        call this%jm_setParent_1(j_parentCategoryInterface)
+  end function
 
-constructor TCategoryHierarchy.Create(rootCategoryInterface: ICategoryInterface; parentCategoryInterface: ICategoryInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>);
-var
-  levelString: string;
-begin
-    inherited Create;
-    InitFields;
-        levelString := TStringUtil.getInstance().getNonNull(TJava.UnboxString(TJava.ToObject(categoryPropertiesHashMap.get(TJava.Box(TCategoryData.getInstance().LEVEL)))));
-        Self.level := StrToInt(levelString);
-        Self.setRoot(rootCategoryInterface);
-        Self.setParent(parentCategoryInterface);
-end;
+  recursive function CategoryHierarchy_jnew_3(j_rootCategoryInterface, j_parentCategoryInterface, j_level) result(this)
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    integer(4), value :: j_level
+    class(CategoryHierarchy), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CategoryHierarchy'
     
-
-function TCategoryHierarchy.getLevel: Integer;
-begin
-        Exit(Self.level);
-end;
     
-
-function TCategoryHierarchy.getLevelString: string;
-begin
-        Exit(IntToStr(Self.level));
-end;
     
+        this%f_level = j_level
+        call this%jm_setRoot_1(j_rootCategoryInterface)
+        call this%jm_setParent_1(j_parentCategoryInterface)
+  end function
 
-procedure TCategoryHierarchy.setLevel(level: Integer);
-begin
-        Self.level := level;
-end;
+  recursive function CategoryHierarchy_jnew_3b(j_rootCategoryInterface, j_parentCategoryInterface, j_categoryPropertiesHashMap) result(this)
+    class(CategoryInterface), target, optional :: j_rootCategoryInterface
+    class(CategoryInterface), target, optional :: j_parentCategoryInterface
+    class(HashMap), target, optional :: j_categoryPropertiesHashMap
+    class(CategoryHierarchy), pointer :: this
+    character(len=:), allocatable :: j_levelString
+    class(StringUtil), pointer :: jtemp1
+    class(CategoryData), pointer :: jtemp2
+    integer(4) :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'CategoryHierarchy'
     
-
-procedure TCategoryHierarchy.setParent(categoryInterface_: ICategoryInterface);
-begin
-        Self.parentCategoryInterface := categoryInterface_;
-end;
     
-
-procedure TCategoryHierarchy.setRoot(categoryInterface_: ICategoryInterface);
-begin
-        Self.rootCategoryInterface := categoryInterface_;
-end;
     
+        jtemp2 => CategoryData_jm_getInstance_0()
+        jtemp1 => StringUtil_jm_getInstance_0()
+        j_levelString = jtemp1%jm_getNonNull_1(JR_toString(j_categoryPropertiesHashMap%jm_get_1(jtemp2%f_LEVEL)))
+        jtemp3 = Integer_jm_parseInt_1(j_levelString)
+        this%f_level = int(jtemp3, 4)
+        call this%jm_setRoot_1(j_rootCategoryInterface)
+        call this%jm_setParent_1(j_parentCategoryInterface)
+  end function
 
-function TCategoryHierarchy.getRoot: ICategoryInterface;
-begin
-        Exit(Self.rootCategoryInterface);
-end;
-    
+  recursive function CategoryHierarchy_jm_getLevel_0(this) result(jresult)
+    class(CategoryHierarchy), target :: this
+    integer(4) :: jresult
+        jresult = this%f_level
+        return
+  end function
 
-function TCategoryHierarchy.getParent: ICategoryInterface;
-begin
-        Exit(Self.parentCategoryInterface);
-end;
+  recursive function CategoryHierarchy_jm_getLevelString_0(this) result(jresult)
+    class(CategoryHierarchy), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = JR_intString(this%f_level)
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine CategoryHierarchy_jm_setLevel_1(this, j_level)
+    class(CategoryHierarchy), target :: this
+    integer(4), value :: j_level
+        this%f_level = j_level
+  end subroutine
 
-end.
+  recursive subroutine CategoryHierarchy_jm_setParent_1(this, j_categoryInterface)
+    class(CategoryHierarchy), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+        this%f_parentCategoryInterface => j_categoryInterface
+  end subroutine
+
+  recursive subroutine CategoryHierarchy_jm_setRoot_1(this, j_categoryInterface)
+    class(CategoryHierarchy), target :: this
+    class(CategoryInterface), target, optional :: j_categoryInterface
+        this%f_rootCategoryInterface => j_categoryInterface
+  end subroutine
+
+  recursive function CategoryHierarchy_jm_getRoot_0(this) result(jresult)
+    class(CategoryHierarchy), target :: this
+    class(CategoryInterface), pointer :: jresult
+        jresult => this%f_rootCategoryInterface
+        return
+  end function
+
+  recursive function CategoryHierarchy_jm_getParent_0(this) result(jresult)
+    class(CategoryHierarchy), target :: this
+    class(CategoryInterface), pointer :: jresult
+        jresult => this%f_parentCategoryInterface
+        return
+  end function
+end module CategoryHierarchy_m
 

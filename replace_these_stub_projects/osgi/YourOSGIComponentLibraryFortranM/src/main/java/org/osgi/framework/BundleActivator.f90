@@ -1,29 +1,30 @@
-// Generated Code Do Not Modify
-// package org.osgi.framework
-unit BundleActivator;
+! Generated Code Do Not Modify
+! package org.osgi.framework
+module BundleActivator_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: BundleActivator
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  IBundleActivator = interface(IJavaObject) ['IBundleActivator']
-  end;
-  TBundleActivator = IBundleActivator;
+  function BundleActivator_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BundleActivator), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BundleActivator)
+      jresult => object
+    end select
+  end function
 
-implementation
-
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  function BundleActivator_jnew_0() result(this)
+    class(BundleActivator), pointer :: this
+    allocate(this)
+    this%jclass = 'BundleActivator'
+  end function
+end module BundleActivator_m
 

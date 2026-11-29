@@ -1,66 +1,57 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.cache
+module BufferedImageCacheableFactory_m
+  use JR_m
+  use CacheableInterface_m
+  use CacheableInterfaceFactoryInterface_m
+  use BufferedImageCacheable_m
+  use BufferedImageInfo_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.cache
-unit BufferedImageCacheableFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CacheableInterface, CacheableInterfaceFactoryInterface;
-
-type
-  {AB:TYPES}
-  TBufferedImageCacheableFactory = class(TInterfacedObject, ICacheableInterfaceFactoryInterface)
-  public
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(key: TObject): ICacheableInterface; virtual;
-  end;
-
-implementation
-uses
-  BufferedImageCacheable, BufferedImageInfo;
+  type, extends(CacheableInterfaceFactoryInterface) :: BufferedImageCacheableFactory
+  contains
+    procedure :: jm_getInstance_1 => BufferedImageCacheableFactory_jm_getInstance_1
+  end type
 
 
-{AB:CODE}
+contains
 
-function TBufferedImageCacheableFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function BufferedImageCacheableFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BufferedImageCacheableFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BufferedImageCacheableFactory)
+      jresult => object
+    end select
+  end function
 
-constructor TBufferedImageCacheableFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  recursive function BufferedImageCacheableFactory_jnew_0() result(this)
+    class(BufferedImageCacheableFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'BufferedImageCacheableFactory'
+        continue
+  end function
 
-function TBufferedImageCacheableFactory.getInstance(key: TObject): ICacheableInterface;
-begin
-        Exit(TBufferedImageCacheable.Create(TBufferedImageInfo(TJava.ToObject(key))));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BufferedImageCacheableFactory_jm_getInstance_1(this, j_key) result(jresult)
+    class(BufferedImageCacheableFactory), target :: this
+    class(JObject), target, optional :: j_key
+    class(CacheableInterface), pointer :: jresult
+        jresult => BufferedImageCacheable_jnew_1(BufferedImageInfo_jcast(j_key))
+        return
+  end function
+end module BufferedImageCacheableFactory_m
 

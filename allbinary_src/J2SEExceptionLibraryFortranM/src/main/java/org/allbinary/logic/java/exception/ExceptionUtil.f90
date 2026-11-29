@@ -109,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (present(j_e)) then
             j_byteArrayOutputStream => ByteArrayOutputStream_jnew_0()
             j_printStream => PrintStream_jnew_1(j_byteArrayOutputStream)

@@ -66,6 +66,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_weaponLayer => WeaponLayer_jcast(this%AllBinaryLayerCircularPool%jm_getNextInstance_0())
         call j_weaponLayer%jm_initXYZ_3(j_x, j_y, j_z)
         call j_weaponLayer%jm_init_5(j_sourceLayerInterface, j_angle, j_otherAngle, j_weaponProperties, j_scoreable)

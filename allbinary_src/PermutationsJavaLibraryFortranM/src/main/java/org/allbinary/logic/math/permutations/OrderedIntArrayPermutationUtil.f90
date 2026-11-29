@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_length = size(j_data, 1)
         j_i = (j_length - 1)
         do while ((j_data(((j_i - 1)) + 1) >= j_data((j_i) + 1)))
@@ -156,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_iterations = this%jm_factorial_1(size(j_data, 1))
         call JR_print(this%f_TOTAL_ITERATIONS_TABLE)
         call JR_println(JR_longString(j_iterations))
@@ -183,6 +185,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_TOTAL = 3
         j_data = JR_newIntArray(j_TOTAL)
         j_i = 0

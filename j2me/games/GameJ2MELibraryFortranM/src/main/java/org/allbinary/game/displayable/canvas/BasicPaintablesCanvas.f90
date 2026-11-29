@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module BasicPaintablesCanvas_m
   use JR_m
+  use CommandListener_m
+  use Graphics_m
   use AllBinaryGameLayerManager_m
   use ColorFillBasePaintable_m
   use ColorFillPaintableFactory_m
@@ -59,9 +61,9 @@ contains
         this%f_colorFillPaintable => jtemp1%jm_getInstance_2(j_allBinaryGameLayerManager%jm_getBackgroundBasicColor_0(), .false.)
   end function
 
-  recursive subroutine BasicPaintablesCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine BasicPaintablesCanvas_jm_paint_1(this, j_g)
     class(BasicPaintablesCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     integer(4) :: j_index
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -70,16 +72,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_colorFillPaintable%jm_paint_1(j_graphics)
-        call j_graphics%jm_setColor_1(this%f_foregroundColor)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_colorFillPaintable%jm_paint_1(j_g)
+        call j_g%jm_setColor_1(this%f_foregroundColor)
         j_index = (size(this%f_paintableArray, 1) - 1)
         do while ((j_index >= 0))
             associate (jstaticref1 => Paintable_jcast(this%f_paintableArray((j_index) + 1)%v))
-            call jstaticref1%jm_paint_1(j_graphics)
+            call jstaticref1%jm_paint_1(j_g)
             end associate
             j_index = j_index - 1
         end do
-        call this%GameCommandCanvas%jm_paint_1(j_graphics)
+        call this%GameCommandCanvas%jm_paint_1(j_g)
   end subroutine
 end module BasicPaintablesCanvas_m
 

@@ -15,6 +15,7 @@
 module PlatformTextureBaseFactory_m
   use JR_m
   use GL10_m
+  use Image_m
   use CommonStrings_m
   implicit none
 
@@ -24,8 +25,8 @@ module PlatformTextureBaseFactory_m
     procedure :: jm_load_6 => PlatformTextureBaseFactory_jm_load_6
   end type
 
-  class(PlatformTextureBaseFactory), pointer, save :: PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY => null()
-  logical, save :: PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE_BASE_FACTORY = .false.
+  class(PlatformTextureBaseFactory), pointer, save :: PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_1b250bd5 => null()
+  logical, save :: PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE__f91b6c4d = .false.
 
 contains
 
@@ -40,22 +41,22 @@ contains
     end select
   end function
 
-  function PlatformTextureBaseFactory_jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY() result(jresult)
+  function PlatformTextureBaseFactory_jstatic_NULL_PLATFORM_TEXTU_a54eda49() result(jresult)
     class(PlatformTextureBaseFactory), pointer :: jresult
-    if (.not. PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE_BASE_FACTORY) then
-      PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE_BASE_FACTORY = .true.
-      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY => PlatformTextureBaseFactory_jnew_0()
+    if (.not. PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE__f91b6c4d) then
+      PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE__f91b6c4d = .true.
+      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_1b250bd5 => PlatformTextureBaseFactory_jnew_0()
     end if
-    jresult => PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY
+    jresult => PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_1b250bd5
   end function
 
-  subroutine PlatformTextureBaseFactory_jsetstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY(jvalue)
+  subroutine PlatformTextureBaseFactory_jsetstatic_NULL_PLATFORM_TE_67e0cb9f(jvalue)
     class(PlatformTextureBaseFactory), target, optional :: jvalue
-    PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE_BASE_FACTORY = .true.
+    PlatformTextureBaseFactory_jset_NULL_PLATFORM_TEXTURE__f91b6c4d = .true.
     if (present(jvalue)) then
-      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY => jvalue
+      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_1b250bd5 => jvalue
     else
-      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY => null()
+      PlatformTextureBaseFactory_jcell_NULL_PLATFORM_TEXTURE_1b250bd5 => null()
     end if
   end subroutine
 

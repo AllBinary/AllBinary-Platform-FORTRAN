@@ -45,7 +45,7 @@ contains
 
   recursive function VectorAnimationFactoryInterface_jm_getInstance_2(this, j_points, j_basicColor) result(jresult)
     class(VectorAnimationFactoryInterface), target :: this
-    integer(4) :: j_points(:,:,:)
+    type(JIntArray2) :: j_points(:)
     class(BasicColor), target, optional :: j_basicColor
     class(VectorAnimation), pointer :: jresult
     error stop 'AbstractMethodError: VectorAnimationFactoryInterface.getInstance'

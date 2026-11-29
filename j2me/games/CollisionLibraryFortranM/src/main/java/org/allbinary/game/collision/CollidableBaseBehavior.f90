@@ -14,6 +14,7 @@
 ! package org.allbinary.game.collision
 module CollidableBaseBehavior_m
   use JR_m
+  use Graphics_m
   use CollidableCompositeLayer_m
   use AllBinaryLayer_m
   use LogUtil_m

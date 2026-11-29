@@ -33,15 +33,15 @@ module CurrentlyPressedTouchButtonSingletonDebug_m
     character(len=:), allocatable :: f_RELEASED_AND_FIRED_2
     character(len=:), allocatable :: f_RELEASED_AND_NOT_FIRED
   contains
-    procedure :: jm_appendTouchButtonInput_2 => CurrentlyPressedTouchButtonSingletonDebug_jm_appendTouchButtonInput_2
+    procedure :: jm_appendTouchButtonInput_2 => CurrentlyPressedTouchButtonSingletonDebug_jm_appendTou_245534e0
     procedure :: jm_append_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_append_1
     procedure :: jm_clearLog_2 => CurrentlyPressedTouchButtonSingletonDebug_jm_clearLog_2
-    procedure :: jm_releaseAndNotFired_0 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndNotFired_0
+    procedure :: jm_releaseAndNotFired_0 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAn_a86deff6
     procedure :: jm_releaseAndFired_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndFired_1
     procedure :: jm_releaseAndFired2_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndFired2_1
-    procedure :: jm_releaseAndFiredAssociated_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndFiredAssociated_1
+    procedure :: jm_releaseAndFiredAssociated_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAn_fd8bb6dc
     procedure :: jm_pressedAndFired_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_pressedAndFired_1
-    procedure :: jm_pressedAndNotFired_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_pressedAndNotFired_1
+    procedure :: jm_pressedAndNotFired_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_pressedAn_64822fbc
     procedure :: jm_removeAt_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_removeAt_1
     procedure :: jm_remove_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_remove_1
     procedure :: jm_add_1 => CurrentlyPressedTouchButtonSingletonDebug_jm_add_1
@@ -119,7 +119,7 @@ contains
         return
   end function
 
-  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_appendTouchButtonInput_2(this, j_append, j_touchButtonInput)
+  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_appendTou_245534e0(this, j_append, j_touchButtonInput)
     class(CurrentlyPressedTouchButtonSingletonDebug), target :: this
     character(len=*), intent(in) :: j_append
     class(TouchButtonInput), target, optional :: j_touchButtonInput
@@ -135,6 +135,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(j_touchButtonInput%jm_toString_0())
         jtemp4 => CommonSeps_jm_getInstance_0()
@@ -188,7 +189,7 @@ contains
         this%f_string = jtemp18%jm_toString_0()
   end subroutine
 
-  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndNotFired_0(this)
+  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAn_a86deff6(this)
     class(CurrentlyPressedTouchButtonSingletonDebug), target :: this
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -197,6 +198,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_append_1(this%f_RELEASED_AND_NOT_FIRED)
   end subroutine
 
@@ -210,6 +212,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_appendTouchButtonInput_2(this%f_RELEASED_AND_FIRED, j_touchButtonInput)
   end subroutine
 
@@ -223,10 +226,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_appendTouchButtonInput_2(this%f_RELEASED_AND_FIRED_2, j_touchButtonInput)
   end subroutine
 
-  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAndFiredAssociated_1(this, j_touchButtonInput)
+  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_releaseAn_fd8bb6dc(this, j_touchButtonInput)
     class(CurrentlyPressedTouchButtonSingletonDebug), target :: this
     class(TouchButtonInput), target, optional :: j_touchButtonInput
     class(JObject), pointer :: jdiscardRef
@@ -236,6 +240,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_appendTouchButtonInput_2(this%f_ASSOCIATED_RELEASED_AND_FIRED, j_touchButtonInput)
   end subroutine
 
@@ -249,10 +254,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_appendTouchButtonInput_2(this%f_PRESSED_AND_FIRED, j_touchButtonInput)
   end subroutine
 
-  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_pressedAndNotFired_1(this, j_touchButtonInput)
+  recursive subroutine CurrentlyPressedTouchButtonSingletonDebug_jm_pressedAn_64822fbc(this, j_touchButtonInput)
     class(CurrentlyPressedTouchButtonSingletonDebug), target :: this
     class(TouchButtonInput), target, optional :: j_touchButtonInput
     class(JObject), pointer :: jdiscardRef
@@ -262,6 +268,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_appendTouchButtonInput_2(this%f_PRESSED_AND_NOT_FIRED, j_touchButtonInput)
   end subroutine
 
@@ -274,7 +281,7 @@ contains
     class(StringMaker), pointer :: jtemp22
     class(StringMaker), pointer :: jtemp23
         j_touchButtonInput => this%CurrentlyPressedTouchButtonSingleton%jm_removeAt_1(j_index)
-        this%f_listString = JR_toString(this%f_list)
+        this%f_listString = this%f_list%jm_toString_0()
         jtemp23 => StringMaker_jnew_0()
         jtemp22 => jtemp23%jm_append_1(this%f_listString)
         jtemp21 => jtemp22%jm_append_1(this%f_appendText)
@@ -292,7 +299,7 @@ contains
     class(StringMaker), pointer :: jtemp25
     class(StringMaker), pointer :: jtemp26
         j_isRemoved = this%CurrentlyPressedTouchButtonSingleton%jm_remove_1(j_touchButtonInput)
-        this%f_listString = JR_toString(this%f_list)
+        this%f_listString = this%f_list%jm_toString_0()
         jtemp26 => StringMaker_jnew_0()
         jtemp25 => jtemp26%jm_append_1(this%f_listString)
         jtemp24 => jtemp25%jm_append_1(this%f_appendText)
@@ -314,8 +321,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jdiscardBoolean = this%CurrentlyPressedTouchButtonSingleton%jm_add_1(j_touchButtonInput)
-        this%f_listString = JR_toString(this%f_list)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%CurrentlyPressedTouchButtonSingleton%jm_add_1(j_touchButtonInput)
+        this%f_listString = this%f_list%jm_toString_0()
         jtemp29 => StringMaker_jnew_0()
         jtemp28 => jtemp29%jm_append_1(this%f_listString)
         jtemp27 => jtemp28%jm_append_1(this%f_appendText)

@@ -1,131 +1,144 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.business.context.modules.storefront.customizer.bodies.generic.title
+module EditTitleBodyValidationView_m
+  use JR_m
+  use LogUtil_m
+  use ValidationComponentInterface_m
+  use StringMaker_m
+  use TransformInfoInterface_m
+  use TitleBodyValidation_m
+  use Document_m
+  use Node_m
+  use CustomizerUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use TitleBodyCustomizerView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.business.context.modules.storefront.customizer.bodies.generic.title
-unit EditTitleBodyValidationView;
+  type, extends(TitleBodyCustomizerView) :: EditTitleBodyValidationView
+  contains
+    procedure :: jm_isValid_0 => EditTitleBodyValidationView_jm_isValid_0
+    procedure :: jm_validationInfo_0 => EditTitleBodyValidationView_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => EditTitleBodyValidationView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => EditTitleBodyValidationView_jm_toValidationInfoNode_1
+    procedure :: jm_getTransformInfoInterface_0 => EditTitleBodyValidationView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ValidationComponentInterface, TransformInfoInterface, Document, Node, TitleBodyCustomizerView;
-
-type
-  {AB:TYPES}
-  TEditTitleBodyValidationView = class(TTitleBodyCustomizerView, IValidationComponentInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  StringMaker, TitleBodyValidation, CustomizerUtil;
+  ! EditTitleBodyValidationView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: EditTitleBodyValidationView_jas_ValidationComponentInterface
+    class(EditTitleBodyValidationView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TEditTitleBodyValidationView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function EditTitleBodyValidationView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(EditTitleBodyValidationView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (EditTitleBodyValidationView)
+      jresult => object
+    class is (EditTitleBodyValidationView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TEditTitleBodyValidationView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function EditTitleBodyValidationView_jas_ValidationComponentInt_4c274ccc(object) result(jresult)
+    class(EditTitleBodyValidationView), target :: object
+    class(EditTitleBodyValidationView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'EditTitleBodyValidationView'
+    jresult%jtarget => object
+  end function
 
-constructor TEditTitleBodyValidationView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-end;
-    
+  recursive function EditTitleBodyValidationView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(EditTitleBodyValidationView), pointer :: this
+    allocate(this)
+    this%jclass = 'EditTitleBodyValidationView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+  end function
 
-function TEditTitleBodyValidationView.isValid: Boolean;
-var
-  document_: TDocument;
-  isValid: Boolean;
-begin
-        try
-            document_ := TCustomizerUtil.getInstance().getViewDataForComponentsInObjectConfig(Self.getTransformInfoInterface());
-            Self.titleBody := TTitleBodyValidation.Create(document_);
-            isValid := Self.titleBody.isValid();
-            Exit(isValid);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to validate', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function EditTitleBodyValidationView_jm_isValid_0(this) result(jresult)
+    class(EditTitleBodyValidationView), target :: this
+    logical :: jresult
+    class(Document), pointer :: j_document
+    logical :: j_isValid
+    class(CustomizerUtil), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => CustomizerUtil_jm_getInstance_0()
+            j_document => jtemp1%jm_getViewDataForComponentsInObjectConfig_1(this%jm_getTransformInfoInterface_0())
+            this%f_titleBody => TitleBodyValidation_jnew_1(j_document)
+            j_isValid = this%f_titleBody%jm_isValid_0()
+            jresult = j_isValid
+            return
+  end function
 
-function TEditTitleBodyValidationView.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append(Self.titleBody.validationInfo());
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('Error Getting Validation Info');
-            end;
-        end;
-end;
-    
+  recursive function EditTitleBodyValidationView_jm_validationInfo_0(this) result(jresult)
+    class(EditTitleBodyValidationView), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_titleBody%jm_validationInfo_0())
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TEditTitleBodyValidationView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function EditTitleBodyValidationView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(EditTitleBodyValidationView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TEditTitleBodyValidationView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function EditTitleBodyValidationView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(EditTitleBodyValidationView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TEditTitleBodyValidationView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function EditTitleBodyValidationView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(EditTitleBodyValidationView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%TitleBodyCustomizerView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module EditTitleBodyValidationView_m
 

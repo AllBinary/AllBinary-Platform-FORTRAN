@@ -51,14 +51,14 @@ contains
     character(len=:), allocatable :: j_value
     class(BooleanFactory), pointer :: jtemp1
     class(BooleanFactory), pointer :: jtemp2
-        j_value = j_anyType
+        j_value = JR_toString(j_anyType)
         if ((len(j_value) < 2)) then
             jtemp2 => BooleanFactory_jm_getInstance_0()
-            jresult => jtemp2%f_TRUE
+            jresult => JR_boxBoolean(jtemp2%f_TRUE)
             return
         else
             jtemp1 => BooleanFactory_jm_getInstance_0()
-            jresult => jtemp1%f_FALSE
+            jresult => JR_boxBoolean(jtemp1%f_FALSE)
             return
         end if
   end function

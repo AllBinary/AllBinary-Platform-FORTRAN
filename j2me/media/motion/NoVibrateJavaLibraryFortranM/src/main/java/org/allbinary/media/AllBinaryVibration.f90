@@ -73,11 +73,11 @@ contains
   end function
 
   recursive subroutine AllBinaryVibration_jm_init_0()
-    class(JObject), pointer :: jtemp1
+    integer(4) :: jtemp1
     class(GameConfigurationCentral), pointer :: jtemp2
         jtemp2 => GameConfigurationCentral_jm_getInstance_0()
-        jtemp1 => jtemp2%f_VIBRATION%jm_getValue_0()
-        if ((jtemp1%jm_intValue_0() == 0)) then
+        jtemp1 = jtemp2%f_VIBRATION%jm_getValue_0()
+        if ((int(jtemp1, 4) == 0)) then
             call AllBinaryVibration_jsetstatic_VIBRATION(AllBinaryNoVibration_jstatic_NO_VIBRATION())
         else
             call AllBinaryVibration_jsetstatic_VIBRATION(AllBinaryVibration_jnew_0())

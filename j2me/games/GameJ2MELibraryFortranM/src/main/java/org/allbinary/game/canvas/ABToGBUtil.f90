@@ -14,6 +14,7 @@
 ! package org.allbinary.game.canvas
 module ABToGBUtil_m
   use JR_m
+  use Canvas_m
   use NullCanvas_m
   use AllBinaryGameLayerManager_m
   implicit none

@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_list_u0 => this%f_LIST_u4
         call this%jm_toggle_2(.false., this%f_LIST_u4)
   end subroutine

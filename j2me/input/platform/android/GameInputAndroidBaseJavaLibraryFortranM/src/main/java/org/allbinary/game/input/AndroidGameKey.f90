@@ -1,64 +1,75 @@
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit AndroidGameKey;
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module AndroidGameKey_m
+  use JR_m
+  use StringUtil_m
+  use Input_m
+  use InputFactory_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Input;
-
-type
-  {AB:TYPES}
-  TAndroidGameKey = class(TInput)
-  public
-        constructor Create(keyCode: Integer; name: string);
-        function toString: string; override;
-        class function getString(keyCode: Integer): string; static;
-  end;
-
-implementation
-uses
-  InputFactory, StringUtil;
+  type, extends(Input) :: AndroidGameKey
+  contains
+    procedure :: jm_toString_0 => AndroidGameKey_jm_toString_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TAndroidGameKey.Create(keyCode: Integer; name: string);
-var
-  inputFactory_: TInputFactory;
-begin
-        inherited Create(keyCode, name);
-        inputFactory_ := TInputFactory.getInstance();
-        inputFactory_.inputIntegerArray[Self.getId()] := Self;
-end;
-    
+  function AndroidGameKey_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AndroidGameKey), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AndroidGameKey)
+      jresult => object
+    end select
+  end function
 
-function TAndroidGameKey.toString: string;
-begin
-        Exit('AndroidGameKey: ' + inherited toString());
-end;
-    
+  recursive function AndroidGameKey_jnew_2(j_keyCode, j_name) result(this)
+    integer(4), value :: j_keyCode
+    character(len=*), intent(in) :: j_name
+    class(AndroidGameKey), pointer :: this
+    class(InputFactory), pointer :: j_inputFactory
+    allocate(this)
+    this%jclass = 'AndroidGameKey'
+        continue ! super()
+        j_inputFactory => InputFactory_jm_getInstance_0()
+        j_inputFactory%f_inputIntegerArray((this%jm_getId_0()) + 1)%v => this
+  end function
 
-class function TAndroidGameKey.getString(keyCode: Integer): string;
-var
-  input_: TInput;
-begin
-        input_ := TInputFactory.getInstance().getInstanceById(keyCode);
-        if (input_) <> (nil) then begin
-            Exit(input_.getName());
-        end else begin
-            Exit(TStringUtil.getInstance().EMPTY_STRING);
-        end;
-end;
+  recursive function AndroidGameKey_jm_toString_0(this) result(jresult)
+    class(AndroidGameKey), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = ('AndroidGameKey: ' // this%Input%jm_toString_0())
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function AndroidGameKey_jm_getString_1(j_keyCode) result(jresult)
+    integer(4), value :: j_keyCode
+    character(len=:), allocatable :: jresult
+    class(Input), pointer :: j_input
+    class(InputFactory), pointer :: jtemp1
+    class(StringUtil), pointer :: jtemp2
+        jtemp1 => InputFactory_jm_getInstance_0()
+        j_input => jtemp1%jm_getInstanceById_1(j_keyCode)
+        if (associated(j_input)) then
+            jresult = j_input%jm_getName_0()
+            return
+        else
+            jtemp2 => StringUtil_jm_getInstance_0()
+            jresult = jtemp2%f_EMPTY_STRING
+            return
+        end if
+  end function
+end module AndroidGameKey_m
 
-end.
+function AndroidGameKey_jnew_2_jext(p1, p2) result(this)
+  use AndroidGameKey_m, only: JObject, AndroidGameKey_jnew_2
+  implicit none
+      integer(4), value :: p1
+      character(len=*), intent(in) :: p2
+  class(JObject), pointer :: this
+  this => AndroidGameKey_jnew_2(p1, p2)
+end function
 

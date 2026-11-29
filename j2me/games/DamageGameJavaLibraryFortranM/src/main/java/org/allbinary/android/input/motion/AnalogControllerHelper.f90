@@ -74,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_rightTimeElapsedHelper%f_delay = (shifta(((this%f_SCALE_VALUE - j_xAnalogValue)), iand(this%f_reduceTimeFactor, 31)))
         if (this%f_rightTimeElapsedHelper%jm_isTimeTNT_0()) then
             call j_collidableDestroyableDamageableLayer%jm_right_0()
@@ -91,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_leftTimeElapsedHelper%f_delay = (shifta(((this%f_SCALE_VALUE + j_xAnalogValue)), iand(this%f_reduceTimeFactor, 31)))
         if (this%f_leftTimeElapsedHelper%jm_isTimeTNT_0()) then
             call j_collidableDestroyableDamageableLayer%jm_left_0()
@@ -108,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_upTimeElapsedHelper%f_delay = (shifta(((this%f_SCALE_VALUE - j_xAnalogValue)), iand(this%f_reduceTimeFactor, 31)))
         if (this%f_upTimeElapsedHelper%jm_isTimeTNT_0()) then
             call j_collidableDestroyableDamageableLayer%jm_up_0()
@@ -125,6 +128,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_downTimeElapsedHelper%f_delay = (shifta(((this%f_SCALE_VALUE + j_xAnalogValue)), iand(this%f_reduceTimeFactor, 31)))
         if (this%f_downTimeElapsedHelper%jm_isTimeTNT_0()) then
             call j_collidableDestroyableDamageableLayer%jm_down_0()

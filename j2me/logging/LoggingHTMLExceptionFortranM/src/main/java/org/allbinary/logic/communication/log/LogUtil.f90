@@ -1,136 +1,191 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log
+module LogUtil_m
+  use JR_m
+  use CommonStrings_m
+  use PlayN_m
+  use LogFormatUtil_m
+  use Log_m
+  use PreLogUtil_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log
-unit LogUtil;
+  type, extends(JObject) :: LogUtil
+    class(LogFormatUtil), pointer :: f_logFormatUtil => null()
+    character(len=:), allocatable :: f_LOG_SUCCESS
+  contains
+    procedure :: jm_putL_1 => LogUtil_jm_putL_1
+    procedure :: jm_putF_3 => LogUtil_jm_putF_3
+    procedure :: jm_putFS_3 => LogUtil_jm_putFS_3
+    procedure :: jm_put_4 => LogUtil_jm_put_4
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(LogUtil), pointer, save :: LogUtil_jcell_instance => null()
+  logical, save :: LogUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogFormatUtil, Log;
+  function LogUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // ActualPlatform
-  TLogUtil = class(TObject)
-  public
-    logFormatUtil: TLogFormatUtil;
-    LOG_SUCCESS: string;
-    class var instance: TLogUtil;
-    procedure InitFields;
-        class function getInstance: TLogUtil; static;
-        constructor Create;
-        procedure putL(log_: TLog); virtual;
-        procedure putF(specialMessage: string; anyType: TObject; functionName: string); virtual;
-        procedure putFS(specialMessage: string; className: string; functionName: string); virtual;
-        procedure put(specialMessage: string; anyType: TObject; functionName: string; exception: TObject); virtual;
-  end;
+  function LogUtil_jstatic_instance() result(jresult)
+    class(LogUtil), pointer :: jresult
+    if (.not. LogUtil_jset_instance) then
+      LogUtil_jset_instance = .true.
+      LogUtil_jcell_instance => LogUtil_jnew_0()
+    end if
+    jresult => LogUtil_jcell_instance
+  end function
 
-implementation
-uses
-  PreLogUtil, CommonStrings, PlayN;
+  subroutine LogUtil_jsetstatic_instance(jvalue)
+    class(LogUtil), target, optional :: jvalue
+    LogUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      LogUtil_jcell_instance => jvalue
+    else
+      LogUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function LogUtil_jnew_0() result(this)
+    class(LogUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'LogUtil'
+    this%f_LOG_SUCCESS = ''
+    this%f_logFormatUtil => LogFormatUtil_jm_getInstance_0()
+    this%f_LOG_SUCCESS = 'org.allbinary: '
+        continue
+  end function
 
-{AB:CODE}
+  recursive function LogUtil_jm_getInstance_0() result(jresult)
+    class(LogUtil), pointer :: jresult
+        jresult => LogUtil_jstatic_instance()
+        return
+  end function
 
-procedure TLogUtil.InitFields;
-begin
-  Self.logFormatUtil := TLogFormatUtil.getInstance();
-  Self.LOG_SUCCESS := 'org.allbinary: ';
-end;
-    
+  recursive subroutine LogUtil_jm_putL_1(this, j_log)
+    class(LogUtil), target :: this
+    class(Log), target, optional :: j_log
+    character(len=:), allocatable :: j_specialMessage
+    class(JObject), pointer :: j_anyType
+    character(len=:), allocatable :: j_functionName
+    class(JObject), pointer :: j_exception
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((.not. present(j_log))) then
+            return
+        end if
+        j_specialMessage = j_log%jm_getSpecialMessage_0()
+        j_anyType => j_log%jm_getObject_0()
+        j_functionName = j_log%jm_getFunctionName_0()
+        j_exception => j_log%jm_getThrowable_0()
+        call this%jm_put_4(j_specialMessage, j_anyType, j_functionName, j_exception)
+  end subroutine
 
-class function TLogUtil.getInstance: TLogUtil;
-begin
-        Exit(TLogUtil.instance);
-end;
-    
+  recursive subroutine LogUtil_jm_putF_3(this, j_specialMessage, j_anyType, j_functionName)
+    class(LogUtil), target :: this
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_anyType
+    character(len=*), intent(in) :: j_functionName
+    character(len=:), allocatable :: j_className
+    character(len=:), allocatable :: j_message
+    class(CommonStrings), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_className = PreLogUtil_jm_getClassName_1(j_anyType)
+        if (.false.) then
+            jtemp1 => CommonStrings_jm_getInstance_0()
+            j_className = jtemp1%f_EMPTY
+        end if
+        j_message = this%f_logFormatUtil%jm_getS_3(j_className, j_functionName, j_specialMessage)
+        jtemp2 => PlayN_jm_log_0()
+        call jtemp2%jm_debug_1((this%f_LOG_SUCCESS // j_message))
+  end subroutine
 
-constructor TLogUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive subroutine LogUtil_jm_putFS_3(this, j_specialMessage, j_className, j_functionName)
+    class(LogUtil), target :: this
+    character(len=*), intent(in) :: j_specialMessage
+    character(len=*), intent(in) :: j_className
+    character(len=*), intent(in) :: j_functionName
+    character(len=:), allocatable :: j_message
+    class(JObject), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_message = this%f_logFormatUtil%jm_getS_3(j_className, j_functionName, j_specialMessage)
+        jtemp3 => PlayN_jm_log_0()
+        call jtemp3%jm_debug_1((this%f_LOG_SUCCESS // j_message))
+  end subroutine
 
-procedure TLogUtil.putL(log_: TLog);
-var
-  specialMessage: string;
-  anyType: TObject;
-  functionName: string;
-  exception: TObject;
-begin
-        if (log_) = (nil) then begin
-            Exit;
-        end;
-        specialMessage := log_.getSpecialMessage();
-        anyType := TJava.Box(log_.getObject());
-        functionName := log_.getFunctionName();
-        exception := TJava.Box(log_.getThrowable());
-        Self.put(specialMessage, TJava.Box(anyType), functionName, TJava.Box(exception));
-end;
-    
-
-procedure TLogUtil.putF(specialMessage: string; anyType: TObject; functionName: string);
-var
-  className: string;
-  message: string;
-begin
-        className := TPreLogUtil.getClassName(TJava.Box(anyType));
-        if (className) = ('') then begin
-            className := TCommonStrings.getInstance().EMPTY;
-        end;
-        message := Self.logFormatUtil.getS(className, functionName, specialMessage);
-        TPlayN.log().debug(Self.LOG_SUCCESS + message);
-end;
-    
-
-procedure TLogUtil.putFS(specialMessage: string; className: string; functionName: string);
-var
-  message: string;
-begin
-        message := Self.logFormatUtil.getS(className, functionName, specialMessage);
-        TPlayN.log().debug(Self.LOG_SUCCESS + message);
-end;
-    
-
-procedure TLogUtil.put(specialMessage: string; anyType: TObject; functionName: string; exception: TObject);
-var
-  className: string;
-  message: string;
-begin
-        className := TPreLogUtil.getClassName(TJava.Box(anyType));
-        if (className) = ('') then begin
-            className := TCommonStrings.getInstance().EMPTY;
-        end;
-        message := Self.logFormatUtil.get(className, functionName, specialMessage, TJava.Box(exception));
-        if (exception) <> (nil) then begin
-            TPlayN.log().error(Self.LOG_SUCCESS + message, SysUtils.Exception(exception));
-        end else begin
-            TPlayN.log().debug(Self.LOG_SUCCESS + message);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogUtil.instance := TLogUtil.Create();
-  {AB:END}
-
-end.
+  recursive subroutine LogUtil_jm_put_4(this, j_specialMessage, j_anyType, j_functionName, j_exception)
+    class(LogUtil), target :: this
+    character(len=*), intent(in) :: j_specialMessage
+    class(JObject), target, optional :: j_anyType
+    character(len=*), intent(in) :: j_functionName
+    class(JObject), target, optional :: j_exception
+    character(len=:), allocatable :: j_className
+    character(len=:), allocatable :: j_message
+    class(CommonStrings), pointer :: jtemp4
+    class(JObject), pointer :: jtemp5
+    class(JObject), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_className = PreLogUtil_jm_getClassName_1(j_anyType)
+        if (.false.) then
+            jtemp4 => CommonStrings_jm_getInstance_0()
+            j_className = jtemp4%f_EMPTY
+        end if
+        j_message = this%f_logFormatUtil%jm_get_4(j_className, j_functionName, j_specialMessage, j_exception)
+        if (present(j_exception)) then
+            jtemp6 => PlayN_jm_log_0()
+            call jtemp6%jm_error_2((this%f_LOG_SUCCESS // j_message), j_exception)
+        else
+            jtemp5 => PlayN_jm_log_0()
+            call jtemp5%jm_debug_1((this%f_LOG_SUCCESS // j_message))
+        end if
+  end subroutine
+end module LogUtil_m
 

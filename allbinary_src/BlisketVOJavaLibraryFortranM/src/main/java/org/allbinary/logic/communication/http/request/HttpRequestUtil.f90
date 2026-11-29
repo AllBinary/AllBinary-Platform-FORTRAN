@@ -1,90 +1,104 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.http.request
+module HttpRequestUtil_m
+  use JR_m
+  use AbPathData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.http.request
-unit HttpRequestUtil;
+  type, extends(JObject) :: HttpRequestUtil
+  contains
+    procedure :: jm_getLastSeparatorIndex_1 => HttpRequestUtil_jm_getLastSeparatorIndex_1
+    procedure :: jm_generateFileName_1 => HttpRequestUtil_jm_generateFileName_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(HttpRequestUtil), pointer, save :: HttpRequestUtil_jcell_instance => null()
+  logical, save :: HttpRequestUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function HttpRequestUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(HttpRequestUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (HttpRequestUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  THttpRequestUtil = class(TObject)
-  public
-    class var instance: THttpRequestUtil;
-        class function getInstance: THttpRequestUtil; static;
-        constructor Create;
-        function getLastSeparatorIndex(requestPath: string): Integer; virtual;
-        function generateFileName(requestPath: string): string; virtual;
-  end;
+  function HttpRequestUtil_jstatic_instance() result(jresult)
+    class(HttpRequestUtil), pointer :: jresult
+    if (.not. HttpRequestUtil_jset_instance) then
+      HttpRequestUtil_jset_instance = .true.
+      HttpRequestUtil_jcell_instance => HttpRequestUtil_jnew_0()
+    end if
+    jresult => HttpRequestUtil_jcell_instance
+  end function
 
-implementation
-uses
-  AbPathData;
+  subroutine HttpRequestUtil_jsetstatic_instance(jvalue)
+    class(HttpRequestUtil), target, optional :: jvalue
+    HttpRequestUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      HttpRequestUtil_jcell_instance => jvalue
+    else
+      HttpRequestUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function HttpRequestUtil_jnew_0() result(this)
+    class(HttpRequestUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'HttpRequestUtil'
+        continue
+  end function
 
-{AB:CODE}
-    
+  recursive function HttpRequestUtil_jm_getInstance_0() result(jresult)
+    class(HttpRequestUtil), pointer :: jresult
+        jresult => HttpRequestUtil_jstatic_instance()
+        return
+  end function
 
-class function THttpRequestUtil.getInstance: THttpRequestUtil;
-begin
-        Exit(THttpRequestUtil.instance);
-end;
-    
+  recursive function HttpRequestUtil_jm_getLastSeparatorIndex_1(this, j_requestPath) result(jresult)
+    class(HttpRequestUtil), target :: this
+    character(len=*), intent(in) :: j_requestPath
+    integer(4) :: jresult
+    integer(4) :: j_beginIndex
+    class(AbPathData), pointer :: jtemp1
+        jtemp1 => AbPathData_jm_getInstance_0()
+        j_beginIndex = JR_lastIndexOf(j_requestPath, jtemp1%f_SEPARATOR)
+        if ((j_beginIndex < 0)) then
+            j_beginIndex = JR_lastIndexOf(j_requestPath, JR_unescape('\\'))
+        end if
+        jresult = j_beginIndex
+        return
+  end function
 
-constructor THttpRequestUtil.Create;
-begin
-    inherited Create;
-end;
-    
-
-function THttpRequestUtil.getLastSeparatorIndex(requestPath: string): Integer;
-var
-  beginIndex: Integer;
-begin
-        beginIndex := (RPos(TJava.ToString(TAbPathData.getInstance().SEPARATOR), requestPath) - 1);
-        if (beginIndex) < (0) then begin
-            beginIndex := (RPos(TJava.ToString('\'), requestPath) - 1);
-        end;
-        Exit(beginIndex);
-end;
-    
-
-// throws Exception
-function THttpRequestUtil.generateFileName(requestPath: string): string;
-var
-  beginIndex: Integer;
-begin
-        beginIndex := Self.getLastSeparatorIndex(requestPath);
-        if (beginIndex) < (0) then begin
-            Exit(requestPath);
-        end else begin
-            Exit(Copy(requestPath, ((beginIndex) + (1)) + 1, MaxInt));
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  THttpRequestUtil.instance := THttpRequestUtil.Create();
-  {AB:END}
-
-end.
+  recursive function HttpRequestUtil_jm_generateFileName_1(this, j_requestPath) result(jresult)
+    class(HttpRequestUtil), target :: this
+    character(len=*), intent(in) :: j_requestPath
+    character(len=:), allocatable :: jresult
+    integer(4) :: j_beginIndex
+        j_beginIndex = this%jm_getLastSeparatorIndex_1(j_requestPath)
+        if ((j_beginIndex < 0)) then
+            jresult = j_requestPath
+            return
+        else
+            jresult = JR_substring(j_requestPath, (j_beginIndex + 1))
+            return
+        end if
+  end function
+end module HttpRequestUtil_m
 

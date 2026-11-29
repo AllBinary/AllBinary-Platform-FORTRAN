@@ -70,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_pageList%jm_contains_1(j_advertisementProcessorInterface))) then
             jdiscardBoolean = this%f_pageList%jm_add_1(j_advertisementProcessorInterface)
         end if
@@ -87,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_pageList%jm_size_0()
         if ((j_size > 0)) then
             j_random = this%f_myRandomFactory%jm_getAbsoluteNextInt_1(j_size)
@@ -108,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => LockedUtil_jm_getInstance_0()
         if (jtemp1%jm_isLocked_0()) then
             j_size = this%f_pageList%jm_size_0()
@@ -131,10 +134,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_pageList%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_advertisementProcessorInterface => AdvertisementProcessorInterface_jcast(this%f_pageList%f_objectArray((j_index) + 1)%v)
             call j_advertisementProcessorInterface%jm_stop_0()
         end do
@@ -150,6 +155,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_bannerList%jm_contains_1(j_advertisementProcessorInterface))) then
             jdiscardBoolean = this%f_bannerList%jm_add_1(j_advertisementProcessorInterface)
         end if
@@ -167,10 +173,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp3 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_bannerList%jm_size_0()
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             j_advertisementProcessorInterface => AdvertisementProcessorInterface_jcast(this%f_bannerList%f_objectArray((j_index) + 1)%v)
             call j_advertisementProcessorInterface%jm_start_0()
         end do
@@ -188,10 +196,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp4 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_bannerList%jm_size_0()
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             j_advertisementProcessorInterface => AdvertisementProcessorInterface_jcast(this%f_bannerList%f_objectArray((j_index) + 1)%v)
             call j_advertisementProcessorInterface%jm_stop_0()
         end do
@@ -216,6 +226,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_stopAllBanner_0()
         call this%jm_stopAllPage_0()
   end subroutine

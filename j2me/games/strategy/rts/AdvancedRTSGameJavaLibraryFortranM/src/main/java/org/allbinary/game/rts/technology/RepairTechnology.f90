@@ -1,161 +1,159 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2006 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2006 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.rts.technology
+module RepairTechnology_m
+  use JR_m
+  use RTSInterface_m
+  use UnitTechnologySingletonFactory_m
+  implicit none
+
+  type, extends(RTSInterface) :: RepairTechnology
+    integer(4) :: f_level = 0
+    integer(4) :: f_maxLevel = 0
+  contains
+    procedure :: jm_isCompleted_0 => RepairTechnology_jm_isCompleted_0
+    procedure :: jm_getPercentComplete_0 => RepairTechnology_jm_getPercentComplete_0
+    procedure :: jm_getLevel_0 => RepairTechnology_jm_getLevel_0
+    procedure :: jm_getMaxLevel_0 => RepairTechnology_jm_getMaxLevel_0
+    procedure :: jm_getCost_0 => RepairTechnology_jm_getCost_0
+    procedure :: jm_downgrade_0 => RepairTechnology_jm_downgrade_0
+    procedure :: jm_getDowngradeCost_0 => RepairTechnology_jm_getDowngradeCost_0
+    procedure :: jm_isDowngradeable_0 => RepairTechnology_jm_isDowngradeable_0
+    procedure :: jm_getUpgradeCost_0 => RepairTechnology_jm_getUpgradeCost_0
+    procedure :: jm_isUpgradeable_0 => RepairTechnology_jm_isUpgradeable_0
+    procedure :: jm_upgrade_0 => RepairTechnology_jm_upgrade_0
+    procedure :: jm_isSelfUpgradeable_0 => RepairTechnology_jm_isSelfUpgradeable_0
+  end type
+
+
+contains
+
+  function RepairTechnology_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RepairTechnology), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RepairTechnology)
+      jresult => object
+    end select
+  end function
+
+  recursive function RepairTechnology_jnew_1(j_maxLevel) result(this)
+    integer(4), value :: j_maxLevel
+    class(RepairTechnology), pointer :: this
+    allocate(this)
+    this%jclass = 'RepairTechnology'
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology
-unit RepairTechnology;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, RTSInterface;
-
-type
-  {AB:TYPES}
-  TRepairTechnology = class(TInterfacedObject, IRTSInterface)
-  public
-    level: Integer;
-    maxLevel: Integer;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(maxLevel: Integer);
-        function isCompleted: Boolean; virtual;
-        function getPercentComplete: Integer; virtual;
-        function getLevel: Integer; virtual;
-        function getMaxLevel: Integer; virtual;
-        function getCost: Integer; virtual;
-        procedure downgrade; virtual;
-        function getDowngradeCost: Integer; virtual;
-        function isDowngradeable: Boolean; virtual;
-        function getUpgradeCost: Integer; virtual;
-        function isUpgradeable: Boolean; virtual;
-        procedure upgrade; virtual;
-        function isSelfUpgradeable: Boolean; virtual;
-  end;
-
-implementation
-uses
-  UnitTechnologySingletonFactory;
-
-
-{AB:CODE}
-
-procedure TRepairTechnology.InitFields;
-begin
-  
-  
-end;
-
-function TRepairTechnology.JavaObject: TObject;
-begin
-  Result := Self;
-end;
     
+        this%f_maxLevel = j_maxLevel
+  end function
 
-constructor TRepairTechnology.Create(maxLevel: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.maxLevel := maxLevel;
-end;
-    
+  recursive function RepairTechnology_jm_isCompleted_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TRepairTechnology.isCompleted: Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function RepairTechnology_jm_getPercentComplete_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = 0
+        return
+  end function
 
-function TRepairTechnology.getPercentComplete: Integer;
-begin
-        Exit(0);
-end;
-    
+  recursive function RepairTechnology_jm_getLevel_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = this%f_level
+        return
+  end function
 
-function TRepairTechnology.getLevel: Integer;
-begin
-        Exit(Self.level);
-end;
-    
+  recursive function RepairTechnology_jm_getMaxLevel_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = this%f_maxLevel
+        return
+  end function
 
-function TRepairTechnology.getMaxLevel: Integer;
-begin
-        Exit(Self.maxLevel);
-end;
-    
+  recursive function RepairTechnology_jm_getCost_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = 0
+        return
+  end function
 
-function TRepairTechnology.getCost: Integer;
-begin
-        Exit(0);
-end;
-    
+  recursive subroutine RepairTechnology_jm_downgrade_0(this)
+    class(RepairTechnology), target :: this
+    continue
+  end subroutine
 
-procedure TRepairTechnology.downgrade;
-begin
-end;
-    
+  recursive function RepairTechnology_jm_getDowngradeCost_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = 0
+        return
+  end function
 
-function TRepairTechnology.getDowngradeCost: Integer;
-begin
-        Exit(0);
-end;
-    
+  recursive function RepairTechnology_jm_isDowngradeable_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TRepairTechnology.isDowngradeable: Boolean;
-begin
-        Exit(False);
-end;
-    
+  recursive function RepairTechnology_jm_getUpgradeCost_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    integer(4) :: jresult
+        jresult = (((this%jm_getLevel_0() * this%jm_getLevel_0())) * 1000)
+        return
+  end function
 
-function TRepairTechnology.getUpgradeCost: Integer;
-begin
-        Exit((((Self.getLevel()) * (Self.getLevel()))) * (1000));
-end;
-    
+  recursive function RepairTechnology_jm_isUpgradeable_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    logical :: jresult
+        if ((this%jm_getLevel_0() < this%jm_getMaxLevel_0())) then
+            jresult = .true.
+            return
+        else
+            jresult = .false.
+            return
+        end if
+  end function
 
-function TRepairTechnology.isUpgradeable: Boolean;
-begin
-        if (Self.getLevel()) < (Self.getMaxLevel()) then begin
-            Exit(True);
-        end else begin
-            Exit(False);
-        end;
-end;
-    
+  recursive subroutine RepairTechnology_jm_upgrade_0(this)
+    class(RepairTechnology), target :: this
+    class(UnitTechnologySingletonFactory), pointer :: j_unitTechnologySingletonFactory
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        this%f_level = this%f_level + 1
+        j_unitTechnologySingletonFactory => UnitTechnologySingletonFactory_jm_getInstance_0()
+        call j_unitTechnologySingletonFactory%jm_setRepair_1((j_unitTechnologySingletonFactory%jm_getRepair_0() + ((this%jm_getLevel_0() * 10))))
+  end subroutine
 
-procedure TRepairTechnology.upgrade;
-var
-  unitTechnologySingletonFactory_: TUnitTechnologySingletonFactory;
-begin
-        Inc(Self.level);
-        unitTechnologySingletonFactory_ := TUnitTechnologySingletonFactory.getInstance();
-        unitTechnologySingletonFactory_.setRepair((unitTechnologySingletonFactory_.getRepair()) + (((Self.getLevel()) * (10))));
-end;
-    
-
-function TRepairTechnology.isSelfUpgradeable: Boolean;
-begin
-        Exit(False);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function RepairTechnology_jm_isSelfUpgradeable_0(this) result(jresult)
+    class(RepairTechnology), target :: this
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
+end module RepairTechnology_m
 

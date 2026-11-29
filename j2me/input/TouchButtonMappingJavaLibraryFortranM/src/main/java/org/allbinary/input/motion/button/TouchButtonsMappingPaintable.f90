@@ -14,6 +14,7 @@
 ! package org.allbinary.input.motion.button
 module TouchButtonsMappingPaintable_m
   use JR_m
+  use Graphics_m
   use CellPositionFactory_m
   use BasicColor_m
   use Paintable_m
@@ -61,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchButtonsMappingPaintable'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -81,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             this%f_paintableTable = this%jm_createPaintableTable_0()
   end subroutine
@@ -106,7 +109,7 @@ contains
             j_rowIndex = (j_totalRows - 1)
             do while ((j_rowIndex >= 0))
                 jtemp1 => BasicTouchInputFactory_jm_getInstance_0()
-                this%f_paintableTable((j_index) + 1, (j_rowIndex) + 1)%v = TouchButton_jm_createButton_6(jtemp1%f_NONE, TouchButtonBlankResource_jm_getInstance_0(), j_commonButtons%f_NORMAL_BUTTON, j_cellPositionFactory%jm_getInstanceColRow_2(j_index, j_rowIndex), this%f_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0(), this%f_touchButtonLocationHelper%jm_getRowsRemainderHalf_0())
+                this%f_paintableTable((j_index) + 1, (j_rowIndex) + 1)%v => TouchButton_jm_createButton_6(jtemp1%f_NONE, TouchButtonBlankResource_jm_getInstance_0(), j_commonButtons%f_NORMAL_BUTTON, j_cellPositionFactory%jm_getInstanceColRow_2(j_index, j_rowIndex), this%f_touchButtonLocationHelper%jm_getColumnsRemainderHalf_0(), this%f_touchButtonLocationHelper%jm_getRowsRemainderHalf_0())
                 j_rowIndex = j_rowIndex - 1
             end do
             j_index = j_index - 1
@@ -129,13 +132,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_totalColumns = this%f_touchButtonLocationHelper%jm_getTotalColumns_0()
         j_totalRows = this%f_touchButtonLocationHelper%jm_getTotalRows_0()
         j_index = (j_totalColumns - 1)
         do while ((j_index >= 0))
             j_rowIndex = (j_totalRows - 1)
             do while ((j_rowIndex >= 0))
-                call this%f_paintableTable((j_index) + 1, (j_rowIndex) + 1)%v%jm_paint_1(j_graphics)
+                associate (jstaticref1 => Paintable_jcast(this%f_paintableTable((j_index) + 1, (j_rowIndex) + 1)%v))
+                call jstaticref1%jm_paint_1(j_graphics)
+                end associate
                 j_rowIndex = j_rowIndex - 1
             end do
             j_index = j_index - 1

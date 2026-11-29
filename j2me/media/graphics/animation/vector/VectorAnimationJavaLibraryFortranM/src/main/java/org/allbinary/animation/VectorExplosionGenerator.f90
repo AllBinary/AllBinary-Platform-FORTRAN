@@ -119,10 +119,10 @@ contains
     integer(4) :: j_points(:,:)
     integer(4), value :: j_howMuch
     class(VectorExplosionType), target, optional :: j_type
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     class(BasicArrayList), pointer :: j_pointsBasicArrayList
     class(BasicArrayList), pointer :: j_tempBasicArrayList
-    integer(4), allocatable :: j_newPoints(:,:,:)
+    type(JIntArray2), allocatable :: j_newPoints(:)
         j_pointsBasicArrayList => this%jm_getInstanceStartFrame_4(j_points, j_howMuch, j_type, .true.)
         j_tempBasicArrayList => BasicArrayList_jcast(j_pointsBasicArrayList%f_objectArray((0) + 1)%v)
         j_newPoints = this%f_vectorAnimationUtil%jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2(j_pointsBasicArrayList, j_tempBasicArrayList%jm_size_0())
@@ -148,6 +148,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_pointsBasicArrayList => BasicArrayListS_jnew_1(j_howMuch)
             jdiscardBoolean = j_pointsBasicArrayList%jm_add_1(this%jm_createPointsBasicArrayList_1(j_points))
@@ -186,6 +187,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         j_pointBasicArrayList => BasicArrayListD_jnew_0()
         continue
@@ -233,6 +235,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((size(j_points, 1) == 0)) then
             error stop JR_toString(JR_newJObject('Exception'))
         end if

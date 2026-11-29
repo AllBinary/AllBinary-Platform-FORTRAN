@@ -24,7 +24,7 @@ module NoCompleteMotionGestureInputEventListener_m
   type, extends(CompleteMotionGestureInputEventListener) :: NoCompleteMotionGestureInputEventListener
   contains
     procedure :: jm_onEvent_1 => NoCompleteMotionGestureInputEventListener_jm_onEvent_1
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => NoCompleteMotionGestureInputEventListener_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => NoCompleteMotionGestureInputEventListener_jm_onComplet_c67592e3
   end type
 
   class(NoCompleteMotionGestureInputEventListener), pointer, save :: NoCompleteMotionGestureInputEventListener_jcell_instance => null()
@@ -80,11 +80,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp1%f_PERFORMANCE_MESSAGE, this)
   end subroutine
 
-  recursive subroutine NoCompleteMotionGestureInputEventListener_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine NoCompleteMotionGestureInputEventListener_jm_onComplet_c67592e3(this, j_completeMotionGestureInputEvent)
     class(NoCompleteMotionGestureInputEventListener), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     continue

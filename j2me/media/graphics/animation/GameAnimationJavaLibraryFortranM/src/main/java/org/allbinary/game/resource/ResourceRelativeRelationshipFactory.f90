@@ -29,8 +29,8 @@ module ResourceRelativeRelationshipFactory_m
     logical :: f_initialized = .false.
   contains
     procedure :: jm_init_1 => ResourceRelativeRelationshipFactory_jm_init_1
-    procedure :: jm_getResourceRelativeRelationshipList_1 => ResourceRelativeRelationshipFactory_jm_getResourceRelativeRelationshipList_1
-    procedure :: jm_addResourceRelativeRelationship_2 => ResourceRelativeRelationshipFactory_jm_addResourceRelativeRelationship_2
+    procedure :: jm_getResourceRelativeRelationshipList_1 => ResourceRelativeRelationshipFactory_jm_getResourceRela_d799dfe3
+    procedure :: jm_addResourceRelativeRelationship_2 => ResourceRelativeRelationshipFactory_jm_addResourceRela_e1383831
     procedure :: jm_isLoadingLevel_1 => ResourceRelativeRelationshipFactory_jm_isLoadingLevel_1
     procedure :: jm_isFeature_0 => ResourceRelativeRelationshipFactory_jm_isFeature_0
     procedure :: jm_setInitialized_1 => ResourceRelativeRelationshipFactory_jm_setInitialized_1
@@ -72,10 +72,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setInitialized_1(.true.)
   end subroutine
 
-  recursive function ResourceRelativeRelationshipFactory_jm_getResourceRelativeRelationshipList_1(this, j_resource) result(jresult)
+  recursive function ResourceRelativeRelationshipFactory_jm_getResourceRela_d799dfe3(this, j_resource) result(jresult)
     class(ResourceRelativeRelationshipFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(BasicArrayList), pointer :: jresult
@@ -89,7 +90,7 @@ contains
         return
   end function
 
-  recursive subroutine ResourceRelativeRelationshipFactory_jm_addResourceRelativeRelationship_2(this, j_resource, j_relativeRelationship)
+  recursive subroutine ResourceRelativeRelationshipFactory_jm_addResourceRela_e1383831(this, j_resource, j_relativeRelationship)
     class(ResourceRelativeRelationshipFactory), target :: this
     character(len=*), intent(in) :: j_resource
     class(RelativeRelationship), target, optional :: j_relativeRelationship
@@ -101,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getResourceRelativeRelationshipList_1(j_resource)
         if (JR_same(j_list, this%f_basicArrayListUtil%jm_getImmutableInstance_0())) then
             j_list => BasicArrayListD_jnew_0()

@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module NullIndexedAnimationInner_m
   use JR_m
+  use Graphics_m
   use NullIndexedAnimation_m
   use IndexedAnimationBehavior_m
   implicit none

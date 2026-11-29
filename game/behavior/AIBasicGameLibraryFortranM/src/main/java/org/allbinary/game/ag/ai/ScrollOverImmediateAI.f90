@@ -67,6 +67,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_x = j_ownerLayerInterface%jm_getXP_0()
         j_y = j_ownerLayerInterface%jm_getYP_0()

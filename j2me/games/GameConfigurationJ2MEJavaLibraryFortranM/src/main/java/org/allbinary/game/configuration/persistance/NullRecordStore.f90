@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration.persistance
 module NullRecordStore_m
   use JR_m
+  use RecordStore_m
   implicit none
 
   type, extends(RecordStore) :: NullRecordStore

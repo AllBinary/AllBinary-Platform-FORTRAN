@@ -62,6 +62,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_runnableCanvas%jm_run_0()
   end subroutine
@@ -75,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_runnableCanvas%jm_processLoopSleep_0()
   end subroutine
 end module RunnableCanvasSingleThreadStartRunnable_m

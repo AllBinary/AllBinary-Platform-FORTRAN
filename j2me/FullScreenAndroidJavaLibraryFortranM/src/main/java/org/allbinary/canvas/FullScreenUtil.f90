@@ -1,85 +1,105 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.canvas
+module FullScreenUtil_m
+  use JR_m
+  use Canvas_m
+  use CommandListener_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.canvas
-unit FullScreenUtil;
+  type, extends(JObject) :: FullScreenUtil
+  contains
+    procedure :: jm_initOnRun_2 => FullScreenUtil_jm_initOnRun_2
+    procedure :: jm_init_1 => FullScreenUtil_jm_init_1
+    procedure :: jm_isScreenChange_1 => FullScreenUtil_jm_isScreenChange_1
+    procedure :: jm_isScreenChangeCanvas_1 => FullScreenUtil_jm_isScreenChangeCanvas_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(FullScreenUtil), pointer, save :: FullScreenUtil_jcell_instance => null()
+  logical, save :: FullScreenUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Canvas, CommandListener;
+  function FullScreenUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FullScreenUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FullScreenUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TFullScreenUtil = class(TObject)
-  public
-    class var instance: TFullScreenUtil;
-    constructor Create;
-        class function getInstance: TFullScreenUtil; static;
-        procedure initOnRun(fullScreenInterface: TCanvas; commandListener_: ICommandListener);
-        procedure init(fullScreenInterface: TCanvas);
-        function isScreenChange(isFullScreen: Boolean): Boolean;
-        function isScreenChangeCanvas(fullScreenInterface: TCanvas): Boolean;
-  end;
+  function FullScreenUtil_jstatic_instance() result(jresult)
+    class(FullScreenUtil), pointer :: jresult
+    if (.not. FullScreenUtil_jset_instance) then
+      FullScreenUtil_jset_instance = .true.
+      FullScreenUtil_jcell_instance => FullScreenUtil_jnew_0()
+    end if
+    jresult => FullScreenUtil_jcell_instance
+  end function
 
-implementation
+  subroutine FullScreenUtil_jsetstatic_instance(jvalue)
+    class(FullScreenUtil), target, optional :: jvalue
+    FullScreenUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      FullScreenUtil_jcell_instance => jvalue
+    else
+      FullScreenUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function FullScreenUtil_jnew_0() result(this)
+    class(FullScreenUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'FullScreenUtil'
+  end function
 
-constructor TFullScreenUtil.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive function FullScreenUtil_jm_getInstance_0() result(jresult)
+    class(FullScreenUtil), pointer :: jresult
+        jresult => FullScreenUtil_jstatic_instance()
+        return
+  end function
 
-class function TFullScreenUtil.getInstance: TFullScreenUtil;
-begin
-        Exit(TFullScreenUtil.instance);
-end;
-    
+  recursive subroutine FullScreenUtil_jm_initOnRun_2(this, j_fullScreenInterface, j_commandListener)
+    class(FullScreenUtil), target :: this
+    class(Canvas), target, optional :: j_fullScreenInterface
+    class(CommandListener), target, optional :: j_commandListener
+    continue
+  end subroutine
 
-// throws Exception
-procedure TFullScreenUtil.initOnRun(fullScreenInterface: TCanvas; commandListener_: ICommandListener);
-begin
-end;
-    
+  recursive subroutine FullScreenUtil_jm_init_1(this, j_fullScreenInterface)
+    class(FullScreenUtil), target :: this
+    class(Canvas), target, optional :: j_fullScreenInterface
+    continue
+  end subroutine
 
-procedure TFullScreenUtil.init(fullScreenInterface: TCanvas);
-begin
-end;
-    
+  recursive function FullScreenUtil_jm_isScreenChange_1(this, j_isFullScreen) result(jresult)
+    class(FullScreenUtil), target :: this
+    logical, value :: j_isFullScreen
+    logical :: jresult
+        jresult = .false.
+        return
+  end function
 
-function TFullScreenUtil.isScreenChange(isFullScreen: Boolean): Boolean;
-begin
-        Exit(False);
-end;
-    
-
-function TFullScreenUtil.isScreenChangeCanvas(fullScreenInterface: TCanvas): Boolean;
-begin
-        Exit(Self.isScreenChange(fullScreenInterface.isFullScreenMode()));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TFullScreenUtil.instance := TFullScreenUtil.Create();
-  {AB:END}
-
-end.
+  recursive function FullScreenUtil_jm_isScreenChangeCanvas_1(this, j_fullScreenInterface) result(jresult)
+    class(FullScreenUtil), target :: this
+    class(Canvas), target, optional :: j_fullScreenInterface
+    logical :: jresult
+        jresult = this%jm_isScreenChange_1(j_fullScreenInterface%jm_isFullScreenMode_0())
+        return
+  end function
+end module FullScreenUtil_m
 

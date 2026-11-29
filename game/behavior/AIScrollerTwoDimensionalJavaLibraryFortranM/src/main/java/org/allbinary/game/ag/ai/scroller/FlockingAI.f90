@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module FlockingAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use BasicGroupFactory_m
   use GameInput_m
@@ -83,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_maxDistance = 0
         j_farAllbinaryLayer => AllBinaryLayer_jstatic_NULL_ALLBINARY_LAYER()
         j_groupLayerManagerListener => GroupLayerManagerListener_jm_getInstance_0()

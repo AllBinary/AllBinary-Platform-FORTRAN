@@ -48,15 +48,15 @@ module TouchButtonsPaintableComposite_m
     character(len=:), allocatable :: f_IGNORE
   contains
     procedure :: jm_onEvent_1 => TouchButtonsPaintableComposite_jm_onEvent_1
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => TouchButtonsPaintableComposite_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => TouchButtonsPaintableComposite_jm_onCompleteMotionGest_8c400cef
     procedure :: jm_process_0 => TouchButtonsPaintableComposite_jm_process_0
   end type
 
   ! TouchButtonsPaintableComposite used as a CompleteMotionGestureInputEventListenerInterface
-  type, extends(CompleteMotionGestureInputEventListenerInterface) :: TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface
+  type, extends(CompleteMotionGestureInputEventListenerInterface) :: TouchButtonsPaintableComposite_jas_CompleteMotionGestu_fc61892c
     class(TouchButtonsPaintableComposite), pointer :: jtarget => null()
   contains
-    procedure :: jm_onCompleteMotionGestureInputEvent_1 => TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface_jm_onCompleteMotionGestureInputEvent_1
+    procedure :: jm_onCompleteMotionGestureInputEvent_1 => TouchButtonsPaintableComposite_jas_CompleteMotionGestu_e83a3114
   end type
 
 
@@ -70,19 +70,21 @@ contains
     select type (object)
     class is (TouchButtonsPaintableComposite)
       jresult => object
+    class is (TouchButtonsPaintableComposite_jas_CompleteMotionGestu_fc61892c)
+      jresult => object%jtarget
     end select
   end function
 
-  function TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface_jnew(object) result(jresult)
+  function TouchButtonsPaintableComposite_jas_CompleteMotionGestu_b0ade429(object) result(jresult)
     class(TouchButtonsPaintableComposite), target :: object
-    class(TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface), pointer :: jresult
+    class(TouchButtonsPaintableComposite_jas_CompleteMotionGestu_fc61892c), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'TouchButtonsPaintableComposite'
     jresult%jtarget => object
   end function
 
-  recursive subroutine TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
-    class(TouchButtonsPaintableComposite_jas_CompleteMotionGestureInputEventListenerInterface), target :: this
+  recursive subroutine TouchButtonsPaintableComposite_jas_CompleteMotionGestu_e83a3114(this, j_completeMotionGestureInputEvent)
+    class(TouchButtonsPaintableComposite_jas_CompleteMotionGestu_fc61892c), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     call this%jtarget%jm_onCompleteMotionGestureInputEvent_1(j_completeMotionGestureInputEvent)
   end subroutine
@@ -99,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchButtonsPaintableComposite'
     this%f_METHOD_NAME = ''
@@ -117,7 +120,7 @@ contains
     this%f_IGNORE = 'Ignoring: Until Released'
         this%f_inputMappingInterface => j_inputMappingInterface
         jtemp1 => CompleteMotionGestureInputEventHandler_jm_getInstance_0()
-        call jtemp1%jm_addListenerInterface_1(this)
+        call jtemp1%jm_addListenerInterface_1(TouchButtonsPaintableComposite_jas_CompleteMotionGestu_b0ade429(this))
         this%f_touchButtonsPaintable => TouchButtonsMappingPaintable_jnew_1(j_basicColor)
   end function
 
@@ -132,11 +135,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp2%f_PERFORMANCE_MESSAGE, this)
   end subroutine
 
-  recursive subroutine TouchButtonsPaintableComposite_jm_onCompleteMotionGestureInputEvent_1(this, j_completeMotionGestureInputEvent)
+  recursive subroutine TouchButtonsPaintableComposite_jm_onCompleteMotionGest_8c400cef(this, j_completeMotionGestureInputEvent)
     class(TouchButtonsPaintableComposite), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_completeMotionGestureInputEvent
     class(TouchMotionGestureFactory), pointer :: j_touchMotionGestureFactory
@@ -151,6 +155,7 @@ contains
     class(StringMaker), pointer :: jtemp8
     class(StringUtil), pointer :: jtemp9
     class(StringUtil), pointer :: jtemp10
+    logical :: jsc_N69648
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -158,19 +163,24 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'onCompleteMotionGestureInputEvent')
             j_touchMotionGestureFactory => TouchMotionGestureFactory_jm_getInstance_0()
             j_gameKeyCompleteMotionGestureInputEvent => GameKeyCompleteMotionGestureInputEvent_jcast(j_completeMotionGestureInputEvent)
             j_gameKey => j_gameKeyCompleteMotionGestureInputEvent%jm_getGameKey_0()
             j_motionGestureInput => j_completeMotionGestureInputEvent%jm_getMotionGestureInput_0()
-            if (JR_same(j_motionGestureInput, j_touchMotionGestureFactory%f_RELEASED_u8)) then
+            if (JR_same(j_motionGestureInput, j_touchMotionGestureFactory%f_RELEASED)) then
                 call this%f_logUtil%jm_putF_3(this%f_RELEASE, this, this%f_METHOD_NAME)
                 this%f_released = .true.
                 return
             end if
             jtemp3 => TouchMotionGestureFactory_jm_getInstance_0()
-            if ((JR_same(j_motionGestureInput, jtemp3%f_NO_MOTION) .and. (.not. this%f_timeHelper%jm_isTimeTNT_0()))) then
+            jsc_N69648 = JR_same(j_motionGestureInput, jtemp3%f_NO_MOTION)
+            if (jsc_N69648) then
+                jsc_N69648 = (.not. this%f_timeHelper%jm_isTimeTNT_0())
+            end if
+            if (jsc_N69648) then
                 call this%f_logUtil%jm_putF_3(this%f_FAST_REPEAT, this, this%f_METHOD_NAME)
                 return
             end if
@@ -200,8 +210,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp11 => CompleteMotionGestureInputEventHandler_jm_getInstance_0()
-        call jtemp11%jm_removeListener_1(this)
+        call jtemp11%jm_removeListener_1(TouchButtonsPaintableComposite_jas_CompleteMotionGestu_b0ade429(this))
   end subroutine
 end module TouchButtonsPaintableComposite_m
 

@@ -48,7 +48,7 @@ contains
     class(BasicArrayListCacheableInterfaceFactory), target :: this
     class(JObject), target, optional :: j_key
     class(CacheableInterface), pointer :: jresult
-        jresult => BasicArrayListCacheable_jnew_0()
+        jresult => BasicArrayListCacheable_jas_CacheableInterface_jnew(BasicArrayListCacheable_jnew_0())
         return
   end function
 end module BasicArrayListCacheableInterfaceFactory_m

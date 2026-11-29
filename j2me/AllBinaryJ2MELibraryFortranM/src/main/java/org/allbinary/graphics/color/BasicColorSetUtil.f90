@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.color
 module BasicColorSetUtil_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   implicit none
 
@@ -82,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setColor_1(j_basicColor%jm_intValue_0())
   end subroutine
 
@@ -97,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setColor_1(j_value)
   end subroutine
 end module BasicColorSetUtil_m

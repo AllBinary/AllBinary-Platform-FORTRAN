@@ -163,6 +163,41 @@
         </dependency>
         -->
 
+        <!-- Fortran variant classes (2026-11-27): the touch-button group uses the real projects (user decision, an exception to the per-game None stub rule). TouchButtonJavaLibraryFortran, TouchButtonMappingJavaLibraryFortran and MotionGestureJavaLibraryFortran compile the touch classes this project also has (fortran-variants.txt), so this project uses their modules (a class compiled twice has two vtable layouts in gfortran) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchButtonJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchButtonMappingJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>MotionGestureJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- TouchScreenJavaLibraryFortran compiles TouchScreenFactory, TouchScreenType and TouchScreenTypesFactory (its NoTouchButton dependency would make a cycle with the touch-button projects) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchScreenJavaLibraryFortran</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

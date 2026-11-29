@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.caption
 module CaptionAnimationHelper_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use AnimationBehavior_m
   use NullAnimationFactory_m
@@ -24,6 +25,7 @@ module CaptionAnimationHelper_m
   use TimeDelayHelper_m
   use CaptionAnimationHelperBase_m
   use CaptionAnimation_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(CaptionAnimationHelperBase) :: CaptionAnimationHelper
@@ -86,7 +88,7 @@ contains
 
   recursive subroutine CaptionAnimationHelper_jm_tick_0(this)
     class(CaptionAnimationHelper), target :: this
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp3
+    class(GameTickTimeDelayHelper), pointer :: jtemp3
     class(NullAnimationFactory), pointer :: jtemp4
         jtemp3 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         if (this%f_timeHelper%jm_isTime_1(jtemp3%f_startTime)) then
@@ -106,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_textAnimation%jm_setBasicColorP_1(j_basicColor)
         call this%f_textAnimation%jm_setText_1(j_message)
         this%f_animation => this%f_captionAnimation
@@ -124,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animation%jm_paintXY_3(j_graphics, j_x, j_y)
   end subroutine
 end module CaptionAnimationHelper_m

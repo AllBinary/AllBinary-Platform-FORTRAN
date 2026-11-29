@@ -1,54 +1,53 @@
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit ActivityFractureControllerUtilFactory;
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module ActivityFractureControllerUtilFactory_m
+  use JR_m
+  use AndroidInfoFactory_m
+  use AndroidAPI12KeyFactory_m
+  use AndroidAPI9KeyFactory_m
+  use AndroidAPI1KeyFactory_m
+  use AndroidKeyFactory_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AndroidKeyFactory;
-
-type
-  {AB:TYPES}
-  TActivityFractureControllerUtilFactory = class(TObject)
-  public
-    constructor Create;
-        class function getInstance: TAndroidKeyFactory; static;
-  end;
-
-implementation
-uses
-  AndroidAPI12KeyFactory, AndroidAPI9KeyFactory, AndroidAPI1KeyFactory, AndroidInfoFactory;
+  type, extends(JObject) :: ActivityFractureControllerUtilFactory
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TActivityFractureControllerUtilFactory.Create;
-begin
-  inherited Create;
-end;
-    
+  function ActivityFractureControllerUtilFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ActivityFractureControllerUtilFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ActivityFractureControllerUtilFactory)
+      jresult => object
+    end select
+  end function
 
-class function TActivityFractureControllerUtilFactory.getInstance: TAndroidKeyFactory;
-var
-  SDK_VERSION: Integer;
-begin
-        SDK_VERSION := TAndroidInfoFactory.getInstance().getVersion();
-        if (SDK_VERSION) <= (8) then begin
-            Exit(TAndroidAPI1KeyFactory.getInstance());
-        end else if (SDK_VERSION) <= (11) then begin
-            Exit(TAndroidAPI9KeyFactory.getInstance());
-        end else begin
-            Exit(TAndroidAPI12KeyFactory.getAPI12Instance());
-        end;
-end;
+  function ActivityFractureControllerUtilFactory_jnew_0() result(this)
+    class(ActivityFractureControllerUtilFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'ActivityFractureControllerUtilFactory'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ActivityFractureControllerUtilFactory_jm_getInstance_0() result(jresult)
+    class(AndroidKeyFactory), pointer :: jresult
+    integer(4) :: j_SDK_VERSION
+    class(AndroidInfoFactory), pointer :: jtemp1
+        jtemp1 => AndroidInfoFactory_jm_getInstance_0()
+        j_SDK_VERSION = jtemp1%jm_getVersion_0()
+        if ((j_SDK_VERSION <= 8)) then
+            jresult => AndroidAPI1KeyFactory_jm_getInstance_0()
+            return
+        else if ((j_SDK_VERSION <= 11)) then
+            jresult => AndroidAPI9KeyFactory_jm_getInstance_0()
+            return
+        else
+            jresult => AndroidAPI12KeyFactory_jm_getAPI12Instance_0()
+            return
+        end if
+  end function
+end module ActivityFractureControllerUtilFactory_m
 

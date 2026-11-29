@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module AdjustedVectorAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use VectorAnimation_m
   use AnimationBehavior_m
@@ -41,7 +42,7 @@ contains
   end function
 
   recursive function AdjustedVectorAnimation_jnew_5(j_currentPoints, j_basicColor, j_dx, j_dy, j_animationBehavior) result(this)
-    integer(4) :: j_currentPoints(:,:,:)
+    type(JIntArray2) :: j_currentPoints(:)
     class(BasicColor), target, optional :: j_basicColor
     integer(4), value :: j_dx
     integer(4), value :: j_dy
@@ -68,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%VectorAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
   end subroutine
 end module AdjustedVectorAnimation_m

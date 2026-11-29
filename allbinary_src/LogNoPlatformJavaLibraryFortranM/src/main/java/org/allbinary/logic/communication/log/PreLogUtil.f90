@@ -53,6 +53,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => NullUtil_jm_getInstance_0()
         call PreLogUtil_jm_putOE_4(j_specialMessage, j_anyType, j_functionName, jtemp1%f_NULL_OBJECT)
   end subroutine

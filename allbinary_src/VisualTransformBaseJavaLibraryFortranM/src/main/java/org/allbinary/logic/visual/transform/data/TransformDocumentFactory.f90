@@ -1,61 +1,51 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.data
+module TransformDocumentFactory_m
+  use JR_m
+  use TransformDocument_m
+  use TransformDocumentInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.data
-unit TransformDocumentFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TransformDocumentInterface;
-
-type
-  {AB:TYPES}
-  TTransformDocumentFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance: ITransformDocumentInterface; static;
-  end;
-
-implementation
-uses
-  TransformDocument;
+  type, extends(JObject) :: TransformDocumentFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TTransformDocumentFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function TransformDocumentFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformDocumentFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformDocumentFactory)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class function TTransformDocumentFactory.getInstance: ITransformDocumentInterface;
-begin
-        Exit((TJava.ToObject(TTransformDocument.Create()) as ITransformDocumentInterface));
-end;
+  recursive function TransformDocumentFactory_jnew_0() result(this)
+    class(TransformDocumentFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformDocumentFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function TransformDocumentFactory_jm_getInstance_0() result(jresult)
+    class(TransformDocumentInterface), pointer :: jresult
+        jresult => TransformDocumentInterface_jcast(TransformDocument_jnew_0())
+        return
+  end function
+end module TransformDocumentFactory_m
 

@@ -95,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp1 => StringUtil_jm_getInstance_0()
             jtemp2 => BasicHudFactory_jm_getInstance_0()

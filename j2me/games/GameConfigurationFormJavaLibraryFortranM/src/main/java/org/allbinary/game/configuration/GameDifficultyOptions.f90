@@ -14,6 +14,9 @@
 ! package org.allbinary.game.configuration
 module GameDifficultyOptions_m
   use JR_m
+  use Choice_m
+  use ChoiceGroup_m
+  use CommandListener_m
   use NullImage_m
   use MIDPUtil_m
   use GameCommandsFactory_m
@@ -71,6 +74,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameDifficultyOptions'
     this%f_meUtil => MIDPUtil_jm_getInstance_0()
@@ -93,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CommandForm%jm_open_0()
   end subroutine
 
@@ -105,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CommandForm%jm_close_0()
         call this%jm_save_0()
   end subroutine
@@ -119,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameDifficultyFactory => GameDifficultyFactory_jm_getInstance_0()
         call j_gameDifficultyFactory%jm_setLevel_1(this%jm_getSelectedId_0())
   end subroutine
@@ -134,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         call this%jm_removeAllCommands_0()
         call this%jm_addCommand_1(j_gameCommandsFactory%f_CLOSE_AND_SHOW_GAME_CANVAS)
@@ -149,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_deleteAll_0()
         call this%jm_add_3(this%f_list, 'Difficulty', Choice_jstatic_EXCLUSIVE())
         call this%CommandForm%jm_update_0()
@@ -167,11 +176,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_choiceGroup => this%jm_getChoiceGroup_3(j_list, j_name, j_option)
         if ((j_list%jm_size_0() > 0)) then
             call j_choiceGroup%jm_setSelectedIndex_2(0, .true.)
         end if
-        call this%f_meUtil%jm_appendItem_2(this, j_choiceGroup)
+        jdiscardInt = this%f_meUtil%jm_appendItem_2(this, j_choiceGroup)
   end subroutine
 
   recursive function GameDifficultyOptions_jm_getChoiceGroup_3(this, j_list, j_name, j_option) result(jresult)
@@ -181,7 +191,7 @@ contains
     integer(4), value :: j_option
     class(ChoiceGroup), pointer :: jresult
     character(len=:), allocatable :: j_METHOD_NAME
-    character(len=:), allocatable :: j_NAME
+    character(len=:), allocatable :: j_NAME_jc
     class(ChoiceGroup), pointer :: j_choiceGroup
     integer(4) :: j_size
     class(JObject), pointer :: j_anyType
@@ -197,8 +207,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'addChoiceGroup'
-        j_NAME = 'Adding Choice: '
+        j_NAME_jc = 'Adding Choice: '
         jtemp1 => StringUtil_jm_getInstance_0()
         j_choiceGroup => ChoiceGroup_jnew_4(j_name, j_option, jtemp1%jm_getArrayInstance_0(), NullImage_jstatic_NULL_IMAGE_ARRAY())
         j_size = j_list%jm_size_0()
@@ -207,10 +218,10 @@ contains
         do while ((j_index < j_size))
             j_anyType => j_list%f_objectArray((j_index) + 1)%v
             jtemp4 => StringMaker_jnew_0()
-            jtemp3 => jtemp4%jm_append_1(j_NAME)
+            jtemp3 => jtemp4%jm_append_1(j_NAME_jc)
             jtemp2 => jtemp3%jm_append_1(JR_toString(j_anyType))
             call this%f_logUtil%jm_putF_3(jtemp2%jm_toString_0(), this, j_METHOD_NAME)
-            call j_choiceGroup%jm_append_2(JR_toString(j_anyType), NullImage_jstatic_NULL_IMAGE())
+            jdiscardInt = j_choiceGroup%jm_append_2(JR_toString(j_anyType), NullImage_jstatic_NULL_IMAGE())
             j_index = j_index + 1
         end do
         jresult => j_choiceGroup
@@ -228,6 +239,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_choiceGroup => ChoiceGroup_jcast(this%jm_get_1(0))
         call j_choiceGroup%jm_setSelectedIndex_2(j_id, .true.)
   end subroutine
@@ -246,10 +258,10 @@ contains
     integer(4) :: jresult
     class(ChoiceGroup), pointer :: j_choiceGroup
     integer(4) :: j_value
-    class(JObject), pointer :: jtemp5
+    integer(4) :: jtemp5
         j_choiceGroup => ChoiceGroup_jcast(this%jm_get_1(0))
-        jtemp5 => j_choiceGroup%jm_getString_1(j_choiceGroup%jm_getSelectedIndex_0())
-        j_value = jtemp5%jm_intValue_0()
+        jtemp5 = Integer_jm_parseInt_1(j_choiceGroup%jm_getString_1(j_choiceGroup%jm_getSelectedIndex_0()))
+        j_value = int(jtemp5, 4)
         jresult = j_value
         return
   end function

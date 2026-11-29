@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable
 module AlwaysRepaintBehavior_m
   use JR_m
+  use Canvas_m
   use Features_m
   use DisplayInfoSingleton_m
   use OpenGLFeatureFactory_m
@@ -23,6 +24,7 @@ module AlwaysRepaintBehavior_m
   implicit none
 
   type, extends(RepaintBehavior) :: AlwaysRepaintBehavior
+    character(len=:), allocatable :: f_NAME_jc
   contains
     procedure :: jm_repaint_1 => AlwaysRepaintBehavior_jm_repaint_1
     procedure :: jm_onChangeRepaint_1 => AlwaysRepaintBehavior_jm_onChangeRepaint_1
@@ -67,8 +69,8 @@ contains
     class(AlwaysRepaintBehavior), pointer :: this
     allocate(this)
     this%jclass = 'AlwaysRepaintBehavior'
-    this%f_NAME = ''
-    this%f_NAME = 'AlwaysRepaintBehavior'
+    this%f_NAME_jc = ''
+    this%f_NAME_jc = 'AlwaysRepaintBehavior'
   end function
 
   recursive function AlwaysRepaintBehavior_jm_getInstance_0() result(jresult)
@@ -91,13 +93,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_features => Features_jm_getInstance_0()
         j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
         if (j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL)) then
             jtemp1 => DisplayInfoSingleton_jm_getInstance_0()
             call jtemp1%jm_process_0()
         else
-            j_thread => Thread_jnew_2(RepaintRunnable_jnew_1(j_canvas), this%f_NAME)
+            j_thread => Thread_jnew_2(RepaintRunnable_jnew_1(j_canvas), this%f_NAME_jc)
             call j_thread%jm_start_0()
         end if
   end subroutine

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.font
 module UpdateMyFontProcessor_m
   use JR_m
+  use Graphics_m
   use MyFontProcessor_m
   use UpdateMyFontInterface_m
   implicit none
@@ -57,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_updateMeasurementProcessor%jm_updateMeasurement_1(j_graphics)
   end subroutine
 end module UpdateMyFontProcessor_m

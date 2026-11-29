@@ -14,6 +14,8 @@
 ! package org.allbinary.game.ag.layer.hud.basic.score
 module ScoreHudWidget_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use NumberStringHud_m
   use BasicColor_m
   use BasicColorFactory_m
@@ -73,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         this%f_updateMaxWidth = (j_font%jm_getSize_0() * 5)
         call this%NumberStringHud%jm_updateMeasurement_1(j_graphics)

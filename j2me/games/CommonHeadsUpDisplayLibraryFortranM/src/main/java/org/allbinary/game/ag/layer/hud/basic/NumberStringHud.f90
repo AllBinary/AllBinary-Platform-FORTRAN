@@ -14,6 +14,8 @@
 ! package org.allbinary.game.ag.layer.hud.basic
 module NumberStringHud_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use BasicHud_m
   use BasicHudFactory_m
   use BasicColor_m
@@ -62,6 +64,8 @@ contains
     select type (object)
     class is (NumberStringHud)
       jresult => object
+    class is (NumberStringHud_jas_PaintableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -108,7 +112,7 @@ contains
     
         continue ! super()
         this%f_prependString = j_prependString
-        this%f_PREPEND_STRING = JR_toCharArray(j_prependString)
+        this%f_PREPEND_STRING = iachar(transfer(j_prependString, ['a']))
         jtemp1 => PrimitiveLongSingleton_jm_getInstance_0()
         this%f_valueString = jtemp1%f_NUMBER_CHAR_ARRAYS((0) + 1, :)
         this%f_primitiveLongUtil => PrimitiveLongUtil_jm_createPowerOfTen_1((j_max + 1))
@@ -131,6 +135,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_font => j_graphics%jm_getFont_0()
         this%f_offset = (j_font%jm_stringWidth_1(this%f_prependString) + MyFontProcessor_jm_defaultCharWidth_1(j_font))
         call this%BasicHud%jm_updateMeasurement_1(j_graphics)
@@ -153,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_set_1((this%f_value + j_value))
   end subroutine
 
@@ -177,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_set_1((this%f_value - j_value))
   end subroutine
 
@@ -190,6 +197,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_paintDX_8(j_graphics, this%f_PREPEND_STRING, 0, size(this%f_PREPEND_STRING, 1), this%f_valueString, 0, this%f_valueTotalDigits, this%f_offset)
   end subroutine
 
@@ -209,6 +217,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_charArray = this%f_PREPEND_STRING
         j_len = size(this%f_PREPEND_STRING, 1)

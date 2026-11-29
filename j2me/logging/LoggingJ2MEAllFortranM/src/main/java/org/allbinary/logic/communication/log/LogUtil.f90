@@ -99,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_specialMessage = j_log%jm_getSpecialMessage_0()
         j_anyType => j_log%jm_getObject_0()
         j_functionName = j_log%jm_getFunctionName_0()
@@ -129,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => CommonStrings_jm_getInstance_0()
         j_className = jtemp1%f_EMPTY
         jtemp2 = JR_className(j_anyType)
@@ -160,6 +162,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_message = this%f_logFormatUtil%jm_getS_3(j_className, j_functionName, j_specialMessage)
         call JR_print(this%f_LOG_SUCCESS)
         call JR_println(j_message)
@@ -191,6 +194,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp10 => CommonStrings_jm_getInstance_0()
         j_className = jtemp10%f_EMPTY
         jtemp11 = JR_className(j_anyType)

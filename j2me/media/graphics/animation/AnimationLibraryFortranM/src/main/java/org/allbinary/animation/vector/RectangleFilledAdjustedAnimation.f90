@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.vector
 module RectangleFilledAdjustedAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use ColorCompositeInterface_m
   use RectangleFilledAnimation_m
@@ -35,7 +36,7 @@ module RectangleFilledAdjustedAnimation_m
   type, extends(ColorCompositeInterface) :: RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface
     class(RectangleFilledAdjustedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getBasicColorP_0 => RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0
+    procedure :: jm_getBasicColorP_0 => RectangleFilledAdjustedAnimation_jas_ColorCompositeInt_9bbc04eb
   end type
 
 
@@ -49,10 +50,12 @@ contains
     select type (object)
     class is (RectangleFilledAdjustedAnimation)
       jresult => object
+    class is (RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
-  function RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface_jnew(object) result(jresult)
+  function RectangleFilledAdjustedAnimation_jas_ColorCompositeInt_4c7798fd(object) result(jresult)
     class(RectangleFilledAdjustedAnimation), target :: object
     class(RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface), pointer :: jresult
     allocate(jresult)
@@ -60,7 +63,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0(this) result(jresult)
+  recursive function RectangleFilledAdjustedAnimation_jas_ColorCompositeInt_9bbc04eb(this) result(jresult)
     class(RectangleFilledAdjustedAnimation_jas_ColorCompositeInterface), target :: this
     class(BasicColor), pointer :: jresult
     jresult => this%jtarget%jm_getBasicColorP_0()
@@ -80,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'RectangleFilledAdjustedAnimation'
     
@@ -107,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         call this%RectangleFilledAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_offsetX), (j_y + this%f_offsetY))
   end subroutine
@@ -140,6 +145,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RectangleFilledAnimation%jm_setBasicColorP_1(j_basicColor)
   end subroutine
 end module RectangleFilledAdjustedAnimation_m

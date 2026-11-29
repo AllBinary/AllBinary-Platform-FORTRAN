@@ -1,111 +1,145 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.image.opengles
+module OpenGLESGL11ExtImage_m
+  use JR_m
+  use GL_m
+  use GL10_m
+  use GL11_m
+  use GL11Ext_m
+  use Image_m
+  use DisplayInfoSingleton_m
+  use DisplayChangeEvent_m
+  use OpenGLLogUtil_m
+  use LogUtil_m
+  use PlatformBitmapBaseFactory_m
+  use PlatformTextureBaseFactory_m
+  use OpenGLESImage_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-unit OpenGLESGL11ExtImage;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL, GL10, Image, DisplayChangeEvent, LogUtil, PlatformBitmapBaseFactory, PlatformTextureBaseFactory, OpenGLESImage;
-
-type
-  {AB:TYPES}
-  // Many devices don't support this even though it is supposed to
-  TOpenGLESGL11ExtImage = class(TOpenGLESImage)
-  public
-    logUtil: TLogUtil;
-    a: Integer;
-    rectangle: TArray<Integer>;
-    procedure InitFields;
-        constructor Create(image_: TImage; bitmapFactory: TPlatformBitmapBaseFactory; textureFactory: TPlatformTextureBaseFactory);
-        procedure onDisplayChangeEvent(displayChangeEvent_: TDisplayChangeEvent); virtual;
-        procedure set_(gl_: IGL); override;
-        procedure draw(gl_: IGL10; x: Integer; y: Integer; z: Integer); override;
-  end;
-
-implementation
-uses
-  GL11, GL11Ext, DisplayInfoSingleton, OpenGLLogUtil;
+  type, extends(OpenGLESImage) :: OpenGLESGL11ExtImage
+    integer(4) :: f_a = 0
+    integer(4), allocatable :: f_rectangle(:)
+  contains
+    procedure :: jm_onDisplayChangeEvent_1 => OpenGLESGL11ExtImage_jm_onDisplayChangeEvent_1
+    procedure :: jm_set_1 => OpenGLESGL11ExtImage_jm_set_1
+    procedure :: jm_draw_4 => OpenGLESGL11ExtImage_jm_draw_4
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TOpenGLESGL11ExtImage.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-end;
+  function OpenGLESGL11ExtImage_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLESGL11ExtImage), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLESGL11ExtImage)
+      jresult => object
+    end select
+  end function
+
+  recursive function OpenGLESGL11ExtImage_jnew_3(j_image, j_bitmapFactory, j_textureFactory) result(this)
+    class(Image), target, optional :: j_image
+    class(PlatformBitmapBaseFactory), target, optional :: j_bitmapFactory
+    class(PlatformTextureBaseFactory), target, optional :: j_textureFactory
+    class(OpenGLESGL11ExtImage), pointer :: this
+    class(DisplayInfoSingleton), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'OpenGLESGL11ExtImage'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TOpenGLESGL11ExtImage.Create(image_: TImage; bitmapFactory: TPlatformBitmapBaseFactory; textureFactory: TPlatformTextureBaseFactory);
-begin
-        inherited Create(image_, bitmapFactory, textureFactory);
-        InitFields;
-        Self.onDisplayChangeEvent(TDisplayInfoSingleton.getInstance().displayChangeEvent);
-        Self.rectangle := TArray<Integer>.Create(0, Self.getHeight(), Self.getWidth(), -Self.getHeight());
-end;
     
+        continue ! super()
+        jtemp1 => DisplayInfoSingleton_jm_getInstance_0()
+        call this%jm_onDisplayChangeEvent_1(jtemp1%f_displayChangeEvent)
+        this%f_rectangle = [integer(4) :: 0, this%jm_getHeight_0(), this%jm_getWidth_0(), (-this%jm_getHeight_0())]
+  end function
 
-procedure TOpenGLESGL11ExtImage.onDisplayChangeEvent(displayChangeEvent_: TDisplayChangeEvent);
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'onResize');
-            Self.a := (TDisplayInfoSingleton.getInstance().getLastHeight()) - (Self.getHeight());
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'onResize', TJava.Box(e));
-            end;
-        end;
-end;
-    
+  recursive subroutine OpenGLESGL11ExtImage_jm_onDisplayChangeEvent_1(this, j_displayChangeEvent)
+    class(OpenGLESGL11ExtImage), target :: this
+    class(DisplayChangeEvent), target, optional :: j_displayChangeEvent
+    class(DisplayInfoSingleton), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'onResize')
+            jtemp2 => DisplayInfoSingleton_jm_getInstance_0()
+            this%f_a = (jtemp2%jm_getLastHeight_0() - this%jm_getHeight_0())
+  end subroutine
 
-procedure TOpenGLESGL11ExtImage.set_(gl_: IGL);
-var
-  gl11_: IGL11;
-begin
-        Self.onDisplayChangeEvent(TDisplayInfoSingleton.getInstance().displayChangeEvent);
-        gl11_ := (TJava.ToObject(gl_) as IGL11);
-        if inherited initTexture((TJava.ToObject(gl11_) as IGL10)) then begin
-            Self.textureFactory.load((TJava.ToObject(gl11_) as IGL10), GL10.GL_TEXTURE_2D, 0, Self, 0, True);
-            gl11_.glTexParameteriv(GL10.GL_TEXTURE_2D, IGL11Ext.GL_TEXTURE_CROP_RECT_OES, Self.rectangle, 0);
-            gl11_.glDisable(GL10.GL_TEXTURE_2D);
-            TOpenGLLogUtil.getInstance().logError(gl11_, Self);
-        end;
-end;
-    
+  recursive subroutine OpenGLESGL11ExtImage_jm_set_1(this, j_gl)
+    class(OpenGLESGL11ExtImage), target :: this
+    class(GL), target, optional :: j_gl
+    class(GL11), pointer :: j_gl11
+    class(DisplayInfoSingleton), pointer :: jtemp3
+    class(OpenGLLogUtil), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp3 => DisplayInfoSingleton_jm_getInstance_0()
+        call this%jm_onDisplayChangeEvent_1(jtemp3%f_displayChangeEvent)
+        j_gl11 => GL11_jcast(j_gl)
+        if (this%OpenGLESImage%jm_initTexture_1(j_gl11)) then
+            call this%f_textureFactory%jm_load_6(j_gl11, GL10_jstatic_GL_TEXTURE_2D(), 0, this, 0, .true.)
+            call j_gl11%jm_glTexParameteriv_4(GL10_jstatic_GL_TEXTURE_2D(), GL11Ext_jstatic_GL_TEXTURE_CROP_RECT_OES(), this%f_rectangle, 0)
+            call j_gl11%jm_glDisable_1(GL10_jstatic_GL_TEXTURE_2D())
+            jtemp4 => OpenGLLogUtil_jm_getInstance_0()
+            call jtemp4%jm_logError_2(j_gl11, this)
+        end if
+  end subroutine
 
-procedure TOpenGLESGL11ExtImage.draw(gl_: IGL10; x: Integer; y: Integer; z: Integer);
-var
-  gl11Ext_: IGL11Ext;
-begin
-        gl_.glEnable(GL10.GL_TEXTURE_2D);
-        gl_.glBindTexture(GL10.GL_TEXTURE_2D, Self.openGLESImageProperties.textureID);
-        gl11Ext_ := (TJava.ToObject(gl_) as IGL11Ext);
-        gl11Ext_.glDrawTexfOES(x, ((Self.a) - (y)), z, (1.0 * (Self.getWidth())), (1.0 * (Self.getHeight())));
-        gl_.glDisable(GL10.GL_TEXTURE_2D);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLESGL11ExtImage_jm_draw_4(this, j_gl, j_x, j_y, j_z)
+    class(OpenGLESGL11ExtImage), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_z
+    class(GL11Ext), pointer :: j_gl11Ext
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_gl%jm_glEnable_1(GL10_jstatic_GL_TEXTURE_2D())
+        call j_gl%jm_glBindTexture_2(GL10_jstatic_GL_TEXTURE_2D(), this%f_openGLESImageProperties%f_textureID)
+        j_gl11Ext => GL11Ext_jcast(j_gl)
+        call j_gl11Ext%jm_glDrawTexfOES_5(real(j_x, 4), real(((this%f_a - j_y)), 4), real(j_z, 4), real(this%jm_getWidth_0(), 4), real(this%jm_getHeight_0(), 4))
+        call j_gl%jm_glDisable_1(GL10_jstatic_GL_TEXTURE_2D())
+  end subroutine
+end module OpenGLESGL11ExtImage_m
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.midlet
 module MidletFactoryInterface_m
   use JR_m
+  use MIDlet_m
   use AllBinaryMidlet_m
   implicit none
 

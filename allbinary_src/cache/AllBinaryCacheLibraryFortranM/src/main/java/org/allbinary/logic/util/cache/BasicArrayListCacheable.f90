@@ -42,6 +42,8 @@ contains
     select type (object)
     class is (BasicArrayListCacheable)
       jresult => object
+    class is (BasicArrayListCacheable_jas_CacheableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -70,7 +72,7 @@ contains
     class(JObject), pointer :: jresult
     class(StringUtil), pointer :: jtemp1
         jtemp1 => StringUtil_jm_getInstance_0()
-        jresult => jtemp1%f_EMPTY_STRING
+        jresult => JR_boxString(jtemp1%f_EMPTY_STRING)
         return
   end function
 end module BasicArrayListCacheable_m

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable.command
 module MyCommandInterface_m
   use JR_m
+  use Command_m
   implicit none
 
   type, extends(JObject) :: MyCommandInterface

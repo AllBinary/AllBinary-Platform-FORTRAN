@@ -53,10 +53,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call DemoCanvasProgressUtil_jm_showProgressOptionallyInTheBackground_2(j_demoCanvas, .false.)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call DemoCanvasProgressUtil_jm_showProgressOptionallyInTheB_7c006c2f(j_demoCanvas, .false.)
   end subroutine
 
-  recursive subroutine DemoCanvasProgressUtil_jm_showProgressOptionallyInTheBackground_2(j_demoCanvas, j_background)
+  recursive subroutine DemoCanvasProgressUtil_jm_showProgressOptionallyInTheB_7c006c2f(j_demoCanvas, j_background)
     class(DemoCanvas), target, optional :: j_demoCanvas
     logical, value :: j_background
     class(ProgressCanvas), pointer :: j_progressCanvas
@@ -68,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
         call j_progressCanvas%jm_startBackground_1(j_background)
         j_paintableArray = JR_newRefArray(2)

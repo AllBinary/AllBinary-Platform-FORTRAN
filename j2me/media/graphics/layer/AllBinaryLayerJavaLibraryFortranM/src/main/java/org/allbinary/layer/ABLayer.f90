@@ -14,6 +14,7 @@
 ! package org.allbinary.layer
 module ABLayer_m
   use JR_m
+  use Graphics_m
   use CanvasStrings_m
   use LogUtil_m
   use SmallIntegerSingletonFactory_m
@@ -92,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ABLayer'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -200,6 +202,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         j_canvasStrings => CanvasStrings_jm_getInstance_0()
         call this%f_logUtil%jm_putF_3(j_commonStrings%f_NOT_IMPLEMENTED, this, j_canvasStrings%f_PAINT)

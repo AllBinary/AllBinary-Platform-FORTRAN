@@ -14,6 +14,8 @@
 ! package org.allbinary.animation.image
 module ImageBaseRotationAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
   use DisposalUtil_m
   use AnimationBehavior_m
   use RotationAnimation_m
@@ -21,6 +23,7 @@ module ImageBaseRotationAnimation_m
   use PrimitiveIntUtil_m
   use AngleInfo_m
   use CircularIndexUtil_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(RotationAnimation) :: ImageBaseRotationAnimation
@@ -100,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_drawImage_4(this%f_image, j_x, j_y, this%f_anchor)
   end subroutine
 
@@ -134,6 +138,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => DisposalUtil_jm_getInstance_0()
         call jtemp2%jm_disposeImage_1(this%f_image)
   end subroutine
@@ -148,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => DisposalUtil_jm_getInstance_0()
         call jtemp3%jm_disposeImage_1(this%f_image)
   end subroutine

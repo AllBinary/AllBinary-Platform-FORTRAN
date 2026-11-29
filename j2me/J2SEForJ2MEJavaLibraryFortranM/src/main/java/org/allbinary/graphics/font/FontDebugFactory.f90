@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.font
 module FontDebugFactory_m
   use JR_m
+  use Font_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: FontDebugFactory
@@ -79,6 +81,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setFont_1(j_font)
   end subroutine
 end module FontDebugFactory_m

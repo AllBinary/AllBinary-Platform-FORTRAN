@@ -96,12 +96,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameKeyArray = [JRef :: JRef(this%f_gameKeyFactory%f_DOWN), JRef(this%f_gameKeyFactory%f_FIRE), JRef(this%f_gameKeyFactory%f_GAME_A), JRef(this%f_gameKeyFactory%f_GAME_B), JRef(this%f_gameKeyFactory%f_GAME_C), JRef(this%f_gameKeyFactory%f_GAME_D), JRef(this%f_gameKeyFactory%f_KEY_NUM0), JRef(this%f_gameKeyFactory%f_KEY_NUM1), JRef(this%f_gameKeyFactory%f_KEY_NUM2), JRef(this%f_gameKeyFactory%f_KEY_NUM3), JRef(this%f_gameKeyFactory%f_KEY_NUM4), JRef(this%f_gameKeyFactory%f_KEY_NUM5), JRef(this%f_gameKeyFactory%f_KEY_NUM6), JRef(this%f_gameKeyFactory%f_KEY_NUM7), JRef(this%f_gameKeyFactory%f_KEY_NUM8), JRef(this%f_gameKeyFactory%f_KEY_NUM9), JRef(this%f_gameKeyFactory%f_KEY_POUND), JRef(this%f_gameKeyFactory%f_KEY_STAR), JRef(this%f_gameKeyFactory%f_LEFT), JRef(this%f_gameKeyFactory%f_LEVEL_DOWN), JRef(this%f_gameKeyFactory%f_LEVEL_UP), JRef(this%f_gameKeyFactory%f_NONE), JRef(this%f_gameKeyFactory%f_RIGHT), JRef(this%f_gameKeyFactory%f_UP)]
         j_inputFactory => InputFactory_jm_getInstance_0()
-        j_index = j_index - 1
-        jtemp1 = j_index
         j_index = size(j_gameKeyArray, 1)
-        do while ((jtemp1 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
             associate (jstaticref1 => GameKey_jcast(j_gameKeyArray((j_index) + 1)%v))
             call j_inputFactory%jm_add_2(jstaticref1%jm_getId_0(), GameKey_jcast(j_gameKeyArray((j_index) + 1)%v))
             end associate

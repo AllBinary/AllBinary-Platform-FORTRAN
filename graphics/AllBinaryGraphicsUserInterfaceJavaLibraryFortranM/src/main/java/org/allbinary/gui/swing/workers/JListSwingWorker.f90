@@ -1,104 +1,116 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.gui.swing.workers
+module JListSwingWorker_m
+  use JR_m
+  use SwingWorker_m
+  use JList_m
+  use ListModel_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.gui.swing.workers
-unit JListSwingWorker;
+  type, extends(SwingWorker) :: JListSwingWorker
+    class(JList), pointer :: f_jList => null()
+    class(ListModel), pointer :: f_listModel => null()
+  contains
+    procedure :: jm_doInBackground_0 => JListSwingWorker_jm_doInBackground_0
+    procedure :: jm_done_0 => JListSwingWorker_jm_done_0
+    procedure :: jm_getJList_0 => JListSwingWorker_jm_getJList_0
+    procedure :: jm_setJList_1 => JListSwingWorker_jm_setJList_1
+    procedure :: jm_getListModel_0 => JListSwingWorker_jm_getListModel_0
+    procedure :: jm_setListModel_1 => JListSwingWorker_jm_setListModel_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, JList, ListModel, SwingWorker;
+  function JListSwingWorker_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JListSwingWorker), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JListSwingWorker)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TJListSwingWorker = class(TSwingWorker)
-  public
-    jList: TJList;
-    listModel: TListModel;
-    procedure InitFields;
-        constructor Create(jList_: TJList; listModel_: TListModel);
-        function doInBackground: TObject; virtual;
-        procedure done; virtual;
-        function getJList: TJList;
-        procedure setJList(jList_: TJList);
-        function getListModel: TListModel;
-        procedure setListModel(listModel_: TListModel);
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TJListSwingWorker.InitFields;
-begin
-  
-  
-end;
+  recursive function JListSwingWorker_jnew_2(j_jList, j_listModel) result(this)
+    class(JList), target, optional :: j_jList
+    class(ListModel), target, optional :: j_listModel
+    class(JListSwingWorker), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'JListSwingWorker'
     
-
-constructor TJListSwingWorker.Create(jList_: TJList; listModel_: TListModel);
-begin
-    inherited Create;
-    InitFields;
-        Self.setJList(jList_);
-        Self.setListModel(listModel_);
-end;
     
+        call this%jm_setJList_1(j_jList)
+        call this%jm_setListModel_1(j_listModel)
+  end function
 
-function TJListSwingWorker.doInBackground: TObject;
-begin
-        Exit(nil);
-end;
-    
+  recursive function JListSwingWorker_jm_doInBackground_0(this) result(jresult)
+    class(JListSwingWorker), target :: this
+    class(JObject), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-procedure TJListSwingWorker.done;
-begin
-        Self.getJList().setModel(Self.getListModel());
-end;
-    
+  recursive subroutine JListSwingWorker_jm_done_0(this)
+    class(JListSwingWorker), target :: this
+    class(JList), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => this%jm_getJList_0()
+        call jtemp1%jm_setModel_1(this%jm_getListModel_0())
+  end subroutine
 
-function TJListSwingWorker.getJList: TJList;
-begin
-        Exit(Self.jList);
-end;
-    
+  recursive function JListSwingWorker_jm_getJList_0(this) result(jresult)
+    class(JListSwingWorker), target :: this
+    class(JList), pointer :: jresult
+        jresult => this%f_jList
+        return
+  end function
 
-procedure TJListSwingWorker.setJList(jList_: TJList);
-begin
-        Self.jList := jList_;
-end;
-    
+  recursive subroutine JListSwingWorker_jm_setJList_1(this, j_jList)
+    class(JListSwingWorker), target :: this
+    class(JList), target, optional :: j_jList
+        this%f_jList => j_jList
+  end subroutine
 
-function TJListSwingWorker.getListModel: TListModel;
-begin
-        Exit(Self.listModel);
-end;
-    
+  recursive function JListSwingWorker_jm_getListModel_0(this) result(jresult)
+    class(JListSwingWorker), target :: this
+    class(ListModel), pointer :: jresult
+        jresult => this%f_listModel
+        return
+  end function
 
-procedure TJListSwingWorker.setListModel(listModel_: TListModel);
-begin
-        Self.listModel := listModel_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine JListSwingWorker_jm_setListModel_1(this, j_listModel)
+    class(JListSwingWorker), target :: this
+    class(ListModel), target, optional :: j_listModel
+        this%f_listModel => j_listModel
+  end subroutine
+end module JListSwingWorker_m
 

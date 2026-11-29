@@ -43,10 +43,10 @@ module DirectionalAnalogLocationInputProcessor_m
   end type
 
   ! DirectionalAnalogLocationInputProcessor used as a GameKeyEventSourceInterface
-  type, extends(GameKeyEventSourceInterface) :: DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface
+  type, extends(GameKeyEventSourceInterface) :: DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_857a8b06
     class(DirectionalAnalogLocationInputProcessor), pointer :: jtarget => null()
   contains
-    procedure :: jm_getSourceId_0 => DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jm_getSourceId_0
+    procedure :: jm_getSourceId_0 => DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_c41dbeda
   end type
 
 
@@ -60,19 +60,21 @@ contains
     select type (object)
     class is (DirectionalAnalogLocationInputProcessor)
       jresult => object
+    class is (DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_857a8b06)
+      jresult => object%jtarget
     end select
   end function
 
-  function DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(object) result(jresult)
+  function DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(object) result(jresult)
     class(DirectionalAnalogLocationInputProcessor), target :: object
-    class(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface), pointer :: jresult
+    class(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_857a8b06), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'DirectionalAnalogLocationInputProcessor'
     jresult%jtarget => object
   end function
 
-  recursive function DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jm_getSourceId_0(this) result(jresult)
-    class(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface), target :: this
+  recursive function DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_c41dbeda(this) result(jresult)
+    class(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_857a8b06), target :: this
     integer(4) :: jresult
     jresult = this%jtarget%jm_getSourceId_0()
   end function
@@ -94,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'DirectionalAnalogLocationInputProcessor'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -108,17 +111,17 @@ contains
         this%f_inputProcessorArray = j_inputProcessorArray
         continue ! try
             jtemp1 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_leftGameKeyEvent => jtemp1%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_LEFT)
+            this%f_leftGameKeyEvent => jtemp1%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_LEFT)
             jtemp2 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_rightGameKeyEvent => jtemp2%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_RIGHT)
+            this%f_rightGameKeyEvent => jtemp2%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_RIGHT)
             jtemp3 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_upGameKeyEvent => jtemp3%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_UP)
+            this%f_upGameKeyEvent => jtemp3%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_UP)
             jtemp4 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_downGameKeyEvent => jtemp4%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_DOWN)
+            this%f_downGameKeyEvent => jtemp4%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_DOWN)
             jtemp5 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_leftTriggerGameKeyEvent => jtemp5%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_KEY_NUM0)
+            this%f_leftTriggerGameKeyEvent => jtemp5%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_KEY_NUM0)
             jtemp6 => GameKeyEventFactory_jm_getInstance_0()
-            this%f_rightTriggerGameKeyEvent => jtemp6%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEventSourceInterface_jnew(this), this%f_gameKeyFactory%f_KEY_NUM5)
+            this%f_rightTriggerGameKeyEvent => jtemp6%jm_getInstanceForInput_2(DirectionalAnalogLocationInputProcessor_jas_GameKeyEve_180dfa8f(this), this%f_gameKeyFactory%f_KEY_NUM5)
   end function
 
   recursive subroutine DirectionalAnalogLocationInputProcessor_jm_process_2(this, j_allbinaryLayerManager, j_analogLocationInput)
@@ -138,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             continue
             j_customGPoint => j_analogLocationInput%jm_getCustomGPoint_0()

@@ -1,62 +1,50 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2009 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.android.input.motion
+module GameInputMotionInfo_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2009 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.android.input.motion
-unit GameInputMotionInfo;
+  type, extends(JObject) :: GameInputMotionInfo
+    integer(4) :: f_MAX_API = 0
+    integer(4) :: f_MAX_POINTERS = 0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function GameInputMotionInfo_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GameInputMotionInfo), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GameInputMotionInfo)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGameInputMotionInfo = class(TObject)
-  public
-    MAX_API: Integer;
-    MAX_POINTERS: Integer;
-    procedure InitFields;
-        constructor Create(maxApi: Integer; maxPointers: Integer);
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TGameInputMotionInfo.InitFields;
-begin
-  
-  
-end;
+  recursive function GameInputMotionInfo_jnew_2(j_maxApi, j_maxPointers) result(this)
+    integer(4), value :: j_maxApi
+    integer(4), value :: j_maxPointers
+    class(GameInputMotionInfo), pointer :: this
+    allocate(this)
+    this%jclass = 'GameInputMotionInfo'
     
-
-constructor TGameInputMotionInfo.Create(maxApi: Integer; maxPointers: Integer);
-begin
-    inherited Create;
-    InitFields;
-        Self.MAX_API := maxApi;
-        Self.MAX_POINTERS := maxPointers;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+    
+        this%f_MAX_API = j_maxApi
+        this%f_MAX_POINTERS = j_maxPointers
+  end function
+end module GameInputMotionInfo_m
 

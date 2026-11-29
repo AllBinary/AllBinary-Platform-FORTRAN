@@ -61,6 +61,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => DisplayInfoSingleton_jm_getInstance_0()
         call jtemp1%jm_process_0()
   end subroutine
@@ -74,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call Thread_jm_sleep_1(this%f_waitInMillis)
   end subroutine
 end module GameRunnable_m

@@ -1,105 +1,125 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.animation.image
+module AllBinaryAdjustedAndroidImageRotationAnimation_m
+  use JR_m
+  use Graphics_m
+  use Image_m
+  use AnimationBehavior_m
+  use AngleInfo_m
+  use AllBinaryFlickerAndroidImageRotationAnimation_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.animation.image
-unit AllBinaryAdjustedAndroidImageRotationAnimation;
+  type, extends(AllBinaryFlickerAndroidImageRotationAnimation) :: AllBinaryAdjustedAndroidImageRotationAnimation
+    integer(4) :: f_dx = 0
+    integer(4) :: f_dy = 0
+  contains
+    procedure :: jm_init_2 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_init_2
+    procedure :: jm_setDx_1 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_setDx_1
+    procedure :: jm_getDx_0 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_getDx_0
+    procedure :: jm_setDy_1 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_setDy_1
+    procedure :: jm_getDy_0 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_getDy_0
+    procedure :: jm_paintXY_3 => AllBinaryAdjustedAndroidImageRotationAnimation_jm_paintXY_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, Image, AnimationBehavior, AngleInfo, AllBinaryFlickerAndroidImageRotationAnimation;
+  function AllBinaryAdjustedAndroidImageRotationAnimation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllBinaryAdjustedAndroidImageRotationAnimation)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAllBinaryAdjustedAndroidImageRotationAnimation = class(TAllBinaryFlickerAndroidImageRotationAnimation)
-  public
-    dx: Integer;
-    dy: Integer;
-    procedure InitFields;
-        constructor Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; dx: Integer; dy: Integer; animationBehavior_: TAnimationBehavior);
-        procedure init(dx: Integer; dy: Integer); virtual;
-        procedure setDx(dx: Integer); override;
-        function getDx: Integer; override;
-        procedure setDy(dy: Integer); override;
-        function getDy: Integer; override;
-        procedure paintXY(graphics_: TGraphics; x: Integer; y: Integer); override;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TAllBinaryAdjustedAndroidImageRotationAnimation.InitFields;
-begin
-  
-  
-end;
+  recursive function AllBinaryAdjustedAndroidImageRotationAnimation_jnew_7(j_originalImage, j_image, j_angleInfo, j_totalAngle, j_dx, j_dy, j_animationBehavior) result(this)
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    class(AngleInfo), target, optional :: j_angleInfo
+    integer(4), value :: j_totalAngle
+    integer(4), value :: j_dx
+    integer(4), value :: j_dy
+    class(AnimationBehavior), target, optional :: j_animationBehavior
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AllBinaryAdjustedAndroidImageRotationAnimation'
     
-
-constructor TAllBinaryAdjustedAndroidImageRotationAnimation.Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; dx: Integer; dy: Integer; animationBehavior_: TAnimationBehavior);
-begin
-        inherited Create(originalImage, image_, angleInfo_, totalAngle, animationBehavior_);
-        InitFields;
-        Self.init(dx, dy);
-end;
     
+        continue ! super()
+        call this%jm_init_2(j_dx, j_dy)
+  end function
 
-// throws Exception
-procedure TAllBinaryAdjustedAndroidImageRotationAnimation.init(dx: Integer; dy: Integer);
-begin
-        Self.dx := dx;
-        Self.dy := dy;
-end;
-    
+  recursive subroutine AllBinaryAdjustedAndroidImageRotationAnimation_jm_init_2(this, j_dx, j_dy)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    integer(4), value :: j_dx
+    integer(4), value :: j_dy
+        this%f_dx = j_dx
+        this%f_dy = j_dy
+  end subroutine
 
-procedure TAllBinaryAdjustedAndroidImageRotationAnimation.setDx(dx: Integer);
-begin
-        Self.dx := dx;
-end;
-    
+  recursive subroutine AllBinaryAdjustedAndroidImageRotationAnimation_jm_setDx_1(this, j_dx)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    integer(4), value :: j_dx
+        this%f_dx = j_dx
+  end subroutine
 
-function TAllBinaryAdjustedAndroidImageRotationAnimation.getDx: Integer;
-begin
-        Exit(Self.dx);
-end;
-    
+  recursive function AllBinaryAdjustedAndroidImageRotationAnimation_jm_getDx_0(this) result(jresult)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    integer(4) :: jresult
+        jresult = this%f_dx
+        return
+  end function
 
-procedure TAllBinaryAdjustedAndroidImageRotationAnimation.setDy(dy: Integer);
-begin
-        Self.dy := dy;
-end;
-    
+  recursive subroutine AllBinaryAdjustedAndroidImageRotationAnimation_jm_setDy_1(this, j_dy)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    integer(4), value :: j_dy
+        this%f_dy = j_dy
+  end subroutine
 
-function TAllBinaryAdjustedAndroidImageRotationAnimation.getDy: Integer;
-begin
-        Exit(Self.dy);
-end;
-    
+  recursive function AllBinaryAdjustedAndroidImageRotationAnimation_jm_getDy_0(this) result(jresult)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    integer(4) :: jresult
+        jresult = this%f_dy
+        return
+  end function
 
-procedure TAllBinaryAdjustedAndroidImageRotationAnimation.paintXY(graphics_: TGraphics; x: Integer; y: Integer);
-begin
-        inherited paintXY(graphics_, (x) + (Self.dx), (y) + (Self.dy));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AllBinaryAdjustedAndroidImageRotationAnimation_jm_paintXY_3(this, j_graphics, j_x, j_y)
+    class(AllBinaryAdjustedAndroidImageRotationAnimation), target :: this
+    class(Graphics), target, optional :: j_graphics
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%AllBinaryFlickerAndroidImageRotationAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
+  end subroutine
+end module AllBinaryAdjustedAndroidImageRotationAnimation_m
 

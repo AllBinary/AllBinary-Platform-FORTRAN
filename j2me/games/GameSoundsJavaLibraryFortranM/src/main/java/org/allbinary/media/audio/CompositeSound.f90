@@ -55,7 +55,8 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%jm_setPlayerP_1(PlayerComposite_jnew_2(AllBinaryMediaManager_jm_createPlayer_1(this%jm_getResource_0()), 570))
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_setPlayerP_1(PlayerComposite_jas_Player_jnew(PlayerComposite_jnew_2(AllBinaryMediaManager_jm_createPlayer_1(this%jm_getResource_0()), 570)))
   end subroutine
 end module CompositeSound_m
 

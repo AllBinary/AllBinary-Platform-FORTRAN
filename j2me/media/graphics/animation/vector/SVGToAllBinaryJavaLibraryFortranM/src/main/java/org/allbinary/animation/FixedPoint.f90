@@ -1,87 +1,107 @@
-// Generated Code Do Not Modify
-// package org.allbinary.animation
-unit FixedPoint;
+! Generated Code Do Not Modify
+! package org.allbinary.animation
+module FixedPoint_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: FixedPoint
+    integer(4) :: f_ONE = 0
+  contains
+    procedure :: jm_toFixed_1 => FixedPoint_jm_toFixed_1
+    procedure :: jm_toFixed_1b => FixedPoint_jm_toFixed_1b
+    procedure :: jm_mul_2 => FixedPoint_jm_mul_2
+    procedure :: jm_div_2 => FixedPoint_jm_div_2
+    procedure :: jm_toInt_1 => FixedPoint_jm_toInt_1
+  end type
 
-interface
+  class(FixedPoint), pointer, save :: FixedPoint_jcell_instance => null()
+  logical, save :: FixedPoint_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TFixedPoint = class(TObject)
-  public
-    ONE: Integer;
-    class var instance: TFixedPoint;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TFixedPoint; static;
-        function toFixed(val: Double): Integer; overload; virtual;
-        function toFixed(val: Single): Integer; overload; virtual;
-        function mul(a: Integer; b: Integer): Integer; virtual;
-        function div_(a: Integer; b: Integer): Integer; virtual;
-        function toInt(fixed: Integer): Integer; virtual;
-  end;
+  function FixedPoint_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FixedPoint), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FixedPoint)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function FixedPoint_jstatic_instance() result(jresult)
+    class(FixedPoint), pointer :: jresult
+    if (.not. FixedPoint_jset_instance) then
+      FixedPoint_jset_instance = .true.
+      FixedPoint_jcell_instance => FixedPoint_jnew_0()
+    end if
+    jresult => FixedPoint_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine FixedPoint_jsetstatic_instance(jvalue)
+    class(FixedPoint), target, optional :: jvalue
+    FixedPoint_jset_instance = .true.
+    if (present(jvalue)) then
+      FixedPoint_jcell_instance => jvalue
+    else
+      FixedPoint_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TFixedPoint.InitFields;
-begin
-  Self.ONE := (1) shl (16);
-end;
+  function FixedPoint_jnew_0() result(this)
+    class(FixedPoint), pointer :: this
+    allocate(this)
+    this%jclass = 'FixedPoint'
+    this%f_ONE = shiftl(1, iand(16, 31))
+  end function
 
-constructor TFixedPoint.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive function FixedPoint_jm_getInstance_0() result(jresult)
+    class(FixedPoint), pointer :: jresult
+        jresult => FixedPoint_jstatic_instance()
+        return
+  end function
 
-class function TFixedPoint.getInstance: TFixedPoint;
-begin
-        Exit(TFixedPoint.instance);
-end;
-    
+  recursive function FixedPoint_jm_toFixed_1(this, j_val) result(jresult)
+    class(FixedPoint), target :: this
+    real(8), value :: j_val
+    integer(4) :: jresult
+        jresult = JR_d2i(real(((j_val * 65536.0d0)), 8))
+        return
+  end function
 
-function TFixedPoint.toFixed(val: Double): Integer;
-begin
-        Exit(Integer(Trunc(((val) * (65536.0)))));
-end;
-    
+  recursive function FixedPoint_jm_toFixed_1b(this, j_val) result(jresult)
+    class(FixedPoint), target :: this
+    real(4), value :: j_val
+    integer(4) :: jresult
+        jresult = JR_d2i(real(((j_val * 65536.0)), 8))
+        return
+  end function
 
-function TFixedPoint.toFixed(val: Single): Integer;
-begin
-        Exit(Integer(Trunc(((val) * (65536.0)))));
-end;
-    
+  recursive function FixedPoint_jm_mul_2(this, j_a, j_b) result(jresult)
+    class(FixedPoint), target :: this
+    integer(4), value :: j_a
+    integer(4), value :: j_b
+    integer(4) :: jresult
+        jresult = JR_l2i((shifta(((int(j_a, 8) * int(j_b, 8))), iand(16, 63))))
+        return
+  end function
 
-function TFixedPoint.mul(a: Integer; b: Integer): Integer;
-begin
-        Exit(Integer((TJava.SignedRightShift(((Int64(a)) * (Int64(b))), 16))));
-end;
-    
+  recursive function FixedPoint_jm_div_2(this, j_a, j_b) result(jresult)
+    class(FixedPoint), target :: this
+    integer(4), value :: j_a
+    integer(4), value :: j_b
+    integer(4) :: jresult
+        jresult = JR_l2i((((shiftl((int(j_a, 8)), iand(16, 63))) / int(j_b, 8))))
+        return
+  end function
 
-function TFixedPoint.div_(a: Integer; b: Integer): Integer;
-begin
-        Exit(Integer((((((Int64(a))) shl (16))) div (Int64(b)))));
-end;
-    
-
-function TFixedPoint.toInt(fixed: Integer): Integer;
-begin
-        Exit(TJava.SignedRightShift(fixed, 16));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TFixedPoint.instance := TFixedPoint.Create();
-  {AB:END}
-
-end.
+  recursive function FixedPoint_jm_toInt_1(this, j_fixed) result(jresult)
+    class(FixedPoint), target :: this
+    integer(4), value :: j_fixed
+    integer(4) :: jresult
+        jresult = shifta(j_fixed, iand(16, 31))
+        return
+  end function
+end module FixedPoint_m
 

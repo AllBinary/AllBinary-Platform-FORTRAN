@@ -1,71 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package taghelpers
+module StoreTagWorkFlowHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use HelperFactory_m
+  use LicensingException_m
+  use TagHelperFactoryInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package taghelpers
-unit StoreTagWorkFlowHelperFactory;
+  type, extends(TagHelperFactoryInterface) :: StoreTagWorkFlowHelperFactory
+  contains
+    procedure :: jm_getInstance_2 => StoreTagWorkFlowHelperFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: StoreTagWorkFlowHelperFactory_jcell_CLASSNAME
+  logical, save :: StoreTagWorkFlowHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: StoreTagWorkFlowHelperFactory_jcell_FACTORYNAME
+  logical, save :: StoreTagWorkFlowHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactoryInterface;
+  function StoreTagWorkFlowHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreTagWorkFlowHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreTagWorkFlowHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStoreTagWorkFlowHelperFactory = class(TInterfacedObject, ITagHelperFactoryInterface)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
+  function StoreTagWorkFlowHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. StoreTagWorkFlowHelperFactory_jset_CLASSNAME) then
+      StoreTagWorkFlowHelperFactory_jset_CLASSNAME = .true.
+      StoreTagWorkFlowHelperFactory_jcell_CLASSNAME = 'taghelpers.StoreTagWorkFlowHelper'
+    end if
+    jresult = StoreTagWorkFlowHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  HelperFactory, LicensingException;
+  subroutine StoreTagWorkFlowHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    StoreTagWorkFlowHelperFactory_jset_CLASSNAME = .true.
+    StoreTagWorkFlowHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function StoreTagWorkFlowHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. StoreTagWorkFlowHelperFactory_jset_FACTORYNAME) then
+      StoreTagWorkFlowHelperFactory_jset_FACTORYNAME = .true.
+      StoreTagWorkFlowHelperFactory_jcell_FACTORYNAME = 'taghelpers.StoreTagWorkFlowHelperFactory'
+    end if
+    jresult = StoreTagWorkFlowHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
+  subroutine StoreTagWorkFlowHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    StoreTagWorkFlowHelperFactory_jset_FACTORYNAME = .true.
+    StoreTagWorkFlowHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-function TStoreTagWorkFlowHelperFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function StoreTagWorkFlowHelperFactory_jnew_0() result(this)
+    class(StoreTagWorkFlowHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreTagWorkFlowHelperFactory'
+        continue
+  end function
 
-constructor TStoreTagWorkFlowHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws Exception, LicensingException
-function TStoreTagWorkFlowHelperFactory.getInstance(propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TStoreTagWorkFlowHelperFactory.FACTORYNAME, TStoreTagWorkFlowHelperFactory.CLASSNAME, propertiesHashMap, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TStoreTagWorkFlowHelperFactory.CLASSNAME := 'taghelpers.StoreTagWorkFlowHelper';
-  TStoreTagWorkFlowHelperFactory.FACTORYNAME := 'taghelpers.StoreTagWorkFlowHelperFactory';
-  {AB:END}
-
-end.
+  recursive function StoreTagWorkFlowHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(StoreTagWorkFlowHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(StoreTagWorkFlowHelperFactory_jstatic_FACTORYNAME(), StoreTagWorkFlowHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module StoreTagWorkFlowHelperFactory_m
 

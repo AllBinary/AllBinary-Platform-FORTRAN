@@ -121,6 +121,7 @@ contains
     class(StringMaker), pointer :: jtemp6
     class(StringMaker), pointer :: jtemp7
     class(StringUtil), pointer :: jtemp8
+    logical :: jsc_N77268
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -128,9 +129,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         if (J2MEUtil_jm_isHTML_0()) then
-            if (((j_type == DemoCanvas_jstatic_TYPE()) .or. (j_type == AllBinaryGameCanvas_jstatic_TYPE()))) then
+            jsc_N77268 = (j_type == DemoCanvas_jstatic_TYPE())
+            if (.not. jsc_N77268) then
+                jsc_N77268 = (j_type == AllBinaryGameCanvas_jstatic_TYPE())
+            end if
+            if (jsc_N77268) then
                 j_demoGameSingleThreadStartRunnable => RunnableCanvasSingleThreadStartRunnable_jnew_1(RunnableCanvas_jcast(j_runnable))
                 jtemp8 => StringUtil_jm_getInstance_0()
                 jtemp7 => StringMaker_jnew_0()
@@ -165,6 +171,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_thread%jm_start_0()
   end subroutine
 end module ThreadFactoryUtil_m

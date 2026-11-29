@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.form
 module ABCustomForm_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use ABCustomItem_m
   use LogUtil_m

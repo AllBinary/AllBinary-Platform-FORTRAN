@@ -1,66 +1,72 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.log.config
+module LogConfigsData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.log.config
-unit LogConfigsData;
+  type, extends(JObject) :: LogConfigsData
+    character(len=:), allocatable :: f_NAME
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(LogConfigsData), pointer, save :: LogConfigsData_jcell_instance => null()
+  logical, save :: LogConfigsData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function LogConfigsData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LogConfigsData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LogConfigsData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TLogConfigsData = class(TObject)
-  public
-    NAME: string;
-    class var instance: TLogConfigsData;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TLogConfigsData; static;
-  end;
+  function LogConfigsData_jstatic_instance() result(jresult)
+    class(LogConfigsData), pointer :: jresult
+    if (.not. LogConfigsData_jset_instance) then
+      LogConfigsData_jset_instance = .true.
+      LogConfigsData_jcell_instance => LogConfigsData_jnew_0()
+    end if
+    jresult => LogConfigsData_jcell_instance
+  end function
 
-implementation
+  subroutine LogConfigsData_jsetstatic_instance(jvalue)
+    class(LogConfigsData), target, optional :: jvalue
+    LogConfigsData_jset_instance = .true.
+    if (present(jvalue)) then
+      LogConfigsData_jcell_instance => jvalue
+    else
+      LogConfigsData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function LogConfigsData_jnew_0() result(this)
+    class(LogConfigsData), pointer :: this
+    allocate(this)
+    this%jclass = 'LogConfigsData'
+    this%f_NAME = ''
+    this%f_NAME = 'LOG_CONFIGS_NAME'
+  end function
 
-procedure TLogConfigsData.InitFields;
-begin
-  Self.NAME := 'LOG_CONFIGS_NAME';
-end;
-
-constructor TLogConfigsData.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TLogConfigsData.getInstance: TLogConfigsData;
-begin
-        Exit(TLogConfigsData.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLogConfigsData.instance := TLogConfigsData.Create();
-  {AB:END}
-
-end.
+  recursive function LogConfigsData_jm_getInstance_0() result(jresult)
+    class(LogConfigsData), pointer :: jresult
+        jresult => LogConfigsData_jstatic_instance()
+        return
+  end function
+end module LogConfigsData_m
 

@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_inputMappingEventListenerInterface => InputMappingEventListenerInterface_jcast(j_eventListenerInterface)
         call j_inputMappingEventListenerInterface%jm_onInputMappingEvent_1(InputMappingEvent_jcast(j_eventObject))
   end subroutine

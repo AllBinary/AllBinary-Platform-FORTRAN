@@ -1,273 +1,351 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file.path
+module AbPathUtilOld_m
+  use JR_m
+  use LogUtil_m
+  use FilePathData_m
+  use AbFilePath_m
+  use AbPath_m
+  use AbPathData_m
+  use StringUtil_m
+  use StringValidationUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file.path
-unit AbPathUtilOld;
+  type, extends(JObject) :: AbPathUtilOld
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(AbPathData), pointer :: f_abPathData => null()
+    class(FilePathData), pointer :: f_filePathData => null()
+  contains
+    procedure :: jm_getExtension_1 => AbPathUtilOld_jm_getExtension_1
+    procedure :: jm_getExtension_1b => AbPathUtilOld_jm_getExtension_1b
+    procedure :: jm_getExtension_1c => AbPathUtilOld_jm_getExtension_1c
+    procedure :: jm_getWithoutExtension_1 => AbPathUtilOld_jm_getWithoutExtension_1
+    procedure :: jm_getWithoutExtension_1b => AbPathUtilOld_jm_getWithoutExtension_1b
+    procedure :: jm_getWithoutExtension_1c => AbPathUtilOld_jm_getWithoutExtension_1c
+    procedure :: jm_isValid_1 => AbPathUtilOld_jm_isValid_1
+    procedure :: jm_isValidStart_1 => AbPathUtilOld_jm_isValidStart_1
+    procedure :: jm_isValidEnd_1 => AbPathUtilOld_jm_isValidEnd_1
+    procedure :: jm_adjustStart_1 => AbPathUtilOld_jm_adjustStart_1
+    procedure :: jm_adjustEnd_1 => AbPathUtilOld_jm_adjustEnd_1
+    procedure :: jm_adjust_1 => AbPathUtilOld_jm_adjust_1
+    procedure :: jm_getNameFromPath_1 => AbPathUtilOld_jm_getNameFromPath_1
+    procedure :: jm_removeNameFromPath_1 => AbPathUtilOld_jm_removeNameFromPath_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AbPathUtilOld), pointer, save :: AbPathUtilOld_jcell_instance => null()
+  logical, save :: AbPathUtilOld_jset_instance = .false.
+  integer(4), save :: AbPathUtilOld_jcell_MIN
+  logical, save :: AbPathUtilOld_jset_MIN = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, FilePathData, AbFilePath, AbPath, AbPathData;
+  function AbPathUtilOld_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbPathUtilOld), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbPathUtilOld)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // Used to correct user input for paths
-  TAbPathUtilOld = class(TObject)
-  public
-    logUtil: TLogUtil;
-    abPathData: TAbPathData;
-    filePathData: TFilePathData;
-    class var instance: TAbPathUtilOld;
-    class var MIN: Integer;
-    procedure InitFields;
-        class function getInstance: TAbPathUtilOld; static;
-        constructor Create;
-        function getExtension(abFilePath_: TAbFilePath): string; overload; virtual;
-        function getExtension(abPath_: TAbPath): string; overload; virtual;
-        function getExtension(filePath: string): string; overload; virtual;
-        function getWithoutExtension(abFilePath_: TAbFilePath): string; overload; virtual;
-        function getWithoutExtension(abPath_: TAbPath): string; overload; virtual;
-        function getWithoutExtension(filePath: string): string; overload; virtual;
-        function isValid(path: string): Boolean; virtual;
-        function isValidStart(path: string): Boolean;
-        function isValidEnd(path: string): Boolean;
-        function adjustStart(path: string): string; virtual;
-        function adjustEnd(path: string): string; virtual;
-        function adjust(path: string): string; virtual;
-        function getNameFromPath(categoryPath: string): string; virtual;
-        function removeNameFromPath(categoryPath: string): TAbPath; virtual;
-  end;
+  function AbPathUtilOld_jstatic_instance() result(jresult)
+    class(AbPathUtilOld), pointer :: jresult
+    if (.not. AbPathUtilOld_jset_instance) then
+      AbPathUtilOld_jset_instance = .true.
+      AbPathUtilOld_jcell_instance => AbPathUtilOld_jnew_0()
+    end if
+    jresult => AbPathUtilOld_jcell_instance
+  end function
 
-implementation
-uses
-  StringUtil;
+  subroutine AbPathUtilOld_jsetstatic_instance(jvalue)
+    class(AbPathUtilOld), target, optional :: jvalue
+    AbPathUtilOld_jset_instance = .true.
+    if (present(jvalue)) then
+      AbPathUtilOld_jcell_instance => jvalue
+    else
+      AbPathUtilOld_jcell_instance => null()
+    end if
+  end subroutine
 
+  function AbPathUtilOld_jstatic_MIN() result(jresult)
+    integer(4) :: jresult
+    if (.not. AbPathUtilOld_jset_MIN) then
+      AbPathUtilOld_jset_MIN = .true.
+      AbPathUtilOld_jcell_MIN = 4
+    end if
+    jresult = AbPathUtilOld_jcell_MIN
+  end function
 
-{AB:CODE}
+  subroutine AbPathUtilOld_jsetstatic_MIN(jvalue)
+    integer(4), value :: jvalue
+    AbPathUtilOld_jset_MIN = .true.
+    AbPathUtilOld_jcell_MIN = jvalue
+  end subroutine
 
-procedure TAbPathUtilOld.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.abPathData := TAbPathData.getInstance();
-  Self.filePathData := TFilePathData.getInstance();
-end;
-    
+  recursive function AbPathUtilOld_jnew_0() result(this)
+    class(AbPathUtilOld), pointer :: this
+    allocate(this)
+    this%jclass = 'AbPathUtilOld'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_abPathData => AbPathData_jm_getInstance_0()
+    this%f_filePathData => FilePathData_jm_getInstance_0()
+        continue
+  end function
 
-class function TAbPathUtilOld.getInstance: TAbPathUtilOld;
-begin
-        Exit(TAbPathUtilOld.instance);
-end;
-    
+  recursive function AbPathUtilOld_jm_getInstance_0() result(jresult)
+    class(AbPathUtilOld), pointer :: jresult
+        jresult => AbPathUtilOld_jstatic_instance()
+        return
+  end function
 
-constructor TAbPathUtilOld.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function AbPathUtilOld_jm_getExtension_1(this, j_abFilePath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    class(AbFilePath), target, optional :: j_abFilePath
+    character(len=:), allocatable :: jresult
+        jresult = this%jm_getExtension_1c(j_abFilePath%jm_toString_0())
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getExtension(abFilePath_: TAbFilePath): string;
-begin
-        Exit(Self.getExtension(abFilePath_.toString()));
-end;
-    
+  recursive function AbPathUtilOld_jm_getExtension_1b(this, j_abPath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    class(AbPath), target, optional :: j_abPath
+    character(len=:), allocatable :: jresult
+        jresult = this%jm_getExtension_1c(j_abPath%jm_toString_0())
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getExtension(abPath_: TAbPath): string;
-begin
-        Exit(Self.getExtension(abPath_.toString()));
-end;
-    
+  recursive function AbPathUtilOld_jm_getExtension_1c(this, j_filePath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_filePath
+    character(len=:), allocatable :: jresult
+    integer(4) :: j_beginIndex
+    character(len=:), allocatable :: j_extension
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((len(j_filePath) < AbPathUtilOld_jstatic_MIN())) then
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        j_beginIndex = (len(j_filePath) - AbPathUtilOld_jstatic_MIN())
+        j_extension = JR_substring(j_filePath, (j_beginIndex + 1))
+        associate (jstatic_N69453 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N69453%jm_contains_1(jtemp1%f_VIEW)) then
+            call this%f_logUtil%jm_putF_3(('FileExtension: ' // j_extension), this, 'getExtension()')
+        end if
+        end associate
+        jresult = j_extension
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getExtension(filePath: string): string;
-var
-  beginIndex: Integer;
-  extension: string;
-begin
-        if (System.Length(filePath)) < (TAbPathUtilOld.MIN) then begin
-            raise SysUtils.Exception.Create('Could not be a file path since its less that 4 characters');
-        end;
-        beginIndex := (System.Length(filePath)) - (TAbPathUtilOld.MIN);
-        extension := Copy(filePath, ((beginIndex) + (1)) + 1, MaxInt);
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            Self.logUtil.putF('FileExtension: ' + extension, TJava.Box(Self), 'getExtension()');
-        end;
-        Exit(extension);
-end;
-    
+  recursive function AbPathUtilOld_jm_getWithoutExtension_1(this, j_abFilePath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    class(AbFilePath), target, optional :: j_abFilePath
+    character(len=:), allocatable :: jresult
+        jresult = this%jm_getWithoutExtension_1c(j_abFilePath%jm_toString_0())
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getWithoutExtension(abFilePath_: TAbFilePath): string;
-begin
-        Exit(Self.getWithoutExtension(abFilePath_.toString()));
-end;
-    
+  recursive function AbPathUtilOld_jm_getWithoutExtension_1b(this, j_abPath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    class(AbPath), target, optional :: j_abPath
+    character(len=:), allocatable :: jresult
+        jresult = this%jm_getWithoutExtension_1c(j_abPath%jm_toString_0())
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getWithoutExtension(abPath_: TAbPath): string;
-begin
-        Exit(Self.getWithoutExtension(abPath_.toString()));
-end;
-    
+  recursive function AbPathUtilOld_jm_getWithoutExtension_1c(this, j_filePath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_filePath
+    character(len=:), allocatable :: jresult
+    integer(4) :: j_endIndex
+    character(len=:), allocatable :: j_pathWithoutExtension
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((len(j_filePath) < AbPathUtilOld_jstatic_MIN())) then
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        j_endIndex = (len(j_filePath) - AbPathUtilOld_jstatic_MIN())
+        j_pathWithoutExtension = JR_substring(j_filePath, 0, j_endIndex)
+        associate (jstatic_N70021 => LogConfigTypes_jstatic_LOGGING())
+        jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N70021%jm_contains_1(jtemp2%f_VIEW)) then
+            call this%f_logUtil%jm_putF_3(('FileWithoutExtension: ' // j_pathWithoutExtension), this, 'getWithoutExtension()')
+        end if
+        end associate
+        jresult = j_pathWithoutExtension
+        return
+  end function
 
-// throws Exception
-function TAbPathUtilOld.getWithoutExtension(filePath: string): string;
-var
-  endIndex: Integer;
-  pathWithoutExtension: string;
-begin
-        if (System.Length(filePath)) < (TAbPathUtilOld.MIN) then begin
-            raise SysUtils.Exception.Create('Could not be a file path since its less that 4 characters');
-        end;
-        endIndex := (System.Length(filePath)) - (TAbPathUtilOld.MIN);
-        pathWithoutExtension := Copy(filePath, (0) + 1, (endIndex) - (0));
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            Self.logUtil.putF('FileWithoutExtension: ' + pathWithoutExtension, TJava.Box(Self), 'getWithoutExtension()');
-        end;
-        Exit(pathWithoutExtension);
-end;
-    
+  recursive function AbPathUtilOld_jm_isValid_1(this, j_path) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path
+    logical :: jresult
+        if (this%jm_isValidStart_1(j_path)) then
+            if (this%jm_isValidEnd_1(j_path)) then
+                jresult = .true.
+                return
+            end if
+        end if
+        jresult = .false.
+        return
+  end function
 
-function TAbPathUtilOld.isValid(path: string): Boolean;
-begin
-        if Self.isValidStart(path) then begin
-            if Self.isValidEnd(path) then begin
-                Exit(True);
-            end;
-        end;
-        Exit(False);
-end;
-    
+  recursive function AbPathUtilOld_jm_isValidStart_1(this, j_path) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path
+    logical :: jresult
+        if ((JR_charAt(j_path, 0) == this%f_abPathData%f_SEPARATORCHAR)) then
+            jresult = .true.
+            return
+        else
+            jresult = .false.
+            return
+        end if
+  end function
 
-function TAbPathUtilOld.isValidStart(path: string): Boolean;
-begin
-        if (path[(0) + 1]) = (Self.abPathData.SEPARATORCHAR) then begin
-            Exit(True);
-        end else begin
-            Exit(False);
-        end;
-end;
-    
+  recursive function AbPathUtilOld_jm_isValidEnd_1(this, j_path) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path
+    logical :: jresult
+    class(StringValidationUtil), pointer :: jtemp3
+        jtemp3 => StringValidationUtil_jm_getInstance_0()
+        if (jtemp3%jm_isEmpty_1(j_path)) then
+            jresult = .false.
+            return
+        end if
+        if ((JR_charAt(j_path, (len(j_path) - 1)) == this%f_abPathData%f_SEPARATORCHAR)) then
+            jresult = .true.
+            return
+        else
+            jresult = .false.
+            return
+        end if
+  end function
 
-function TAbPathUtilOld.isValidEnd(path: string): Boolean;
-begin
-        if (path = '') then begin
-            Exit(False);
-        end;
-        if (path[((System.Length(path)) - (1)) + 1]) = (Self.abPathData.SEPARATORCHAR) then begin
-            Exit(True);
-        end else begin
-            Exit(False);
-        end;
-end;
-    
+  recursive function AbPathUtilOld_jm_adjustStart_1(this, j_path_jin) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
+    character(len=:), allocatable :: jresult
+        j_path = j_path_jin
+        if ((.not. this%jm_isValidStart_1(j_path))) then
+            j_path = (this%f_abPathData%f_SEPARATOR // j_path)
+        end if
+        jresult = j_path
+        return
+  end function
 
-function TAbPathUtilOld.adjustStart(path: string): string;
-begin
-        if not (Self.isValidStart(path)) then begin
-            path := TJava.ToString(Self.abPathData.SEPARATOR) + path;
-        end;
-        Exit(path);
-end;
-    
+  recursive function AbPathUtilOld_jm_adjustEnd_1(this, j_path_jin) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
+    character(len=:), allocatable :: jresult
+        j_path = j_path_jin
+        if ((.not. this%jm_isValidEnd_1(j_path))) then
+            j_path = (j_path // this%f_abPathData%f_SEPARATOR)
+        end if
+        jresult = j_path
+        return
+  end function
 
-function TAbPathUtilOld.adjustEnd(path: string): string;
-begin
-        if not (Self.isValidEnd(path)) then begin
-            path := path + TJava.ToString(Self.abPathData.SEPARATOR);
-        end;
-        Exit(path);
-end;
-    
+  recursive function AbPathUtilOld_jm_adjust_1(this, j_path_jin) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_path_jin
+    character(len=:), allocatable :: j_path
+    character(len=:), allocatable :: jresult
+    class(StringValidationUtil), pointer :: jtemp4
+        j_path = j_path_jin
+        jtemp4 => StringValidationUtil_jm_getInstance_0()
+        if (jtemp4%jm_isEmpty_1(j_path)) then
+            jresult = this%f_abPathData%f_SEPARATOR
+            return
+        end if
+        if ((JR_indexOf(j_path, JR_unescape('\\')) >= 0)) then
+            j_path = JR_replace(j_path, 92, this%f_abPathData%f_SEPARATORCHAR)
+        end if
+        jresult = j_path
+        return
+  end function
 
-function TAbPathUtilOld.adjust(path: string): string;
-begin
-        if (path = '') then begin
-            Exit(Self.abPathData.SEPARATOR);
-        end;
-        if ((Pos(TJava.ToString('\'), path) - 1)) >= (0) then begin
-            path := StringReplace(path, '\', Self.abPathData.SEPARATORCHAR, [rfReplaceAll]);
-        end;
-        Exit(path);
-end;
-    
+  recursive function AbPathUtilOld_jm_getNameFromPath_1(this, j_categoryPath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_categoryPath
+    character(len=:), allocatable :: jresult
+    integer(4) :: j_endIndex
+    character(len=:), allocatable :: j_categoryName
+        j_endIndex = JR_lastIndexOf(j_categoryPath, this%f_abPathData%f_SEPARATOR)
+        if ((j_endIndex < 0)) then
+            j_endIndex = JR_lastIndexOf(j_categoryPath, this%f_filePathData%f_SEPARATORCHAR)
+        end if
+        if ((j_endIndex < 0)) then
+            jresult = j_categoryPath
+        return
+        end if
+        if ((len(j_categoryPath) == (j_endIndex + 1))) then
+            j_categoryName = JR_substring(j_categoryPath, 0, j_endIndex)
+            jresult = this%jm_getNameFromPath_1(j_categoryName)
+            return
+        else
+            j_categoryName = JR_substring(j_categoryPath, (j_endIndex + 1))
+            jresult = j_categoryName
+            return
+        end if
+  end function
 
-function TAbPathUtilOld.getNameFromPath(categoryPath: string): string;
-var
-  endIndex: Integer;
-  categoryName: string;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        endIndex := (RPos(TJava.ToString(Self.abPathData.SEPARATOR), categoryPath) - 1);
-        if (endIndex) < (0) then begin
-            endIndex := (RPos(TJava.ToString(Self.filePathData.SEPARATORCHAR), categoryPath) - 1);
-        end;
-        if (endIndex) < (0) then begin
-            Exit(categoryPath);
-        end;
-        if (System.Length(categoryPath)) = ((endIndex) + (1)) then begin
-            categoryName := Copy(categoryPath, (0) + 1, (endIndex) - (0));
-            Exit(Self.getNameFromPath(categoryName));
-        end else begin
-            categoryName := Copy(categoryPath, ((endIndex) + (1)) + 1, MaxInt);
-            Exit(categoryName);
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
-
-// throws Exception
-function TAbPathUtilOld.removeNameFromPath(categoryPath: string): TAbPath;
-var
-  endIndex: Integer;
-  categoryName: string;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        endIndex := (RPos(TJava.ToString(Self.abPathData.SEPARATOR), categoryPath) - 1);
-        if (endIndex) < (0) then begin
-            endIndex := (RPos(TJava.ToString(Self.filePathData.SEPARATORCHAR), categoryPath) - 1);
-        end;
-        if (endIndex) < (0) then begin
-            Exit(TAbPath.createAbPath());
-        end;
-        if (System.Length(categoryPath)) = ((endIndex) + (1)) then begin
-            Exit(Self.removeNameFromPath(Copy(categoryPath, (0) + 1, ((endIndex) - (1)) - (0))));
-        end else begin
-            categoryName := Copy(categoryPath, (0) + 1, (endIndex) - (0));
-            Exit(TAbPath.Create(categoryName, TStringUtil.getInstance().EMPTY_STRING));
-        end;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAbPathUtilOld.instance := TAbPathUtilOld.Create();
-  TAbPathUtilOld.MIN := 4;
-  {AB:END}
-
-end.
+  recursive function AbPathUtilOld_jm_removeNameFromPath_1(this, j_categoryPath) result(jresult)
+    class(AbPathUtilOld), target :: this
+    character(len=*), intent(in) :: j_categoryPath
+    class(AbPath), pointer :: jresult
+    integer(4) :: j_endIndex
+    character(len=:), allocatable :: j_categoryName
+    class(StringUtil), pointer :: jtemp5
+        j_endIndex = JR_lastIndexOf(j_categoryPath, this%f_abPathData%f_SEPARATOR)
+        if ((j_endIndex < 0)) then
+            j_endIndex = JR_lastIndexOf(j_categoryPath, this%f_filePathData%f_SEPARATORCHAR)
+        end if
+        if ((j_endIndex < 0)) then
+            jresult => AbPath_jm_createAbPath_0()
+            return
+        end if
+        if ((len(j_categoryPath) == (j_endIndex + 1))) then
+            jresult => this%jm_removeNameFromPath_1(JR_substring(j_categoryPath, 0, (j_endIndex - 1)))
+            return
+        else
+            j_categoryName = JR_substring(j_categoryPath, 0, j_endIndex)
+            jtemp5 => StringUtil_jm_getInstance_0()
+            jresult => AbPath_jnew_2(j_categoryName, jtemp5%f_EMPTY_STRING)
+            return
+        end if
+  end function
+end module AbPathUtilOld_m
 

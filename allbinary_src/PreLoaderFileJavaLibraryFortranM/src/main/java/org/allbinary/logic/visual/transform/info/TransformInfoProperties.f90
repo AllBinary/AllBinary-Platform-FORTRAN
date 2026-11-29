@@ -1,151 +1,156 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info
+module TransformInfoProperties_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info
-unit TransformInfoProperties;
+  type, extends(JObject) :: TransformInfoProperties
+    character(len=:), allocatable :: f_name
+    character(len=:), allocatable :: f_label
+    character(len=:), allocatable :: f_description
+    character(len=:), allocatable :: f_objectFileName
+    character(len=:), allocatable :: f_objectConfigFileName
+    character(len=:), allocatable :: f_templateFileName
+  contains
+    procedure :: jm_setName_1 => TransformInfoProperties_jm_setName_1
+    procedure :: jm_setDescription_1 => TransformInfoProperties_jm_setDescription_1
+    procedure :: jm_setViewFile_1 => TransformInfoProperties_jm_setViewFile_1
+    procedure :: jm_setTemplateFile_1 => TransformInfoProperties_jm_setTemplateFile_1
+    procedure :: jm_setObjectConfigFile_1 => TransformInfoProperties_jm_setObjectConfigFile_1
+    procedure :: jm_getName_0 => TransformInfoProperties_jm_getName_0
+    procedure :: jm_getLabel_0 => TransformInfoProperties_jm_getLabel_0
+    procedure :: jm_getDescription_0 => TransformInfoProperties_jm_getDescription_0
+    procedure :: jm_getViewFile_0 => TransformInfoProperties_jm_getViewFile_0
+    procedure :: jm_getTemplateFile_0 => TransformInfoProperties_jm_getTemplateFile_0
+    procedure :: jm_getObjectConfigFile_0 => TransformInfoProperties_jm_getObjectConfigFile_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function TransformInfoProperties_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoProperties), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoProperties)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformInfoProperties = class(TObject)
-  public
-    name: string;
-    label_: string;
-    description: string;
-    objectFileName: string;
-    objectConfigFileName: string;
-    templateFileName: string;
-    procedure InitFields;
-        constructor Create(name: string; label_: string; description: string; objectFileName: string; objectConfigFileName: string; templateFileName: string);
-        procedure setName(value: string); virtual;
-        procedure setDescription(value: string); virtual;
-        procedure setViewFile(value: string); virtual;
-        procedure setTemplateFile(value: string); virtual;
-        procedure setObjectConfigFile(value: string); virtual;
-        function getName: string; virtual;
-        function getLabel: string; virtual;
-        function getDescription: string; virtual;
-        function getViewFile: string; virtual;
-        function getTemplateFile: string; virtual;
-        function getObjectConfigFile: string; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TTransformInfoProperties.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-end;
+  recursive function TransformInfoProperties_jnew_6(j_name, j_label, j_description, j_objectFileName, j_objectConfigFileName, j_templateFileName) result(this)
+    character(len=*), intent(in) :: j_name
+    character(len=*), intent(in) :: j_label
+    character(len=*), intent(in) :: j_description
+    character(len=*), intent(in) :: j_objectFileName
+    character(len=*), intent(in) :: j_objectConfigFileName
+    character(len=*), intent(in) :: j_templateFileName
+    class(TransformInfoProperties), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoProperties'
+    this%f_name = ''
+    this%f_label = ''
+    this%f_description = ''
+    this%f_objectFileName = ''
+    this%f_objectConfigFileName = ''
+    this%f_templateFileName = ''
     
-
-constructor TTransformInfoProperties.Create(name: string; label_: string; description: string; objectFileName: string; objectConfigFileName: string; templateFileName: string);
-begin
-    inherited Create;
-    InitFields;
-        Self.name := name;
-        Self.label_ := label_;
-        Self.description := description;
-        Self.objectFileName := objectFileName;
-        Self.templateFileName := templateFileName;
-        Self.objectConfigFileName := objectConfigFileName;
-end;
     
-
-procedure TTransformInfoProperties.setName(value: string);
-begin
-        Self.name := value;
-end;
     
-
-procedure TTransformInfoProperties.setDescription(value: string);
-begin
-        Self.description := value;
-end;
     
-
-procedure TTransformInfoProperties.setViewFile(value: string);
-begin
-        Self.objectFileName := value;
-end;
     
-
-procedure TTransformInfoProperties.setTemplateFile(value: string);
-begin
-        Self.templateFileName := value;
-end;
     
+        this%f_name = j_name
+        this%f_label = j_label
+        this%f_description = j_description
+        this%f_objectFileName = j_objectFileName
+        this%f_templateFileName = j_templateFileName
+        this%f_objectConfigFileName = j_objectConfigFileName
+  end function
 
-procedure TTransformInfoProperties.setObjectConfigFile(value: string);
-begin
-        Self.objectConfigFileName := value;
-end;
-    
+  recursive subroutine TransformInfoProperties_jm_setName_1(this, j_value)
+    class(TransformInfoProperties), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_name = j_value
+  end subroutine
 
-function TTransformInfoProperties.getName: string;
-begin
-        Exit(Self.name);
-end;
-    
+  recursive subroutine TransformInfoProperties_jm_setDescription_1(this, j_value)
+    class(TransformInfoProperties), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_description = j_value
+  end subroutine
 
-function TTransformInfoProperties.getLabel: string;
-begin
-        Exit(Self.label_);
-end;
-    
+  recursive subroutine TransformInfoProperties_jm_setViewFile_1(this, j_value)
+    class(TransformInfoProperties), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_objectFileName = j_value
+  end subroutine
 
-function TTransformInfoProperties.getDescription: string;
-begin
-        Exit(Self.description);
-end;
-    
+  recursive subroutine TransformInfoProperties_jm_setTemplateFile_1(this, j_value)
+    class(TransformInfoProperties), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_templateFileName = j_value
+  end subroutine
 
-function TTransformInfoProperties.getViewFile: string;
-begin
-        Exit(Self.objectFileName);
-end;
-    
+  recursive subroutine TransformInfoProperties_jm_setObjectConfigFile_1(this, j_value)
+    class(TransformInfoProperties), target :: this
+    character(len=*), intent(in) :: j_value
+        this%f_objectConfigFileName = j_value
+  end subroutine
 
-function TTransformInfoProperties.getTemplateFile: string;
-begin
-        Exit(Self.templateFileName);
-end;
-    
+  recursive function TransformInfoProperties_jm_getName_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_name
+        return
+  end function
 
-function TTransformInfoProperties.getObjectConfigFile: string;
-begin
-        Exit(Self.objectConfigFileName);
-end;
+  recursive function TransformInfoProperties_jm_getLabel_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_label
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function TransformInfoProperties_jm_getDescription_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_description
+        return
+  end function
 
-end.
+  recursive function TransformInfoProperties_jm_getViewFile_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_objectFileName
+        return
+  end function
+
+  recursive function TransformInfoProperties_jm_getTemplateFile_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_templateFileName
+        return
+  end function
+
+  recursive function TransformInfoProperties_jm_getObjectConfigFile_0(this) result(jresult)
+    class(TransformInfoProperties), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_objectConfigFileName
+        return
+  end function
+end module TransformInfoProperties_m
 

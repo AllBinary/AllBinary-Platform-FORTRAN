@@ -191,6 +191,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringMaker => StringMaker_jnew_0()
         j_angleFactory => AngleFactory_jm_getInstance_0()
         j_index = 0

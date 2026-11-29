@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module ImageArrayRotationAnimationInfo_m
   use JR_m
+  use Image_m
   use AngleInfo_m
   implicit none
 

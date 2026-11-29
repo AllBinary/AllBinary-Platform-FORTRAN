@@ -1,85 +1,77 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.color
+module ColorCacheFactory_m
+  use JR_m
+  use LogUtil_m
+  use AutomaticCacheInterface_m
+  use AutomaticCacheInterfaceFactory_m
+  use CachePolicyFactory_m
+  use CacheTypeFactory_m
+  use CommonStrings_m
+  use ColorCacheableFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.color
-unit ColorCacheFactory;
+  type, extends(JObject) :: ColorCacheFactory
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AutomaticCacheInterface), pointer, save :: ColorCacheFactory_jcell_cacheInterface => null()
+  logical, save :: ColorCacheFactory_jset_cacheInterface = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AutomaticCacheInterface;
+  function ColorCacheFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ColorCacheFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ColorCacheFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TColorCacheFactory = class(TObject)
-  public
-    class var cacheInterface: IAutomaticCacheInterface;
-    class procedure StaticInitializer; static;
-        constructor Create;
-        class function getInstance: IAutomaticCacheInterface; static;
-  end;
+  function ColorCacheFactory_jstatic_cacheInterface() result(jresult)
+    class(AutomaticCacheInterface), pointer :: jresult
+    if (.not. ColorCacheFactory_jset_cacheInterface) then
+      ColorCacheFactory_jset_cacheInterface = .true.
+      ColorCacheFactory_jcell_cacheInterface => null()
+    end if
+    jresult => ColorCacheFactory_jcell_cacheInterface
+  end function
 
-implementation
-uses
-  ColorCacheableFactory, LogUtil, AutomaticCacheInterfaceFactory, CachePolicyFactory, CacheTypeFactory, CommonStrings;
+  subroutine ColorCacheFactory_jsetstatic_cacheInterface(jvalue)
+    class(AutomaticCacheInterface), target, optional :: jvalue
+    ColorCacheFactory_jset_cacheInterface = .true.
+    if (present(jvalue)) then
+      ColorCacheFactory_jcell_cacheInterface => jvalue
+    else
+      ColorCacheFactory_jcell_cacheInterface => null()
+    end if
+  end subroutine
 
+  recursive function ColorCacheFactory_jnew_0() result(this)
+    class(ColorCacheFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'ColorCacheFactory'
+        continue
+  end function
 
-{AB:CODE}
-    
-
-class procedure TColorCacheFactory.StaticInitializer;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  STATIC_BLOCK: string;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        STATIC_BLOCK := 'Static Block';
-        try
-            logUtil_.putF(commonStrings_.START, TJava.Box(TColorCacheFactory), STATIC_BLOCK);
-            TColorCacheFactory.cacheInterface := TAutomaticCacheInterfaceFactory.getInstance(TColorCacheableFactory.Create(), TCacheTypeFactory.getInstance().CACHE, TCachePolicyFactory.getInstance().THIRTY_MINUTES_TEN_THOUSAND_MAX);
-            logUtil_.putF(commonStrings_.END_, TJava.Box(TColorCacheFactory), STATIC_BLOCK);
-        except
-            on e: SysUtils.Exception do begin
-            logUtil_.put(commonStrings_.EXCEPTION, TJava.Box(TColorCacheFactory), STATIC_BLOCK, TJava.Box(e));
-            end;
-        end;
-end;
-    
-
-constructor TColorCacheFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TColorCacheFactory.getInstance: IAutomaticCacheInterface;
-begin
-        Exit(TColorCacheFactory.cacheInterface);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TColorCacheFactory.cacheInterface := nil;
-  TColorCacheFactory.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function ColorCacheFactory_jm_getInstance_0() result(jresult)
+    class(AutomaticCacheInterface), pointer :: jresult
+        jresult => ColorCacheFactory_jstatic_cacheInterface()
+        return
+  end function
+end module ColorCacheFactory_m
 

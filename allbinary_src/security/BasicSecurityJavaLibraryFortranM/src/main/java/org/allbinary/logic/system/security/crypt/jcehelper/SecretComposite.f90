@@ -14,6 +14,8 @@
 ! package org.allbinary.logic.system.security.crypt.jcehelper
 module SecretComposite_m
   use JR_m
+  use Cipher_m
+  use SecretKey_m
   use ByteUtil_m
   use BaseSecretComposite_m
   implicit none
@@ -70,6 +72,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_array = this%jm_mutilate_1(j_array)
         call this%f_cipher%jm_init_2(Cipher_jstatic_ENCRYPT_MODE(), this%f_secretKey)
         jresult = this%f_cipher%jm_doFinal_1(j_array)
@@ -87,6 +90,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_cipher%jm_init_2(Cipher_jstatic_DECRYPT_MODE(), this%f_secretKey)
         jresult = this%jm_mutilate_1(this%f_cipher%jm_doFinal_1(j_array))
         return

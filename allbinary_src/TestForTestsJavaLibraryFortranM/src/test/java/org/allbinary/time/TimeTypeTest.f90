@@ -1,196 +1,233 @@
-// Generated Code Do Not Modify
-// package org.allbinary.time
-unit TimeTypeTest;
+! Generated Code Do Not Modify
+! package org.allbinary.time
+module TimeTypeTest_m
+  use JR_m
+  use Calendar_m
+  use Assertions_m
+  use TimeTypeUtil_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
-
-type
-  {AB:TYPES}
-  TTestableTimeTypeUtil = class(TTimeTypeUtil)
-  public
-    hour: Integer;
-    procedure InitFields;
-        constructor Create(hour: Integer);
-        function getHourOfDay: Integer; override;
-  end;
-  TTimeTypeTest = class(TObject)
-  public
-    constructor Create;
-        class function millisForHourLocal(hour: Integer): Int64; static;
-        procedure isNight_returnsTrue_for_hours_less_than_6; virtual;
-        procedure isNight_returnsTrue_for_hours_greater_than_18; virtual;
-        procedure isNight_returnsFalse_for_boundary_hours_6_and_18; virtual;
-        procedure getNightOrDay_returns_expected_label; virtual;
-        procedure getHourOfDay_long_converts_epoch_to_local_hour; virtual;
-        procedure isNight_long_expected_ranges; virtual;
-        procedure getNightOrDay_long_consistency; virtual;
-        procedure boundaries_day_for_long_based_api; virtual;
-        procedure constants_accessible_and_stable; virtual;
-        procedure getInstance_returns_same_singleton; virtual;
-  end;
-
-implementation
-uses
-  Assertions, DisplayName, Test;
+  type, extends(JObject) :: TimeTypeTest
+  contains
+    procedure :: jm_isNight_returnsTrue_for_hours_less_than_6_0 => TimeTypeTest_jm_isNight_returnsTrue_for_hours_less_than_6_0
+    procedure :: jm_isNight_returnsTrue_for_hours_greater_than_18_0 => TimeTypeTest_jm_isNight_returnsTrue_for_hours_greater_than_18_0
+    procedure :: jm_isNight_returnsFalse_for_boundary_hours_6_and_18_0 => TimeTypeTest_jm_isNight_returnsFalse_for_boundary_hour_4c8b8940
+    procedure :: jm_getNightOrDay_returns_expected_label_0 => TimeTypeTest_jm_getNightOrDay_returns_expected_label_0
+    procedure :: jm_getHourOfDay_long_converts_epoch_to_local_hour_0 => TimeTypeTest_jm_getHourOfDay_long_converts_epoch_to_lo_713b70bd
+    procedure :: jm_isNight_long_expected_ranges_0 => TimeTypeTest_jm_isNight_long_expected_ranges_0
+    procedure :: jm_getNightOrDay_long_consistency_0 => TimeTypeTest_jm_getNightOrDay_long_consistency_0
+    procedure :: jm_boundaries_day_for_long_based_api_0 => TimeTypeTest_jm_boundaries_day_for_long_based_api_0
+    procedure :: jm_constants_accessible_and_stable_0 => TimeTypeTest_jm_constants_accessible_and_stable_0
+    procedure :: jm_getInstance_returns_same_singleton_0 => TimeTypeTest_jm_getInstance_returns_same_singleton_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TTestableTimeTypeUtil.InitFields;
-begin
-  
-end;
-    
+  function TimeTypeTest_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TimeTypeTest), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TimeTypeTest)
+      jresult => object
+    end select
+  end function
 
-    constructor TTestableTimeTypeUtil.Create(hour: Integer);
-begin
-        inherited Create;
-        InitFields;
-            Self.hour := hour;
-end;
-    
+  function TimeTypeTest_jnew_0() result(this)
+    class(TimeTypeTest), pointer :: this
+    allocate(this)
+    this%jclass = 'TimeTypeTest'
+  end function
 
-    function TTestableTimeTypeUtil.getHourOfDay: Integer;
-begin
-            Exit(Self.hour);
-end;
+  recursive function TimeTypeTest_jm_millisForHourLocal_1(j_hour) result(jresult)
+    integer(4), value :: j_hour
+    integer(8) :: jresult
+    class(Calendar), pointer :: j_cal
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_cal => Calendar_jm_getInstance_0()
+        call j_cal%jm_set_2(Calendar_jstatic_HOUR_OF_DAY(), j_hour)
+        call j_cal%jm_set_2(Calendar_jstatic_MINUTE(), 0)
+        call j_cal%jm_set_2(Calendar_jstatic_SECOND(), 0)
+        call j_cal%jm_set_2(Calendar_jstatic_MILLISECOND(), 0)
+        jresult = j_cal%jm_getTimeInMillis_0()
+        return
+  end function
 
-constructor TTimeTypeTest.Create;
-begin
-  inherited Create;
-end;
-    
+  recursive subroutine TimeTypeTest_jm_isNight_returnsTrue_for_hours_less_than_6_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-class function TTimeTypeTest.millisForHourLocal(hour: Integer): Int64;
-var
-  cal: TCalendar;
-begin
-        cal := TCalendar.getInstance();
-        cal.set_(TCalendar.HOUR_OF_DAY, hour);
-        cal.set_(TCalendar.MINUTE, 0);
-        cal.set_(TCalendar.SECOND, 0);
-        cal.set_(TCalendar.MILLISECOND, 0);
-        Exit(cal.getTimeInMillis());
-end;
-    
+  recursive subroutine TimeTypeTest_jm_isNight_returnsTrue_for_hours_greater_than_18_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-procedure TTimeTypeTest.isNight_returnsTrue_for_hours_less_than_6;
-var
-  util: TTimeTypeUtil;
-  h: Integer;
-begin
-        { Otherwise - statement - ForEachStmt }
-end;
-    
+  recursive subroutine TimeTypeTest_jm_isNight_returnsFalse_for_boundary_hour_4c8b8940(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-procedure TTimeTypeTest.isNight_returnsTrue_for_hours_greater_than_18;
-var
-  util: TTimeTypeUtil;
-  h: Integer;
-begin
-        { Otherwise - statement - ForEachStmt }
-end;
-    
+  recursive subroutine TimeTypeTest_jm_getNightOrDay_returns_expected_label_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_nightUtil
+    class(TimeTypeUtil), pointer :: j_dayUtil
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_nightUtil => TestableTimeTypeUtil_jnew_1(0)
+        call Assertions_jm_assertEquals_2(j_nightUtil%f_NIGHT, j_nightUtil%jm_getNightOrDay_0())
+        j_dayUtil => TestableTimeTypeUtil_jnew_1(12)
+        call Assertions_jm_assertEquals_2(j_dayUtil%f_DAY, j_dayUtil%jm_getNightOrDay_0())
+  end subroutine
 
-procedure TTimeTypeTest.isNight_returnsFalse_for_boundary_hours_6_and_18;
-var
-  util: TTimeTypeUtil;
-  h: Integer;
-begin
-        { Otherwise - statement - ForEachStmt }
-end;
-    
+  recursive subroutine TimeTypeTest_jm_getHourOfDay_long_converts_epoch_to_lo_713b70bd(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(8) :: j_millis
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_util => TimeTypeUtil_jnew_0()
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-procedure TTimeTypeTest.getNightOrDay_returns_expected_label;
-var
-  nightUtil: TTimeTypeUtil;
-  dayUtil: TTimeTypeUtil;
-begin
-        nightUtil := TTestableTimeTypeUtil.Create(0);
-        TAssertions.assertEquals(nightUtil.NIGHT, nightUtil.getNightOrDay());
-        dayUtil := TTestableTimeTypeUtil.Create(12);
-        TAssertions.assertEquals(dayUtil.DAY, dayUtil.getNightOrDay());
-end;
-    
+  recursive subroutine TimeTypeTest_jm_isNight_long_expected_ranges_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(8) :: j_millis
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_util => TimeTypeUtil_jnew_0()
+        continue ! Otherwise - statement - ForEachStmt
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-procedure TTimeTypeTest.getHourOfDay_long_converts_epoch_to_local_hour;
-var
-  util: TTimeTypeUtil;
-  millis: Int64;
-  h: Integer;
-begin
-        util := TTimeTypeUtil.Create();
-        { Otherwise - statement - ForEachStmt }
-end;
-    
+  recursive subroutine TimeTypeTest_jm_getNightOrDay_long_consistency_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(8) :: j_nightMillis
+    integer(8) :: j_dayMillis
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_util => TimeTypeUtil_jnew_0()
+        j_nightMillis = TimeTypeTest_jm_millisForHourLocal_1(0)
+        j_dayMillis = TimeTypeTest_jm_millisForHourLocal_1(12)
+        call Assertions_jm_assertEquals_2(j_util%f_NIGHT, j_util%jm_getNightOrDay_1(j_nightMillis))
+        call Assertions_jm_assertEquals_2(j_util%f_DAY, j_util%jm_getNightOrDay_1(j_dayMillis))
+  end subroutine
 
-procedure TTimeTypeTest.isNight_long_expected_ranges;
-var
-  util: TTimeTypeUtil;
-  millis: Int64;
-  h: Integer;
-begin
-        util := TTimeTypeUtil.Create();
-        { Otherwise - statement - ForEachStmt }
-        { Otherwise - statement - ForEachStmt }
-end;
-    
+  recursive subroutine TimeTypeTest_jm_boundaries_day_for_long_based_api_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    integer(8) :: j_millis
+    integer(4) :: j_h
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_util => TimeTypeUtil_jnew_0()
+        continue ! Otherwise - statement - ForEachStmt
+  end subroutine
 
-procedure TTimeTypeTest.getNightOrDay_long_consistency;
-var
-  util: TTimeTypeUtil;
-  nightMillis: Int64;
-  dayMillis: Int64;
-begin
-        util := TTimeTypeUtil.Create();
-        nightMillis := TTimeTypeTest.millisForHourLocal(0);
-        dayMillis := TTimeTypeTest.millisForHourLocal(12);
-        TAssertions.assertEquals(util.NIGHT, util.getNightOrDay(nightMillis));
-        TAssertions.assertEquals(util.DAY, util.getNightOrDay(dayMillis));
-end;
-    
+  recursive subroutine TimeTypeTest_jm_constants_accessible_and_stable_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_util
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_util => TimeTypeUtil_jnew_0()
+        call Assertions_jm_assertEquals_2('Night', j_util%f_NIGHT)
+        call Assertions_jm_assertEquals_2('Day', j_util%f_DAY)
+  end subroutine
 
-procedure TTimeTypeTest.boundaries_day_for_long_based_api;
-var
-  util: TTimeTypeUtil;
-  millis: Int64;
-  h: Integer;
-begin
-        util := TTimeTypeUtil.Create();
-        { Otherwise - statement - ForEachStmt }
-end;
-    
-
-procedure TTimeTypeTest.constants_accessible_and_stable;
-var
-  util: TTimeTypeUtil;
-begin
-        util := TTimeTypeUtil.Create();
-        TAssertions.assertEquals('Night', util.NIGHT);
-        TAssertions.assertEquals('Day', util.DAY);
-end;
-    
-
-procedure TTimeTypeTest.getInstance_returns_same_singleton;
-var
-  a: TTimeTypeUtil;
-  b: TTimeTypeUtil;
-begin
-        a := TTimeTypeUtil.getInstance();
-        b := TTimeTypeUtil.getInstance();
-        TAssertions.assertSame(a, b);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine TimeTypeTest_jm_getInstance_returns_same_singleton_0(this)
+    class(TimeTypeTest), target :: this
+    class(TimeTypeUtil), pointer :: j_a
+    class(TimeTypeUtil), pointer :: j_b
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_a => TimeTypeUtil_jm_getInstance_0()
+        j_b => TimeTypeUtil_jm_getInstance_0()
+        call Assertions_jm_assertSame_2(j_a, j_b)
+  end subroutine
+end module TimeTypeTest_m
 

@@ -1220,6 +1220,8 @@ contains
     class(PositionStrings), pointer :: jtemp3
     class(CommonSeps), pointer :: jtemp4
     class(PositionStrings), pointer :: jtemp5
+    logical :: jsc_N105399
+    logical :: jsc_N105945
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -1227,6 +1229,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_MAX_VALUE = (int(Integer_jstatic_MAX_VALUE(), 8))
         j_MIN_VALUE = (int(Integer_jstatic_MIN_VALUE(), 8))
         j_ratio = ((j_MAX_VALUE - 1_8))
@@ -1254,7 +1257,11 @@ contains
         else if ((((j_dx < 0) .and. (j_dy <= 0)))) then
             j_index = 270
             do while ((j_index > 180))
-                if (((j_ratio < this%f_noDecimalTan((j_index) + 1)) .and. (j_ratio >= this%f_noDecimalTan(((j_index - 1)) + 1)))) then
+                jsc_N105945 = (j_ratio < this%f_noDecimalTan((j_index) + 1))
+                if (jsc_N105945) then
+                    jsc_N105945 = (j_ratio >= this%f_noDecimalTan(((j_index - 1)) + 1))
+                end if
+                if (jsc_N105945) then
                     jresult = (JR_i16(j_index))
                     return
                 end if
@@ -1277,7 +1284,11 @@ contains
         else if ((((j_dx >= 0) .and. (j_dy >= 0)))) then
             j_index = 90
             do while ((j_index > 0))
-                if (((j_ratio < this%f_noDecimalTan((j_index) + 1)) .and. (j_ratio >= this%f_noDecimalTan(((j_index - 1)) + 1)))) then
+                jsc_N105399 = (j_ratio < this%f_noDecimalTan((j_index) + 1))
+                if (jsc_N105399) then
+                    jsc_N105399 = (j_ratio >= this%f_noDecimalTan(((j_index - 1)) + 1))
+                end if
+                if (jsc_N105399) then
                     jresult = (JR_i16(j_index))
                     return
                 end if
@@ -1352,6 +1363,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'antiTanDebug'
         j_TARGET_ANGLE = ' Targeting angle: '
         j_stringMaker => StringMaker_jnew_0()

@@ -1,141 +1,156 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io
+module AbFileInputStream_m
+  use JR_m
+  use FileInputStream_m
+  use FileNotFoundException_m
+  use IOException_m
+  use InputStream_m
+  use FileChannel_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io
-unit AbFileInputStream;
+  type, extends(InputStream) :: AbFileInputStream
+    class(FileInputStream), pointer :: f_fileInputStream => null()
+  contains
+    procedure :: jm_mark_1 => AbFileInputStream_jm_mark_1
+    procedure :: jm_markSupported_0 => AbFileInputStream_jm_markSupported_0
+    procedure :: jm_reset_0 => AbFileInputStream_jm_reset_0
+    procedure :: jm_available_0 => AbFileInputStream_jm_available_0
+    procedure :: jm_close_0 => AbFileInputStream_jm_close_0
+    procedure :: jm_getChannel_0 => AbFileInputStream_jm_getChannel_0
+    procedure :: jm_read_0 => AbFileInputStream_jm_read_0
+    procedure :: jm_read_1 => AbFileInputStream_jm_read_1
+    procedure :: jm_read_3 => AbFileInputStream_jm_read_3
+    procedure :: jm_skip_1 => AbFileInputStream_jm_skip_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function AbFileInputStream_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbFileInputStream), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbFileInputStream)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAbFileInputStream = class(TInputStream)
-  public
-    fileInputStream: TFileInputStream;
-    procedure InitFields;
-        constructor Create(fileInputStream_: TFileInputStream);
-        procedure mark(readlimit: Integer); override;
-        function markSupported: Boolean; override;
-        procedure reset; override;
-        function available: Integer; override;
-        procedure close; override;
-        function getChannel: TFileChannel; virtual;
-        function read: Integer; overload; override;
-        function read(b: TArray<ShortInt>): Integer; overload; override;
-        function read(buffer: TArray<ShortInt>; offset: Integer; count: Integer): Integer; overload; override;
-        function skip(n: Int64): Int64; override;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TAbFileInputStream.InitFields;
-begin
-  
-end;
+  recursive function AbFileInputStream_jnew_1(j_fileInputStream) result(this)
+    class(FileInputStream), target, optional :: j_fileInputStream
+    class(AbFileInputStream), pointer :: this
+    allocate(this)
+    this%jclass = 'AbFileInputStream'
     
+        this%f_fileInputStream => j_fileInputStream
+  end function
 
-constructor TAbFileInputStream.Create(fileInputStream_: TFileInputStream);
-begin
-    inherited Create;
-    InitFields;
-        Self.fileInputStream := fileInputStream_;
-end;
-    
+  recursive subroutine AbFileInputStream_jm_mark_1(this, j_readlimit)
+    class(AbFileInputStream), target :: this
+    integer(4), value :: j_readlimit
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileInputStream%jm_mark_1(j_readlimit)
+  end subroutine
 
-procedure TAbFileInputStream.mark(readlimit: Integer);
-begin
-        Self.fileInputStream.mark(readlimit);
-end;
-    
+  recursive function AbFileInputStream_jm_markSupported_0(this) result(jresult)
+    class(AbFileInputStream), target :: this
+    logical :: jresult
+        jresult = this%f_fileInputStream%jm_markSupported_0()
+        return
+  end function
 
-function TAbFileInputStream.markSupported: Boolean;
-begin
-        Exit(Self.fileInputStream.markSupported());
-end;
-    
+  recursive subroutine AbFileInputStream_jm_reset_0(this)
+    class(AbFileInputStream), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileInputStream%jm_reset_0()
+  end subroutine
 
-// throws IOException
-procedure TAbFileInputStream.reset;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.fileInputStream.reset();
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function AbFileInputStream_jm_available_0(this) result(jresult)
+    class(AbFileInputStream), target :: this
+    integer(4) :: jresult
+        jresult = this%f_fileInputStream%jm_available_0()
+        return
+  end function
 
-// throws IOException
-function TAbFileInputStream.available: Integer;
-begin
-        Exit(Self.fileInputStream.available());
-end;
-    
+  recursive subroutine AbFileInputStream_jm_close_0(this)
+    class(AbFileInputStream), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileInputStream%jm_close_0()
+  end subroutine
 
-// throws IOException
-procedure TAbFileInputStream.close;
-begin
-        Self.fileInputStream.close();
-end;
-    
+  recursive function AbFileInputStream_jm_getChannel_0(this) result(jresult)
+    class(AbFileInputStream), target :: this
+    class(FileChannel), pointer :: jresult
+        jresult => this%f_fileInputStream%jm_getChannel_0()
+        return
+  end function
 
-function TAbFileInputStream.getChannel: TFileChannel;
-begin
-        Exit(Self.fileInputStream.getChannel());
-end;
-    
+  recursive function AbFileInputStream_jm_read_0(this) result(jresult)
+    class(AbFileInputStream), target :: this
+    integer(4) :: jresult
+        jresult = this%f_fileInputStream%jm_read_0()
+        return
+  end function
 
-// throws IOException
-function TAbFileInputStream.read: Integer;
-begin
-        Exit(Self.fileInputStream.read());
-end;
-    
+  recursive function AbFileInputStream_jm_read_1(this, j_b) result(jresult)
+    class(AbFileInputStream), target :: this
+    integer(4) :: j_b(:)
+    integer(4) :: jresult
+        jresult = this%f_fileInputStream%jm_read_1(j_b)
+        return
+  end function
 
-// throws IOException
-function TAbFileInputStream.read(b: TArray<ShortInt>): Integer;
-begin
-        Exit(Self.fileInputStream.read(b));
-end;
-    
+  recursive function AbFileInputStream_jm_read_3(this, j_b, j_off, j_len) result(jresult)
+    class(AbFileInputStream), target :: this
+    integer(4) :: j_b(:)
+    integer(4), value :: j_off
+    integer(4), value :: j_len
+    integer(4) :: jresult
+        jresult = this%f_fileInputStream%jm_read_3(j_b, j_off, j_len)
+        return
+  end function
 
-// throws IOException
-function TAbFileInputStream.read(buffer: TArray<ShortInt>; offset: Integer; count: Integer): Integer;
-begin
-        Exit(Self.fileInputStream.read(buffer, offset, count));
-end;
-    
-
-// throws IOException
-function TAbFileInputStream.skip(n: Int64): Int64;
-begin
-        Exit(Self.fileInputStream.skip(n));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AbFileInputStream_jm_skip_1(this, j_n) result(jresult)
+    class(AbFileInputStream), target :: this
+    integer(8), value :: j_n
+    integer(8) :: jresult
+        jresult = this%f_fileInputStream%jm_skip_1(j_n)
+        return
+  end function
+end module AbFileInputStream_m
 

@@ -14,6 +14,8 @@
 ! package org.allbinary.media
 module AllBinaryVisualDebugVibration_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use DisplayInfoSingleton_m
   use MyFontProcessor_m
@@ -41,7 +43,7 @@ module AllBinaryVisualDebugVibration_m
   type, extends(UpdateMyFontInterface) :: AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface
     class(AllBinaryVisualDebugVibration), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => AllBinaryVisualDebugVibration_jas_UpdateMyFontInterfac_3f495e54
   end type
 
 
@@ -55,6 +57,8 @@ contains
     select type (object)
     class is (AllBinaryVisualDebugVibration)
       jresult => object
+    class is (AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -66,7 +70,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine AllBinaryVisualDebugVibration_jas_UpdateMyFontInterfac_3f495e54(this, j_graphics)
     class(AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -80,7 +84,7 @@ contains
     this%f_displayInfoSingleton => DisplayInfoSingleton_jm_getInstance_0()
     this%f_timeDelayHelper => TimeDelayHelper_jnew_1(Integer_jstatic_MAX_VALUE())
     this%f_VIBRATING = 'Vibrating'
-    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_myFontProcessor => UpdateMyFontProcessor_jnew_1(AllBinaryVisualDebugVibration_jas_UpdateMyFontInterface_jnew(this))
     this%f_anchor = Anchor_jstatic_TOP_LEFT()
     
   end function
@@ -112,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_timeDelayHelper%jm_isTimeTNT_0()) then
             this%f_timeDelayHelper%f_delay = Integer_jstatic_MAX_VALUE()
             call this%f_myFontProcessor%jm_process_1(j_graphics)

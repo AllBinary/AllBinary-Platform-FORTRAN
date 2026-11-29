@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.font
 module UpdateMyFontInterface_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: UpdateMyFontInterface

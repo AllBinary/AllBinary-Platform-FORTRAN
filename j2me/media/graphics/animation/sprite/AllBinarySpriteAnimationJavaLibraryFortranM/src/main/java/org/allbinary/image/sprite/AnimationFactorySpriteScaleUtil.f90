@@ -14,6 +14,8 @@
 ! package org.allbinary.image.sprite
 module AnimationFactorySpriteScaleUtil_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use SpriteFactory_m
   use OpenGLUtil_m
   use ImageCache_m

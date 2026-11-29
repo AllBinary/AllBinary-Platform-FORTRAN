@@ -108,15 +108,17 @@ contains
         j_nullUtil => NullUtil_jm_getInstance_0()
         jtemp4 => InputFactory_jm_getInstance_0()
         j_size = jtemp4%f_MAX
-        j_index = j_index - 1
-        jtemp6 = j_index
         j_index = this%f_MAX_SOURCES
-        do while ((jtemp6 >= 0))
-            j_index2 = j_index2 - 1
-            jtemp5 = j_index2
+        do
+            j_index = j_index - 1
+        jtemp6 = j_index
+            if (.not. ((jtemp6 >= 0))) exit
             j_index2 = j_size
-            do while ((jtemp5 >= 0))
-                this%f_ARRAY((j_index) + 1, (j_index2) + 1)%v = GameKeyEvent_jm_createEvent_3(j_nullUtil%f_NULL_OBJECT, j_index, j_index2)
+            do
+                j_index2 = j_index2 - 1
+            jtemp5 = j_index2
+                if (.not. ((jtemp5 >= 0))) exit
+                this%f_ARRAY((j_index) + 1, (j_index2) + 1)%v => GameKeyEvent_jm_createEvent_3(j_nullUtil%f_NULL_OBJECT, j_index, j_index2)
             end do
         end do
   end subroutine
@@ -127,7 +129,7 @@ contains
     integer(4), value :: j_key
     class(GameKeyEvent), pointer :: jresult
     class(GameKeyEvent), pointer :: j_gameKeyEvent
-        j_gameKeyEvent => this%f_ARRAY((j_anyType%jm_getSourceId_0()) + 1, (j_key) + 1)%v
+        j_gameKeyEvent => GameKeyEvent_jcast(this%f_ARRAY((j_anyType%jm_getSourceId_0()) + 1, (j_key) + 1)%v)
         jresult => j_gameKeyEvent
         return
   end function
@@ -138,7 +140,7 @@ contains
     class(Input), target, optional :: j_input
     class(GameKeyEvent), pointer :: jresult
     class(GameKeyEvent), pointer :: j_gameKeyEvent
-        j_gameKeyEvent => this%f_ARRAY((j_anyType%jm_getSourceId_0()) + 1, (j_input%jm_getId_0()) + 1)%v
+        j_gameKeyEvent => GameKeyEvent_jcast(this%f_ARRAY((j_anyType%jm_getSourceId_0()) + 1, (j_input%jm_getId_0()) + 1)%v)
         jresult => j_gameKeyEvent
         return
   end function

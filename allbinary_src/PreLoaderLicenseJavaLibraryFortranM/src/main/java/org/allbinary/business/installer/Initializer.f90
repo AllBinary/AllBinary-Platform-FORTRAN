@@ -1,495 +1,716 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.installer
+module Initializer_m
+  use JR_m
+  use HashMap_m
+  use Map_m
+  use Set_m
+  use HistoryDbInitInfo_m
+  use InventoryDbInitInfo_m
+  use LogDbInitInfo_m
+  use StaticPagesDbInitInfo_m
+  use UserDbInitInfo_m
+  use StdUtil_m
+  use LogUtil_m
+  use StringMaker_m
+  use StringValidationUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use InitializerData_m
+  use Class_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.installer
-unit Initializer;
+  type, extends(JObject) :: Initializer
+    class(LogUtil), pointer :: f_logUtil => null()
+    character(len=:), allocatable :: f_userJdbcDriver
+    character(len=:), allocatable :: f_userName
+    character(len=:), allocatable :: f_userUserName
+    character(len=:), allocatable :: f_userPassword
+    character(len=:), allocatable :: f_userSchema
+    character(len=:), allocatable :: f_userServer
+    character(len=:), allocatable :: f_userPort
+    character(len=:), allocatable :: f_historyJdbcDriver
+    character(len=:), allocatable :: f_historyName
+    character(len=:), allocatable :: f_historyUserName
+    character(len=:), allocatable :: f_historyPassword
+    character(len=:), allocatable :: f_historySchema
+    character(len=:), allocatable :: f_historyServer
+    character(len=:), allocatable :: f_historyPort
+    character(len=:), allocatable :: f_logJdbcDriver
+    character(len=:), allocatable :: f_logName
+    character(len=:), allocatable :: f_logUserName
+    character(len=:), allocatable :: f_logPassword
+    character(len=:), allocatable :: f_logSchema
+    character(len=:), allocatable :: f_logServer
+    character(len=:), allocatable :: f_logPort
+    character(len=:), allocatable :: f_inventoryJdbcDriver
+    character(len=:), allocatable :: f_inventoryName
+    character(len=:), allocatable :: f_inventoryUserName
+    character(len=:), allocatable :: f_inventoryPassword
+    character(len=:), allocatable :: f_inventorySchema
+    character(len=:), allocatable :: f_inventoryServer
+    character(len=:), allocatable :: f_inventoryPort
+    character(len=:), allocatable :: f_staticPagesJdbcDriver
+    character(len=:), allocatable :: f_staticPagesName
+    character(len=:), allocatable :: f_staticPagesUserName
+    character(len=:), allocatable :: f_staticPagesPassword
+    character(len=:), allocatable :: f_staticPagesSchema
+    character(len=:), allocatable :: f_staticPagesServer
+    character(len=:), allocatable :: f_staticPagesPort
+  contains
+    procedure :: jm_getFormData_1 => Initializer_jm_getFormData_1
+    procedure :: jm_isJdbcDriverValid_1 => Initializer_jm_isJdbcDriverValid_1
+    procedure :: jm_isValid_0 => Initializer_jm_isValid_0
+    procedure :: jm_getJdbcDriverValidationInfo_1 => Initializer_jm_getJdbcDriverValidationInfo_1
+    procedure :: jm_getJdbcDriverSolutionInfo_0 => Initializer_jm_getJdbcDriverSolutionInfo_0
+    procedure :: jm_getInvalidInfo_0 => Initializer_jm_getInvalidInfo_0
+    procedure :: jm_set_0 => Initializer_jm_set_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  integer(4), save :: Initializer_jcell_MAXDB
+  logical, save :: Initializer_jset_MAXDB = .false.
+  integer(4), save :: Initializer_jcell_MAX
+  logical, save :: Initializer_jset_MAX = .false.
+  integer(4), save :: Initializer_jcell_MIN
+  logical, save :: Initializer_jset_MIN = .false.
+  integer(4), save :: Initializer_jcell_MINPASSWORD
+  logical, save :: Initializer_jset_MINPASSWORD = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil;
+  function Initializer_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Initializer), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Initializer)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInitializer = class(TObject)
-  public
-    logUtil: TLogUtil;
-    userJdbcDriver: string;
-    userName: string;
-    userUserName: string;
-    userPassword: string;
-    userSchema: string;
-    userServer: string;
-    userPort: string;
-    historyJdbcDriver: string;
-    historyName: string;
-    historyUserName: string;
-    historyPassword: string;
-    historySchema: string;
-    historyServer: string;
-    historyPort: string;
-    logJdbcDriver: string;
-    logName: string;
-    logUserName: string;
-    logPassword: string;
-    logSchema: string;
-    logServer: string;
-    logPort: string;
-    inventoryJdbcDriver: string;
-    inventoryName: string;
-    inventoryUserName: string;
-    inventoryPassword: string;
-    inventorySchema: string;
-    inventoryServer: string;
-    inventoryPort: string;
-    staticPagesJdbcDriver: string;
-    staticPagesName: string;
-    staticPagesUserName: string;
-    staticPagesPassword: string;
-    staticPagesSchema: string;
-    staticPagesServer: string;
-    staticPagesPort: string;
-    class var MAXDB: Integer;
-    class var MAX: Integer;
-    class var MIN: Integer;
-    class var MINPASSWORD: Integer;
-    procedure InitFields;
-        constructor Create(map: IMap); overload;
-        constructor Create(initHashMap: TJavaHashMap<TObject, TObject>); overload;
-        procedure getFormData(hashMap_: TJavaHashMap<TObject, TObject>); virtual;
-        function isJdbcDriverValid(jdbcDriverClassPathString: string): Boolean;
-        function isValid: Boolean; virtual;
-        function getJdbcDriverValidationInfo(jdbcDriver: string): string;
-        function getJdbcDriverSolutionInfo: string;
-        function getInvalidInfo: string; virtual;
-        procedure set_; virtual;
-  end;
+  function Initializer_jstatic_MAXDB() result(jresult)
+    integer(4) :: jresult
+    if (.not. Initializer_jset_MAXDB) then
+      Initializer_jset_MAXDB = .true.
+      Initializer_jcell_MAXDB = 30
+    end if
+    jresult = Initializer_jcell_MAXDB
+  end function
 
-implementation
-uses
-  InitializerData, HistoryDbInitInfo, InventoryDbInitInfo, LogDbInitInfo, StaticPagesDbInitInfo, UserDbInitInfo, StdUtil, StringMaker, CommonStrings;
+  subroutine Initializer_jsetstatic_MAXDB(jvalue)
+    integer(4), value :: jvalue
+    Initializer_jset_MAXDB = .true.
+    Initializer_jcell_MAXDB = jvalue
+  end subroutine
 
+  function Initializer_jstatic_MAX() result(jresult)
+    integer(4) :: jresult
+    if (.not. Initializer_jset_MAX) then
+      Initializer_jset_MAX = .true.
+      Initializer_jcell_MAX = 16
+    end if
+    jresult = Initializer_jcell_MAX
+  end function
 
-{AB:CODE}
+  subroutine Initializer_jsetstatic_MAX(jvalue)
+    integer(4), value :: jvalue
+    Initializer_jset_MAX = .true.
+    Initializer_jcell_MAX = jvalue
+  end subroutine
 
-procedure TInitializer.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-end;
+  function Initializer_jstatic_MIN() result(jresult)
+    integer(4) :: jresult
+    if (.not. Initializer_jset_MIN) then
+      Initializer_jset_MIN = .true.
+      Initializer_jcell_MIN = 4
+    end if
+    jresult = Initializer_jcell_MIN
+  end function
+
+  subroutine Initializer_jsetstatic_MIN(jvalue)
+    integer(4), value :: jvalue
+    Initializer_jset_MIN = .true.
+    Initializer_jcell_MIN = jvalue
+  end subroutine
+
+  function Initializer_jstatic_MINPASSWORD() result(jresult)
+    integer(4) :: jresult
+    if (.not. Initializer_jset_MINPASSWORD) then
+      Initializer_jset_MINPASSWORD = .true.
+      Initializer_jcell_MINPASSWORD = 0
+    end if
+    jresult = Initializer_jcell_MINPASSWORD
+  end function
+
+  subroutine Initializer_jsetstatic_MINPASSWORD(jvalue)
+    integer(4), value :: jvalue
+    Initializer_jset_MINPASSWORD = .true.
+    Initializer_jcell_MINPASSWORD = jvalue
+  end subroutine
+
+  recursive function Initializer_jnew_1(j_map) result(this)
+    class(JObject), target, optional :: j_map
+    class(Initializer), pointer :: this
+    class(StringMaker), pointer :: j_stringBuffer
+    class(HashMap), pointer :: j_hashMap
+    class(JObject), pointer :: j_keys
+    type(JRef), allocatable :: j_keyArray(:)
+    integer(4) :: j_size
+    character(len=:), allocatable :: j_key
+    type(JString), allocatable :: j_values(:)
+    integer(4) :: j_index
+    class(StdUtil), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Initializer'
+    this%f_userJdbcDriver = ''
+    this%f_userName = ''
+    this%f_userUserName = ''
+    this%f_userPassword = ''
+    this%f_userSchema = ''
+    this%f_userServer = ''
+    this%f_userPort = ''
+    this%f_historyJdbcDriver = ''
+    this%f_historyName = ''
+    this%f_historyUserName = ''
+    this%f_historyPassword = ''
+    this%f_historySchema = ''
+    this%f_historyServer = ''
+    this%f_historyPort = ''
+    this%f_logJdbcDriver = ''
+    this%f_logName = ''
+    this%f_logUserName = ''
+    this%f_logPassword = ''
+    this%f_logSchema = ''
+    this%f_logServer = ''
+    this%f_logPort = ''
+    this%f_inventoryJdbcDriver = ''
+    this%f_inventoryName = ''
+    this%f_inventoryUserName = ''
+    this%f_inventoryPassword = ''
+    this%f_inventorySchema = ''
+    this%f_inventoryServer = ''
+    this%f_inventoryPort = ''
+    this%f_staticPagesJdbcDriver = ''
+    this%f_staticPagesName = ''
+    this%f_staticPagesUserName = ''
+    this%f_staticPagesPassword = ''
+    this%f_staticPagesSchema = ''
+    this%f_staticPagesServer = ''
+    this%f_staticPagesPort = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TInitializer.Create(map: IMap);
-var
-  stringBuffer: TStringMaker;
-  hashMap_: TJavaHashMap<TObject, TObject>;
-  keys: ISet;
-  keyArray: TArray<TObject>;
-  size: Integer;
-  key: string;
-  values: TArray<string>;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        stringBuffer := TStringMaker.Create();
-        hashMap_ := TStdUtil.getInstance().createHashMap();
-        keys := map.keySet();
-        keyArray := keys.toArray();
-        size := System.Length(keyArray);
-        for index := 0 to size - 1 do begin
-            key := TJava.UnboxString(TJava.ToObject(keyArray[index]));
-            values := TJava.UnboxArray<string>(TJava.ToObject(map.get(TJava.Box(key))));
-            hashMap_.put(TJava.Box(TJava.NewString(key)), TJava.Box(TJava.NewString(values[0])));
-            stringBuffer.delete_(0, stringBuffer.length());
-            stringBuffer.append('key: ');
-            stringBuffer.append(key);
-            stringBuffer.append(' Value: ');
-            stringBuffer.append(values[0]);
-            Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), 'getFormData()');
-        end;
-        Self.getFormData(hashMap_);
-end;
     
-
-constructor TInitializer.Create(initHashMap: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.getFormData(initHashMap);
-end;
     
-
-procedure TInitializer.getFormData(hashMap_: TJavaHashMap<TObject, TObject>);
-var
-  initializerData_: TInitializerData;
-begin
-        try
-            initializerData_ := TInitializerData.getInstance();
-            Self.userJdbcDriver := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERJDBCDRIVER))));
-            Self.userName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERNAME))));
-            Self.userUserName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERUSERNAME))));
-            Self.userPassword := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERPASSWORD))));
-            Self.userSchema := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERSCHEMA))));
-            Self.userServer := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERSERVER))));
-            Self.userPort := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.CUSTOMERPORT))));
-            Self.historyJdbcDriver := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYJDBCDRIVER))));
-            Self.historyName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYNAME))));
-            Self.historyUserName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYUSERNAME))));
-            Self.historyPassword := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYPASSWORD))));
-            Self.historySchema := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYSCHEMA))));
-            Self.historyServer := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYSERVER))));
-            Self.historyPort := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.HISTORYPORT))));
-            Self.logJdbcDriver := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGJDBCDRIVER))));
-            Self.logName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGNAME))));
-            Self.logUserName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGUSERNAME))));
-            Self.logPassword := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGPASSWORD))));
-            Self.logSchema := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGSCHEMA))));
-            Self.logServer := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGSERVER))));
-            Self.logPort := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.LOGPORT))));
-            Self.inventoryJdbcDriver := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYJDBCDRIVER))));
-            Self.inventoryName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYNAME))));
-            Self.inventoryUserName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYUSERNAME))));
-            Self.inventoryPassword := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYPASSWORD))));
-            Self.inventorySchema := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYSCHEMA))));
-            Self.inventoryServer := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYSERVER))));
-            Self.inventoryPort := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.INVENTORYPORT))));
-            Self.staticPagesJdbcDriver := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESJDBCDRIVER))));
-            Self.staticPagesName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESNAME))));
-            Self.staticPagesUserName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESUSERNAME))));
-            Self.staticPagesPassword := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESPASSWORD))));
-            Self.staticPagesSchema := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESSCHEMA))));
-            Self.staticPagesServer := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESSERVER))));
-            Self.staticPagesPort := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(initializerData_.STATICPAGESPORT))));
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put('Unable to get form data', TJava.Box(Self), 'getFormData()', TJava.Box(e));
-            end;
-        end;
-end;
     
-
-function TInitializer.isJdbcDriverValid(jdbcDriverClassPathString: string): Boolean;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            TClass.forName(jdbcDriverClassPathString).newInstance();
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRELOADERERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
     
-
-function TInitializer.isValid: Boolean;
-var
-  isValid: Boolean;
-  stringValidationUtil_: TObject;
-begin
-        isValid := True;
-        if not (Self.isJdbcDriverValid(Self.userJdbcDriver)) then begin
-            isValid := False;
-        end;
-        stringValidationUtil_ := nil;
-        if not (stringValidationUtil_.isValidRequired(Self.userName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.userUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.userPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (Self.isJdbcDriverValid(Self.historyJdbcDriver)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.historyName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.historyUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.historyPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (Self.isJdbcDriverValid(Self.logJdbcDriver)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.logName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.logUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.logPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (Self.isJdbcDriverValid(Self.inventoryJdbcDriver)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.inventoryName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.inventoryUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.inventoryPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (Self.isJdbcDriverValid(Self.staticPagesJdbcDriver)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.staticPagesName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.staticPagesUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.staticPagesPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            isValid := False;
-        end;
-        Exit(isValid);
-end;
     
-
-function TInitializer.getJdbcDriverValidationInfo(jdbcDriver: string): string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append('The JDBC driver (');
-        stringBuffer.append(jdbcDriver);
-        stringBuffer.append(') you have provided is not valid.<br/>');
-        Exit(stringBuffer.toString());
-end;
     
-
-function TInitializer.getJdbcDriverSolutionInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append('The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>');
-        stringBuffer.append('1. A JDBC driver you specified is not in your classpath.<br/>');
-        stringBuffer.append('Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>');
-        stringBuffer.append('Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>');
-        stringBuffer.append('Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>');
-        stringBuffer.append('2. The JDBC driver you specified does not exit.<br/>');
-        stringBuffer.append('Solution: Get a JDBC driver. <br/>');
-        stringBuffer.append('3. The JDBC driver you specified is not valid.<br/>');
-        stringBuffer.append('Solution: Use a valid JDBC driver.<p/>');
-        Exit(stringBuffer.toString());
-end;
     
-
-function TInitializer.getInvalidInfo: string;
-var
-  isJdbcDriversValid: Boolean;
-  stringBuffer: TStringMaker;
-  stringValidationUtil_: TObject;
-begin
-        isJdbcDriversValid := True;
-        stringBuffer := TStringMaker.Create();
-        if not (Self.isJdbcDriverValid(Self.userJdbcDriver)) then begin
-            isJdbcDriversValid := False;
-            stringBuffer.append(Self.getJdbcDriverValidationInfo(Self.userJdbcDriver));
-        end;
-        stringValidationUtil_ := nil;
-        if not (stringValidationUtil_.isValidRequired(Self.userName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            stringBuffer.append('User db name should be < ' + IntToStr(TInitializer.MAXDB) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.userUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            stringBuffer.append('User db username should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.userPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            stringBuffer.append('User DB password should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MINPASSWORD) + ' characters in length.<br />');
-        end;
-        if not (Self.isJdbcDriverValid(Self.historyJdbcDriver)) then begin
-            isJdbcDriversValid := False;
-            stringBuffer.append(Self.getJdbcDriverValidationInfo(Self.historyJdbcDriver));
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.historyName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            stringBuffer.append('History db should be < ' + IntToStr(TInitializer.MAXDB) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.historyUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            stringBuffer.append('History db username should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.historyPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            stringBuffer.append('History db password should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MINPASSWORD) + ' characters in length.<br />');
-        end;
-        if not (Self.isJdbcDriverValid(Self.logJdbcDriver)) then begin
-            isJdbcDriversValid := False;
-            stringBuffer.append(Self.getJdbcDriverValidationInfo(Self.logJdbcDriver));
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.logName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            stringBuffer.append('Log db should be < ' + IntToStr(TInitializer.MAXDB) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.logUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            stringBuffer.append('Log db username should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.logPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            stringBuffer.append('Log db password should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MINPASSWORD) + ' characters in length.<br />');
-        end;
-        if not (Self.isJdbcDriverValid(Self.inventoryJdbcDriver)) then begin
-            isJdbcDriversValid := False;
-            stringBuffer.append(Self.getJdbcDriverValidationInfo(Self.inventoryJdbcDriver));
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.inventoryName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            stringBuffer.append('Inventory db should be < ' + IntToStr(TInitializer.MAXDB) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.inventoryUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            stringBuffer.append('Inventory db username should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.inventoryPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            stringBuffer.append('Inventory DB password should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MINPASSWORD) + ' characters in length.<br />');
-        end;
-        if not (Self.isJdbcDriverValid(Self.staticPagesJdbcDriver)) then begin
-            isJdbcDriversValid := False;
-            stringBuffer.append(Self.getJdbcDriverValidationInfo(Self.staticPagesJdbcDriver));
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.staticPagesName, TInitializer.MIN, TInitializer.MAXDB)) then begin
-            stringBuffer.append('Static Pages db should be < ' + IntToStr(TInitializer.MAXDB) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidRequired(Self.staticPagesUserName, TInitializer.MIN, TInitializer.MAX)) then begin
-            stringBuffer.append('Static Pages db username should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MIN) + ' characters in length.<br />');
-        end;
-        if not (stringValidationUtil_.isValidNotRequired(Self.staticPagesPassword, TInitializer.MINPASSWORD, TInitializer.MAX)) then begin
-            stringBuffer.append('Static Pages DB password should be < ' + IntToStr(TInitializer.MAX) + ' and > ' + IntToStr(TInitializer.MINPASSWORD) + ' characters in length.<br />');
-        end;
-        if not (isJdbcDriversValid) then begin
-            stringBuffer.append(Self.getJdbcDriverSolutionInfo());
-        end;
-        Exit(stringBuffer.toString());
-end;
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        j_stringBuffer => StringMaker_jnew_0()
+        jtemp1 => StdUtil_jm_getInstance_0()
+        j_hashMap => jtemp1%jm_createHashMap_0()
+        j_keys => j_map%jm_keySet_0()
+        j_keyArray = j_keys%jm_toArray_0()
+        j_size = size(j_keyArray, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            j_key = JR_toString(j_keyArray((j_index) + 1)%v)
+            j_values = j_map%jm_get_1(JR_boxString(j_key))
+            jdiscardRef => j_hashMap%jm_put_2(j_key, j_values((0) + 1)%v)
+            jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+            jdiscardRef => j_stringBuffer%jm_append_1('key: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_key)
+            jdiscardRef => j_stringBuffer%jm_append_1(' Value: ')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_values((0) + 1)%v)
+            call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'getFormData()')
+            j_index = j_index + 1
+        end do
+        call this%jm_getFormData_1(j_hashMap)
+  end function
 
-// throws Exception
-procedure TInitializer.set_;
-var
-  userDbInitInfo_: TUserDbInitInfo;
-  historyDbInitInfo_: THistoryDbInitInfo;
-  logDbInitInfo_: TLogDbInitInfo;
-  staticPagesDbInitInfo_: TStaticPagesDbInitInfo;
-  inventoryDbInitInfo_: TInventoryDbInitInfo;
-begin
-        Self.logUtil.putF('Creating DB connection files', TJava.Box(Self), 'set()');
-        userDbInitInfo_ := TUserDbInitInfo.Create(False);
-        userDbInitInfo_.setJdbcDriver(Self.userJdbcDriver);
-        userDbInitInfo_.setName(Self.userName);
-        userDbInitInfo_.setUserName(Self.userUserName);
-        userDbInitInfo_.setPassword(Self.userPassword);
-        userDbInitInfo_.setSchema(Self.userSchema);
-        userDbInitInfo_.setServer(Self.userServer);
-        userDbInitInfo_.setPort(Self.userPort);
-        userDbInitInfo_.setHasRead(True);
-        userDbInitInfo_.write();
-        historyDbInitInfo_ := THistoryDbInitInfo.Create(False);
-        historyDbInitInfo_.setJdbcDriver(Self.historyJdbcDriver);
-        historyDbInitInfo_.setName(Self.historyName);
-        historyDbInitInfo_.setUserName(Self.historyUserName);
-        historyDbInitInfo_.setPassword(Self.historyPassword);
-        historyDbInitInfo_.setSchema(Self.historySchema);
-        historyDbInitInfo_.setServer(Self.historyServer);
-        historyDbInitInfo_.setPort(Self.historyPort);
-        historyDbInitInfo_.setHasRead(True);
-        historyDbInitInfo_.write();
-        logDbInitInfo_ := TLogDbInitInfo.Create(False);
-        logDbInitInfo_.setJdbcDriver(Self.logJdbcDriver);
-        logDbInitInfo_.setName(Self.logName);
-        logDbInitInfo_.setUserName(Self.logUserName);
-        logDbInitInfo_.setPassword(Self.logPassword);
-        logDbInitInfo_.setSchema(Self.logSchema);
-        logDbInitInfo_.setServer(Self.logServer);
-        logDbInitInfo_.setPort(Self.logPort);
-        logDbInitInfo_.setHasRead(True);
-        logDbInitInfo_.write();
-        staticPagesDbInitInfo_ := TStaticPagesDbInitInfo.Create(False);
-        staticPagesDbInitInfo_.setJdbcDriver(Self.staticPagesJdbcDriver);
-        staticPagesDbInitInfo_.setName(Self.staticPagesName);
-        staticPagesDbInitInfo_.setUserName(Self.staticPagesUserName);
-        staticPagesDbInitInfo_.setPassword(Self.staticPagesPassword);
-        staticPagesDbInitInfo_.setSchema(Self.staticPagesSchema);
-        staticPagesDbInitInfo_.setServer(Self.staticPagesServer);
-        staticPagesDbInitInfo_.setPort(Self.staticPagesPort);
-        staticPagesDbInitInfo_.setHasRead(True);
-        staticPagesDbInitInfo_.write();
-        inventoryDbInitInfo_ := TInventoryDbInitInfo.Create(False);
-        inventoryDbInitInfo_.setJdbcDriver(Self.inventoryJdbcDriver);
-        inventoryDbInitInfo_.setName(Self.inventoryName);
-        inventoryDbInitInfo_.setUserName(Self.inventoryUserName);
-        inventoryDbInitInfo_.setPassword(Self.inventoryPassword);
-        inventoryDbInitInfo_.setSchema(Self.inventorySchema);
-        inventoryDbInitInfo_.setServer(Self.inventoryServer);
-        inventoryDbInitInfo_.setPort(Self.inventoryPort);
-        inventoryDbInitInfo_.setHasRead(True);
-        inventoryDbInitInfo_.write();
-        Self.logUtil.putF('Created DB connection files', TJava.Box(Self), 'set()');
-end;
+  recursive function Initializer_jnew_1b(j_initHashMap) result(this)
+    class(HashMap), target, optional :: j_initHashMap
+    class(Initializer), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'Initializer'
+    this%f_userJdbcDriver = ''
+    this%f_userName = ''
+    this%f_userUserName = ''
+    this%f_userPassword = ''
+    this%f_userSchema = ''
+    this%f_userServer = ''
+    this%f_userPort = ''
+    this%f_historyJdbcDriver = ''
+    this%f_historyName = ''
+    this%f_historyUserName = ''
+    this%f_historyPassword = ''
+    this%f_historySchema = ''
+    this%f_historyServer = ''
+    this%f_historyPort = ''
+    this%f_logJdbcDriver = ''
+    this%f_logName = ''
+    this%f_logUserName = ''
+    this%f_logPassword = ''
+    this%f_logSchema = ''
+    this%f_logServer = ''
+    this%f_logPort = ''
+    this%f_inventoryJdbcDriver = ''
+    this%f_inventoryName = ''
+    this%f_inventoryUserName = ''
+    this%f_inventoryPassword = ''
+    this%f_inventorySchema = ''
+    this%f_inventoryServer = ''
+    this%f_inventoryPort = ''
+    this%f_staticPagesJdbcDriver = ''
+    this%f_staticPagesName = ''
+    this%f_staticPagesUserName = ''
+    this%f_staticPagesPassword = ''
+    this%f_staticPagesSchema = ''
+    this%f_staticPagesServer = ''
+    this%f_staticPagesPort = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        call this%jm_getFormData_1(j_initHashMap)
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  TInitializer.MAXDB := 30;
-  TInitializer.MAX := 16;
-  TInitializer.MIN := 4;
-  TInitializer.MINPASSWORD := 0;
-  {AB:END}
+  recursive subroutine Initializer_jm_getFormData_1(this, j_hashMap)
+    class(Initializer), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(InitializerData), pointer :: j_initializerData
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_initializerData => InitializerData_jm_getInstance_0()
+            this%f_userJdbcDriver = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERJDBCDRIVER))
+            this%f_userName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERNAME))
+            this%f_userUserName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERUSERNAME))
+            this%f_userPassword = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERPASSWORD))
+            this%f_userSchema = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERSCHEMA))
+            this%f_userServer = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERSERVER))
+            this%f_userPort = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_CUSTOMERPORT))
+            this%f_historyJdbcDriver = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYJDBCDRIVER))
+            this%f_historyName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYNAME))
+            this%f_historyUserName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYUSERNAME))
+            this%f_historyPassword = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYPASSWORD))
+            this%f_historySchema = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYSCHEMA))
+            this%f_historyServer = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYSERVER))
+            this%f_historyPort = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_HISTORYPORT))
+            this%f_logJdbcDriver = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGJDBCDRIVER))
+            this%f_logName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGNAME))
+            this%f_logUserName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGUSERNAME))
+            this%f_logPassword = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGPASSWORD))
+            this%f_logSchema = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGSCHEMA))
+            this%f_logServer = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGSERVER))
+            this%f_logPort = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_LOGPORT))
+            this%f_inventoryJdbcDriver = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYJDBCDRIVER))
+            this%f_inventoryName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYNAME))
+            this%f_inventoryUserName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYUSERNAME))
+            this%f_inventoryPassword = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYPASSWORD))
+            this%f_inventorySchema = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYSCHEMA))
+            this%f_inventoryServer = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYSERVER))
+            this%f_inventoryPort = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_INVENTORYPORT))
+            this%f_staticPagesJdbcDriver = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESJDBCDRIVER))
+            this%f_staticPagesName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESNAME))
+            this%f_staticPagesUserName = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESUSERNAME))
+            this%f_staticPagesPassword = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESPASSWORD))
+            this%f_staticPagesSchema = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESSCHEMA))
+            this%f_staticPagesServer = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESSERVER))
+            this%f_staticPagesPort = JR_toString(j_hashMap%jm_get_1(j_initializerData%f_STATICPAGESPORT))
+  end subroutine
 
-end.
+  recursive function Initializer_jm_isJdbcDriverValid_1(this, j_jdbcDriverClassPathString) result(jresult)
+    class(Initializer), target :: this
+    character(len=*), intent(in) :: j_jdbcDriverClassPathString
+    logical :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(String), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp2 => Class_jm_forName_1(j_jdbcDriverClassPathString)
+            jdiscardRef => jtemp2%jm_newInstance_0()
+            jresult = .true.
+            return
+  end function
+
+  recursive function Initializer_jm_isValid_0(this) result(jresult)
+    class(Initializer), target :: this
+    logical :: jresult
+    logical :: j_isValid
+    class(StringValidationUtil), pointer :: j_stringValidationUtil
+        j_isValid = .true.
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_userJdbcDriver))) then
+            j_isValid = .false.
+        end if
+        j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_userName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_userUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_userPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_historyJdbcDriver))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_historyName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_historyUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_historyPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_logJdbcDriver))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_logName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_logUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_logPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_inventoryJdbcDriver))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_inventoryName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_inventoryUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_inventoryPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_staticPagesJdbcDriver))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_staticPagesName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_staticPagesUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_staticPagesPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            j_isValid = .false.
+        end if
+        jresult = j_isValid
+        return
+  end function
+
+  recursive function Initializer_jm_getJdbcDriverValidationInfo_1(this, j_jdbcDriver) result(jresult)
+    class(Initializer), target :: this
+    character(len=*), intent(in) :: j_jdbcDriver
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1('The JDBC driver (')
+        jdiscardRef => j_stringBuffer%jm_append_1(j_jdbcDriver)
+        jdiscardRef => j_stringBuffer%jm_append_1(') you have provided is not valid.<br/>')
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
+
+  recursive function Initializer_jm_getJdbcDriverSolutionInfo_0(this) result(jresult)
+    class(Initializer), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1('The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('1. A JDBC driver you specified is not in your classpath.<br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('2. The JDBC driver you specified does not exit.<br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('Solution: Get a JDBC driver. <br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('3. The JDBC driver you specified is not valid.<br/>')
+        jdiscardRef => j_stringBuffer%jm_append_1('Solution: Use a valid JDBC driver.<p/>')
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
+
+  recursive function Initializer_jm_getInvalidInfo_0(this) result(jresult)
+    class(Initializer), target :: this
+    character(len=:), allocatable :: jresult
+    logical :: j_isJdbcDriversValid
+    class(StringMaker), pointer :: j_stringBuffer
+    class(StringValidationUtil), pointer :: j_stringValidationUtil
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_isJdbcDriversValid = .true.
+        j_stringBuffer => StringMaker_jnew_0()
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_userJdbcDriver))) then
+            j_isJdbcDriversValid = .false.
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverValidationInfo_1(this%f_userJdbcDriver))
+        end if
+        j_stringValidationUtil => StringValidationUtil_jm_getInstance_0()
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_userName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('User db name should be < ' // JR_intString(Initializer_jstatic_MAXDB())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_userUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('User db username should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_userPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('User DB password should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MINPASSWORD())) // ' characters in length.<br />'))
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_historyJdbcDriver))) then
+            j_isJdbcDriversValid = .false.
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverValidationInfo_1(this%f_historyJdbcDriver))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_historyName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('History db should be < ' // JR_intString(Initializer_jstatic_MAXDB())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_historyUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('History db username should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_historyPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('History db password should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MINPASSWORD())) // ' characters in length.<br />'))
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_logJdbcDriver))) then
+            j_isJdbcDriversValid = .false.
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverValidationInfo_1(this%f_logJdbcDriver))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_logName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Log db should be < ' // JR_intString(Initializer_jstatic_MAXDB())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_logUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Log db username should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_logPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Log db password should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MINPASSWORD())) // ' characters in length.<br />'))
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_inventoryJdbcDriver))) then
+            j_isJdbcDriversValid = .false.
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverValidationInfo_1(this%f_inventoryJdbcDriver))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_inventoryName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Inventory db should be < ' // JR_intString(Initializer_jstatic_MAXDB())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_inventoryUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Inventory db username should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_inventoryPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Inventory DB password should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MINPASSWORD())) // ' characters in length.<br />'))
+        end if
+        if ((.not. this%jm_isJdbcDriverValid_1(this%f_staticPagesJdbcDriver))) then
+            j_isJdbcDriversValid = .false.
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverValidationInfo_1(this%f_staticPagesJdbcDriver))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_staticPagesName, Initializer_jstatic_MIN(), Initializer_jstatic_MAXDB()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Static Pages db should be < ' // JR_intString(Initializer_jstatic_MAXDB())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidRequired_3(this%f_staticPagesUserName, Initializer_jstatic_MIN(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Static Pages db username should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MIN())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_stringValidationUtil%jm_isValidNotRequired_3(this%f_staticPagesPassword, Initializer_jstatic_MINPASSWORD(), Initializer_jstatic_MAX()))) then
+            jdiscardRef => j_stringBuffer%jm_append_1((((('Static Pages DB password should be < ' // JR_intString(Initializer_jstatic_MAX())) // ' and > ') // JR_intString(Initializer_jstatic_MINPASSWORD())) // ' characters in length.<br />'))
+        end if
+        if ((.not. j_isJdbcDriversValid)) then
+            jdiscardRef => j_stringBuffer%jm_append_1(this%jm_getJdbcDriverSolutionInfo_0())
+        end if
+        jresult = j_stringBuffer%jm_toString_0()
+        return
+  end function
+
+  recursive subroutine Initializer_jm_set_0(this)
+    class(Initializer), target :: this
+    class(UserDbInitInfo), pointer :: j_userDbInitInfo
+    class(HistoryDbInitInfo), pointer :: j_historyDbInitInfo
+    class(LogDbInitInfo), pointer :: j_logDbInitInfo
+    class(StaticPagesDbInitInfo), pointer :: j_staticPagesDbInitInfo
+    class(InventoryDbInitInfo), pointer :: j_inventoryDbInitInfo
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_logUtil%jm_putF_3('Creating DB connection files', this, 'set()')
+        j_userDbInitInfo => UserDbInitInfo_jnew_1(.false.)
+        call j_userDbInitInfo%jm_setJdbcDriver_1(this%f_userJdbcDriver)
+        call j_userDbInitInfo%jm_setName_1(this%f_userName)
+        call j_userDbInitInfo%jm_setUserName_1(this%f_userUserName)
+        call j_userDbInitInfo%jm_setPassword_1(this%f_userPassword)
+        call j_userDbInitInfo%jm_setSchema_1(this%f_userSchema)
+        call j_userDbInitInfo%jm_setServer_1(this%f_userServer)
+        call j_userDbInitInfo%jm_setPort_1(this%f_userPort)
+        call j_userDbInitInfo%jm_setHasRead_1(.true.)
+        call j_userDbInitInfo%jm_write_0()
+        j_historyDbInitInfo => HistoryDbInitInfo_jnew_1(.false.)
+        call j_historyDbInitInfo%jm_setJdbcDriver_1(this%f_historyJdbcDriver)
+        call j_historyDbInitInfo%jm_setName_1(this%f_historyName)
+        call j_historyDbInitInfo%jm_setUserName_1(this%f_historyUserName)
+        call j_historyDbInitInfo%jm_setPassword_1(this%f_historyPassword)
+        call j_historyDbInitInfo%jm_setSchema_1(this%f_historySchema)
+        call j_historyDbInitInfo%jm_setServer_1(this%f_historyServer)
+        call j_historyDbInitInfo%jm_setPort_1(this%f_historyPort)
+        call j_historyDbInitInfo%jm_setHasRead_1(.true.)
+        call j_historyDbInitInfo%jm_write_0()
+        j_logDbInitInfo => LogDbInitInfo_jnew_1(.false.)
+        call j_logDbInitInfo%jm_setJdbcDriver_1(this%f_logJdbcDriver)
+        call j_logDbInitInfo%jm_setName_1(this%f_logName)
+        call j_logDbInitInfo%jm_setUserName_1(this%f_logUserName)
+        call j_logDbInitInfo%jm_setPassword_1(this%f_logPassword)
+        call j_logDbInitInfo%jm_setSchema_1(this%f_logSchema)
+        call j_logDbInitInfo%jm_setServer_1(this%f_logServer)
+        call j_logDbInitInfo%jm_setPort_1(this%f_logPort)
+        call j_logDbInitInfo%jm_setHasRead_1(.true.)
+        call j_logDbInitInfo%jm_write_0()
+        j_staticPagesDbInitInfo => StaticPagesDbInitInfo_jnew_1(.false.)
+        call j_staticPagesDbInitInfo%jm_setJdbcDriver_1(this%f_staticPagesJdbcDriver)
+        call j_staticPagesDbInitInfo%jm_setName_1(this%f_staticPagesName)
+        call j_staticPagesDbInitInfo%jm_setUserName_1(this%f_staticPagesUserName)
+        call j_staticPagesDbInitInfo%jm_setPassword_1(this%f_staticPagesPassword)
+        call j_staticPagesDbInitInfo%jm_setSchema_1(this%f_staticPagesSchema)
+        call j_staticPagesDbInitInfo%jm_setServer_1(this%f_staticPagesServer)
+        call j_staticPagesDbInitInfo%jm_setPort_1(this%f_staticPagesPort)
+        call j_staticPagesDbInitInfo%jm_setHasRead_1(.true.)
+        call j_staticPagesDbInitInfo%jm_write_0()
+        j_inventoryDbInitInfo => InventoryDbInitInfo_jnew_1(.false.)
+        call j_inventoryDbInitInfo%jm_setJdbcDriver_1(this%f_inventoryJdbcDriver)
+        call j_inventoryDbInitInfo%jm_setName_1(this%f_inventoryName)
+        call j_inventoryDbInitInfo%jm_setUserName_1(this%f_inventoryUserName)
+        call j_inventoryDbInitInfo%jm_setPassword_1(this%f_inventoryPassword)
+        call j_inventoryDbInitInfo%jm_setSchema_1(this%f_inventorySchema)
+        call j_inventoryDbInitInfo%jm_setServer_1(this%f_inventoryServer)
+        call j_inventoryDbInitInfo%jm_setPort_1(this%f_inventoryPort)
+        call j_inventoryDbInitInfo%jm_setHasRead_1(.true.)
+        call j_inventoryDbInitInfo%jm_write_0()
+        call this%f_logUtil%jm_putF_3('Created DB connection files', this, 'set()')
+  end subroutine
+end module Initializer_m
 

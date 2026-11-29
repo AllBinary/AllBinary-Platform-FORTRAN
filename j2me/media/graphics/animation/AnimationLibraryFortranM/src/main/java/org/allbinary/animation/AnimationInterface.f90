@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module AnimationInterface_m
   use JR_m
+  use Graphics_m
   use LocationPaintableInterface_m
   implicit none
 

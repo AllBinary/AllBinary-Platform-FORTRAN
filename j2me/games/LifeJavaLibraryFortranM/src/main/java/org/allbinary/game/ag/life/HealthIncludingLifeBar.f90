@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.life
 module HealthIncludingLifeBar_m
   use JR_m
+  use Graphics_m
   use Health_m
   use HealthBarAnimation_m
   use HealthBarTwodAnimation_m
@@ -39,7 +40,7 @@ module HealthIncludingLifeBar_m
   type, extends(HealthListenerInterface) :: HealthIncludingLifeBar_jas_HealthListenerInterface
     class(HealthIncludingLifeBar), pointer :: jtarget => null()
   contains
-    procedure :: jm_onHealthChange_0 => HealthIncludingLifeBar_jas_HealthListenerInterface_jm_onHealthChange_0
+    procedure :: jm_onHealthChange_0 => HealthIncludingLifeBar_jas_HealthListenerInterface_jm__dc53deae
   end type
 
 
@@ -53,6 +54,8 @@ contains
     select type (object)
     class is (HealthIncludingLifeBar)
       jresult => object
+    class is (HealthIncludingLifeBar_jas_HealthListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -64,7 +67,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine HealthIncludingLifeBar_jas_HealthListenerInterface_jm_onHealthChange_0(this)
+  recursive subroutine HealthIncludingLifeBar_jas_HealthListenerInterface_jm__dc53deae(this)
     class(HealthIncludingLifeBar_jas_HealthListenerInterface), target :: this
     call this%jtarget%jm_onHealthChange_0()
   end subroutine
@@ -83,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HealthIncludingLifeBar'
     
@@ -117,6 +121,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_onHealthChange_1((((((this%f_healthInterface%jm_getHealth_0() + ((this%f_healthInterface%jm_getMaxHealth_0() * this%f_life%jm_get_0())))) * this%f_allbinaryLayer%jm_getWidth_0())) / ((this%f_healthInterface%jm_getMaxHealth_0() + ((this%f_healthInterface%jm_getMaxHealth_0() * this%f_life%jm_getStartLives_0()))))))
   end subroutine
 
@@ -130,6 +135,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, 0, 0)
   end subroutine
 
@@ -143,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, 0, 0, 0)
   end subroutine
 end module HealthIncludingLifeBar_m

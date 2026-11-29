@@ -17,6 +17,7 @@ module ReleaseHelper_m
   use GameKeyEvent_m
   use TouchButtonRecognizer_m
   use TouchButtonInput_m
+  use UpGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(JObject) :: ReleaseHelper
@@ -55,7 +56,7 @@ contains
     class(TouchButtonInput), pointer :: j_nextTouchButtonInput
     class(GameKeyEvent), pointer :: j_gameKeyEvent
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp1
+    class(UpGameKeyEventHandlerBase), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -63,6 +64,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         continue
         j_index = (this%f_touchButtonRecognizer%f_currentlyPressedTouchButtonSingleton%jm_size_0() - 1)

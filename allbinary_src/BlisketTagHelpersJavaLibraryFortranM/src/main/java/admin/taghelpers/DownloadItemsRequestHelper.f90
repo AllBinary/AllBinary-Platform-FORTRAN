@@ -1,150 +1,175 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module DownloadItemsRequestHelper_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use AbTagData_m
+  use DownloadableItem_m
+  use DownloadItemsEntityFactory_m
+  use LogUtil_m
+  use CommonSeps_m
+  use HelperTag_m
+  use DownloadableInventoryItemView_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use ModifyTable_m
+  use InventoryItemViewParentTagHelper_m
+  use DownloadItemsEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit DownloadItemsRequestHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DownloadableItem, LogUtil, ModifyTable;
-
-type
-  {AB:TYPES}
-  TDownloadItemsRequestHelper = class(TModifyTable)
-  public
-    logUtil: TLogUtil;
-    downloadableItem: TDownloadableItem;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        function insert: string; virtual;
-        function delete_: string; virtual;
-        function update: string; virtual;
-  end;
-
-implementation
-uses
-  InventoryItemViewParentTagHelper, BasicArrayList, BasicArrayListD, AbTagData, DownloadItemsEntityFactory, CommonSeps, HelperTag, DownloadableInventoryItemView;
+  type, extends(ModifyTable) :: DownloadItemsRequestHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(DownloadableItem), pointer :: f_downloadableItem => null()
+  contains
+    procedure :: jm_insert_0 => DownloadItemsRequestHelper_jm_insert_0
+    procedure :: jm_delete_0 => DownloadItemsRequestHelper_jm_delete_0
+    procedure :: jm_update_0 => DownloadItemsRequestHelper_jm_update_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TDownloadItemsRequestHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function DownloadItemsRequestHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DownloadItemsRequestHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DownloadItemsRequestHelper)
+      jresult => object
+    end select
+  end function
+
+  recursive function DownloadItemsRequestHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(DownloadItemsRequestHelper), pointer :: this
+    class(HelperTag), pointer :: j_inventoryTag
+    class(InventoryItemViewParentTagHelper), pointer :: j_inventoryItemViewParentTagHelper
+    class(DownloadableInventoryItemView), pointer :: j_downloadableInventoryItemView
+    allocate(this)
+    this%jclass = 'DownloadItemsRequestHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        j_inventoryTag => HelperTag_jcast(j_hashMap%jm_get_1(AbTagData_jstatic_PARENT()))
+        j_inventoryItemViewParentTagHelper => InventoryItemViewParentTagHelper_jm_getInstance_0()
+        j_downloadableInventoryItemView => j_inventoryItemViewParentTagHelper%jm_getDownloadableInventoryItemView_1(j_inventoryTag)
+        this%f_downloadableItem => j_downloadableInventoryItemView%jm_getDownloadableItem_0()
+  end function
 
-constructor TDownloadItemsRequestHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-var
-  inventoryTag: THelperTag;
-  inventoryItemViewParentTagHelper_: TInventoryItemViewParentTagHelper;
-  downloadableInventoryItemView_: TDownloadableInventoryItemView;
-begin
-    inherited Create;
-    InitFields;
-        inventoryTag := THelperTag(TJava.ToObject(hashMap_.get(TJava.Box(TAbTagData.PARENT))));
-        inventoryItemViewParentTagHelper_ := TInventoryItemViewParentTagHelper.getInstance();
-        downloadableInventoryItemView_ := inventoryItemViewParentTagHelper_.getDownloadableInventoryItemView(inventoryTag);
-        Self.downloadableItem := downloadableInventoryItemView_.getDownloadableItem();
-end;
-    
+  recursive function DownloadItemsRequestHelper_jm_insert_0(this) result(jresult)
+    class(DownloadItemsRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(BasicArrayList), pointer :: j_vector
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(DownloadItemsEntity), pointer :: jtemp1
+    class(DownloadItemsEntityFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_vector => this%f_downloadableItem%jm_toVector_0()
+            jtemp2 => DownloadItemsEntityFactory_jm_getInstance_0()
+            jtemp1 => jtemp2%jm_getDownloadItemsEntityInstance_0()
+            call jtemp1%jm_insert_1(j_vector)
+            j_success = (('Successfully inserted ' // this%f_downloadableItem%jm_getId_0()) // ' into downloaditems table')
+            associate (jstatic_N72030 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72030%jm_contains_1(jtemp3%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'insert()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TDownloadItemsRequestHelper.insert: string;
-var
-  vector: TBasicArrayList;
-  success: string;
-  error: string;
-begin
-        try
-            vector := Self.downloadableItem.toVector();
-            TDownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().insert(vector);
-            success := 'Successfully inserted ' + TJava.ToString(Self.downloadableItem.getId()) + ' into downloaditems table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'insert()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to insert ' + TJava.ToString(Self.downloadableItem.getId()) + ' into downloaditems table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'inserts()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function DownloadItemsRequestHelper_jm_delete_0(this) result(jresult)
+    class(DownloadItemsRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(DownloadItemsEntity), pointer :: jtemp5
+    class(DownloadItemsEntityFactory), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp6 => DownloadItemsEntityFactory_jm_getInstance_0()
+            jtemp5 => jtemp6%jm_getDownloadItemsEntityInstance_0()
+            call jtemp5%jm_delete_1(this%f_downloadableItem%jm_getId_0())
+            j_success = 'Successfully deleted'
+            associate (jstatic_N72504 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72504%jm_contains_1(jtemp7%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'delete()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TDownloadItemsRequestHelper.delete_: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            TDownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().delete_(Self.downloadableItem.getId());
-            success := 'Successfully deleted';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'delete()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to delete';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'delete()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
-
-function TDownloadItemsRequestHelper.update: string;
-var
-  success: string;
-  values: TJavaHashMap<TObject, TObject>;
-  error: string;
-begin
-        try
-            success := 'Update Successful';
-            values := Self.downloadableItem.toHashMap();
-            TDownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().update(values);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(TJava.ToString((Self.downloadableItem.getId()) + (TCommonSeps.getInstance().SPACE)) + success, TJava.Box(Self), 'update()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to update: ' + TJava.ToString(Self.downloadableItem.getId());
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'update()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function DownloadItemsRequestHelper_jm_update_0(this) result(jresult)
+    class(DownloadItemsRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    class(HashMap), pointer :: j_values
+    character(len=:), allocatable :: j_error
+    class(DownloadItemsEntity), pointer :: jtemp9
+    class(DownloadItemsEntityFactory), pointer :: jtemp10
+    class(LogConfigTypeFactory), pointer :: jtemp11
+    class(CommonSeps), pointer :: jtemp12
+    class(LogConfigTypeFactory), pointer :: jtemp13
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Update Successful'
+            j_values => this%f_downloadableItem%jm_toHashMap_0()
+            jtemp10 => DownloadItemsEntityFactory_jm_getInstance_0()
+            jtemp9 => jtemp10%jm_getDownloadItemsEntityInstance_0()
+            call jtemp9%jm_update_1(j_values)
+            associate (jstatic_N72980 => LogConfigTypes_jstatic_LOGGING())
+            jtemp11 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72980%jm_contains_1(jtemp11%f_SQLTAGS)) then
+                jtemp12 => CommonSeps_jm_getInstance_0()
+                call this%f_logUtil%jm_putF_3(((this%f_downloadableItem%jm_getId_0() // jtemp12%f_SPACE) // j_success), this, 'update()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
+end module DownloadItemsRequestHelper_m
 

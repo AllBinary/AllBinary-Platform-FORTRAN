@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.opengles
 module OpenGLUtil_m
   use JR_m
+  use Image_m
   implicit none
 
   type, extends(JObject) :: OpenGLUtil

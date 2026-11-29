@@ -14,6 +14,7 @@
 ! package org.allbinary.image
 module IndexedAnimationToImageArrayUtil_m
   use JR_m
+  use Image_m
   use IndexedAnimation_m
   use AnimationFrameToImageUtil_m
   implicit none
@@ -57,6 +58,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = j_sequentialAnimationInterface%jm_getAnimationSize_0()
         j_imageArray = JR_newRefArray(j_size)
         j_index = 0

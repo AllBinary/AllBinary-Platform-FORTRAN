@@ -14,6 +14,7 @@
 ! package org.allbinary.game.paint
 module BasicGameDemoPaintable_m
   use JR_m
+  use Graphics_m
   use NullPaintable_m
   use Paintable_m
   use StatePaintable_m
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicGameDemoPaintable'
     
@@ -81,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_state == 0)) then
             call this%jm_setCurrentStatePaintable_1(this%jm_getMainDemoStatePaintable_0())
         else if ((j_state == 1)) then
@@ -101,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%jm_getCurrentStatePaintable_0()
         call jtemp1%jm_paint_1(j_graphics)
   end subroutine

@@ -61,6 +61,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameInputInterface => GameInputInterface_jcast(j_layerInterface)
         call j_gameInputInterface%jm_processInput_1(j_allBinaryLayerManager)
   end subroutine

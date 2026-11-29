@@ -1,77 +1,84 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package tags.generic.order
+module OrderTag_m
+  use JR_m
+  use AbResponseHandler_m
+  use StoreValidationTransformTag_m
+  use GLOBALS2_m
+  use String_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package tags.generic.order
-unit OrderTag;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreValidationTransformTag;
-
-type
-  {AB:TYPES}
-  TOrderTag = class(TStoreValidationTransformTag)
-  public
-        constructor Create;
-        function doStartTag: Integer; virtual;
-  end;
-
-implementation
-uses
-  AbResponseHandler;
+  type, extends(StoreValidationTransformTag) :: OrderTag
+  contains
+    procedure :: jm_doStartTag_0 => OrderTag_jm_doStartTag_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TOrderTag.Create;
-begin
-    inherited Create;
-end;
-    
+  function OrderTag_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OrderTag), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OrderTag)
+      jresult => object
+    end select
+  end function
 
-// throws JspTagException
-function TOrderTag.doStartTag: Integer;
-begin
-        try
-            Self.setName('Basic Order View');
-            Self.setObjectFile('views.generic.order.ValidationView');
-            if not TJava.IsNull(Self.getCommand()) then begin
-                if (Self.getCommand().compareTo(Torg.allbinary.globals.GLOBALS2.VIEW)) = (0) then begin
-                end else begin
-                    raise SysUtils.Exception.Create('No Such View Command: ' + TJava.ToString(Self.getCommand()));
-                end;
-                Exit(inherited doStartTag());
-            end;
-            raise SysUtils.Exception.Create('Command Null');
-        except
-            on e: SysUtils.Exception do begin
-            TAbResponseHandler.sendJspTagRedirect(Self.pageContext, e);
-            Exit(SKIP_BODY);
-            end;
-        end;
-end;
+  recursive function OrderTag_jnew_0() result(this)
+    class(OrderTag), pointer :: this
+    allocate(this)
+    this%jclass = 'OrderTag'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function OrderTag_jm_doStartTag_0(this) result(jresult)
+    class(OrderTag), target :: this
+    integer(4) :: jresult
+    character(len=:), allocatable :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%jm_setName_1('Basic Order View')
+            call this%jm_setObjectFile_1('views.generic.order.ValidationView')
+            if (associated(this%jm_getCommand_0())) then
+                jtemp1 = this%jm_getCommand_0()
+                if ((JR_compareTo(jtemp1, GLOBALS2_jstatic_VIEW()) == 0)) then
+                    continue
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+                jresult = this%StoreValidationTransformTag%jm_doStartTag_0()
+                return
+            end if
+            error stop JR_toString(JR_newJObject('Exception'))
+  end function
+end module OrderTag_m
 
-end.
+function OrderTag_jnew_0_jext() result(this)
+  use OrderTag_m, only: JObject, OrderTag_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => OrderTag_jnew_0()
+end function
 

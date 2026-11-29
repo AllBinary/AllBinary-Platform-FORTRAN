@@ -14,6 +14,9 @@
 ! package org.allbinary.graphics.displayable.screen
 module CommandForm_m
   use JR_m
+  use Command_m
+  use CommandListener_m
+  use Form_m
   use NullCommandListener_m
   use Processor_m
   use MenuListener_m
@@ -73,6 +76,10 @@ contains
     select type (object)
     class is (CommandForm)
       jresult => object
+    class is (CommandForm_jas_MyCommandInterface)
+      jresult => object%jtarget
+    class is (CommandForm_jas_MenuListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -149,6 +156,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CommandForm'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -195,6 +203,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'open')
   end subroutine
 
@@ -207,6 +216,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CLOSE)
   end subroutine
 
@@ -219,6 +229,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_repaintProcessor%jm_process_0()
   end subroutine
 
@@ -229,9 +240,9 @@ contains
         return
   end function
 
-  recursive subroutine CommandForm_jm_addCommand_1(this, j_command)
+  recursive subroutine CommandForm_jm_addCommand_1(this, j_cmd)
     class(CommandForm), target :: this
-    class(Command), target, optional :: j_command
+    class(Command), target, optional :: j_cmd
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -239,8 +250,9 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        jdiscardRef => this%f_commandStack%jm_push_1(j_command)
-        call this%Form%jm_addCommand_1(j_command)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardRef => this%f_commandStack%jm_push_1(j_cmd)
+        call this%Form%jm_addCommand_1(j_cmd)
   end subroutine
 
   recursive subroutine CommandForm_jm_removeAllCommands_0(this)
@@ -254,6 +266,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_commandStack%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))

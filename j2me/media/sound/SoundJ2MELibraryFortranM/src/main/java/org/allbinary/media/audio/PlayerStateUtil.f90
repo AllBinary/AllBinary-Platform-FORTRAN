@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module PlayerStateUtil_m
   use JR_m
+  use Player_m
   use CommonStrings_m
   implicit none
 

@@ -25,14 +25,14 @@ module OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m
 
   type, extends(LayerProcessor) :: OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
   contains
-    procedure :: jm_processAt_3 => OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jm_processAt_3
-    procedure :: jm_isProcessorLayer_1 => OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jm_isProcessorLayer_1
+    procedure :: jm_processAt_3 => OptimizedAllBinaryCollisionLayerProcessorForCollidable_d1e2b09a
+    procedure :: jm_isProcessorLayer_1 => OptimizedAllBinaryCollisionLayerProcessorForCollidable_b097a237
   end type
 
 
 contains
 
-  function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jcast(object) result(jresult)
+  function OptimizedAllBinaryCollisionLayerProcessorForCollidable_1d30f349(object) result(jresult)
     class(JObject), pointer, intent(in) :: object
     class(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer), pointer :: jresult
     jresult => null()
@@ -43,14 +43,14 @@ contains
     end select
   end function
 
-  recursive function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jnew_0() result(this)
+  recursive function OptimizedAllBinaryCollisionLayerProcessorForCollidable_898a5687() result(this)
     class(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer), pointer :: this
     allocate(this)
     this%jclass = 'OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer'
         continue ! super()
   end function
 
-  recursive subroutine OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jm_processAt_3(this, j_allBinaryLayerManager, j_layerInterface, j_index)
+  recursive subroutine OptimizedAllBinaryCollisionLayerProcessorForCollidable_d1e2b09a(this, j_allBinaryLayerManager, j_layerInterface, j_index)
     class(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayerManager), target, optional :: j_allBinaryLayerManager
     class(AllBinaryLayer), target, optional :: j_layerInterface
@@ -61,7 +61,8 @@ contains
     integer(4) :: j_size
     class(CollidableCompositeLayer), pointer :: j_collidableInterfaceCompositeInterface2
     class(CollidableBaseBehavior), pointer :: j_collidableBase2
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
+    logical :: jsc_N68932
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -69,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collidableInterfaceCompositeInterface => CollidableCompositeLayer_jcast(j_layerInterface)
         j_collidableBase => j_collidableInterfaceCompositeInterface%jm_getCollidableInferface_0()
         if (j_collidableBase%jm_isCollidable_1(j_collidableInterfaceCompositeInterface)) then
@@ -76,20 +78,24 @@ contains
             j_size = j_layerManager%jm_getSize_0()
             continue
             continue
-            j_index = (j_index + 1)
-            do while ((j_index < j_size))
-                j_collidableInterfaceCompositeInterface2 => CollidableCompositeLayer_jcast(j_layerManager%jm_getLayerAt_1(j_index))
+            j_index_jv = (j_index + 1)
+            do while ((j_index_jv < j_size))
+                j_collidableInterfaceCompositeInterface2 => CollidableCompositeLayer_jcast(j_layerManager%jm_getLayerAt_1(j_index_jv))
                 j_collidableBase2 => j_collidableInterfaceCompositeInterface2%jm_getCollidableInferface_0()
-                if ((j_collidableBase2%jm_isCollidable_1(j_collidableInterfaceCompositeInterface) .and. j_collidableBase%jm_isCollision_2(j_collidableInterfaceCompositeInterface, j_collidableInterfaceCompositeInterface2))) then
+                jsc_N68932 = j_collidableBase2%jm_isCollidable_1(j_collidableInterfaceCompositeInterface)
+                if (jsc_N68932) then
+                    jsc_N68932 = j_collidableBase%jm_isCollision_2(j_collidableInterfaceCompositeInterface, j_collidableInterfaceCompositeInterface2)
+                end if
+                if (jsc_N68932) then
                     call j_collidableBase%jm_collide_2(j_collidableInterfaceCompositeInterface, j_collidableInterfaceCompositeInterface2)
                     call j_collidableBase2%jm_collide_2(j_collidableInterfaceCompositeInterface2, j_collidableInterfaceCompositeInterface)
                 end if
-                j_index = j_index + 1
+                j_index_jv = j_index_jv + 1
             end do
         end if
   end subroutine
 
-  recursive function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jm_isProcessorLayer_1(this, j_layerInterface) result(jresult)
+  recursive function OptimizedAllBinaryCollisionLayerProcessorForCollidable_b097a237(this, j_layerInterface) result(jresult)
     class(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer), target :: this
     class(AllBinaryLayer), target, optional :: j_layerInterface
     logical :: jresult
@@ -103,10 +109,10 @@ contains
   end function
 end module OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m
 
-function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jnew_0_jext() result(this)
-  use OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m, only: JObject, OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jnew_0
+function OptimizedAllBinaryCollisionLayerProcessorForCollidable_8946182f() result(this)
+  use OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m, only: JObject, OptimizedAllBinaryCollisionLayerProcessorForCollidable_898a5687
   implicit none
   class(JObject), pointer :: this
-  this => OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_jnew_0()
+  this => OptimizedAllBinaryCollisionLayerProcessorForCollidable_898a5687()
 end function
 

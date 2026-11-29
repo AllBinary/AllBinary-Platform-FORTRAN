@@ -119,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_lastMinusOneIndex = (j_list%jm_size_0() - 2)
         continue
         j_size = (j_lastMinusOneIndex / 2)
@@ -150,6 +151,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_S_LABEL = ' s: '
         j_size = j_list%jm_size_0()
         j_stringBuffer => StringMaker_jnew_0()
@@ -186,6 +188,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonPhoneStrings => CommonPhoneStrings_jm_getInstance_0()
         j_list => BasicArrayListD_jnew_0()
         jdiscardBoolean = j_list%jm_add_1(JR_boxString(j_commonPhoneStrings%f_ONE))

@@ -61,6 +61,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_tickableInterface => AllBinaryGameLayer_jcast(j_layerInterface)
         call j_tickableInterface%jm_processTick_1(j_allBinaryLayerManager)
   end subroutine

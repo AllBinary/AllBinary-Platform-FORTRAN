@@ -89,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = j_layerManager%jm_getSize_0()
         j_index = (j_startIndex + 1)
         do while ((j_index < j_size))
@@ -112,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collidableBase2 => j_collidableInterfaceCompositeInterface2%jm_getCollidableInferface_0()
         j_collidableBase => j_collidableInterfaceCompositeInterface%jm_getCollidableInferface_0()
         if (j_collidableBase2%jm_isCollidable_1(CollidableCompositeLayer_jcast(j_collidableInterfaceCompositeInterface))) then

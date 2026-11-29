@@ -56,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_scrollCurrentSelectionForm%jm_processVerticalForm_0()
         this%f_scrollCurrentSelectionForm%f_processor => Processor_jm_getInstance_0()
   end subroutine

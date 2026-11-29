@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module NullAllBinaryGameCanvas_m
   use JR_m
+  use Command_m
+  use CommandListener_m
   use AllBinaryGameLayerManager_m
   use AllBinaryGameCanvasInterface_m
   implicit none

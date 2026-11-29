@@ -117,6 +117,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         jtemp5 => StringUtil_jm_getInstance_0()
         jtemp4 => StringMaker_jnew_0()
@@ -139,6 +140,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_layerInterfaceFactoryInterface)
   end subroutine
 end module LayerInterfaceFactory_m

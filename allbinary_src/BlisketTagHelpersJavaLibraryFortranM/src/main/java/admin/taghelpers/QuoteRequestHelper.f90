@@ -1,153 +1,172 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module QuoteRequestHelper_m
+  use JR_m
+  use HashMap_m
+  use BasicArrayList_m
+  use StoreFrontData_m
+  use StoreFrontFactory_m
+  use StoreFrontInterface_m
+  use QuoteRequest_m
+  use QuoteRequestEntityFactory_m
+  use WeblisketSession_m
+  use LogUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use ModifyTable_m
+  use QuoteRequestEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit QuoteRequestHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, StoreFrontInterface, QuoteRequest, WeblisketSession, LogUtil, ModifyTable;
-
-type
-  {AB:TYPES}
-  // TWB - Am I missing the correct Quote Request? Probably not
-  TQuoteRequestHelper = class(TModifyTable)
-  public
-    logUtil: TLogUtil;
-    weblisketSession: TWeblisketSession;
-    storeFrontInterface: IStoreFrontInterface;
-    quoteRequest: TQuoteRequest;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function insert: string; virtual;
-        function update: string; virtual;
-        function delete_: string; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayList, BasicArrayListD, StoreFrontData, StoreFrontFactory, QuoteRequestEntityFactory;
+  type, extends(ModifyTable) :: QuoteRequestHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(WeblisketSession), pointer :: f_weblisketSession => null()
+    class(StoreFrontInterface), pointer :: f_storeFrontInterface => null()
+    class(QuoteRequest), pointer :: f_quoteRequest => null()
+  contains
+    procedure :: jm_isValid_0 => QuoteRequestHelper_jm_isValid_0
+    procedure :: jm_validationInfo_0 => QuoteRequestHelper_jm_validationInfo_0
+    procedure :: jm_insert_0 => QuoteRequestHelper_jm_insert_0
+    procedure :: jm_update_0 => QuoteRequestHelper_jm_update_0
+    procedure :: jm_delete_0 => QuoteRequestHelper_jm_delete_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TQuoteRequestHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  
-end;
+  function QuoteRequestHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(QuoteRequestHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (QuoteRequestHelper)
+      jresult => object
+    end select
+  end function
+
+  recursive function QuoteRequestHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(QuoteRequestHelper), pointer :: this
+    class(HttpServletRequest), pointer :: j_request
+    character(len=:), allocatable :: j_storeName
+    class(StoreFrontData), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'QuoteRequestHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TQuoteRequestHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-var
-  request: THttpServletRequest;
-  storeName: string;
-begin
-    inherited Create;
-    InitFields;
-        request := THttpServletRequest(TJava.ToObject(pageContext_.getRequest()));
-        Self.weblisketSession := TWeblisketSession.Create(hashMap_, pageContext_);
-        Self.quoteRequest := TQuoteRequest.Create(Self.weblisketSession.getUserName(), request);
-        storeName := TJava.UnboxString(TJava.ToObject(hashMap_.get(TJava.Box(TStoreFrontData.getInstance().NAME))));
-        if (storeName) <> ('') then begin
-            Self.storeFrontInterface := TStoreFrontFactory.getInstance(storeName);
-        end;
-end;
     
-
-function TQuoteRequestHelper.isValid: Boolean;
-begin
-        Exit(Self.quoteRequest.isValid());
-end;
     
+        j_request => HttpServletRequest_jcast(j_pageContext%jm_getRequest_0())
+        this%f_weblisketSession => WeblisketSession_jnew_2(j_hashMap, j_pageContext)
+        this%f_quoteRequest => QuoteRequest_jnew_2(this%f_weblisketSession%jm_getUserName_0(), j_request)
+        jtemp1 => StoreFrontData_jm_getInstance_0()
+        j_storeName = JR_toString(j_hashMap%jm_get_1(jtemp1%f_NAME))
+        if (.true.) then
+            this%f_storeFrontInterface => StoreFrontFactory_jm_getInstance_1(j_storeName)
+        end if
+  end function
 
-function TQuoteRequestHelper.validationInfo: string;
-begin
-        Exit(Self.quoteRequest.validationInfo());
-end;
-    
+  recursive function QuoteRequestHelper_jm_isValid_0(this) result(jresult)
+    class(QuoteRequestHelper), target :: this
+    logical :: jresult
+        jresult = this%f_quoteRequest%jm_isValid_0()
+        return
+  end function
 
-function TQuoteRequestHelper.insert: string;
-var
-  values: TBasicArrayList;
-  success: string;
-  error: string;
-begin
-        try
-            values := Self.quoteRequest.toVector();
-            TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().insert(values);
-            success := 'New QuoteRequest Successfully added to the QuoteRequest Table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'add()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to add QuoteRequest';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'add()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function QuoteRequestHelper_jm_validationInfo_0(this) result(jresult)
+    class(QuoteRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_quoteRequest%jm_validationInfo_0()
+        return
+  end function
 
-function TQuoteRequestHelper.update: string;
-var
-  values: TJavaHashMap<TObject, TObject>;
-  success: string;
-  error: string;
-begin
-        try
-            values := Self.quoteRequest.toHashMap();
-            TQuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().update(Self.quoteRequest.getUserName(), values);
-            success := 'New QuoteRequest Successfully updated';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'update()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to update QuoteRequest';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'update()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function QuoteRequestHelper_jm_insert_0(this) result(jresult)
+    class(QuoteRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(BasicArrayList), pointer :: j_values
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(QuoteRequestEntity), pointer :: jtemp2
+    class(QuoteRequestEntityFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_values => this%f_quoteRequest%jm_toVector_0()
+            jtemp3 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp2 => jtemp3%jm_getQuoteRequestEntityInstance_0()
+            call jtemp2%jm_insert_1(j_values)
+            j_success = 'New QuoteRequest Successfully added to the QuoteRequest Table'
+            associate (jstatic_N72347 => LogConfigTypes_jstatic_LOGGING())
+            jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72347%jm_contains_1(jtemp4%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'add()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TQuoteRequestHelper.delete_: string;
-begin
-        Exit(Self.commonStrings.NOT_IMPLEMENTED);
-end;
+  recursive function QuoteRequestHelper_jm_update_0(this) result(jresult)
+    class(QuoteRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(HashMap), pointer :: j_values
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(QuoteRequestEntity), pointer :: jtemp6
+    class(QuoteRequestEntityFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_values => this%f_quoteRequest%jm_toHashMap_0()
+            jtemp7 => QuoteRequestEntityFactory_jm_getInstance_0()
+            jtemp6 => jtemp7%jm_getQuoteRequestEntityInstance_0()
+            call jtemp6%jm_update_2(this%f_quoteRequest%jm_getUserName_0(), j_values)
+            j_success = 'New QuoteRequest Successfully updated'
+            associate (jstatic_N72842 => LogConfigTypes_jstatic_LOGGING())
+            jtemp8 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72842%jm_contains_1(jtemp8%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'update()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function QuoteRequestHelper_jm_delete_0(this) result(jresult)
+    class(QuoteRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_commonStrings%f_NOT_IMPLEMENTED
+        return
+  end function
+end module QuoteRequestHelper_m
 

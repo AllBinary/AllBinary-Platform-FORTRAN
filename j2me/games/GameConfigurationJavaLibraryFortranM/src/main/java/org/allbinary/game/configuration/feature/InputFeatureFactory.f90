@@ -85,8 +85,13 @@ contains
     class(InputFeatureFactory), target :: this
     logical :: jresult
     class(Features), pointer :: j_features
+    logical :: jsc_N66765
         j_features => Features_jm_getInstance_0()
-        if ((j_features%jm_isFeature_1(this%f_SINGLE_KEY_REPEAT_PRESS) .or. j_features%jm_isFeature_1(this%f_SINGLE_KEY_PRESS))) then
+        jsc_N66765 = j_features%jm_isFeature_1(this%f_SINGLE_KEY_REPEAT_PRESS)
+        if (.not. jsc_N66765) then
+            jsc_N66765 = j_features%jm_isFeature_1(this%f_SINGLE_KEY_PRESS)
+        end if
+        if (jsc_N66765) then
             jresult = .true.
             return
         else

@@ -1,98 +1,137 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform.info.objectConfig.generator
+module TransformInfoObjectConfigGeneratorFactory_m
+  use JR_m
+  use LogUtil_m
+  use InputOutputTypeData_m
+  use TransformInfoInterface_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TransformInfoObjectConfigGeneratorFactoryInterface_m
+  use StoreFileGenerator_m
+  use BasicGenerator_m
+  use TransformInfoObjectConfigGenerator_m
+  use TransformInfoObjectConfigInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform.info.objectConfig.generator
-unit TransformInfoObjectConfigGeneratorFactory;
+  type, extends(TransformInfoObjectConfigGeneratorFactoryInterface) :: TransformInfoObjectConfigGeneratorFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_getInstance_1 => TransformInfoObjectConfigGeneratorFactory_jm_getInstance_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(TransformInfoObjectConfigGeneratorFactory), pointer, save :: TransformInfoObjectConfigGeneratorFactory_jcell_instance => null()
+  logical, save :: TransformInfoObjectConfigGeneratorFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, TransformInfoInterface, TransformInfoObjectConfigGenerator, TransformInfoObjectConfigGeneratorFactoryInterface;
+  function TransformInfoObjectConfigGeneratorFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformInfoObjectConfigGeneratorFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformInfoObjectConfigGeneratorFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformInfoObjectConfigGeneratorFactory = class(TInterfacedObject, ITransformInfoObjectConfigGeneratorFactoryInterface)
-  public
-    logUtil: TLogUtil;
-    class var instance: TTransformInfoObjectConfigGeneratorFactory;
-    procedure InitFields;
-    function JavaObject: TObject;
-        class function getInstance: TTransformInfoObjectConfigGeneratorFactory; overload; static;
-        constructor Create;
-        function getInstance(transformInfoInterface_: ITransformInfoInterface): TTransformInfoObjectConfigGenerator; overload; virtual;
-  end;
+  function TransformInfoObjectConfigGeneratorFactory_jstatic_instance() result(jresult)
+    class(TransformInfoObjectConfigGeneratorFactory), pointer :: jresult
+    if (.not. TransformInfoObjectConfigGeneratorFactory_jset_instance) then
+      TransformInfoObjectConfigGeneratorFactory_jset_instance = .true.
+      TransformInfoObjectConfigGeneratorFactory_jcell_instance => TransformInfoObjectConfigGeneratorFactory_jnew_0()
+    end if
+    jresult => TransformInfoObjectConfigGeneratorFactory_jcell_instance
+  end function
 
-implementation
-uses
-  StoreFileGenerator, BasicGenerator, InputOutputTypeData, CommonStrings;
+  subroutine TransformInfoObjectConfigGeneratorFactory_jsetstatic_instance(jvalue)
+    class(TransformInfoObjectConfigGeneratorFactory), target, optional :: jvalue
+    TransformInfoObjectConfigGeneratorFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      TransformInfoObjectConfigGeneratorFactory_jcell_instance => jvalue
+    else
+      TransformInfoObjectConfigGeneratorFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function TransformInfoObjectConfigGeneratorFactory_jnew_0() result(this)
+    class(TransformInfoObjectConfigGeneratorFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformInfoObjectConfigGeneratorFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function TransformInfoObjectConfigGeneratorFactory_jm_getInstance_0() result(jresult)
+    class(TransformInfoObjectConfigGeneratorFactory), pointer :: jresult
+        jresult => TransformInfoObjectConfigGeneratorFactory_jstatic_instance()
+        return
+  end function
 
-procedure TTransformInfoObjectConfigGeneratorFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-
-function TTransformInfoObjectConfigGeneratorFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
-
-class function TTransformInfoObjectConfigGeneratorFactory.getInstance: TTransformInfoObjectConfigGeneratorFactory;
-begin
-        Exit(TTransformInfoObjectConfigGeneratorFactory.instance);
-end;
-    
-
-constructor TTransformInfoObjectConfigGeneratorFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TTransformInfoObjectConfigGeneratorFactory.getInstance(transformInfoInterface_: ITransformInfoInterface): TTransformInfoObjectConfigGenerator;
-var
-  type_: string;
-  commonStrings_: TCommonStrings;
-begin
-        type_ := TJava.UnboxString(TJava.ToObject(transformInfoInterface_.getObjectConfigInterface().getOutputTypeName()));
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-            commonStrings_ := TCommonStrings.getInstance();
-            Self.logUtil.putF('Generating Instance for type: ' + type_, TJava.Box(Self), commonStrings_.GET_INSTANCE);
-        end;
-        if (((type_) = ('')) or ((CompareStr(type_, TInputOutputTypeData.getInstance().RESPONSE)) = (0))) or (transformInfoInterface_.isChild()) then begin
-            Exit(TBasicGenerator.Create());
-        end else if (CompareStr(type_, TInputOutputTypeData.getInstance().FILE_)) = (0) then begin
-            Exit(TStoreFileGenerator.Create(transformInfoInterface_));
-        end else begin
-            raise SysUtils.Exception.Create('No Such TransformInfoObjectConfigGenerator Type');
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTransformInfoObjectConfigGeneratorFactory.instance := TTransformInfoObjectConfigGeneratorFactory.Create();
-  {AB:END}
-
-end.
+  recursive function TransformInfoObjectConfigGeneratorFactory_jm_getInstance_1(this, j_transformInfoInterface) result(jresult)
+    class(TransformInfoObjectConfigGeneratorFactory), target :: this
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(TransformInfoObjectConfigGenerator), pointer :: jresult
+    character(len=:), allocatable :: j_type
+    class(CommonStrings), pointer :: j_commonStrings
+    class(TransformInfoObjectConfigInterface), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(InputOutputTypeData), pointer :: jtemp3
+    class(InputOutputTypeData), pointer :: jtemp4
+    logical :: jsc_N70128
+    logical :: jsc_N70132
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => j_transformInfoInterface%jm_getObjectConfigInterface_0()
+        j_type = jtemp1%jm_getOutputTypeName_0()
+        associate (jstatic_N69961 => LogConfigTypes_jstatic_LOGGING())
+        jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N69961%jm_contains_1(jtemp2%f_VIEW)) then
+            j_commonStrings => CommonStrings_jm_getInstance_0()
+            call this%f_logUtil%jm_putF_3(('Generating Instance for type: ' // j_type), this, j_commonStrings%f_GET_INSTANCE)
+        end if
+        end associate
+        jsc_N70132 = .false.
+        if (.not. jsc_N70132) then
+            jtemp3 => InputOutputTypeData_jm_getInstance_0()
+            jsc_N70132 = (JR_compareTo(j_type, jtemp3%f_RESPONSE) == 0)
+        end if
+        jsc_N70128 = jsc_N70132
+        if (.not. jsc_N70128) then
+            jsc_N70128 = j_transformInfoInterface%jm_isChild_0()
+        end if
+        if (jsc_N70128) then
+            jresult => BasicGenerator_jnew_0()
+            return
+        else
+            jtemp4 => InputOutputTypeData_jm_getInstance_0()
+        if ((JR_compareTo(j_type, jtemp4%f_FILE) == 0)) then
+            jresult => StoreFileGenerator_jnew_1(j_transformInfoInterface)
+            return
+        else
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        end if
+  end function
+end module TransformInfoObjectConfigGeneratorFactory_m
 

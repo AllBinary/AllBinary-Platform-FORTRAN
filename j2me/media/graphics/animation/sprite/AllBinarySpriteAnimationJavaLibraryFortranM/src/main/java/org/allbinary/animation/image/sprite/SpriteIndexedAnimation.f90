@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image.sprite
 module SpriteIndexedAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use IndexedAnimation_m
   use BasicColor_m
@@ -52,7 +55,7 @@ module SpriteIndexedAnimation_m
   type, extends(ColorCompositeInterface) :: SpriteIndexedAnimation_jas_ColorCompositeInterface
     class(SpriteIndexedAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_getBasicColorP_0 => SpriteIndexedAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0
+    procedure :: jm_getBasicColorP_0 => SpriteIndexedAnimation_jas_ColorCompositeInterface_jm__5b066e5e
   end type
 
 
@@ -66,6 +69,8 @@ contains
     select type (object)
     class is (SpriteIndexedAnimation)
       jresult => object
+    class is (SpriteIndexedAnimation_jas_ColorCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -77,7 +82,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function SpriteIndexedAnimation_jas_ColorCompositeInterface_jm_getBasicColorP_0(this) result(jresult)
+  recursive function SpriteIndexedAnimation_jas_ColorCompositeInterface_jm__5b066e5e(this) result(jresult)
     class(SpriteIndexedAnimation_jas_ColorCompositeInterface), target :: this
     class(BasicColor), pointer :: jresult
     jresult => this%jtarget%jm_getBasicColorP_0()
@@ -95,6 +100,7 @@ contains
     class(StringMaker), pointer :: jtemp4
     class(StringMaker), pointer :: jtemp5
     class(CommonLabels), pointer :: jtemp6
+    logical :: jsc_N68648
     allocate(this)
     this%jclass = 'SpriteIndexedAnimation'
     
@@ -104,7 +110,11 @@ contains
         this%f_sprite => j_sprite
         this%f_image => j_image
         this%f_basicColorArray = j_basicColorArray
-        if (((size(this%f_basicColorArray, 1) /= 0) .and. (this%jm_getSize_0() /= size(this%f_basicColorArray, 1)))) then
+        jsc_N68648 = (size(this%f_basicColorArray, 1) /= 0)
+        if (jsc_N68648) then
+            jsc_N68648 = (this%jm_getSize_0() /= size(this%f_basicColorArray, 1))
+        end if
+        if (jsc_N68648) then
             jtemp6 => CommonLabels_jm_getInstance_0()
             jtemp5 => StringMaker_jnew_0()
             jtemp4 => jtemp5%jm_append_1(jtemp6%f_TOTAL_LABEL)
@@ -133,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         do while ((j_index < size(this%f_basicColorArray, 1)))
             if (JR_same(j_basicColor, BasicColor_jcast(this%f_basicColorArray((j_index) + 1)%v))) then
@@ -170,6 +181,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1(j_frame)
         call this%f_sprite%jm_setPosition_2(j_x, j_y)
         call this%f_sprite%jm_paint_1(j_graphics)
@@ -187,6 +199,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setPosition_2(j_x, j_y)
         call this%f_sprite%jm_paint_1(j_graphics)
   end subroutine
@@ -201,6 +214,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_paint_1(j_graphics)
   end subroutine
 
@@ -213,6 +227,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_nextFrame_0()
   end subroutine
 
@@ -225,6 +240,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_prevFrame_0()
   end subroutine
 
@@ -245,6 +261,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setFrame_1(j_index)
   end subroutine
 

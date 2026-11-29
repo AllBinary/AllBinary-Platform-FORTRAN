@@ -1,116 +1,112 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.category.properties.root.store
+module RootStoreCategoryPropertiesFactory_m
+  use JR_m
+  use HashMap_m
+  use CategoryPropertiesFactoryInterface_m
+  use CategoryPropertiesInterface_m
+  use LogUtil_m
+  use AbPath_m
+  use TransformInfoInterface_m
+  use CommonStrings_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use RootStoreCategoryProperties_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.category.properties.root.store
-unit RootStoreCategoryPropertiesFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CategoryPropertiesFactoryInterface, CategoryPropertiesInterface, LogUtil, AbPath, TransformInfoInterface, Node;
-
-type
-  {AB:TYPES}
-  TRootStoreCategoryPropertiesFactory = class(TInterfacedObject, ICategoryPropertiesFactoryInterface)
-  public
-    logUtil: TLogUtil;
-    categoryPropertiesInterface: ICategoryPropertiesInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; abPath_: TAbPath); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode); overload;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>); overload;
-        function getInstance: ICategoryPropertiesInterface; virtual;
-  end;
-
-implementation
-uses
-  RootStoreCategoryProperties, CommonStrings;
+  type, extends(CategoryPropertiesFactoryInterface) :: RootStoreCategoryPropertiesFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CategoryPropertiesInterface), pointer :: f_categoryPropertiesInterface => null()
+  contains
+    procedure :: jm_getInstance_0 => RootStoreCategoryPropertiesFactory_jm_getInstance_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TRootStoreCategoryPropertiesFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function RootStoreCategoryPropertiesFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RootStoreCategoryPropertiesFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RootStoreCategoryPropertiesFactory)
+      jresult => object
+    end select
+  end function
 
-function TRootStoreCategoryPropertiesFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function RootStoreCategoryPropertiesFactory_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(RootStoreCategoryPropertiesFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'RootStoreCategoryPropertiesFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(RootStoreCategoryProperties_jnew_1(j_transformInfoInterface))
+  end function
 
-constructor TRootStoreCategoryPropertiesFactory.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := (TJava.ToObject(TRootStoreCategoryProperties.Create(transformInfoInterface_)) as ICategoryPropertiesInterface);
-end;
+  recursive function RootStoreCategoryPropertiesFactory_jnew_2(j_transformInfoInterface, j_abPath) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(AbPath), target, optional :: j_abPath
+    class(RootStoreCategoryPropertiesFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'RootStoreCategoryPropertiesFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(RootStoreCategoryProperties_jnew_2(j_transformInfoInterface, j_abPath))
+  end function
 
-constructor TRootStoreCategoryPropertiesFactory.Create(transformInfoInterface_: ITransformInfoInterface; abPath_: TAbPath);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := (TJava.ToObject(TRootStoreCategoryProperties.Create(transformInfoInterface_, abPath_)) as ICategoryPropertiesInterface);
-end;
+  recursive function RootStoreCategoryPropertiesFactory_jnew_2b(j_transformInfoInterface, j_node) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(Node), target, optional :: j_node
+    class(RootStoreCategoryPropertiesFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'RootStoreCategoryPropertiesFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(RootStoreCategoryProperties_jnew_2(j_transformInfoInterface, j_node))
+  end function
 
-constructor TRootStoreCategoryPropertiesFactory.Create(transformInfoInterface_: ITransformInfoInterface; node_: TNode);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := (TJava.ToObject(TRootStoreCategoryProperties.Create(transformInfoInterface_, node_)) as ICategoryPropertiesInterface);
-end;
+  recursive function RootStoreCategoryPropertiesFactory_jnew_2c(j_transformInfoInterface, j_categoryPropertiesHashMap) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(HashMap), target, optional :: j_categoryPropertiesHashMap
+    class(RootStoreCategoryPropertiesFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'RootStoreCategoryPropertiesFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_categoryPropertiesInterface => CategoryPropertiesInterface_jcast(RootStoreCategoryProperties_jnew_2(j_transformInfoInterface, j_categoryPropertiesHashMap))
+  end function
 
-constructor TRootStoreCategoryPropertiesFactory.Create(transformInfoInterface_: ITransformInfoInterface; categoryPropertiesHashMap: TJavaHashMap<TObject, TObject>);
-begin
-    inherited Create;
-    InitFields;
-        Self.categoryPropertiesInterface := (TJava.ToObject(TRootStoreCategoryProperties.Create(transformInfoInterface_, categoryPropertiesHashMap)) as ICategoryPropertiesInterface);
-end;
-    
-
-function TRootStoreCategoryPropertiesFactory.getInstance: ICategoryPropertiesInterface;
-var
-  commonStrings_: TCommonStrings;
-begin
-        try
-            Exit((TJava.ToObject(Self.categoryPropertiesInterface) as ICategoryPropertiesInterface));
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            end;
-            Exit(nil);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function RootStoreCategoryPropertiesFactory_jm_getInstance_0(this) result(jresult)
+    class(RootStoreCategoryPropertiesFactory), target :: this
+    class(CategoryPropertiesInterface), pointer :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult => CategoryPropertiesInterface_jcast(this%f_categoryPropertiesInterface)
+            return
+  end function
+end module RootStoreCategoryPropertiesFactory_m
 

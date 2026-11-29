@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_len = 0
         do while (.true.)
             j_len = j_inputStream%jm_read_3(j_buffer, 0, size(j_buffer, 1))
@@ -121,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_outputStream => j_outputStream2
         continue ! try
             jdiscardRef => this%jm_get_3(j_inputStream, j_outputStream, j_byteArray)
@@ -141,6 +143,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (present(j_closeable)) then
                 call j_closeable%jm_close_0()

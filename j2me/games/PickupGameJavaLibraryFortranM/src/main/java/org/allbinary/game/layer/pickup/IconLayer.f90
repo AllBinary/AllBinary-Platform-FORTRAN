@@ -14,6 +14,7 @@
 ! package org.allbinary.game.layer.pickup
 module IconLayer_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use NullAnimationFactory_m
   use PointFactory_m
@@ -94,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, this%f_x, this%f_y)
   end subroutine
 
@@ -107,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, this%f_x, this%f_y, this%f_z)
   end subroutine
 

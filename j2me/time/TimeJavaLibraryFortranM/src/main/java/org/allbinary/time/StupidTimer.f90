@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_tookTooLong = .false.
         j_WAITING_FOR = 'Waiting for: '
         jtemp4 => StringUtil_jm_getInstance_0()
@@ -129,6 +130,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             call this%f_threadObjectUtil%jm_notifyObject_1(this)
   end subroutine

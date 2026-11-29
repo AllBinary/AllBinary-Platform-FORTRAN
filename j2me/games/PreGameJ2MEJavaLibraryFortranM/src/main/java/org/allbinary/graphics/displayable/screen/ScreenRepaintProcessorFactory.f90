@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable.screen
 module ScreenRepaintProcessorFactory_m
   use JR_m
+  use Displayable_m
   use J2MEUtil_m
   use Processor_m
   use ScreenRepaintProcessor_m

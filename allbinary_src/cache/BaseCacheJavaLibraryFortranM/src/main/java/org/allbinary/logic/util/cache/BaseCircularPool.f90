@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_anyType => this%f_OBJECT_ARRAY((this%f_circularIndexUtil%jm_getIndex_0()) + 1)%v
         jdiscardInt = this%f_circularIndexUtil%jm_next_0()
         jresult => j_anyType
@@ -81,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(0)
         j_size = this%f_circularIndexUtil%jm_getSize_0()
         j_index = 0

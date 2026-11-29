@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module DiveAndDirectionalTrackingAI_m
   use JR_m
+  use Canvas_m
   use ArtificialIntelligenceInterface_m
   use Direction_m
   use DirectionFactory_m
@@ -91,14 +92,14 @@ module DiveAndDirectionalTrackingAI_m
   type, extends(TrackingEventListenerInterface) :: DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface
     class(DiveAndDirectionalTrackingAI), pointer :: jtarget => null()
   contains
-    procedure :: jm_onMovement_1 => DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface_jm_onMovement_1
+    procedure :: jm_onMovement_1 => DiveAndDirectionalTrackingAI_jas_TrackingEventListener_3703265b
   end type
 
   ! DiveAndDirectionalTrackingAI used as a DestroyedEventListenerInterface
-  type, extends(DestroyedEventListenerInterface) :: DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface
+  type, extends(DestroyedEventListenerInterface) :: DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_4f5e9828
     class(DiveAndDirectionalTrackingAI), pointer :: jtarget => null()
   contains
-    procedure :: jm_onDestroyed_1 => DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface_jm_onDestroyed_1
+    procedure :: jm_onDestroyed_1 => DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_fd061567
   end type
 
 
@@ -112,10 +113,14 @@ contains
     select type (object)
     class is (DiveAndDirectionalTrackingAI)
       jresult => object
+    class is (DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface)
+      jresult => object%jtarget
+    class is (DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_4f5e9828)
+      jresult => object%jtarget
     end select
   end function
 
-  function DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface_jnew(object) result(jresult)
+  function DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(object) result(jresult)
     class(DiveAndDirectionalTrackingAI), target :: object
     class(DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface), pointer :: jresult
     allocate(jresult)
@@ -123,22 +128,22 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface_jm_onMovement_1(this, j_trackingEvent)
+  recursive subroutine DiveAndDirectionalTrackingAI_jas_TrackingEventListener_3703265b(this, j_trackingEvent)
     class(DiveAndDirectionalTrackingAI_jas_TrackingEventListenerInterface), target :: this
     class(TrackingEvent), target, optional :: j_trackingEvent
     call this%jtarget%jm_onMovement_1(j_trackingEvent)
   end subroutine
 
-  function DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface_jnew(object) result(jresult)
+  function DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_45aed2ad(object) result(jresult)
     class(DiveAndDirectionalTrackingAI), target :: object
-    class(DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface), pointer :: jresult
+    class(DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_4f5e9828), pointer :: jresult
     allocate(jresult)
     jresult%jclass = 'DiveAndDirectionalTrackingAI'
     jresult%jtarget => object
   end function
 
-  recursive subroutine DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface_jm_onDestroyed_1(this, j_destroyedEvent)
-    class(DiveAndDirectionalTrackingAI_jas_DestroyedEventListenerInterface), target :: this
+  recursive subroutine DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_fd061567(this, j_destroyedEvent)
+    class(DiveAndDirectionalTrackingAI_jas_DestroyedEventListene_4f5e9828), target :: this
     class(DestroyedEvent), target, optional :: j_destroyedEvent
     call this%jtarget%jm_onDestroyed_1(j_destroyedEvent)
   end subroutine
@@ -160,6 +165,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'DiveAndDirectionalTrackingAI'
     this%f_mathUtil => MathUtil_jm_getInstance_0()
@@ -187,7 +193,7 @@ contains
         j_velocityInterfaceCompositeInterface => VelocityInterfaceCompositeInterface_jcast(this%jm_getOwnerLayerInterface_0())
         this%f_velocityInterface => j_velocityInterfaceCompositeInterface%jm_getVelocityProperties_0()
         jtemp2 => DestroyedEventHandler_jm_getInstance_0()
-        call jtemp2%jm_addListenerInterface_1(this)
+        call jtemp2%jm_addListenerInterface_1(DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(this))
         call this%jm_init_0()
   end function
 
@@ -201,6 +207,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%jm_isBeyondTarget_0()) then
             call this%jm_init_0()
             call this%f_velocityInterface%jm_zero_0()
@@ -225,11 +232,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_diveP = .false.
         jtemp3 => DirectionFactory_jm_getInstance_0()
         this%f_directionOfTarget => jtemp3%f_NOT_BORDERED_WITH
         jtemp4 => TrackingEventHandler_jm_getInstance_0()
-        call jtemp4%jm_addListenerInterface_1(this)
+        call jtemp4%jm_addListenerInterface_1(DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(this))
   end subroutine
 
   recursive subroutine DiveAndDirectionalTrackingAI_jm_target_1(this, j_allBinaryLayerManager)
@@ -245,6 +253,9 @@ contains
     integer(4) :: j_yDistance
     integer(4) :: j_xDistance
     class(DirectionFactory), pointer :: j_directionFactory
+    logical :: jsc_N76531
+    logical :: jsc_N76629
+    logical :: jsc_N76701
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -252,6 +263,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((this%f_list%jm_size_0() == 0)) then
             return
         end if
@@ -282,16 +294,30 @@ contains
                 this%f_directionOfTarget => j_directionFactory%f_RIGHT
             end if
         end if
-        if (((.not. this%f_initialDropped) .and. (.not. JR_same(this%f_directionOfTarget, j_directionFactory%f_NOT_BORDERED_WITH)))) then
+        jsc_N76531 = (.not. this%f_initialDropped)
+        if (jsc_N76531) then
+            jsc_N76531 = (.not. JR_same(this%f_directionOfTarget, j_directionFactory%f_NOT_BORDERED_WITH))
+        end if
+        if (jsc_N76531) then
             call this%jm_drop_0()
         end if
         if (this%f_initialDropped) then
-            if ((JR_same(this%f_directionOfTarget, j_directionFactory%f_UP) .or. JR_same(this%f_directionOfTarget, j_directionFactory%f_DOWN))) then
+            jsc_N76629 = JR_same(this%f_directionOfTarget, j_directionFactory%f_UP)
+            if (.not. jsc_N76629) then
+                jsc_N76629 = JR_same(this%f_directionOfTarget, j_directionFactory%f_DOWN)
+            end if
+            if (jsc_N76629) then
                 call this%jm_verticalTargeting_1(j_x)
-            else if ((JR_same(this%f_directionOfTarget, j_directionFactory%f_LEFT) .or. JR_same(this%f_directionOfTarget, j_directionFactory%f_RIGHT))) then
+            else
+                jsc_N76701 = JR_same(this%f_directionOfTarget, j_directionFactory%f_LEFT)
+            if (.not. jsc_N76701) then
+                jsc_N76701 = JR_same(this%f_directionOfTarget, j_directionFactory%f_RIGHT)
+            end if
+            if (jsc_N76701) then
                 call this%jm_horizontalTargeting_1(j_y)
             else
                 call this%f_artificialIntelligenceInterface%jm_processAI_1(j_allBinaryLayerManager)
+            end if
             end if
         end if
   end subroutine
@@ -300,6 +326,7 @@ contains
     class(DiveAndDirectionalTrackingAI), target :: this
     integer(4), value :: j_x
     class(AllBinaryLayer), pointer :: j_ownerLayerInterface
+    logical :: jsc_N77093
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -307,6 +334,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         if ((j_ownerLayerInterface%jm_getXP_0() < j_x)) then
             call this%jm_moveRight_0()
@@ -314,7 +342,11 @@ contains
         if ((j_ownerLayerInterface%jm_getXP_0() > j_x)) then
             call this%jm_moveLeft_0()
         end if
-        if (((j_ownerLayerInterface%jm_getXP_0() > (j_x - 3)) .and. (j_ownerLayerInterface%jm_getXP_0() < (j_x + 3)))) then
+        jsc_N77093 = (j_ownerLayerInterface%jm_getXP_0() > (j_x - 3))
+        if (jsc_N77093) then
+            jsc_N77093 = (j_ownerLayerInterface%jm_getXP_0() < (j_x + 3))
+        end if
+        if (jsc_N77093) then
             call this%jm_setDive_0()
         end if
   end subroutine
@@ -323,6 +355,7 @@ contains
     class(DiveAndDirectionalTrackingAI), target :: this
     integer(4), value :: j_y
     class(AllBinaryLayer), pointer :: j_ownerLayerInterface
+    logical :: jsc_N77400
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -330,6 +363,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         if ((j_ownerLayerInterface%jm_getYP_0() < j_y)) then
             call this%jm_moveDown_0()
@@ -337,7 +371,11 @@ contains
         if ((j_ownerLayerInterface%jm_getYP_0() > j_y)) then
             call this%jm_moveUp_0()
         end if
-        if (((j_ownerLayerInterface%jm_getYP_0() > (j_y - 3)) .and. (j_ownerLayerInterface%jm_getYP_0() < (j_y + 3)))) then
+        jsc_N77400 = (j_ownerLayerInterface%jm_getYP_0() > (j_y - 3))
+        if (jsc_N77400) then
+            jsc_N77400 = (j_ownerLayerInterface%jm_getYP_0() < (j_y + 3))
+        end if
+        if (jsc_N77400) then
             call this%jm_setDive_0()
         end if
   end subroutine
@@ -352,10 +390,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_diveP = .true.
         call this%f_velocityInterface%jm_zero_0()
         jtemp5 => TrackingEventHandler_jm_getInstance_0()
-        call jtemp5%jm_removeListener_1(this)
+        call jtemp5%jm_removeListener_1(DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(this))
   end subroutine
 
   recursive subroutine DiveAndDirectionalTrackingAI_jm_moveRight_0(this)
@@ -367,6 +406,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setLastDirection_1(this%f_directionFactory%f_RIGHT)
         call this%f_directionalInterface%jm_setFrameByDirection_1(this%f_lastDirection)
         jdiscardRef => this%f_aiVistor%jm_visit_1(this)
@@ -381,6 +421,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setLastDirection_1(this%f_directionFactory%f_LEFT)
         call this%f_directionalInterface%jm_setFrameByDirection_1(this%f_lastDirection)
         jdiscardRef => this%f_aiVistor%jm_visit_1(this)
@@ -395,6 +436,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setLastDirection_1(this%f_directionFactory%f_DOWN)
         call this%f_directionalInterface%jm_setFrameByDirection_1(this%f_lastDirection)
         jdiscardRef => this%f_aiVistor%jm_visit_1(this)
@@ -409,6 +451,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setLastDirection_1(this%f_directionFactory%f_UP)
         call this%f_directionalInterface%jm_setFrameByDirection_1(this%f_lastDirection)
         jdiscardRef => this%f_aiVistor%jm_visit_1(this)
@@ -423,6 +466,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_directionalInterface%jm_setFrameByDirection_1(this%f_directionOfTarget)
         jdiscardRef => this%f_aiVistor%jm_visit_1(this)
   end subroutine
@@ -436,6 +480,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicAI%jm_processKeyAI_1(Canvas_jstatic_KEY_NUM1())
   end subroutine
 
@@ -448,6 +493,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_timeDelayHelper%jm_isTime_1(this%f_gameTickTimeDelayHelper%f_startTime)) then
             this%f_initialDropped = .true.
             jdiscardRef => this%f_aiVistor%jm_visit_1(this)
@@ -514,6 +560,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp10 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp10%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -528,6 +575,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_add_1(j_trackingEvent)
   end subroutine
 
@@ -543,11 +591,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((this%jm_getOwnerLayerInterface_0() == j_destroyedEvent%jm_getLayerInterface_0())) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (JR_same(this%jm_getOwnerLayerInterface_0(), j_destroyedEvent%jm_getLayerInterface_0())) then
             jtemp11 => TrackingEventHandler_jm_getInstance_0()
-            call jtemp11%jm_removeListener_1(this)
+            call jtemp11%jm_removeListener_1(DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(this))
             jtemp12 => DestroyedEventHandler_jm_getInstance_0()
-            call jtemp12%jm_removeListener_1(this)
+            call jtemp12%jm_removeListener_1(DiveAndDirectionalTrackingAI_jas_TrackingEventListener_06209957(this))
         end if
   end subroutine
 
@@ -563,6 +612,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_lastDirection => j_lastDirection
         jtemp13 => this%jm_getLastDirection_0()
         j_value = jtemp13%jm_getValue_0()
@@ -585,6 +635,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicAI%jm_setLastKey_1(j_lastKey)
         if ((this%jm_getLastKey_0() == Canvas_jstatic_LEFT())) then
             jtemp17 => DirectionFactory_jm_getInstance_0()
@@ -620,6 +671,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%BasicAI%jm_toString_0())
         jdiscardRef => j_stringBuffer%jm_append_1(' LastDirection: ')

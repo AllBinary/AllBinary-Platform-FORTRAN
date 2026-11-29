@@ -1,45 +1,59 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.advertisement.area
+module AdvertisementAreaConstraintsInterface_m
+  use JR_m
+  use DisplayInBrowserContraintsInterface_m
+  use TwoDimensionalConstraintInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.advertisement.area
-unit AdvertisementAreaConstraintsInterface;
+  type, extends(JObject) :: AdvertisementAreaConstraintsInterface
+  contains
+    procedure :: jm_getDisplayInBrowserContraints_0 => AdvertisementAreaConstraintsInterface_jm_getDisplayInB_8615d89b
+    procedure :: jm_getTwoDimensionContraints_0 => AdvertisementAreaConstraintsInterface_jm_getTwoDimensi_09d5d9f4
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DisplayInBrowserContraintsInterface, TwoDimensionalConstraintInterface;
+  function AdvertisementAreaConstraintsInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdvertisementAreaConstraintsInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdvertisementAreaConstraintsInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IAdvertisementAreaConstraintsInterface = interface(IJavaObject) ['IAdvertisementAreaConstraintsInterface']
-        function getDisplayInBrowserContraints: IDisplayInBrowserContraintsInterface;
-        function getTwoDimensionContraints: ITwoDimensionalConstraintInterface;
-  end;
-  TAdvertisementAreaConstraintsInterface = IAdvertisementAreaConstraintsInterface;
+  function AdvertisementAreaConstraintsInterface_jnew_0() result(this)
+    class(AdvertisementAreaConstraintsInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'AdvertisementAreaConstraintsInterface'
+  end function
 
-implementation
+  recursive function AdvertisementAreaConstraintsInterface_jm_getDisplayInB_8615d89b(this) result(jresult)
+    class(AdvertisementAreaConstraintsInterface), target :: this
+    class(DisplayInBrowserContraintsInterface), pointer :: jresult
+    error stop 'AbstractMethodError: AdvertisementAreaConstraintsInterface.getDisplayInBrowserContraints'
+  end function
 
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AdvertisementAreaConstraintsInterface_jm_getTwoDimensi_09d5d9f4(this) result(jresult)
+    class(AdvertisementAreaConstraintsInterface), target :: this
+    class(TwoDimensionalConstraintInterface), pointer :: jresult
+    error stop 'AbstractMethodError: AdvertisementAreaConstraintsInterface.getTwoDimensionContraints'
+  end function
+end module AdvertisementAreaConstraintsInterface_m
 

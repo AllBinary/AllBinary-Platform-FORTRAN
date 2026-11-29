@@ -22,7 +22,7 @@ module ArtificialIntelligenceInterfaceFactoryInterface_m
 
   type, extends(JObject) :: ArtificialIntelligenceInterfaceFactoryInterface
   contains
-    procedure :: jm_getInstance_3 => ArtificialIntelligenceInterfaceFactoryInterface_jm_getInstance_3
+    procedure :: jm_getInstance_3 => ArtificialIntelligenceInterfaceFactoryInterface_jm_get_28ca6ad3
   end type
 
 
@@ -45,7 +45,7 @@ contains
     this%jclass = 'ArtificialIntelligenceInterfaceFactoryInterface'
   end function
 
-  recursive function ArtificialIntelligenceInterfaceFactoryInterface_jm_getInstance_3(this, j_hashtable, j_ownerLayerInterface, j_gameInput) result(jresult)
+  recursive function ArtificialIntelligenceInterfaceFactoryInterface_jm_get_28ca6ad3(this, j_hashtable, j_ownerLayerInterface, j_gameInput) result(jresult)
     class(ArtificialIntelligenceInterfaceFactoryInterface), target :: this
     class(ABHashtable), target, optional :: j_hashtable
     class(AllBinaryLayer), target, optional :: j_ownerLayerInterface

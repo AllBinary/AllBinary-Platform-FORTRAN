@@ -14,6 +14,8 @@
 ! package org.allbinary.game.configuration.feature
 module GameFeatureCanvas_m
   use JR_m
+  use Canvas_m
+  use Graphics_m
   implicit none
 
   type, extends(Canvas) :: GameFeatureCanvas
@@ -42,9 +44,9 @@ contains
         continue
   end function
 
-  recursive subroutine GameFeatureCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine GameFeatureCanvas_jm_paint_1(this, j_g)
     class(GameFeatureCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     continue
   end subroutine
 end module GameFeatureCanvas_m

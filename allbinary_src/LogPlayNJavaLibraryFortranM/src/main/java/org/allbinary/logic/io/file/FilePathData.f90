@@ -1,69 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io.file
+module FilePathData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io.file
-unit FilePathData;
+  type, extends(JObject) :: FilePathData
+    integer(4) :: f_SEPARATORCHAR = 0
+    character(len=:), allocatable :: f_PATH_START
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(FilePathData), pointer, save :: FilePathData_jcell_instance => null()
+  logical, save :: FilePathData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function FilePathData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(FilePathData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (FilePathData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TFilePathData = class(TObject)
-  public
-    SEPARATORCHAR: WideChar;
-    PATH_START: string;
-    class var instance: TFilePathData;
-    procedure InitFields;
-        class function getInstance: TFilePathData; static;
-        constructor Create;
-  end;
+  function FilePathData_jstatic_instance() result(jresult)
+    class(FilePathData), pointer :: jresult
+    if (.not. FilePathData_jset_instance) then
+      FilePathData_jset_instance = .true.
+      FilePathData_jcell_instance => FilePathData_jnew_0()
+    end if
+    jresult => FilePathData_jcell_instance
+  end function
 
-implementation
+  subroutine FilePathData_jsetstatic_instance(jvalue)
+    class(FilePathData), target, optional :: jvalue
+    FilePathData_jset_instance = .true.
+    if (present(jvalue)) then
+      FilePathData_jcell_instance => jvalue
+    else
+      FilePathData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function FilePathData_jnew_0() result(this)
+    class(FilePathData), pointer :: this
+    allocate(this)
+    this%jclass = 'FilePathData'
+    this%f_PATH_START = ''
+    this%f_SEPARATORCHAR = 92
+    this%f_PATH_START = JR_unescape('\\\\')
+        continue
+  end function
 
-procedure TFilePathData.InitFields;
-begin
-  Self.SEPARATORCHAR := '\';
-  Self.PATH_START := '\\';
-end;
-    
-
-class function TFilePathData.getInstance: TFilePathData;
-begin
-        Exit(TFilePathData.instance);
-end;
-    
-
-constructor TFilePathData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TFilePathData.instance := TFilePathData.Create();
-  {AB:END}
-
-end.
+  recursive function FilePathData_jm_getInstance_0() result(jresult)
+    class(FilePathData), pointer :: jresult
+        jresult => FilePathData_jstatic_instance()
+        return
+  end function
+end module FilePathData_m
 

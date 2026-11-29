@@ -1,31 +1,46 @@
-// Generated Code Do Not Modify
-// package org.osgi.framework
-unit ServiceReference;
+! Generated Code Do Not Modify
+! package org.osgi.framework
+module ServiceReference_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ServiceReference
+  contains
+    procedure :: jm_getProperty_1 => ServiceReference_jm_getProperty_1
+    procedure :: jm_getPropertyKeys_0 => ServiceReference_jm_getPropertyKeys_0
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  IServiceReference = interface(IComparable) ['IServiceReference']
-        function getProperty(key: string): TObject;
-        function getPropertyKeys: TArray<string>;
-  end;
-  TServiceReference = IServiceReference;
+  function ServiceReference_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ServiceReference), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ServiceReference)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ServiceReference_jnew_0() result(this)
+    class(ServiceReference), pointer :: this
+    allocate(this)
+    this%jclass = 'ServiceReference'
+  end function
 
-{AB:CODE}
+  recursive function ServiceReference_jm_getProperty_1(this, j_key) result(jresult)
+    class(ServiceReference), target :: this
+    character(len=*), intent(in) :: j_key
+    class(JObject), pointer :: jresult
+    error stop 'AbstractMethodError: ServiceReference.getProperty'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ServiceReference_jm_getPropertyKeys_0(this) result(jresult)
+    class(ServiceReference), target :: this
+    type(JString), allocatable :: jresult(:)
+    error stop 'AbstractMethodError: ServiceReference.getPropertyKeys'
+  end function
+end module ServiceReference_m
 

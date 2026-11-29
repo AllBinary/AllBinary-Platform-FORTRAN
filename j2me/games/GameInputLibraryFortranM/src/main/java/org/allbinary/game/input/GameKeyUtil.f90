@@ -14,6 +14,7 @@
 ! package org.allbinary.game.input
 module GameKeyUtil_m
   use JR_m
+  use Canvas_m
   implicit none
 
   type, extends(JObject) :: GameKeyUtil
@@ -66,7 +67,22 @@ contains
     class(GameKeyUtil), target :: this
     integer(4), value :: j_key
     logical :: jresult
-        if (((((j_key == Canvas_jstatic_UP()) .or. (j_key == Canvas_jstatic_DOWN())) .or. (j_key == Canvas_jstatic_LEFT())) .or. (j_key == Canvas_jstatic_RIGHT()))) then
+    logical :: jsc_N66587
+    logical :: jsc_N66591
+    logical :: jsc_N66595
+        jsc_N66595 = (j_key == Canvas_jstatic_UP())
+        if (.not. jsc_N66595) then
+            jsc_N66595 = (j_key == Canvas_jstatic_DOWN())
+        end if
+        jsc_N66591 = jsc_N66595
+        if (.not. jsc_N66591) then
+            jsc_N66591 = (j_key == Canvas_jstatic_LEFT())
+        end if
+        jsc_N66587 = jsc_N66591
+        if (.not. jsc_N66587) then
+            jsc_N66587 = (j_key == Canvas_jstatic_RIGHT())
+        end if
+        if (jsc_N66587) then
             jresult = .true.
             return
         else

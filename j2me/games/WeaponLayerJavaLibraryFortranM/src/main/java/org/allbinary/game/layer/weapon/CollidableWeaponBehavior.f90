@@ -56,7 +56,7 @@ contains
     end select
   end function
 
-  function CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR() result(jresult)
+  function CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPO_f95eb238() result(jresult)
     class(JObject), pointer :: jresult
     class(NullUtil), pointer :: jtemp1
     if (.not. CollidableWeaponBehavior_jset_NULL_COLLIDABLE_WEAPON_BEHAVIOR) then
@@ -67,7 +67,7 @@ contains
     jresult => CollidableWeaponBehavior_jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR
   end function
 
-  subroutine CollidableWeaponBehavior_jsetstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(jvalue)
+  subroutine CollidableWeaponBehavior_jsetstatic_NULL_COLLIDABLE_WE_96da91a6(jvalue)
     class(JObject), target, optional :: jvalue
     CollidableWeaponBehavior_jset_NULL_COLLIDABLE_WEAPON_BEHAVIOR = .true.
     if (present(jvalue)) then
@@ -87,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CollidableWeaponBehavior'
     
@@ -101,10 +102,10 @@ contains
     class(CollidableWeaponBehavior), pointer :: jresult
     class(NullUtil), pointer :: jtemp2
         jtemp2 => NullUtil_jm_getInstance_0()
-        if (JR_same(CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(), jtemp2%f_NULL_OBJECT)) then
-            call CollidableWeaponBehavior_jsetstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior_jnew_1(.false.))
+        if (JR_same(CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPO_f95eb238(), jtemp2%f_NULL_OBJECT)) then
+            call CollidableWeaponBehavior_jsetstatic_NULL_COLLIDABLE_WE_96da91a6(CollidableWeaponBehavior_jnew_1(.false.))
         end if
-        jresult => CollidableWeaponBehavior_jcast(CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR())
+        jresult => CollidableWeaponBehavior_jcast(CollidableWeaponBehavior_jstatic_NULL_COLLIDABLE_WEAPO_f95eb238())
         return
   end function
 
@@ -118,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setCollided_1(.false.)
         call this%f_collisionHelper%jm_setOwnerLayerInterface_1(j_sourceLayerInterface)
   end subroutine
@@ -128,10 +130,14 @@ contains
     class(CollidableCompositeLayer), target, optional :: j_collidableInterfaceCompositeInterface
     logical :: jresult
         if (this%f_collisionHelper%jm_isCollidable_1(j_collidableInterfaceCompositeInterface)) then
-            if ((j_ownerLayer%jm_getGroupInterface_0()((0) + 1) /= j_collidableInterfaceCompositeInterface%jm_getGroupInterface_0()((0) + 1))) then
+            associate (jstaticref1 => j_ownerLayer%jm_getGroupInterface_0())
+            associate (jstaticref2 => j_collidableInterfaceCompositeInterface%jm_getGroupInterface_0())
+            if ((.not. JR_same(jstaticref1((0) + 1)%v, jstaticref2((0) + 1)%v))) then
                 jresult = this%CollidableDestroyableDamageableBehavior%jm_isCollision_2(j_ownerLayer, j_collidableInterfaceCompositeInterface)
                 return
             end if
+            end associate
+            end associate
         end if
         jresult = .false.
         return
@@ -148,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CollidableDestroyableDamageableBehavior%jm_collide_2(j_ownerLayer, j_collidableInterfaceCompositeInterface)
         this%f_collided = .true.
   end subroutine
@@ -160,12 +167,16 @@ contains
     class(AllBinaryLayer), pointer :: j_layerInterface
         if (this%f_collisionHelper%jm_isCollidable_1(CollidableCompositeLayer_jcast(j_collidableInterfaceCompositeInterface))) then
             j_layerInterface => AllBinaryLayer_jcast(j_collidableInterfaceCompositeInterface)
-            if ((j_ownerLayer%jm_getGroupInterface_0()((0) + 1) /= j_layerInterface%jm_getGroupInterface_0()((0) + 1))) then
+            associate (jstaticref3 => j_ownerLayer%jm_getGroupInterface_0())
+            associate (jstaticref4 => j_layerInterface%jm_getGroupInterface_0())
+            if ((.not. JR_same(jstaticref3((0) + 1)%v, jstaticref4((0) + 1)%v))) then
                 if (this%f_layerCollisionUtil%jm_isCollision_2(j_ownerLayer, j_layerInterface)) then
                     jresult = .true.
                     return
                 end if
             end if
+            end associate
+            end associate
         end if
         jresult = .false.
         return
@@ -184,6 +195,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerDamageableInterface => DamageableInterface_jcast(j_ownerLayer)
         j_damageableInterface => DamageableInterface_jcast(j_collidableInterfaceCompositeInterface)
         call this%f_damageUtil%jm_process_2(j_ownerDamageableInterface, j_damageableInterface)

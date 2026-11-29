@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module BoundBounceAI_m
   use JR_m
+  use Graphics_m
   use BoundsVisitorInterface_m
   use LayerBounds_m
   use BasicAI_m
@@ -21,6 +22,7 @@ module BoundBounceAI_m
   use Rectangle_m
   use AllBinaryLayer_m
   use AllBinaryLayerManager_m
+  use GPoint_m
   implicit none
 
   type, extends(BasicAI) :: BoundBounceAI
@@ -75,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_rectange => this%f_layerBounds%jm_getRectangleP_0()
         jtemp1 => j_rectange%jm_getPoint_0()
         jtemp2 => j_rectange%jm_getPoint_0()
@@ -91,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_layerBounds%jm_visit_1(this%f_boundsVisitorInterface)
   end subroutine
 end module BoundBounceAI_m

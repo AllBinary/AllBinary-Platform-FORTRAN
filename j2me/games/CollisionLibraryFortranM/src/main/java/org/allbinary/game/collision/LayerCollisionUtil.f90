@@ -69,13 +69,18 @@ contains
     class(Features), pointer :: j_features
     class(GameFeatureFactory), pointer :: j_gameFeatureFactory
     class(OpenGLFeatureUtil), pointer :: jtemp1
+    logical :: jsc_N67655
     allocate(this)
     this%jclass = 'LayerCollisionUtil'
     
         j_features => Features_jm_getInstance_0()
         j_gameFeatureFactory => GameFeatureFactory_jm_getInstance_0()
         jtemp1 => OpenGLFeatureUtil_jm_getInstance_0()
-        if ((jtemp1%jm_isAnyThreed_0() .and. (.not. j_features%jm_isFeature_1(j_gameFeatureFactory%f_COLLISIONS_FORCED_TWO_DIMENSIONAL)))) then
+        jsc_N67655 = jtemp1%jm_isAnyThreed_0()
+        if (jsc_N67655) then
+            jsc_N67655 = (.not. j_features%jm_isFeature_1(j_gameFeatureFactory%f_COLLISIONS_FORCED_TWO_DIMENSIONAL))
+        end if
+        if (jsc_N67655) then
             this%f_collisionProcessor => CollisionThreedProcessor_jnew_0()
         else
             this%f_collisionProcessor => Collision2DProcessor_jnew_0()

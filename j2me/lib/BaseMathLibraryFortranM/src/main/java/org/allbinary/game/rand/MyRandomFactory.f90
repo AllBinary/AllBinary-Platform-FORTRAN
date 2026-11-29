@@ -133,6 +133,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_shuffleTotal_2(j_intArray, (size(j_intArray, 1) * 7))
   end subroutine
 
@@ -171,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_shuffle2Total_3(j_intArray, j_intArray2, (size(j_intArray, 1) * 7))
   end subroutine
 
@@ -226,6 +228,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_randomFactory => MyRandomFactory_jm_getInstance_0()
         j_stringBuilder => StringMaker_jnew_0()
         j_commonSeps => CommonSeps_jm_getInstance_0()

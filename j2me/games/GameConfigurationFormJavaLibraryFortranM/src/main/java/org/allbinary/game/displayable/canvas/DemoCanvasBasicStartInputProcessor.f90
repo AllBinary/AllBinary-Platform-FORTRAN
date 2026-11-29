@@ -23,6 +23,8 @@ module DemoCanvasBasicStartInputProcessor_m
   use StringUtil_m
   use BasicArrayList_m
   use BasicMenuInputProcessor_m
+  use CommandListener_m
+  use MyCanvas_m
   implicit none
 
   type, extends(BasicMenuInputProcessor) :: DemoCanvasBasicStartInputProcessor
@@ -75,6 +77,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_list => this%jm_getGameKeyEventList_0()
         j_size = j_list%jm_size_0()
         continue

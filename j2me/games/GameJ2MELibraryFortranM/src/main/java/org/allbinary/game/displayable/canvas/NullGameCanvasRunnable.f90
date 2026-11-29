@@ -14,6 +14,9 @@
 ! package org.allbinary.game.displayable.canvas
 module NullGameCanvasRunnable_m
   use JR_m
+  use CommandListener_m
+  use Graphics_m
+  use Item_m
   use GameState_m
   use GameStateFactory_m
   use StdUtil_m

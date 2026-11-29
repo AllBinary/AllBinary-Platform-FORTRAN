@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.text
 module AdjustCustomTextAnimation_m
   use JR_m
+  use Graphics_m
   use AnimationBehavior_m
   use CustomTextAnimation_m
   implicit none
@@ -97,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%CustomTextAnimation%jm_paintXY_3(j_graphics, (j_x + this%f_dx), (j_y + this%f_dy))
   end subroutine
 end module AdjustCustomTextAnimation_m

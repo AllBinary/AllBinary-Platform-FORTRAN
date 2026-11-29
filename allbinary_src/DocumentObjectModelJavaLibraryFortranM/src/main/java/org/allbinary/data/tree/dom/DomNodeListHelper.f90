@@ -1,68 +1,71 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.data.tree.dom
+module DomNodeListHelper_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use NodeList_m
+  use DomNodeHelper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.data.tree.dom
-unit DomNodeListHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, NodeList;
-
-type
-  {AB:TYPES}
-  TDomNodeListHelper = class(TObject)
-  public
-    constructor Create;
-        class function getVector(nodeList_: TNodeList): TBasicArrayList; static;
-  end;
-
-implementation
-uses
-  DomNodeHelper, BasicArrayListD, StdUtil;
+  type, extends(JObject) :: DomNodeListHelper
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TDomNodeListHelper.Create;
-begin
-  inherited Create;
-end;
-    
+  function DomNodeListHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DomNodeListHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DomNodeListHelper)
+      jresult => object
+    end select
+  end function
 
-class function TDomNodeListHelper.getVector(nodeList_: TNodeList): TBasicArrayList;
-var
-  vector: TBasicArrayList;
-  size: Integer;
-  index: Integer;
-begin
-        vector := TBasicArrayListD.Create();
-        size := nodeList_.getLength();
-        for index := 0 to size - 1 do begin
-            vector.add(TJava.Box(TDomNodeHelper.getTextNodeValue(nodeList_.item(index))));
-        end;
-        Exit(vector);
-end;
+  function DomNodeListHelper_jnew_0() result(this)
+    class(DomNodeListHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'DomNodeListHelper'
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function DomNodeListHelper_jm_getVector_1(j_nodeList) result(jresult)
+    class(NodeList), target, optional :: j_nodeList
+    class(BasicArrayList), pointer :: jresult
+    class(BasicArrayList), pointer :: j_vector
+    integer(4) :: j_size
+    integer(4) :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_vector => BasicArrayListD_jnew_0()
+        j_size = j_nodeList%jm_getLength_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            jdiscardBoolean = j_vector%jm_add_1(JR_boxString(DomNodeHelper_jm_getTextNodeValue_1(j_nodeList%jm_item_1(j_index))))
+            j_index = j_index + 1
+        end do
+        jresult => j_vector
+        return
+  end function
+end module DomNodeListHelper_m
 

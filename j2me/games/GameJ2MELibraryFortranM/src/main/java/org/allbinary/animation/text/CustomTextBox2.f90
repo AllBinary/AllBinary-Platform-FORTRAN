@@ -14,8 +14,11 @@
 ! package org.allbinary.animation.text
 module CustomTextBox2_m
   use JR_m
+  use CommandListener_m
+  use Font_m
   use BasicColor_m
   use CustomTextBox_m
+  use ABTextFieldItem_m
   implicit none
 
   type, extends(CustomTextBox) :: CustomTextBox2
@@ -53,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CustomTextBox2'
         continue ! super()

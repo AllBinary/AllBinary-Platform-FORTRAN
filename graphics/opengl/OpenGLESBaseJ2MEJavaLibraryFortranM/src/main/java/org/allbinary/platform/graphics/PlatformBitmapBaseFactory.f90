@@ -14,6 +14,7 @@
 ! package org.allbinary.platform.graphics
 module PlatformBitmapBaseFactory_m
   use JR_m
+  use Image_m
   use PlatformBitmapBase_m
   implicit none
 
@@ -22,8 +23,8 @@ module PlatformBitmapBaseFactory_m
     procedure :: jm_createBitmap_1 => PlatformBitmapBaseFactory_jm_createBitmap_1
   end type
 
-  class(PlatformBitmapBaseFactory), pointer, save :: PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY => null()
-  logical, save :: PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BASE_FACTORY = .false.
+  class(PlatformBitmapBaseFactory), pointer, save :: PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_B_1ad4257d => null()
+  logical, save :: PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BA_18c632f9 = .false.
 
 contains
 
@@ -38,22 +39,22 @@ contains
     end select
   end function
 
-  function PlatformBitmapBaseFactory_jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY() result(jresult)
+  function PlatformBitmapBaseFactory_jstatic_NULL_PLATFORM_BITMAP_a2948709() result(jresult)
     class(PlatformBitmapBaseFactory), pointer :: jresult
-    if (.not. PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BASE_FACTORY) then
-      PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BASE_FACTORY = .true.
-      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY => PlatformBitmapBaseFactory_jnew_0()
+    if (.not. PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BA_18c632f9) then
+      PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BA_18c632f9 = .true.
+      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_B_1ad4257d => PlatformBitmapBaseFactory_jnew_0()
     end if
-    jresult => PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY
+    jresult => PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_B_1ad4257d
   end function
 
-  subroutine PlatformBitmapBaseFactory_jsetstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(jvalue)
+  subroutine PlatformBitmapBaseFactory_jsetstatic_NULL_PLATFORM_BIT_408ca5e7(jvalue)
     class(PlatformBitmapBaseFactory), target, optional :: jvalue
-    PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BASE_FACTORY = .true.
+    PlatformBitmapBaseFactory_jset_NULL_PLATFORM_BITMAP_BA_18c632f9 = .true.
     if (present(jvalue)) then
-      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY => jvalue
+      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_B_1ad4257d => jvalue
     else
-      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY => null()
+      PlatformBitmapBaseFactory_jcell_NULL_PLATFORM_BITMAP_B_1ad4257d => null()
     end if
   end subroutine
 

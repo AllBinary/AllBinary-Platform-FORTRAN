@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.tactical
 module HorizontalManeuverAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use DisplayInfoSingleton_m
@@ -70,6 +71,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_x = j_ownerLayerInterface%jm_getXP_0()
         if (((j_ownerLayerInterface%jm_getXP_0() - this%f_currentSpeed) <= 0)) then
@@ -123,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_y = j_ownerLayerInterface%jm_getYP_0()
         jtemp2 => DisplayInfoSingleton_jm_getInstance_0()

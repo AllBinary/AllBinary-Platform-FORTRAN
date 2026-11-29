@@ -1,72 +1,93 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.customer.wholesale
+module WholesaleUser_m
+  use JR_m
+  use HashMap_m
+  use User_m
+  use WeblisketSessionInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.customer.wholesale
-unit WholesaleUser;
+  type, extends(User) :: WholesaleUser
+  contains
+    procedure :: jm_validateSession_1 => WholesaleUser_jm_validateSession_1
+    procedure :: jm_updateSession_1 => WholesaleUser_jm_updateSession_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, User, WeblisketSessionInterface;
+  function WholesaleUser_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WholesaleUser), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WholesaleUser)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TWholesaleUser = class(TUser)
-  public
-        constructor Create; overload;
-        constructor Create(userHashMap: TJavaHashMap<TObject, TObject>); overload;
-        procedure validateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-        procedure updateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-  end;
+  recursive function WholesaleUser_jnew_0() result(this)
+    class(WholesaleUser), pointer :: this
+    allocate(this)
+    this%jclass = 'WholesaleUser'
+        continue ! super()
+  end function
 
-implementation
+  recursive function WholesaleUser_jnew_1(j_userHashMap) result(this)
+    class(HashMap), target, optional :: j_userHashMap
+    class(WholesaleUser), pointer :: this
+    allocate(this)
+    this%jclass = 'WholesaleUser'
+        continue ! super()
+  end function
 
-{AB:CODE}
-    
+  recursive subroutine WholesaleUser_jm_validateSession_1(this, j_weblisketSession)
+    class(WholesaleUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%User%jm_validateSession_1(j_weblisketSession)
+        call this%jm_updateSession_1(j_weblisketSession)
+  end subroutine
 
-constructor TWholesaleUser.Create;
-begin
-        inherited Create();
-end;
-    
+  recursive subroutine WholesaleUser_jm_updateSession_1(this, j_weblisketSession)
+    class(WholesaleUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_weblisketSession%jm_setStoreName_1(this%jm_getPermissions_0())
+  end subroutine
+end module WholesaleUser_m
 
-constructor TWholesaleUser.Create(userHashMap: TJavaHashMap<TObject, TObject>);
-begin
-        inherited Create(userHashMap);
-end;
-    
-
-procedure TWholesaleUser.validateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        inherited validateSession(weblisketSession);
-        Self.updateSession(weblisketSession);
-end;
-    
-
-procedure TWholesaleUser.updateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        weblisketSession.setStoreName(Self.getPermissions());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function WholesaleUser_jnew_0_jext() result(this)
+  use WholesaleUser_m, only: JObject, WholesaleUser_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => WholesaleUser_jnew_0()
+end function
 

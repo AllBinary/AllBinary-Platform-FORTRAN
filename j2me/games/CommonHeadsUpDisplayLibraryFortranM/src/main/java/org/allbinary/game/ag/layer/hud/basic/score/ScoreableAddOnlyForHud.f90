@@ -51,6 +51,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ScoreableAddOnlyForHud'
     
@@ -77,6 +78,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%Scoreable%jm_addPoints_1(j_points)
         jtemp2 => this%jm_getScoreHudWidget_0()
         call jtemp2%jm_add_1(j_points)

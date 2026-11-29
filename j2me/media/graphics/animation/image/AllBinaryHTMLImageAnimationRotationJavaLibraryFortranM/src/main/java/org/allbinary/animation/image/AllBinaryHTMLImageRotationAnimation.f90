@@ -1,187 +1,260 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.animation.image
+module AllBinaryHTMLImageRotationAnimation_m
+  use JR_m
+  use Graphics_m
+  use Image_m
+  use AnimationBehavior_m
+  use AngleInfo_m
+  use BasicColor_m
+  use ImageCopyUtil_m
+  use ImageModifierUtil_m
+  use ImageRotationUtil_m
+  use PlaynMutableImage_m
+  use CanvasImage_m
+  use CanvasSurface_m
+  use ImageBaseRotationAnimation_m
+  use AlphaBaseProcessor_m
+  use AlphaProcessor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.animation.image
-unit AllBinaryHTMLImageRotationAnimation;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, Image, AnimationBehavior, AngleInfo, BasicColor, ImageModifierUtil, ImageRotationUtil, CanvasSurface, AlphaBaseProcessor, ImageBaseRotationAnimation;
-
-type
-  {AB:TYPES}
-  TAllBinaryHTMLImageRotationAnimation = class(TImageBaseRotationAnimation)
-  public
-    imageRotationUtil: TImageRotationUtil;
-    imageModifierUtil: TImageModifierUtil;
-    originalImage: TImage;
-    twoImages: TArray<TImage>;
-    canvasSurfaceArray: TArray<TCanvasSurface>;
-    imageToShow: TImage;
-    bufferedImageIndex: Integer;
-    alphaProcessor: TAlphaBaseProcessor;
-    procedure InitFields;
-        constructor Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; animationBehavior_: TAnimationBehavior);
-        function getCanvasSurface(image_: TImage): TCanvasSurface; virtual;
-        procedure setBasicColorP(basicColor_: TBasicColor); virtual;
-        procedure setAlpha(alpha: Integer); virtual;
-        procedure nextRotation; virtual;
-        procedure previousRotation; virtual;
-        procedure updateImage;
-        procedure setFrame(index: Integer); virtual;
-        procedure swap; virtual;
-        procedure paintXY(graphics_: TGraphics; x: Integer; y: Integer); virtual;
-  end;
-
-implementation
-uses
-  AlphaProcessor, ImageCopyUtil, PlaynMutableImage, CanvasImage;
+  type, extends(ImageBaseRotationAnimation) :: AllBinaryHTMLImageRotationAnimation
+    class(ImageRotationUtil), pointer :: f_imageRotationUtil => null()
+    class(ImageModifierUtil), pointer :: f_imageModifierUtil => null()
+    class(Image), pointer :: f_originalImage => null()
+    type(JRef), allocatable :: f_twoImages(:)
+    type(JRef), allocatable :: f_canvasSurfaceArray(:)
+    class(Image), pointer :: f_imageToShow => null()
+    integer(4) :: f_bufferedImageIndex = 0
+    class(AlphaBaseProcessor), pointer :: f_alphaProcessor => null()
+  contains
+    procedure :: jm_getCanvasSurface_1 => AllBinaryHTMLImageRotationAnimation_jm_getCanvasSurface_1
+    procedure :: jm_setBasicColorP_1 => AllBinaryHTMLImageRotationAnimation_jm_setBasicColorP_1
+    procedure :: jm_setAlpha_1 => AllBinaryHTMLImageRotationAnimation_jm_setAlpha_1
+    procedure :: jm_nextRotation_0 => AllBinaryHTMLImageRotationAnimation_jm_nextRotation_0
+    procedure :: jm_previousRotation_0 => AllBinaryHTMLImageRotationAnimation_jm_previousRotation_0
+    procedure :: jm_updateImage_0 => AllBinaryHTMLImageRotationAnimation_jm_updateImage_0
+    procedure :: jm_setFrame_1 => AllBinaryHTMLImageRotationAnimation_jm_setFrame_1
+    procedure :: jm_swap_0 => AllBinaryHTMLImageRotationAnimation_jm_swap_0
+    procedure :: jm_paintXY_3 => AllBinaryHTMLImageRotationAnimation_jm_paintXY_3
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAllBinaryHTMLImageRotationAnimation.InitFields;
-begin
-  Self.imageRotationUtil := TImageRotationUtil.getInstance();
-  Self.imageModifierUtil := TImageModifierUtil.getInstanceOrCreate();
-  
-  Self.twoImages := TJava.NewArray<TImage>(2);
-  Self.canvasSurfaceArray := TJava.NewArray<TCanvasSurface>(2);
-  
-  
-  Self.alphaProcessor := TAlphaBaseProcessor.getInstance();
-end;
+  function AllBinaryHTMLImageRotationAnimation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllBinaryHTMLImageRotationAnimation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllBinaryHTMLImageRotationAnimation)
+      jresult => object
+    end select
+  end function
+
+  recursive function AllBinaryHTMLImageRotationAnimation_jnew_5(j_originalImage, j_image, j_angleInfo, j_totalAngle, j_animationBehavior) result(this)
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    class(AngleInfo), target, optional :: j_angleInfo
+    integer(4), value :: j_totalAngle
+    class(AnimationBehavior), target, optional :: j_animationBehavior
+    class(AllBinaryHTMLImageRotationAnimation), pointer :: this
+    class(ImageCopyUtil), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'AllBinaryHTMLImageRotationAnimation'
+    this%f_imageRotationUtil => ImageRotationUtil_jm_getInstance_0()
+    this%f_imageModifierUtil => ImageModifierUtil_jm_getInstanceOrCreate_0()
     
-
-constructor TAllBinaryHTMLImageRotationAnimation.Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; animationBehavior_: TAnimationBehavior);
-begin
-        inherited Create(image_, angleInfo_, totalAngle, animationBehavior_);
-        InitFields;
-        Self.originalImage := originalImage;
-        Self.imageToShow := image_;
-        Self.twoImages[0] := image_;
-        Self.twoImages[1] := TImageCopyUtil.getInstance().createImage(image_);
-        Self.canvasSurfaceArray[0] := Self.getCanvasSurface(Self.twoImages[0]);
-        Self.canvasSurfaceArray[1] := Self.getCanvasSurface(Self.twoImages[1]);
-end;
+    this%f_twoImages = JR_newRefArray(2)
+    this%f_canvasSurfaceArray = JR_newRefArray(2)
     
-
-function TAllBinaryHTMLImageRotationAnimation.getCanvasSurface(image_: TImage): TCanvasSurface;
-var
-  htmlImage: TPlaynMutableImage;
-  canvasImage_: TCanvasImage;
-  canvasSurface_: TCanvasSurface;
-begin
-        htmlImage := TPlaynMutableImage(TJava.ToObject(image_));
-        canvasImage_ := TCanvasImage(TJava.ToObject(htmlImage.getImage()));
-        canvasSurface_ := htmlImage.getCanvasSurface(canvasImage_);
-        canvasSurface_.translate(TJava.Divide(Self.originalImage.getWidth(), 2), TJava.Divide(Self.originalImage.getHeight(), 2));
-        Exit(canvasSurface_);
-end;
     
+    this%f_alphaProcessor => AlphaBaseProcessor_jm_getInstance_0()
+        continue ! super()
+        this%f_originalImage => j_originalImage
+        this%f_imageToShow => j_image
+        this%f_twoImages((0) + 1)%v => j_image
+        jtemp1 => ImageCopyUtil_jm_getInstance_0()
+        this%f_twoImages((1) + 1)%v => jtemp1%jm_createImage_1(j_image)
+        this%f_canvasSurfaceArray((0) + 1)%v => this%jm_getCanvasSurface_1(Image_jcast(this%f_twoImages((0) + 1)%v))
+        this%f_canvasSurfaceArray((1) + 1)%v => this%jm_getCanvasSurface_1(Image_jcast(this%f_twoImages((1) + 1)%v))
+  end function
 
-procedure TAllBinaryHTMLImageRotationAnimation.setBasicColorP(basicColor_: TBasicColor);
-var
-  changed: Boolean;
-begin
-        changed := False;
-        if (TJava.IsNull(Self.getBasicColorP())) or ((Self.getBasicColorP().intValue()) <> (basicColor_.intValue())) then begin
-            changed := True;
-        end;
-        inherited setBasicColorP(basicColor_);
-        if changed then begin
-            Self.updateImage();
-        end;
-end;
-    
+  recursive function AllBinaryHTMLImageRotationAnimation_jm_getCanvasSurface_1(this, j_image) result(jresult)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(Image), target, optional :: j_image
+    class(CanvasSurface), pointer :: jresult
+    class(PlaynMutableImage), pointer :: j_htmlImage
+    class(CanvasImage), pointer :: j_canvasImage
+    class(CanvasSurface), pointer :: j_canvasSurface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_htmlImage => PlaynMutableImage_jcast(j_image)
+        j_canvasImage => CanvasImage_jcast(j_htmlImage%jm_getImage_0())
+        j_canvasSurface => j_htmlImage%jm_getCanvasSurface_1(j_canvasImage)
+        call j_canvasSurface%jm_translate_2((this%f_originalImage%jm_getWidth_0() / 2), (this%f_originalImage%jm_getHeight_0() / 2))
+        jresult => j_canvasSurface
+        return
+  end function
 
-procedure TAllBinaryHTMLImageRotationAnimation.setAlpha(alpha: Integer);
-var
-  changed: Boolean;
-begin
-        changed := False;
-        if (Self.alphaP) <> (alpha) then begin
-            changed := True;
-        end;
-        inherited setAlpha(alpha);
-        if changed then begin
-            Self.alphaProcessor := TAlphaProcessor.getInstance();
-            Self.updateImage();
-        end;
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_setBasicColorP_1(this, j_basicColor)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(BasicColor), target, optional :: j_basicColor
+    logical :: j_changed
+    class(BasicColor), pointer :: jtemp2
+    logical :: jsc_N75236
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_changed = .false.
+        jsc_N75236 = (.not. associated(this%jm_getBasicColorP_0()))
+        if (.not. jsc_N75236) then
+            jtemp2 => this%jm_getBasicColorP_0()
+            jsc_N75236 = (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N75236) then
+            j_changed = .true.
+        end if
+        call this%ImageBaseRotationAnimation%jm_setBasicColorP_1(j_basicColor)
+        if (j_changed) then
+            call this%jm_updateImage_0()
+        end if
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.nextRotation;
-begin
-        inherited nextRotation();
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_setAlpha_1(this, j_alpha)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    integer(4), value :: j_alpha
+    logical :: j_changed
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_changed = .false.
+        if ((this%f_alphaP /= j_alpha)) then
+            j_changed = .true.
+        end if
+        call this%ImageBaseRotationAnimation%jm_setAlpha_1(j_alpha)
+        if (j_changed) then
+            this%f_alphaProcessor => AlphaProcessor_jm_getInstance_0()
+            call this%jm_updateImage_0()
+        end if
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.previousRotation;
-begin
-        inherited previousRotation();
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_nextRotation_0(this)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_nextRotation_0()
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.updateImage;
-var
-  canvasSurface_: TCanvasSurface;
-begin
-        canvasSurface_ := Self.canvasSurfaceArray[Self.bufferedImageIndex];
-        canvasSurface_.save();
-        Self.imageRotationUtil.rotateImageCanvasSurfaceClear(Self.originalImage, Self.twoImages[Self.bufferedImageIndex], canvasSurface_, (Self.angleInfo.getAngle()) + (90));
-        Self.alphaProcessor.setAlpha(Self.imageModifierUtil, Self.originalImage, Self.twoImages[Self.bufferedImageIndex], Self.alphaP);
-        Self.imageRotationUtil.drawImage(Self.originalImage, Self.imageToShow, canvasSurface_);
-        canvasSurface_.restore();
-        Self.swap();
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_previousRotation_0(this)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_previousRotation_0()
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.setFrame(index: Integer);
-begin
-        inherited setFrame(index);
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_updateImage_0(this)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(CanvasSurface), pointer :: j_canvasSurface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_canvasSurface => CanvasSurface_jcast(this%f_canvasSurfaceArray((this%f_bufferedImageIndex) + 1)%v)
+        call j_canvasSurface%jm_save_0()
+        jdiscardRef => this%f_imageRotationUtil%jm_rotateImageCanvasSurfaceClear_4(this%f_originalImage, Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), j_canvasSurface, (this%f_angleInfo%jm_getAngle_0() + 90))
+        call this%f_alphaProcessor%jm_setAlpha_4(this%f_imageModifierUtil, this%f_originalImage, Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), this%f_alphaP)
+        call this%f_imageRotationUtil%jm_drawImage_3(this%f_originalImage, this%f_imageToShow, j_canvasSurface)
+        call j_canvasSurface%jm_restore_0()
+        call this%jm_swap_0()
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.swap;
-begin
-        Self.imageToShow := Self.twoImages[Self.bufferedImageIndex];
-        if (Self.bufferedImageIndex) = (0) then begin
-            Self.bufferedImageIndex := 1;
-        end else begin
-            Self.bufferedImageIndex := 0;
-        end;
-end;
-    
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_setFrame_1(this, j_index)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    integer(4), value :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_setFrame_1(j_index)
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryHTMLImageRotationAnimation.paintXY(graphics_: TGraphics; x: Integer; y: Integer);
-begin
-        graphics_.drawImage(Self.imageToShow, x, y, Self.anchor);
-end;
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_swap_0(this)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+        this%f_imageToShow => Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v)
+        if ((this%f_bufferedImageIndex == 0)) then
+            this%f_bufferedImageIndex = 1
+        else
+            this%f_bufferedImageIndex = 0
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AllBinaryHTMLImageRotationAnimation_jm_paintXY_3(this, j_graphics, j_x, j_y)
+    class(AllBinaryHTMLImageRotationAnimation), target :: this
+    class(Graphics), target, optional :: j_graphics
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_graphics%jm_drawImage_4(this%f_imageToShow, j_x, j_y, this%f_anchor)
+  end subroutine
+end module AllBinaryHTMLImageRotationAnimation_m
 

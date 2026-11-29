@@ -1,147 +1,182 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer.hud.basic
+module VelocityWidget_m
+  use JR_m
+  use Font_m
+  use Graphics_m
+  use OpenGLFeatureUtil_m
+  use BasicHud_m
+  use BasicColor_m
+  use MyFontProcessor_m
+  use MathUtil_m
+  use PrimitiveLongSingleton_m
+  use PrimitiveLongUtil_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer.hud.basic
-unit VelocityWidget;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, BasicHud, BasicColor, PrimitiveLongUtil;
-
-type
-  {AB:TYPES}
-  TVelocityWidget = class(TBasicHud)
-  public
-    KILOMETERS_PER_HOUR_STR: TArray<WideChar>;
-    totalChars: Integer;
-    velocity: Integer;
-    maxVelocity: Integer;
-    string_: TArray<WideChar>;
-    totalDigits: Integer;
-    powerOfTenVelocity: Integer;
-    primitiveLongUtil: TPrimitiveLongUtil;
-    offset: Integer;
-    offset2: Integer;
-    procedure InitFields;
-        constructor Create(powerOfTenVelocity: Integer; location: Integer; direction: Integer; basicColor_: TBasicColor);
-        procedure updateMeasurement(graphics_: TGraphics); override;
-        function get: Integer; virtual;
-        procedure add(value: Integer); virtual;
-        procedure set_(value: Integer); virtual;
-        procedure reduce(value: Integer); virtual;
-        procedure paint(graphics_: TGraphics); virtual;
-  end;
-
-implementation
-uses
-  Font, OpenGLFeatureUtil, MyFontProcessor, MathUtil, PrimitiveLongSingleton;
+  type, extends(BasicHud) :: VelocityWidget
+    integer(4), allocatable :: f_KILOMETERS_PER_HOUR_STR(:)
+    integer(4) :: f_totalChars = 0
+    integer(4) :: f_velocity = 0
+    integer(4) :: f_maxVelocity = 0
+    integer(4), allocatable :: f_string(:)
+    integer(4) :: f_totalDigits = 0
+    integer(4) :: f_powerOfTenVelocity = 0
+    class(PrimitiveLongUtil), pointer :: f_primitiveLongUtil => null()
+    integer(4) :: f_offset = 0
+    integer(4) :: f_offset2 = 0
+  contains
+    procedure :: jm_updateMeasurement_1 => VelocityWidget_jm_updateMeasurement_1
+    procedure :: jm_get_0 => VelocityWidget_jm_get_0
+    procedure :: jm_add_1 => VelocityWidget_jm_add_1
+    procedure :: jm_set_1 => VelocityWidget_jm_set_1
+    procedure :: jm_reduce_1 => VelocityWidget_jm_reduce_1
+    procedure :: jm_paint_1 => VelocityWidget_jm_paint_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TVelocityWidget.InitFields;
-begin
-  Self.KILOMETERS_PER_HOUR_STR := TArray<WideChar>.Create(' ', 'k', 'm', '/', 'h');
-  Self.totalChars := System.Length(Self.KILOMETERS_PER_HOUR_STR);
-  
-  
-  Self.string_ := TPrimitiveLongSingleton.getInstance().ZERO;
-  Self.totalDigits := 1;
-  
-  
-  Self.offset := 0;
-  Self.offset2 := 0;
-end;
+  function VelocityWidget_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(VelocityWidget), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (VelocityWidget)
+      jresult => object
+    end select
+  end function
+
+  recursive function VelocityWidget_jnew_4(j_powerOfTenVelocity, j_location, j_direction, j_basicColor) result(this)
+    integer(4), value :: j_powerOfTenVelocity
+    integer(4), value :: j_location
+    integer(4), value :: j_direction
+    class(BasicColor), target, optional :: j_basicColor
+    class(VelocityWidget), pointer :: this
+    class(PrimitiveLongSingleton), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'VelocityWidget'
+    this%f_KILOMETERS_PER_HOUR_STR = [integer(4) :: iachar(' '), iachar('k'), iachar('m'), iachar('/'), iachar('h')]
+    this%f_totalChars = size(this%f_KILOMETERS_PER_HOUR_STR, 1)
     
-
-constructor TVelocityWidget.Create(powerOfTenVelocity: Integer; location: Integer; direction: Integer; basicColor_: TBasicColor);
-begin
-        inherited Create(location, direction, 2, basicColor_);
-        InitFields;
-        Self.powerOfTenVelocity := powerOfTenVelocity;
-        Self.maxVelocity := powerOfTenVelocity;
-        Self.velocity := 0;
-        Self.primitiveLongUtil := TPrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity);
-        Self.updateMaxHeight := 14;
-end;
     
-
-procedure TVelocityWidget.updateMeasurement(graphics_: TGraphics);
-var
-  font_: TFont;
-begin
-        font_ := graphics_.getFont();
-        Self.updateMaxWidth := (font_.getSize()) * ((((5) + (TMathUtil.getInstance().getTotalDigits(Self.powerOfTenVelocity))) + (1)));
-        inherited updateMeasurement(graphics_);
-        Self.offset := (TMyFontProcessor.defaultStringWidth(font_, Self.primitiveLongUtil.getMaxDigits())) + (TMyFontProcessor.defaultStringWidth(font_, 2));
-        Self.offset2 := ((Self.offset) - (TMyFontProcessor.defaultStringWidth(font_, Self.totalDigits))) - (TMyFontProcessor.defaultStringWidth(font_, 2));
-end;
+    jtemp1 => PrimitiveLongSingleton_jm_getInstance_0()
+    this%f_string = jtemp1%f_ZERO
+    this%f_totalDigits = 1
     
-
-function TVelocityWidget.get: Integer;
-begin
-        Exit(Self.velocity);
-end;
     
+    this%f_offset = 0
+    this%f_offset2 = 0
+        continue ! super()
+        this%f_powerOfTenVelocity = j_powerOfTenVelocity
+        this%f_maxVelocity = j_powerOfTenVelocity
+        this%f_velocity = 0
+        this%f_primitiveLongUtil => PrimitiveLongUtil_jm_createPowerOfTen_1(j_powerOfTenVelocity)
+        this%f_updateMaxHeight = 14
+  end function
 
-procedure TVelocityWidget.add(value: Integer);
-begin
-        Self.set_((Self.velocity) + (value));
-end;
-    
+  recursive subroutine VelocityWidget_jm_updateMeasurement_1(this, j_graphics)
+    class(VelocityWidget), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(Font), pointer :: j_font
+    class(MathUtil), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_font => j_graphics%jm_getFont_0()
+        jtemp2 => MathUtil_jm_getInstance_0()
+        this%f_updateMaxWidth = (j_font%jm_getSize_0() * (((5 + jtemp2%jm_getTotalDigits_1(this%f_powerOfTenVelocity)) + 1)))
+        call this%BasicHud%jm_updateMeasurement_1(j_graphics)
+        this%f_offset = (MyFontProcessor_jm_defaultStringWidth_2(j_font, this%f_primitiveLongUtil%jm_getMaxDigits_0()) + MyFontProcessor_jm_defaultStringWidth_2(j_font, 2))
+        this%f_offset2 = ((this%f_offset - MyFontProcessor_jm_defaultStringWidth_2(j_font, this%f_totalDigits)) - MyFontProcessor_jm_defaultStringWidth_2(j_font, 2))
+  end subroutine
 
-procedure TVelocityWidget.set_(value: Integer);
-var
-  lastVelocity: Integer;
-begin
-        lastVelocity := Self.velocity;
-        Self.velocity := value;
-        if (Self.velocity) > (Self.maxVelocity) then begin
-            Self.velocity := 0;
-        end;
-        if (lastVelocity) <> (Self.velocity) then begin
-            Self.string_ := Self.primitiveLongUtil.getCharArray((Self.velocity) * (18));
-            if TOpenGLFeatureUtil.getInstance().isAnyThreed() then begin
-                Self.totalDigits := (Self.primitiveLongUtil.getCurrentTotalDigits()) + (1);
-            end else begin
-                Self.totalDigits := Self.primitiveLongUtil.getCurrentTotalDigits();
-            end;
-            Self.myFontProcessor := Self.updateMyFontProcessor;
-        end;
-end;
-    
+  recursive function VelocityWidget_jm_get_0(this) result(jresult)
+    class(VelocityWidget), target :: this
+    integer(4) :: jresult
+        jresult = this%f_velocity
+        return
+  end function
 
-procedure TVelocityWidget.reduce(value: Integer);
-begin
-        Self.set_((Self.velocity) - (value));
-end;
-    
+  recursive subroutine VelocityWidget_jm_add_1(this, j_value)
+    class(VelocityWidget), target :: this
+    integer(4), value :: j_value
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_set_1((this%f_velocity + j_value))
+  end subroutine
 
-procedure TVelocityWidget.paint(graphics_: TGraphics);
-begin
-        inherited paintDXY(graphics_, Self.string_, 0, Self.totalDigits, Self.KILOMETERS_PER_HOUR_STR, 0, Self.totalChars, Self.offset2, Self.offset);
-end;
+  recursive subroutine VelocityWidget_jm_set_1(this, j_value)
+    class(VelocityWidget), target :: this
+    integer(4), value :: j_value
+    integer(4) :: j_lastVelocity
+    class(OpenGLFeatureUtil), pointer :: jtemp3
+        j_lastVelocity = this%f_velocity
+        this%f_velocity = j_value
+        if ((this%f_velocity > this%f_maxVelocity)) then
+            this%f_velocity = 0
+        end if
+        if ((j_lastVelocity /= this%f_velocity)) then
+            this%f_string = this%f_primitiveLongUtil%jm_getCharArray_1((this%f_velocity * 18))
+            jtemp3 => OpenGLFeatureUtil_jm_getInstance_0()
+            if (jtemp3%jm_isAnyThreed_0()) then
+                this%f_totalDigits = (this%f_primitiveLongUtil%jm_getCurrentTotalDigits_0() + 1)
+            else
+                this%f_totalDigits = this%f_primitiveLongUtil%jm_getCurrentTotalDigits_0()
+            end if
+            this%f_myFontProcessor => this%f_updateMyFontProcessor
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine VelocityWidget_jm_reduce_1(this, j_value)
+    class(VelocityWidget), target :: this
+    integer(4), value :: j_value
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%jm_set_1((this%f_velocity - j_value))
+  end subroutine
 
-end.
+  recursive subroutine VelocityWidget_jm_paint_1(this, j_graphics)
+    class(VelocityWidget), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%BasicHud%jm_paintDXY_9(j_graphics, this%f_string, 0, this%f_totalDigits, this%f_KILOMETERS_PER_HOUR_STR, 0, this%f_totalChars, this%f_offset2, this%f_offset)
+  end subroutine
+end module VelocityWidget_m
 

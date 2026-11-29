@@ -1,103 +1,109 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.j2me.workarea.tools.event
+module MyGraphicItemEventSource_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.j2me.workarea.tools.event
-unit MyGraphicItemEventSource;
+  type, extends(JObject) :: MyGraphicItemEventSource
+    character(len=:), allocatable :: f_command
+    class(MutableTreeNode), pointer :: f_treeNode => null()
+    real(8) :: f_angle = 0.0d0
+  contains
+    procedure :: jm_getCommand_0 => MyGraphicItemEventSource_jm_getCommand_0
+    procedure :: jm_getTreeNode_0 => MyGraphicItemEventSource_jm_getTreeNode_0
+    procedure :: jm_getAngle_0 => MyGraphicItemEventSource_jm_getAngle_0
+    procedure :: jm_setAngle_1 => MyGraphicItemEventSource_jm_setAngle_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function MyGraphicItemEventSource_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(MyGraphicItemEventSource), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (MyGraphicItemEventSource)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TMyGraphicItemEventSource = class(TObject)
-  public
-    command: string;
-    treeNode: TMutableTreeNode;
-    angle: Double;
-    procedure InitFields;
-        constructor Create(command: string; treeNode: TMutableTreeNode); overload;
-        constructor Create(command: string; angle: Double; treeNode: TMutableTreeNode); overload;
-        function getCommand: string; virtual;
-        function getTreeNode: TMutableTreeNode; virtual;
-        function getAngle: Double; virtual;
-        procedure setAngle(angle: Double); virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TMyGraphicItemEventSource.InitFields;
-begin
-  
-  
-  Self.angle := 0.0;
-end;
+  recursive function MyGraphicItemEventSource_jnew_2(j_command, j_treeNode) result(this)
+    character(len=*), intent(in) :: j_command
+    class(MutableTreeNode), target, optional :: j_treeNode
+    class(MyGraphicItemEventSource), pointer :: this
+    allocate(this)
+    this%jclass = 'MyGraphicItemEventSource'
+    this%f_command = ''
     
-
-constructor TMyGraphicItemEventSource.Create(command: string; treeNode: TMutableTreeNode);
-begin
-    inherited Create;
-    InitFields;
-        Self.command := command;
-        Self.treeNode := treeNode;
-end;
     
+    this%f_angle = 0.0d0
+        this%f_command = j_command
+        this%f_treeNode => j_treeNode
+  end function
 
-constructor TMyGraphicItemEventSource.Create(command: string; angle: Double; treeNode: TMutableTreeNode);
-begin
-    inherited Create;
-    InitFields;
-        Self.command := command;
-        Self.treeNode := treeNode;
-        Self.setAngle(angle);
-end;
+  recursive function MyGraphicItemEventSource_jnew_3(j_command, j_angle, j_treeNode) result(this)
+    character(len=*), intent(in) :: j_command
+    real(8), value :: j_angle
+    class(MutableTreeNode), target, optional :: j_treeNode
+    class(MyGraphicItemEventSource), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'MyGraphicItemEventSource'
+    this%f_command = ''
     
-
-function TMyGraphicItemEventSource.getCommand: string;
-begin
-        Exit(Self.command);
-end;
     
+    this%f_angle = 0.0d0
+        this%f_command = j_command
+        this%f_treeNode => j_treeNode
+        call this%jm_setAngle_1(j_angle)
+  end function
 
-function TMyGraphicItemEventSource.getTreeNode: TMutableTreeNode;
-begin
-        Exit(Self.treeNode);
-end;
-    
+  recursive function MyGraphicItemEventSource_jm_getCommand_0(this) result(jresult)
+    class(MyGraphicItemEventSource), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_command
+        return
+  end function
 
-function TMyGraphicItemEventSource.getAngle: Double;
-begin
-        Exit(Self.angle);
-end;
-    
+  recursive function MyGraphicItemEventSource_jm_getTreeNode_0(this) result(jresult)
+    class(MyGraphicItemEventSource), target :: this
+    class(MutableTreeNode), pointer :: jresult
+        jresult => this%f_treeNode
+        return
+  end function
 
-procedure TMyGraphicItemEventSource.setAngle(angle: Double);
-begin
-        Self.angle := angle;
-end;
+  recursive function MyGraphicItemEventSource_jm_getAngle_0(this) result(jresult)
+    class(MyGraphicItemEventSource), target :: this
+    real(8) :: jresult
+        jresult = this%f_angle
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine MyGraphicItemEventSource_jm_setAngle_1(this, j_angle)
+    class(MyGraphicItemEventSource), target :: this
+    real(8), value :: j_angle
+        this%f_angle = j_angle
+  end subroutine
+end module MyGraphicItemEventSource_m
 

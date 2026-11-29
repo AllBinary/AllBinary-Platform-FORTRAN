@@ -14,6 +14,7 @@
 ! package org.allbinary.media.audio
 module NullControl_m
   use JR_m
+  use Control_m
   implicit none
 
   type, extends(Control) :: NullControl

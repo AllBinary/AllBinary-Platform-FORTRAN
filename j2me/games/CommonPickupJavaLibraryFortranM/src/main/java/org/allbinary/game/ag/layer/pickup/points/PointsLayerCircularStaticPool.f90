@@ -51,6 +51,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'PointsLayerCircularStaticPool'
         call this%AllBinaryLayerCircularPool%jm_initAllBinaryLayerCircularPool_2(j_allbinaryLayerFactoryInterface, j_total)
@@ -68,6 +69,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_pointsLayer => PointsLayer_jcast(this%jm_getNextInstance_0())
         j_scoreableInterface => ScoreableInterface_jcast(j_sourceLayerInterface)
         call j_pointsLayer%jm_visit_1(j_scoreableInterface)

@@ -72,6 +72,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mathUtil => MathUtil_jm_getInstance_0()
         j_velocityProperties => this%jm_getVelocityProperties_0()
         jtemp2 => j_velocityProperties%jm_getVelocityXBasicDecimalP_0()

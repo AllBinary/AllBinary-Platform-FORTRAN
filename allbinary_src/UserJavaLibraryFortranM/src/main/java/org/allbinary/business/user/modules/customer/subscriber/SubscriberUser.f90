@@ -1,90 +1,108 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user.modules.customer.subscriber
+module SubscriberUser_m
+  use JR_m
+  use HashMap_m
+  use User_m
+  use Subscription_m
+  use WeblisketSessionInterface_m
+  use Boolean_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user.modules.customer.subscriber
-unit SubscriberUser;
+  type, extends(User) :: SubscriberUser
+    class(Subscription), pointer :: f_subscription => null()
+  contains
+    procedure :: jm_validateSession_1 => SubscriberUser_jm_validateSession_1
+    procedure :: jm_updateSession_1 => SubscriberUser_jm_updateSession_1
+    procedure :: jm_isSessionValid_0 => SubscriberUser_jm_isSessionValid_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, User, Subscription, WeblisketSessionInterface;
+  function SubscriberUser_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(SubscriberUser), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (SubscriberUser)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TSubscriberUser = class(TUser)
-  public
-    subscription: TSubscription;
-    procedure InitFields;
-        constructor Create; overload;
-        constructor Create(userHashMap: TJavaHashMap<TObject, TObject>); overload;
-        procedure validateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-        procedure updateSession(weblisketSession: IWeblisketSessionInterface); virtual;
-        function isSessionValid: Boolean; virtual;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TSubscriberUser.InitFields;
-begin
-  
-end;
+  recursive function SubscriberUser_jnew_0() result(this)
+    class(SubscriberUser), pointer :: this
+    allocate(this)
+    this%jclass = 'SubscriberUser'
     
+        continue ! super()
+        this%f_subscription => Subscription_jnew_0()
+  end function
 
-constructor TSubscriberUser.Create;
-begin
-        inherited Create();
-        InitFields;
-        Self.subscription := TSubscription.Create();
-end;
+  recursive function SubscriberUser_jnew_1(j_userHashMap) result(this)
+    class(HashMap), target, optional :: j_userHashMap
+    class(SubscriberUser), pointer :: this
+    allocate(this)
+    this%jclass = 'SubscriberUser'
     
+        continue ! super()
+        this%f_subscription => Subscription_jnew_0()
+  end function
 
-constructor TSubscriberUser.Create(userHashMap: TJavaHashMap<TObject, TObject>);
-begin
-        inherited Create(userHashMap);
-        InitFields;
-        Self.subscription := TSubscription.Create();
-end;
-    
+  recursive subroutine SubscriberUser_jm_validateSession_1(this, j_weblisketSession)
+    class(SubscriberUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%User%jm_validateSession_1(j_weblisketSession)
+        call this%jm_updateSession_1(j_weblisketSession)
+  end subroutine
 
-procedure TSubscriberUser.validateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        inherited validateSession(weblisketSession);
-        Self.updateSession(weblisketSession);
-end;
-    
+  recursive subroutine SubscriberUser_jm_updateSession_1(this, j_weblisketSession)
+    class(SubscriberUser), target :: this
+    class(WeblisketSessionInterface), target, optional :: j_weblisketSession
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_weblisketSession%jm_setStoreName_1(this%jm_getPermissions_0())
+  end subroutine
 
-procedure TSubscriberUser.updateSession(weblisketSession: IWeblisketSessionInterface);
-begin
-        weblisketSession.setStoreName(Self.getPermissions());
-end;
-    
+  recursive function SubscriberUser_jm_isSessionValid_0(this) result(jresult)
+    class(SubscriberUser), target :: this
+    logical :: jresult
+        jresult = this%f_subscription%jm_isSubscribed_0()
+        return
+  end function
+end module SubscriberUser_m
 
-function TSubscriberUser.isSessionValid: Boolean;
-begin
-        Exit(Self.subscription.isSubscribed());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+function SubscriberUser_jnew_0_jext() result(this)
+  use SubscriberUser_m, only: JObject, SubscriberUser_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => SubscriberUser_jnew_0()
+end function
 

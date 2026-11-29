@@ -19,7 +19,7 @@ module GameNotificationHudCompositeInterface_m
 
   type, extends(JObject) :: GameNotificationHudCompositeInterface
   contains
-    procedure :: jm_getGameNotificationHud_0 => GameNotificationHudCompositeInterface_jm_getGameNotificationHud_0
+    procedure :: jm_getGameNotificationHud_0 => GameNotificationHudCompositeInterface_jm_getGameNotifi_e2b3789e
   end type
 
 
@@ -42,7 +42,7 @@ contains
     this%jclass = 'GameNotificationHudCompositeInterface'
   end function
 
-  recursive function GameNotificationHudCompositeInterface_jm_getGameNotificationHud_0(this) result(jresult)
+  recursive function GameNotificationHudCompositeInterface_jm_getGameNotifi_e2b3789e(this) result(jresult)
     class(GameNotificationHudCompositeInterface), target :: this
     class(GameNotificationHud), pointer :: jresult
     error stop 'AbstractMethodError: GameNotificationHudCompositeInterface.getGameNotificationHud'

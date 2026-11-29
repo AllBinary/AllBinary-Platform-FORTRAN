@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'WeakCrypt'
     this%f_tsUtil => TsUtil_jm_getInstance_0()
@@ -115,6 +116,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_crypted = this%f_abCrypt%jm_encrypt_1(this%f_tsUtil%jm_getByteArray_1(j_value))
             jresult = DatabaseEncoder_jm_encode_1(j_crypted)
@@ -134,9 +136,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_decrypted = this%f_abCrypt%jm_decrypt_1(DatabaseEncoder_jm_decode_1(j_value))
-            jresult = j_decrypted
+            jresult = JR_fromBytes(j_decrypted)
             return
   end function
 end module WeakCrypt_m

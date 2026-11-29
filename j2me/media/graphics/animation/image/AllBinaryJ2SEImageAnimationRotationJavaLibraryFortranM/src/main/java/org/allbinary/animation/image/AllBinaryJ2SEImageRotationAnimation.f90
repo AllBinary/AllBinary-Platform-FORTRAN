@@ -1,275 +1,393 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.animation.image
+module AllBinaryJ2SEImageRotationAnimation_m
+  use JR_m
+  use Graphics_m
+  use Image_m
+  use NullImage_m
+  use DisposalUtil_m
+  use AnimationBehavior_m
+  use BasicColor_m
+  use AngleInfo_m
+  use ImageCopyUtil_m
+  use ImageModifierUtil_m
+  use ImageRotationUtil_m
+  use ImageBaseRotationAnimation_m
+  use ModifierBaseProcessor_m
+  use ScaleProcessor_m
+  use ScaleBaseProcessor_m
+  use SetColorProcessor_m
+  use ChangeColorProcessor_m
+  use AlphaProcessor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.animation.image
-unit AllBinaryJ2SEImageRotationAnimation;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, Image, AnimationBehavior, BasicColor, AngleInfo, ImageModifierUtil, ImageRotationUtil, ModifierBaseProcessor, ScaleBaseProcessor, ImageBaseRotationAnimation;
-
-type
-  {AB:TYPES}
-  TAllBinaryJ2SEImageRotationAnimation = class(TImageBaseRotationAnimation)
-  public
-    imageRotationUtil: TImageRotationUtil;
-    imageModifierUtil: TImageModifierUtil;
-    realOriginalImage: TImage;
-    originalImageArray: TArray<TImage>;
-    twoImages: TArray<TImage>;
-    imageToShow: TImage;
-    bufferedImageIndex: Integer;
-    lastScaleX: Single;
-    lastScaleY: Single;
-    scaleX: Single;
-    scaleY: Single;
-    maxScaleX: Single;
-    maxScaleY: Single;
-    alphaProcessor: TModifierBaseProcessor;
-    setColorProcessor: TModifierBaseProcessor;
-    changeColorProcessor: TModifierBaseProcessor;
-    scaleProcessor: TScaleBaseProcessor;
-    procedure InitFields;
-        constructor Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; animationBehavior_: TAnimationBehavior);
-        procedure setBasicColorP(basicColor_: TBasicColor); override;
-        procedure changeBasicColor(basicColor_: TBasicColor); override;
-        procedure setAlpha(alpha: Integer); override;
-        procedure setScale(scaleX: Single; scaleY: Single); override;
-        procedure setMaxScale(maxScaleX: Single; maxScaleY: Single); override;
-        procedure nextRotation; override;
-        procedure previousRotation; override;
-        procedure updateImage;
-        procedure setFrame(index: Integer); override;
-        procedure swap; virtual;
-        procedure paintXY(graphics_: TGraphics; x: Integer; y: Integer); override;
-        procedure close; override;
-        procedure finalize; virtual;
-  end;
-
-implementation
-uses
-  ScaleProcessor, SetColorProcessor, ChangeColorProcessor, AlphaProcessor, NullImage, DisposalUtil, ImageCopyUtil;
+  type, extends(ImageBaseRotationAnimation) :: AllBinaryJ2SEImageRotationAnimation
+    class(ImageRotationUtil), pointer :: f_imageRotationUtil => null()
+    class(ImageModifierUtil), pointer :: f_imageModifierUtil => null()
+    class(Image), pointer :: f_realOriginalImage => null()
+    type(JRef), allocatable :: f_originalImageArray(:)
+    type(JRef), allocatable :: f_twoImages(:)
+    class(Image), pointer :: f_imageToShow => null()
+    integer(4) :: f_bufferedImageIndex = 0
+    real(4) :: f_lastScaleX = 0.0
+    real(4) :: f_lastScaleY = 0.0
+    real(4) :: f_scaleX = 0.0
+    real(4) :: f_scaleY = 0.0
+    real(4) :: f_maxScaleX = 0.0
+    real(4) :: f_maxScaleY = 0.0
+    class(ModifierBaseProcessor), pointer :: f_alphaProcessor => null()
+    class(ModifierBaseProcessor), pointer :: f_setColorProcessor => null()
+    class(ModifierBaseProcessor), pointer :: f_changeColorProcessor => null()
+    class(ScaleBaseProcessor), pointer :: f_scaleProcessor => null()
+  contains
+    procedure :: jm_setBasicColorP_1 => AllBinaryJ2SEImageRotationAnimation_jm_setBasicColorP_1
+    procedure :: jm_changeBasicColor_1 => AllBinaryJ2SEImageRotationAnimation_jm_changeBasicColor_1
+    procedure :: jm_setAlpha_1 => AllBinaryJ2SEImageRotationAnimation_jm_setAlpha_1
+    procedure :: jm_setScale_2 => AllBinaryJ2SEImageRotationAnimation_jm_setScale_2
+    procedure :: jm_setMaxScale_2 => AllBinaryJ2SEImageRotationAnimation_jm_setMaxScale_2
+    procedure :: jm_nextRotation_0 => AllBinaryJ2SEImageRotationAnimation_jm_nextRotation_0
+    procedure :: jm_previousRotation_0 => AllBinaryJ2SEImageRotationAnimation_jm_previousRotation_0
+    procedure :: jm_updateImage_0 => AllBinaryJ2SEImageRotationAnimation_jm_updateImage_0
+    procedure :: jm_setFrame_1 => AllBinaryJ2SEImageRotationAnimation_jm_setFrame_1
+    procedure :: jm_swap_0 => AllBinaryJ2SEImageRotationAnimation_jm_swap_0
+    procedure :: jm_paintXY_3 => AllBinaryJ2SEImageRotationAnimation_jm_paintXY_3
+    procedure :: jm_close_0 => AllBinaryJ2SEImageRotationAnimation_jm_close_0
+    procedure :: jm_finalize_0 => AllBinaryJ2SEImageRotationAnimation_jm_finalize_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAllBinaryJ2SEImageRotationAnimation.InitFields;
-begin
-  Self.imageRotationUtil := TImageRotationUtil.getInstance();
-  Self.imageModifierUtil := TImageModifierUtil.getInstanceOrCreate();
-  
-  Self.originalImageArray := TJava.NewArray<TImage>(1);
-  Self.twoImages := TJava.NewArray<TImage>(2);
-  
-  
-  Self.lastScaleX := 1.0;
-  Self.lastScaleY := 1.0;
-  Self.scaleX := 1.0;
-  Self.scaleY := 1.0;
-  
-  
-  Self.alphaProcessor := TModifierBaseProcessor.getInstance();
-  Self.setColorProcessor := TModifierBaseProcessor.getInstance();
-  Self.changeColorProcessor := TModifierBaseProcessor.getInstance();
-  Self.scaleProcessor := TScaleProcessor.getInstance();
-end;
+  function AllBinaryJ2SEImageRotationAnimation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AllBinaryJ2SEImageRotationAnimation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AllBinaryJ2SEImageRotationAnimation)
+      jresult => object
+    end select
+  end function
+
+  recursive function AllBinaryJ2SEImageRotationAnimation_jnew_5(j_originalImage, j_image, j_angleInfo, j_totalAngle, j_animationBehavior) result(this)
+    class(Image), target, optional :: j_originalImage
+    class(Image), target, optional :: j_image
+    class(AngleInfo), target, optional :: j_angleInfo
+    integer(4), value :: j_totalAngle
+    class(AnimationBehavior), target, optional :: j_animationBehavior
+    class(AllBinaryJ2SEImageRotationAnimation), pointer :: this
+    class(ImageCopyUtil), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'AllBinaryJ2SEImageRotationAnimation'
+    this%f_imageRotationUtil => ImageRotationUtil_jm_getInstance_0()
+    this%f_imageModifierUtil => ImageModifierUtil_jm_getInstanceOrCreate_0()
     
-
-constructor TAllBinaryJ2SEImageRotationAnimation.Create(originalImage: TImage; image_: TImage; angleInfo_: TAngleInfo; totalAngle: SmallInt; animationBehavior_: TAnimationBehavior);
-begin
-        inherited Create(image_, angleInfo_, totalAngle, animationBehavior_);
-        InitFields;
-        Self.realOriginalImage := originalImage;
-        Self.originalImageArray[0] := originalImage;
-        Self.imageToShow := image_;
-        Self.twoImages[0] := image_;
-        Self.twoImages[1] := TImageCopyUtil.getInstance().createImageForRotation(image_);
-end;
+    this%f_originalImageArray = JR_newRefArray(1)
+    this%f_twoImages = JR_newRefArray(2)
     
-
-procedure TAllBinaryJ2SEImageRotationAnimation.setBasicColorP(basicColor_: TBasicColor);
-var
-  changed: Boolean;
-begin
-        changed := False;
-        if (TJava.IsNull(Self.getBasicColorP())) or ((Self.getBasicColorP().intValue()) <> (basicColor_.intValue())) then begin
-            changed := True;
-        end;
-        inherited setBasicColorP(basicColor_);
-        if changed then begin
-            Self.setColorProcessor := TSetColorProcessor.getInstance();
-            Self.updateImage();
-        end;
-end;
     
-
-procedure TAllBinaryJ2SEImageRotationAnimation.changeBasicColor(basicColor_: TBasicColor);
-var
-  changed: Boolean;
-begin
-        changed := False;
-        if (TJava.IsNull(Self.getChangeBasicColor())) or ((Self.getChangeBasicColor().intValue()) <> (basicColor_.intValue())) then begin
-            changed := True;
-        end;
-        inherited changeBasicColor(basicColor_);
-        if changed then begin
-            Self.changeColorProcessor := TChangeColorProcessor.getInstance();
-            Self.updateImage();
-        end;
-end;
+    this%f_lastScaleX = 1.0
+    this%f_lastScaleY = 1.0
+    this%f_scaleX = 1.0
+    this%f_scaleY = 1.0
     
-
-procedure TAllBinaryJ2SEImageRotationAnimation.setAlpha(alpha: Integer);
-var
-  changed: Boolean;
-begin
-        changed := False;
-        if (Self.alphaP) <> (alpha) then begin
-            changed := True;
-        end;
-        inherited setAlpha(alpha);
-        if changed then begin
-            Self.alphaProcessor := TAlphaProcessor.getInstance();
-            Self.updateImage();
-        end;
-end;
     
+    this%f_alphaProcessor => ModifierBaseProcessor_jm_getInstance_0()
+    this%f_setColorProcessor => ModifierBaseProcessor_jm_getInstance_0()
+    this%f_changeColorProcessor => ModifierBaseProcessor_jm_getInstance_0()
+    this%f_scaleProcessor => ScaleProcessor_jm_getInstance_0()
+        continue ! super()
+        this%f_realOriginalImage => j_originalImage
+        this%f_originalImageArray((0) + 1)%v => j_originalImage
+        this%f_imageToShow => j_image
+        this%f_twoImages((0) + 1)%v => j_image
+        jtemp1 => ImageCopyUtil_jm_getInstance_0()
+        this%f_twoImages((1) + 1)%v => jtemp1%jm_createImageForRotation_1(j_image)
+  end function
 
-procedure TAllBinaryJ2SEImageRotationAnimation.setScale(scaleX: Single; scaleY: Single);
-begin
-        Self.scaleX := scaleX;
-        Self.scaleY := scaleY;
-        if ((Self.scaleX) <> (Self.lastScaleX)) or ((Self.scaleY) <> (Self.lastScaleY)) then begin
-            Self.scaleProcessor.update(Self.realOriginalImage, Self.originalImageArray, Self.twoImages, Self.bufferedImageIndex, Self.scaleX, Self.scaleY, Self.maxScaleX, Self.maxScaleY);
-            Self.updateImage();
-        end;
-        Self.lastScaleX := Self.scaleX;
-        Self.lastScaleY := Self.scaleY;
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_setBasicColorP_1(this, j_basicColor)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(BasicColor), target, optional :: j_basicColor
+    logical :: j_changed
+    class(BasicColor), pointer :: jtemp2
+    logical :: jsc_N75349
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_changed = .false.
+        jsc_N75349 = (.not. associated(this%jm_getBasicColorP_0()))
+        if (.not. jsc_N75349) then
+            jtemp2 => this%jm_getBasicColorP_0()
+            jsc_N75349 = (jtemp2%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N75349) then
+            j_changed = .true.
+        end if
+        call this%ImageBaseRotationAnimation%jm_setBasicColorP_1(j_basicColor)
+        if (j_changed) then
+            this%f_setColorProcessor => SetColorProcessor_jm_getInstance_0()
+            call this%jm_updateImage_0()
+        end if
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.setMaxScale(maxScaleX: Single; maxScaleY: Single);
-begin
-        Self.maxScaleX := maxScaleX;
-        Self.maxScaleY := maxScaleY;
-        Self.scaleProcessor.update(Self.realOriginalImage, Self.originalImageArray, Self.twoImages, Self.bufferedImageIndex, Self.scaleX, Self.scaleY, Self.maxScaleX, Self.maxScaleY);
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_changeBasicColor_1(this, j_basicColor)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(BasicColor), target, optional :: j_basicColor
+    logical :: j_changed
+    class(BasicColor), pointer :: jtemp3
+    logical :: jsc_N75631
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_changed = .false.
+        jsc_N75631 = (.not. associated(this%jm_getChangeBasicColor_0()))
+        if (.not. jsc_N75631) then
+            jtemp3 => this%jm_getChangeBasicColor_0()
+            jsc_N75631 = (jtemp3%jm_intValue_0() /= j_basicColor%jm_intValue_0())
+        end if
+        if (jsc_N75631) then
+            j_changed = .true.
+        end if
+        call this%ImageBaseRotationAnimation%jm_changeBasicColor_1(j_basicColor)
+        if (j_changed) then
+            this%f_changeColorProcessor => ChangeColorProcessor_jm_getInstance_0()
+            call this%jm_updateImage_0()
+        end if
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.nextRotation;
-begin
-        inherited nextRotation();
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_setAlpha_1(this, j_alpha)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    integer(4), value :: j_alpha
+    logical :: j_changed
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_changed = .false.
+        if ((this%f_alphaP /= j_alpha)) then
+            j_changed = .true.
+        end if
+        call this%ImageBaseRotationAnimation%jm_setAlpha_1(j_alpha)
+        if (j_changed) then
+            this%f_alphaProcessor => AlphaProcessor_jm_getInstance_0()
+            call this%jm_updateImage_0()
+        end if
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.previousRotation;
-begin
-        inherited previousRotation();
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_setScale_2(this, j_scaleX, j_scaleY)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    real(4), value :: j_scaleX
+    real(4), value :: j_scaleY
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        this%f_scaleX = j_scaleX
+        this%f_scaleY = j_scaleY
+        if (((this%f_scaleX /= this%f_lastScaleX) .or. (this%f_scaleY /= this%f_lastScaleY))) then
+            call this%f_scaleProcessor%jm_update_8(this%f_realOriginalImage, this%f_originalImageArray, this%f_twoImages, this%f_bufferedImageIndex, this%f_scaleX, this%f_scaleY, this%f_maxScaleX, this%f_maxScaleY)
+            call this%jm_updateImage_0()
+        end if
+        this%f_lastScaleX = this%f_scaleX
+        this%f_lastScaleY = this%f_scaleY
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.updateImage;
-begin
-        Self.imageRotationUtil.rotateImage(Self.originalImageArray[0], Self.twoImages[Self.bufferedImageIndex], (Self.angleInfo.getAngle()) + (90));
-        Self.alphaProcessor.updateAlpha(Self.imageModifierUtil, TNullImage.NULL_IMAGE, Self.twoImages[Self.bufferedImageIndex], 0, Self.alphaP);
-        Self.setColorProcessor.updateColor(Self.imageModifierUtil, TNullImage.NULL_IMAGE, Self.twoImages[Self.bufferedImageIndex], 0, Self.basicColor);
-        Self.changeColorProcessor.updateColor(Self.imageModifierUtil, TNullImage.NULL_IMAGE, Self.twoImages[Self.bufferedImageIndex], 0, Self.changeBasicColorP);
-        Self.swap();
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_setMaxScale_2(this, j_maxScaleX, j_maxScaleY)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    real(4), value :: j_maxScaleX
+    real(4), value :: j_maxScaleY
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        this%f_maxScaleX = j_maxScaleX
+        this%f_maxScaleY = j_maxScaleY
+        call this%f_scaleProcessor%jm_update_8(this%f_realOriginalImage, this%f_originalImageArray, this%f_twoImages, this%f_bufferedImageIndex, this%f_scaleX, this%f_scaleY, this%f_maxScaleX, this%f_maxScaleY)
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.setFrame(index: Integer);
-begin
-        inherited setFrame(index);
-        Self.updateImage();
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_nextRotation_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_nextRotation_0()
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.swap;
-begin
-        Self.imageToShow := Self.twoImages[Self.bufferedImageIndex];
-        if (Self.bufferedImageIndex) = (0) then begin
-            Self.bufferedImageIndex := 1;
-        end else begin
-            Self.bufferedImageIndex := 0;
-        end;
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_previousRotation_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_previousRotation_0()
+        call this%jm_updateImage_0()
+  end subroutine
 
-procedure TAllBinaryJ2SEImageRotationAnimation.paintXY(graphics_: TGraphics; x: Integer; y: Integer);
-begin
-        graphics_.drawImage(Self.imageToShow, x, y, Self.anchor);
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_updateImage_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardRef => this%f_imageRotationUtil%jm_rotateImage_3(Image_jcast(this%f_originalImageArray((0) + 1)%v), Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), (this%f_angleInfo%jm_getAngle_0() + 90))
+        call this%f_alphaProcessor%jm_updateAlpha_5(this%f_imageModifierUtil, NullImage_jstatic_NULL_IMAGE(), Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), 0, this%f_alphaP)
+        call this%f_setColorProcessor%jm_updateColor_5(this%f_imageModifierUtil, NullImage_jstatic_NULL_IMAGE(), Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), 0, this%f_basicColor)
+        call this%f_changeColorProcessor%jm_updateColor_5(this%f_imageModifierUtil, NullImage_jstatic_NULL_IMAGE(), Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v), 0, this%f_changeBasicColorP)
+        call this%jm_swap_0()
+  end subroutine
 
-// throws Exception
-procedure TAllBinaryJ2SEImageRotationAnimation.close;
-var
-  disposalUtil_: TDisposalUtil;
-  size2: Integer;
-  index: Integer;
-  size: Integer;
-begin
-        inherited close();
-        disposalUtil_ := TDisposalUtil.getInstance();
-        size2 := System.Length(Self.twoImages);
-        for index := 0 to size2 - 1 do begin
-            disposalUtil_.disposeImage(Self.twoImages[index]);
-        end;
-        size := System.Length(Self.originalImageArray);
-        for index := 0 to size - 1 do begin
-            disposalUtil_.disposeImage(Self.originalImageArray[index]);
-        end;
-        disposalUtil_.disposeImage(Self.realOriginalImage);
-        disposalUtil_.disposeImage(Self.imageToShow);
-end;
-    
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_setFrame_1(this, j_index)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    integer(4), value :: j_index
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_setFrame_1(j_index)
+        call this%jm_updateImage_0()
+  end subroutine
 
-// throws Throwable
-procedure TAllBinaryJ2SEImageRotationAnimation.finalize;
-var
-  disposalUtil_: TDisposalUtil;
-  size2: Integer;
-  index: Integer;
-  size: Integer;
-begin
-        inherited finalize();
-        disposalUtil_ := TDisposalUtil.getInstance();
-        size2 := System.Length(Self.twoImages);
-        for index := 0 to size2 - 1 do begin
-            disposalUtil_.disposeImage(Self.twoImages[index]);
-        end;
-        size := System.Length(Self.originalImageArray);
-        for index := 0 to size - 1 do begin
-            disposalUtil_.disposeImage(Self.originalImageArray[index]);
-        end;
-        disposalUtil_.disposeImage(Self.realOriginalImage);
-        disposalUtil_.disposeImage(Self.imageToShow);
-end;
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_swap_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+        this%f_imageToShow => Image_jcast(this%f_twoImages((this%f_bufferedImageIndex) + 1)%v)
+        if ((this%f_bufferedImageIndex == 0)) then
+            this%f_bufferedImageIndex = 1
+        else
+            this%f_bufferedImageIndex = 0
+        end if
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_paintXY_3(this, j_graphics, j_x, j_y)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(Graphics), target, optional :: j_graphics
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call j_graphics%jm_drawImage_4(this%f_imageToShow, j_x, j_y, this%f_anchor)
+  end subroutine
 
-end.
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_close_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(DisposalUtil), pointer :: j_disposalUtil
+    integer(4) :: j_size2
+    integer(4) :: j_index
+    integer(4) :: j_size
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_close_0()
+        j_disposalUtil => DisposalUtil_jm_getInstance_0()
+        j_size2 = size(this%f_twoImages, 1)
+        j_index = 0
+        do while ((j_index < j_size2))
+            call j_disposalUtil%jm_disposeImage_1(Image_jcast(this%f_twoImages((j_index) + 1)%v))
+            j_index = j_index + 1
+        end do
+        j_size = size(this%f_originalImageArray, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            call j_disposalUtil%jm_disposeImage_1(Image_jcast(this%f_originalImageArray((j_index) + 1)%v))
+            j_index = j_index + 1
+        end do
+        call j_disposalUtil%jm_disposeImage_1(this%f_realOriginalImage)
+        call j_disposalUtil%jm_disposeImage_1(this%f_imageToShow)
+  end subroutine
+
+  recursive subroutine AllBinaryJ2SEImageRotationAnimation_jm_finalize_0(this)
+    class(AllBinaryJ2SEImageRotationAnimation), target :: this
+    class(DisposalUtil), pointer :: j_disposalUtil
+    integer(4) :: j_size2
+    integer(4) :: j_index
+    integer(4) :: j_size
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ImageBaseRotationAnimation%jm_finalize_0()
+        j_disposalUtil => DisposalUtil_jm_getInstance_0()
+        j_size2 = size(this%f_twoImages, 1)
+        j_index = 0
+        do while ((j_index < j_size2))
+            call j_disposalUtil%jm_disposeImage_1(Image_jcast(this%f_twoImages((j_index) + 1)%v))
+            j_index = j_index + 1
+        end do
+        j_size = size(this%f_originalImageArray, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            call j_disposalUtil%jm_disposeImage_1(Image_jcast(this%f_originalImageArray((j_index) + 1)%v))
+            j_index = j_index + 1
+        end do
+        call j_disposalUtil%jm_disposeImage_1(this%f_realOriginalImage)
+        call j_disposalUtil%jm_disposeImage_1(this%f_imageToShow)
+  end subroutine
+end module AllBinaryJ2SEImageRotationAnimation_m
 

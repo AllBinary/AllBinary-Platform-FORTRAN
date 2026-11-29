@@ -14,6 +14,8 @@
 ! package org.allbinary.game.paint.help
 module HelpPaintable_m
   use JR_m
+  use Font_m
+  use Graphics_m
   use Anchor_m
   use BasicColor_m
   use DisplayInfoSingleton_m
@@ -60,6 +62,8 @@ contains
     select type (object)
     class is (HelpPaintable)
       jresult => object
+    class is (HelpPaintable_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -88,7 +92,7 @@ contains
     this%jclass = 'HelpPaintable'
     this%f_title = ''
     this%f_displayInfo => DisplayInfoSingleton_jm_getInstance_0()
-    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(this)
+    this%f_updateMyFontProcessor => UpdateMyFontProcessor_jnew_1(HelpPaintable_jas_UpdateMyFontInterface_jnew(this))
     this%f_myFontProcessor => this%f_updateMyFontProcessor
     this%f_anchor = Anchor_jstatic_TOP_LEFT()
     
@@ -142,6 +146,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_halfWidth = this%f_displayInfo%jm_getLastHalfWidth_0()
         call j_graphics%jm_setColor_1(this%f_basicColor%jm_intValue_0())

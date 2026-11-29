@@ -19,6 +19,7 @@ module SensorGameUpdateProcessor_m
   use NoAllBinarySensor_m
   use AccelerometerSensorFactory_m
   use GyroSensorFactory_m
+  use AllBinaryOrientationSensor_m
   implicit none
 
   type, extends(JObject) :: SensorGameUpdateProcessor
@@ -92,8 +93,8 @@ contains
 
   recursive subroutine SensorGameUpdateProcessor_jm_setNoSensors_0(this)
     class(SensorGameUpdateProcessor), target :: this
-    class(GyroSensorFactory), pointer :: jtemp1
-    class(AccelerometerSensorFactory), pointer :: jtemp2
+    class(AllBinaryOrientationSensor), pointer :: jtemp1
+    class(AllBinaryOrientationSensor), pointer :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -101,6 +102,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GyroSensorFactory_jm_getInstance_0()
         call jtemp1%jm_setCompleteMotionGestureInputEventListener_1(NoCompleteMotionGestureInputEventListener_jm_getInstance_0())
         jtemp2 => AccelerometerSensorFactory_jm_getInstance_0()

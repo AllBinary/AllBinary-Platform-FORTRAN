@@ -91,6 +91,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_damageableInterface%jm_damage_2(j_damageableInterface2%jm_getDamage_1(0), 0)
   end subroutine
 
@@ -108,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collidableDestroyableDamageableLayer => CollidableDestroyableDamageableLayer_jcast(j_collidableInterfaceCompositeInterface)
         j_damage = j_collidableDestroyableDamageableLayer%jm_getDamage_1(0)
         if ((j_damage > 20000)) then

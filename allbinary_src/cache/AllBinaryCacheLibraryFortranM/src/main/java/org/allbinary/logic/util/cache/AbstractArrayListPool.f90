@@ -80,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_buffers%jm_add_1(j_cacheableInterface)
   end subroutine
 
@@ -94,6 +95,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         do while ((j_index < size(j_cacheableInterfaces, 1)))
             jdiscardBoolean = this%f_buffers%jm_add_1(CacheableInterface_jcast(j_cacheableInterfaces((j_index) + 1)%v))

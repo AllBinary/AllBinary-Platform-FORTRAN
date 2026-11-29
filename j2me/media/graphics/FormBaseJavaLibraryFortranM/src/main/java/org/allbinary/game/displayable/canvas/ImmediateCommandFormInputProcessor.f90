@@ -71,10 +71,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%CommandFormInputProcessor%jm_onPressGameKeyEvent_1(j_gameKeyEvent)
             if (this%f_timeHelper%jm_isTimeTNT_0()) then
-                call this%jm_processInputList_0()
+                jdiscardInt = this%jm_processInputList_0()
                 call this%f_gameCommandCanvas%f_repaintBehavior%jm_onChangeRepaint_1(this%jm_getCanvas_0())
             end if
   end subroutine
@@ -89,10 +90,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%CommandFormInputProcessor%jm_onDownGameKeyEvent_1(j_gameKeyEvent)
             if (this%f_timeHelper%jm_isTimeTNT_0()) then
-                call this%jm_processInputList_0()
+                jdiscardInt = this%jm_processInputList_0()
                 call this%f_gameCommandCanvas%f_repaintBehavior%jm_onChangeRepaint_1(this%jm_getCanvas_0())
             end if
   end subroutine
@@ -107,10 +109,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%CommandFormInputProcessor%jm_onUpGameKeyEvent_1(j_gameKeyEvent)
             if (this%f_timeHelper%jm_isTimeTNT_0()) then
-                call this%jm_processInputList_0()
+                jdiscardInt = this%jm_processInputList_0()
                 call this%f_gameCommandCanvas%f_repaintBehavior%jm_onChangeRepaint_1(this%jm_getCanvas_0())
             end if
   end subroutine
@@ -125,10 +128,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%CommandFormInputProcessor%jm_onMotionGestureEvent_1(j_motionGestureEvent)
             if (this%f_timeHelper%jm_isTimeTNT_0()) then
-                call this%jm_processInputList_0()
+                jdiscardInt = this%jm_processInputList_0()
                 call this%f_gameCommandCanvas%f_repaintBehavior%jm_onChangeRepaint_1(this%jm_getCanvas_0())
             end if
   end subroutine

@@ -146,6 +146,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_initialized)) then
             this%f_initialized = .true.
             jdiscardBoolean = this%f_list%jm_add_1(this%f_UP)
@@ -175,6 +176,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_updateAllFromList_2(this%f_list, j_inputToGameKeyMapping)
   end subroutine
 
@@ -195,6 +197,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp7 => CommonLabels_jm_getInstance_0()
         jtemp6 => StringMaker_jnew_0()
         jtemp5 => jtemp6%jm_append_1(jtemp7%f_START_LABEL)

@@ -1,71 +1,66 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.actions.script.condition.processors.input
+module ProfileActionScriptInputFactory_m
+  use JR_m
+  use DomSearchHelper_m
+  use Node_m
+  use ProfileActionScriptInputInterface_m
+  use KeyboardActionScriptInputData_m
+  use MouseActionScriptInputData_m
+  use MouseActionScriptInput_m
+  use KeyboardActionScriptInput_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.actions.script.condition.processors.input
-unit ProfileActionScriptInputFactory;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Node, ProfileActionScriptInputInterface;
-
-type
-  {AB:TYPES}
-  TProfileActionScriptInputFactory = class(TObject)
-  public
-        constructor Create;
-        class function getInstance(node_: TNode): IProfileActionScriptInputInterface; static;
-  end;
-
-implementation
-uses
-  KeyboardActionScriptInputData, MouseActionScriptInputData, MouseActionScriptInput, KeyboardActionScriptInput, DomSearchHelper;
+  type, extends(JObject) :: ProfileActionScriptInputFactory
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TProfileActionScriptInputFactory.Create;
-begin
-    inherited Create;
-end;
-    
+  function ProfileActionScriptInputFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ProfileActionScriptInputFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ProfileActionScriptInputFactory)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-class function TProfileActionScriptInputFactory.getInstance(node_: TNode): IProfileActionScriptInputInterface;
-var
-  profileActionScriptInputInterface_: IProfileActionScriptInputInterface;
-begin
-        profileActionScriptInputInterface_ := nil;
-        if not TJava.IsNull(TDomSearchHelper.getNodeNoThrow(TKeyboardActionScriptInputData.NAME, node_.getChildNodes())) then begin
-            profileActionScriptInputInterface_ := TKeyboardActionScriptInput.Create(node_);
-        end else if not TJava.IsNull(TDomSearchHelper.getNodeNoThrow(TMouseActionScriptInputData.NAME, node_.getChildNodes())) then begin
-            profileActionScriptInputInterface_ := TMouseActionScriptInput.Create(node_);
-        end else begin
-            raise SysUtils.Exception.Create('No Such ActionScript Input');
-        end;
-        Exit(profileActionScriptInputInterface_);
-end;
+  recursive function ProfileActionScriptInputFactory_jnew_0() result(this)
+    class(ProfileActionScriptInputFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'ProfileActionScriptInputFactory'
+        continue
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ProfileActionScriptInputFactory_jm_getInstance_1(j_node) result(jresult)
+    class(Node), target, optional :: j_node
+    class(ProfileActionScriptInputInterface), pointer :: jresult
+    class(ProfileActionScriptInputInterface), pointer :: j_profileActionScriptInputInterface
+        j_profileActionScriptInputInterface => null()
+        if (associated(DomSearchHelper_jm_getNodeNoThrow_2(KeyboardActionScriptInputData_jstatic_NAME(), j_node%jm_getChildNodes_0()))) then
+            j_profileActionScriptInputInterface => KeyboardActionScriptInput_jnew_1(j_node)
+        else if (associated(DomSearchHelper_jm_getNodeNoThrow_2(MouseActionScriptInputData_jstatic_NAME(), j_node%jm_getChildNodes_0()))) then
+            j_profileActionScriptInputInterface => MouseActionScriptInput_jnew_1(j_node)
+        else
+            error stop JR_toString(JR_newJObject('Exception'))
+        end if
+        jresult => j_profileActionScriptInputInterface
+        return
+  end function
+end module ProfileActionScriptInputFactory_m
 

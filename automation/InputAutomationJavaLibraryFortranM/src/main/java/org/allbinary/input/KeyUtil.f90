@@ -1,61 +1,58 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input
+module KeyUtil_m
+  use JR_m
+  use KeyEvent_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input
-unit KeyUtil;
+  type, extends(JObject) :: KeyUtil
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function KeyUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(KeyUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (KeyUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TKeyUtil = class(TObject)
-  public
-        constructor Create;
-        class function isNormallyDisplayed(keyCode: Integer): Boolean; static;
-  end;
+  recursive function KeyUtil_jnew_0() result(this)
+    class(KeyUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'KeyUtil'
+        continue
+  end function
 
-implementation
-
-{AB:CODE}
-    
-
-constructor TKeyUtil.Create;
-begin
-    inherited Create;
-end;
-    
-
-class function TKeyUtil.isNormallyDisplayed(keyCode: Integer): Boolean;
-begin
-        if ((keyCode) = (TKeyEvent.VK_SPACE)) or ((keyCode) = (TKeyEvent.VK_COMMA)) or ((keyCode) = (TKeyEvent.VK_MINUS)) or ((keyCode) = (TKeyEvent.VK_PERIOD)) or ((keyCode) = (TKeyEvent.VK_SLASH)) or ((keyCode) = (TKeyEvent.VK_0)) or ((keyCode) = (TKeyEvent.VK_1)) or ((keyCode) = (TKeyEvent.VK_2)) or ((keyCode) = (TKeyEvent.VK_3)) or ((keyCode) = (TKeyEvent.VK_4)) or ((keyCode) = (TKeyEvent.VK_5)) or ((keyCode) = (TKeyEvent.VK_6)) or ((keyCode) = (TKeyEvent.VK_7)) or ((keyCode) = (TKeyEvent.VK_8)) or ((keyCode) = (TKeyEvent.VK_9)) or ((keyCode) = (TKeyEvent.VK_SEMICOLON)) or ((keyCode) = (TKeyEvent.VK_EQUALS)) or ((keyCode) = (TKeyEvent.VK_A)) or ((keyCode) = (TKeyEvent.VK_B)) or ((keyCode) = (TKeyEvent.VK_C)) or ((keyCode) = (TKeyEvent.VK_D)) or ((keyCode) = (TKeyEvent.VK_E)) or ((keyCode) = (TKeyEvent.VK_F)) or ((keyCode) = (TKeyEvent.VK_G)) or ((keyCode) = (TKeyEvent.VK_H)) or ((keyCode) = (TKeyEvent.VK_I)) or ((keyCode) = (TKeyEvent.VK_J)) or ((keyCode) = (TKeyEvent.VK_K)) or ((keyCode) = (TKeyEvent.VK_L)) or ((keyCode) = (TKeyEvent.VK_M)) or ((keyCode) = (TKeyEvent.VK_N)) or ((keyCode) = (TKeyEvent.VK_O)) or ((keyCode) = (TKeyEvent.VK_P)) or ((keyCode) = (TKeyEvent.VK_Q)) or ((keyCode) = (TKeyEvent.VK_R)) or ((keyCode) = (TKeyEvent.VK_S)) or ((keyCode) = (TKeyEvent.VK_T)) or ((keyCode) = (TKeyEvent.VK_U)) or ((keyCode) = (TKeyEvent.VK_V)) or ((keyCode) = (TKeyEvent.VK_W)) or ((keyCode) = (TKeyEvent.VK_X)) or ((keyCode) = (TKeyEvent.VK_Y)) or ((keyCode) = (TKeyEvent.VK_Z)) or ((keyCode) = (TKeyEvent.VK_OPEN_BRACKET)) or ((keyCode) = (TKeyEvent.VK_BACK_SLASH)) or ((keyCode) = (TKeyEvent.VK_CLOSE_BRACKET)) or ((keyCode) = (TKeyEvent.VK_NUMPAD0)) or ((keyCode) = (TKeyEvent.VK_NUMPAD1)) or ((keyCode) = (TKeyEvent.VK_NUMPAD2)) or ((keyCode) = (TKeyEvent.VK_NUMPAD3)) or ((keyCode) = (TKeyEvent.VK_NUMPAD4)) or ((keyCode) = (TKeyEvent.VK_NUMPAD5)) or ((keyCode) = (TKeyEvent.VK_NUMPAD6)) or ((keyCode) = (TKeyEvent.VK_NUMPAD7)) or ((keyCode) = (TKeyEvent.VK_NUMPAD8)) or ((keyCode) = (TKeyEvent.VK_NUMPAD9)) or ((keyCode) = (TKeyEvent.VK_MULTIPLY)) or ((keyCode) = (TKeyEvent.VK_ADD)) or ((keyCode) = (TKeyEvent.VK_SEPARATER)) or ((keyCode) = (TKeyEvent.VK_SUBTRACT)) or ((keyCode) = (TKeyEvent.VK_DECIMAL)) or ((keyCode) = (TKeyEvent.VK_DIVIDE)) then begin
-                Exit(True);
-        end else begin
-                Exit(False);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function KeyUtil_jm_isNormallyDisplayed_1(j_keyCode) result(jresult)
+    integer(4), value :: j_keyCode
+    logical :: jresult
+        associate (jswitch1 => j_keyCode)
+        if (jswitch1 == KeyEvent_jstatic_VK_SPACE() .or. jswitch1 == KeyEvent_jstatic_VK_COMMA() .or. jswitch1 == KeyEvent_jstatic_VK_MINUS() .or. jswitch1 == KeyEvent_jstatic_VK_PERIOD() .or. jswitch1 == KeyEvent_jstatic_VK_SLASH() .or. jswitch1 == KeyEvent_jstatic_VK_0() .or. jswitch1 == KeyEvent_jstatic_VK_1() .or. jswitch1 == KeyEvent_jstatic_VK_2() .or. jswitch1 == KeyEvent_jstatic_VK_3() .or. jswitch1 == KeyEvent_jstatic_VK_4() .or. jswitch1 == KeyEvent_jstatic_VK_5() .or. jswitch1 == KeyEvent_jstatic_VK_6() .or. jswitch1 == KeyEvent_jstatic_VK_7() .or. jswitch1 == KeyEvent_jstatic_VK_8() .or. jswitch1 == KeyEvent_jstatic_VK_9() .or. jswitch1 == KeyEvent_jstatic_VK_SEMICOLON() .or. jswitch1 == KeyEvent_jstatic_VK_EQUALS() .or. jswitch1 == KeyEvent_jstatic_VK_A() .or. jswitch1 == KeyEvent_jstatic_VK_B() .or. jswitch1 == KeyEvent_jstatic_VK_C() .or. jswitch1 == KeyEvent_jstatic_VK_D() .or. jswitch1 == KeyEvent_jstatic_VK_E() .or. jswitch1 == KeyEvent_jstatic_VK_F() .or. jswitch1 == KeyEvent_jstatic_VK_G() .or. jswitch1 == KeyEvent_jstatic_VK_H() .or. jswitch1 == KeyEvent_jstatic_VK_I() .or. jswitch1 == KeyEvent_jstatic_VK_J() .or. jswitch1 == KeyEvent_jstatic_VK_K() .or. jswitch1 == KeyEvent_jstatic_VK_L() .or. jswitch1 == KeyEvent_jstatic_VK_M() .or. jswitch1 == KeyEvent_jstatic_VK_N() .or. jswitch1 == KeyEvent_jstatic_VK_O() .or. jswitch1 == KeyEvent_jstatic_VK_P() .or. jswitch1 == KeyEvent_jstatic_VK_Q() .or. jswitch1 == KeyEvent_jstatic_VK_R() .or. jswitch1 == KeyEvent_jstatic_VK_S() .or. jswitch1 == KeyEvent_jstatic_VK_T() .or. jswitch1 == KeyEvent_jstatic_VK_U() .or. jswitch1 == KeyEvent_jstatic_VK_V() .or. jswitch1 == KeyEvent_jstatic_VK_W() .or. jswitch1 == KeyEvent_jstatic_VK_X() .or. jswitch1 == KeyEvent_jstatic_VK_Y() .or. jswitch1 == KeyEvent_jstatic_VK_Z() .or. jswitch1 == KeyEvent_jstatic_VK_OPEN_BRACKET() .or. jswitch1 == KeyEvent_jstatic_VK_BACK_SLASH() .or. jswitch1 == KeyEvent_jstatic_VK_CLOSE_BRACKET() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD0() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD1() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD2() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD3() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD4() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD5() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD6() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD7() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD8() .or. jswitch1 == KeyEvent_jstatic_VK_NUMPAD9() .or. jswitch1 == KeyEvent_jstatic_VK_MULTIPLY() .or. jswitch1 == KeyEvent_jstatic_VK_ADD() .or. jswitch1 == KeyEvent_jstatic_VK_SEPARATER() .or. jswitch1 == KeyEvent_jstatic_VK_SUBTRACT() .or. jswitch1 == KeyEvent_jstatic_VK_DECIMAL() .or. jswitch1 == KeyEvent_jstatic_VK_DIVIDE()) then
+                jresult = .true.
+                return
+        else
+                jresult = .false.
+                return
+        end if
+        end associate
+  end function
+end module KeyUtil_m
 

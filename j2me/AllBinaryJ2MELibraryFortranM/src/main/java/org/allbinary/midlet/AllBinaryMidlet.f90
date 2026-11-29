@@ -14,8 +14,13 @@
 ! package org.allbinary.midlet
 module AllBinaryMidlet_m
   use JR_m
+  use Command_m
+  use CommandListener_m
   use Display_m
+  use Displayable_m
   use NullCanvas_m
+  use MIDlet_m
+  use MIDletStateChangeException_m
   use StdUtil_m
   use ForcedLogUtil_m
   use LogUtil_m
@@ -55,6 +60,13 @@ module AllBinaryMidlet_m
     procedure :: jm_commandAction_2 => AllBinaryMidlet_jm_commandAction_2
   end type
 
+  ! AllBinaryMidlet used as a CommandListener
+  type, extends(CommandListener) :: AllBinaryMidlet_jas_CommandListener
+    class(AllBinaryMidlet), pointer :: jtarget => null()
+  contains
+    procedure :: jm_commandAction_2 => AllBinaryMidlet_jas_CommandListener_jm_commandAction_2
+  end type
+
   class(JObject), pointer, save :: AllBinaryMidlet_jcell_NULL_ALLBINARY_MIDLET => null()
   logical, save :: AllBinaryMidlet_jset_NULL_ALLBINARY_MIDLET = .false.
 
@@ -68,8 +80,25 @@ contains
     select type (object)
     class is (AllBinaryMidlet)
       jresult => object
+    class is (AllBinaryMidlet_jas_CommandListener)
+      jresult => object%jtarget
     end select
   end function
+
+  function AllBinaryMidlet_jas_CommandListener_jnew(object) result(jresult)
+    class(AllBinaryMidlet), target :: object
+    class(AllBinaryMidlet_jas_CommandListener), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'AllBinaryMidlet'
+    jresult%jtarget => object
+  end function
+
+  recursive subroutine AllBinaryMidlet_jas_CommandListener_jm_commandAction_2(this, j_c, j_d)
+    class(AllBinaryMidlet_jas_CommandListener), target :: this
+    class(Command), target, optional :: j_c
+    class(Displayable), target, optional :: j_d
+    call this%jtarget%jm_commandAction_2(j_c, j_d)
+  end subroutine
 
   function AllBinaryMidlet_jstatic_NULL_ALLBINARY_MIDLET() result(jresult)
     class(JObject), pointer :: jresult
@@ -102,6 +131,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AllBinaryMidlet'
     this%f_SET_DISPLAY = ''
@@ -150,6 +180,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => StringUtil_jm_getInstance_0()
         j_title = jtemp4%f_EMPTY_STRING
         if ((.not. JR_same(j_newDisplay, NullCanvas_jstatic_NULL_CANVAS()))) then
@@ -176,7 +207,7 @@ contains
   recursive function AllBinaryMidlet_jm_getCurrentDisplayable_0(this) result(jresult)
     class(AllBinaryMidlet), target :: this
     class(Displayable), pointer :: jresult
-    class(JObject), pointer :: jtemp11
+    class(Display), pointer :: jtemp11
         jtemp11 => Display_jm_getDisplay_1(this)
         jresult => jtemp11%jm_getCurrent_0()
         return
@@ -205,6 +236,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp12 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp12%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -219,6 +251,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp13 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp13%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -241,6 +274,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'AllBinaryMidlet::destroyApp'
         continue ! try
             call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, j_METHOD_NAME)
@@ -263,6 +297,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp17 => CommonLabels_jm_getInstance_0()
         jtemp18 => StringUtil_jm_getInstance_0()
         jtemp16 => StringMaker_jnew_0()
@@ -287,6 +322,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp22 => CommonLabels_jm_getInstance_0()
         jtemp23 => StringUtil_jm_getInstance_0()
         jtemp21 => StringMaker_jnew_0()
@@ -308,6 +344,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'getStateHashtable')
         jtemp24 => StdUtil_jm_getInstance_0()
         jresult => jtemp24%f_NULL_TABLE

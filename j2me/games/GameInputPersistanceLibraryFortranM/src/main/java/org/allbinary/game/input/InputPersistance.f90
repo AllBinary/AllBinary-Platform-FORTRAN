@@ -18,6 +18,8 @@ module InputPersistance_m
   use ByteArrayOutputStream_m
   use DataInputStream_m
   use DataOutputStream_m
+  use RecordEnumeration_m
+  use RecordStore_m
   use TsUtil_m
   use BasicPersitance_m
   use NullRecordComparator_m
@@ -101,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(j_abeClientInformation), .true.)
@@ -134,7 +137,7 @@ contains
                         j_gameActionInputIdAsString = j_inputStream%jm_readUTF_0()
                         j_value = Integer_jm_parseInt_1(j_gameActionInputIdAsString)
                         j_gameActionInputId = int(j_value, 8)
-                        call j_inputStream%jm_readUTF_0()
+                        jdiscardString = j_inputStream%jm_readUTF_0()
                         j_value = Integer_jm_parseInt_1(j_inputStream%jm_readUTF_0())
                         j_inputId = int(j_value, 8)
                         j_gameActionInput => j_gameKeyFactory%jm_getGameKey_1(JR_l2i(j_gameActionInputId))
@@ -162,7 +165,7 @@ contains
                         jdiscardRef => j_hashtable%jm_put_2(j_input, j_gameActionInput)
                     end do
                     jdiscardBoolean = this%f_valueList%jm_add_1(j_hashtable)
-                    jdiscardBoolean = this%f_idList%jm_add_1(j_smallIntegerSingletonFactory%jm_getAt_1(j_id))
+                    jdiscardBoolean = this%f_idList%jm_add_1(JR_boxInt(j_smallIntegerSingletonFactory%jm_getAt_1(j_id)))
                 else
                     continue
                 end if
@@ -196,8 +199,8 @@ contains
     class(StringMaker), pointer :: jtemp3
     class(StringMaker), pointer :: jtemp4
     class(StringUtil), pointer :: jtemp5
-    class(Integer), pointer :: jtemp6
-    class(Integer), pointer :: jtemp7
+    integer(4) :: jtemp6
+    integer(4) :: jtemp7
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -205,6 +208,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             j_stringBuffer => StringMaker_jnew_0()
@@ -229,20 +233,20 @@ contains
                 j_list => BasicArrayList_jcast(j_hashtable%jm_get_1(j_inputObjectArray((j_index) + 1)%v))
                 j_index2 = 0
                 do while ((j_index2 < j_list%jm_size_0()))
-                    jtemp6 => j_smallIntegerSingletonFactory%jm_getAt_1(j_gameActionInput%jm_getId_0())
-                    j_gameActionInputIdAsString = jtemp6%jm_toString_0()
+                    jtemp6 = j_smallIntegerSingletonFactory%jm_getAt_1(j_gameActionInput%jm_getId_0())
+                    j_gameActionInputIdAsString = JR_toString(jtemp6)
                     call j_outputStream%jm_writeUTF_1(j_gameActionInputIdAsString)
                     call j_outputStream%jm_writeUTF_1(j_commonSeps%f_EQUALS)
                     j_input => Input_jcast(j_list%f_objectArray((j_index2) + 1)%v)
-                    jtemp7 => j_smallIntegerSingletonFactory%jm_getAt_1(j_input%jm_getId_0())
-                    j_inputIdAsString = jtemp7%jm_toString_0()
+                    jtemp7 = j_smallIntegerSingletonFactory%jm_getAt_1(j_input%jm_getId_0())
+                    j_inputIdAsString = JR_toString(jtemp7)
                     call j_outputStream%jm_writeUTF_1(j_inputIdAsString)
                     j_index2 = j_index2 + 1
                 end do
                 j_index = j_index + 1
             end do
             j_savedGameBytes = j_byteArrayOutputStream%jm_toByteArray_0()
-            call j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
+            jdiscardInt = j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
             if (associated(j_recordStore)) then
                 call PreLogUtil_jm_put_3(this%f_persistanceStrings%f_CLOSING_RECORDSTORE, this, this%f_commonStrings%f_SAVE)
                 call j_recordStore%jm_closeRecordStore_0()

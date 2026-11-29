@@ -1,95 +1,79 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.validate
-unit Validation;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.validate
+module Validation_m
+  use JR_m
+  use CommonStrings_m
+  use Document_m
+  use Node_m
+  use Boolean_m
+  use ValidationInterface_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(ValidationInterface) :: Validation
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_isValid_0 => Validation_jm_isValid_0
+    procedure :: jm_toValidationInfoNode_1 => Validation_jm_toValidationInfoNode_1
+    procedure :: jm_toValidationInfoDoc_0 => Validation_jm_toValidationInfoDoc_0
+    procedure :: jm_validationInfo_0 => Validation_jm_validationInfo_0
+  end type
 
-interface
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CommonStrings, Document, Node, ValidationInterface;
+contains
 
-type
-  {AB:TYPES}
-  TValidation = class(TInterfacedObject, IValidationInterface)
-  public
-    commonStrings: TCommonStrings;
-    procedure InitFields;
-    function JavaObject: TObject;
-    constructor Create;
-        function isValid: Boolean; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function validationInfo: string; virtual;
-  end;
+  function Validation_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(Validation), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (Validation)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function Validation_jnew_0() result(this)
+    class(Validation), pointer :: this
+    allocate(this)
+    this%jclass = 'Validation'
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+  end function
 
-{AB:CODE}
+  recursive function Validation_jm_isValid_0(this) result(jresult)
+    class(Validation), target :: this
+    logical :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-procedure TValidation.InitFields;
-begin
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
+  recursive function Validation_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(Validation), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TValidation.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function Validation_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(Validation), target :: this
+    class(Document), pointer :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-constructor TValidation.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-// throws Exception
-function TValidation.isValid: Boolean;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TValidation.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TValidation.toValidationInfoDoc: TDocument;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
-
-// throws Exception
-function TValidation.validationInfo: string;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function Validation_jm_validationInfo_0(this) result(jresult)
+    class(Validation), target :: this
+    character(len=:), allocatable :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
+end module Validation_m
 

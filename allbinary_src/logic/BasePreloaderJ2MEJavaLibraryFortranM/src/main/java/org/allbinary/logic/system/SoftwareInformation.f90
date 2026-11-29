@@ -103,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_NAME = 'Name: '
         j_VERSION = 'Version: '
         j_stringBuffer => StringMaker_jnew_0()

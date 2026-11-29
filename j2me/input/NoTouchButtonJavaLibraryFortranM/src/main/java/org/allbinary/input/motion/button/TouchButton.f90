@@ -14,6 +14,7 @@
 ! package org.allbinary.input.motion.button
 module TouchButton_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use AnimationInterface_m
   use CellPosition_m
@@ -82,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TouchButton'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -118,6 +120,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_animationInterface%jm_paintXY_3(j_graphics, this%f_animationX, this%f_animationY)
   end subroutine
 
@@ -134,6 +137,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_x = (this%f_rawRectangle%jm_getWidth_0() * this%f_cellPosition%jm_getColumn_0())
             j_y = (this%f_rawRectangle%jm_getHeight_0() * this%f_cellPosition%jm_getRow_0())
@@ -177,6 +181,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_stringUtil => StringUtil_jm_getInstance_0()
         jdiscardRef => j_stringBuffer%jm_append_1('TouchButton: ')

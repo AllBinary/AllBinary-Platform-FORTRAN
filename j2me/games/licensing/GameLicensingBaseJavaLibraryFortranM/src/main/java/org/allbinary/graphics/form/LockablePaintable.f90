@@ -14,11 +14,13 @@
 ! package org.allbinary.graphics.form
 module LockablePaintable_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use FeaturedAnimationInterfaceFactoryInterfaceFactory_m
   use LockedResources_m
   use LockedUtil_m
   use ItemPaintable_m
+  use AnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(ItemPaintable) :: LockablePaintable
@@ -53,7 +55,7 @@ contains
     allocate(this)
     this%jclass = 'LockablePaintable'
     jtemp3 => LockedResources_jm_getInstance_0()
-    jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+    jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
     jtemp1 => jtemp2%jm_get_1(jtemp3%f_LOCKED_DEMO_GAME_FEATURE_RESOURCE)
     this%f_animation => jtemp1%jm_getInstance_1(0)
     
@@ -68,6 +70,7 @@ contains
     integer(4), value :: j_y
     class(LockedUtil), pointer :: jtemp4
     class(Animation), pointer :: jtemp5
+    logical :: jsc_N67807
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -75,8 +78,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => LockedUtil_jm_getInstance_0()
-        if ((jtemp4%jm_isLocked_0() .and. (j_currentIndex >= this%jm_getLockedIndex_0()))) then
+        jsc_N67807 = jtemp4%jm_isLocked_0()
+        if (jsc_N67807) then
+            jsc_N67807 = (j_currentIndex >= this%jm_getLockedIndex_0())
+        end if
+        if (jsc_N67807) then
             jtemp5 => this%jm_getAnimation_0()
             call jtemp5%jm_paintXY_3(j_graphics, j_x, j_y)
         end if

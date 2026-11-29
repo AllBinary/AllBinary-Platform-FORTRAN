@@ -14,6 +14,7 @@
 ! package org.allbinary.game.paint
 module ColorFillBasePaintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use BasicColorFactory_m
   use ColorCompositeInterface_m
@@ -35,7 +36,7 @@ module ColorFillBasePaintable_m
   type, extends(ColorCompositeInterface) :: ColorFillBasePaintable_jas_ColorCompositeInterface
     class(ColorFillBasePaintable), pointer :: jtarget => null()
   contains
-    procedure :: jm_getBasicColorP_0 => ColorFillBasePaintable_jas_ColorCompositeInterface_jm_getBasicColorP_0
+    procedure :: jm_getBasicColorP_0 => ColorFillBasePaintable_jas_ColorCompositeInterface_jm__b72896e7
   end type
 
 
@@ -49,6 +50,8 @@ contains
     select type (object)
     class is (ColorFillBasePaintable)
       jresult => object
+    class is (ColorFillBasePaintable_jas_ColorCompositeInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -60,7 +63,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive function ColorFillBasePaintable_jas_ColorCompositeInterface_jm_getBasicColorP_0(this) result(jresult)
+  recursive function ColorFillBasePaintable_jas_ColorCompositeInterface_jm__b72896e7(this) result(jresult)
     class(ColorFillBasePaintable_jas_ColorCompositeInterface), target :: this
     class(BasicColor), pointer :: jresult
     jresult => this%jtarget%jm_getBasicColorP_0()
@@ -77,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ColorFillBasePaintable'
     jtemp1 => BasicColorFactory_jm_getInstance_0()
@@ -96,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_basicColor => j_basicColor
         jtemp2 => this%jm_getBasicColorP_0()
         call this%jm_setColor_1(jtemp2%jm_intValue_0())

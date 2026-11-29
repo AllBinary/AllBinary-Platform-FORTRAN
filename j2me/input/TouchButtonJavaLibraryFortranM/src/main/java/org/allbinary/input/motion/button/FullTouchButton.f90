@@ -23,6 +23,7 @@ module FullTouchButton_m
   use TouchButton_m
   use TouchButtonInput_m
   use TouchButtonResource_m
+  use AnimationInterfaceFactoryInterface_m
   implicit none
 
   type, extends(TouchButton) :: FullTouchButton
@@ -70,8 +71,8 @@ contains
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jtemp2
     class(AnimationInterfaceFactoryInterface), pointer :: jtemp3
     class(FeaturedAnimationInterfaceFactoryInterfaceFactory), pointer :: jtemp4
-        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
-        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_getInstance_0()
+        jtemp2 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
+        jtemp4 => FeaturedAnimationInterfaceFactoryInterfaceFactory_jm_g_3effc227()
         jtemp1 => jtemp2%jm_get_1(j_touchButtonResource%f_RESOURCE)
         jtemp3 => jtemp4%jm_get_1(j_touchButtonResource%f_HINT)
         jresult => FullTouchButton_jnew_7(j_touchButtonInput, jtemp1%jm_getInstance_1(0), jtemp3%jm_getInstance_1(0), j_rawRectangle, j_cellPosition, j_xBorder, j_yBorder)
@@ -91,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_pointFactory => PointFactory_jm_getInstance_0()
             j_x = (this%f_rawRectangle%jm_getWidth_0() * this%f_cellPositionP%jm_getColumn_0())

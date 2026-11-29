@@ -1,102 +1,128 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.canvas.transition.progress
-unit LazyProgressCanvas;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.canvas.transition.progress
+module LazyProgressCanvas_m
+  use JR_m
+  use Processor_m
+  use BasicColor_m
+  use NullPaintable_m
+  use ImageCacheFactory_m
+  use ProgressCanvas_m
+  use ImageCache_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicColor, ProgressCanvas;
-
-type
-  {AB:TYPES}
-  TLazyProgressCanvas = class(TProgressCanvas)
-  public
-        constructor Create(title: string; backgroundBasicColor: TBasicColor; foregroundBasicColor: TBasicColor);
-        procedure start; override;
-        procedure end_; override;
-        procedure inGame; override;
-        procedure endFromInitialLazyLoadingComplete; override;
-        procedure endIfPaintedSinceStart; override;
-  end;
-
-implementation
-uses
-  Processor, NullPaintable, ImageCacheFactory;
+  type, extends(ProgressCanvas) :: LazyProgressCanvas
+  contains
+    procedure :: jm_start_0 => LazyProgressCanvas_jm_start_0
+    procedure :: jm_end_0 => LazyProgressCanvas_jm_end_0
+    procedure :: jm_inGame_0 => LazyProgressCanvas_jm_inGame_0
+    procedure :: jm_endFromInitialLazyLoadingComplete_0 => LazyProgressCanvas_jm_endFromInitialLazyLoadingComplete_0
+    procedure :: jm_endIfPaintedSinceStart_0 => LazyProgressCanvas_jm_endIfPaintedSinceStart_0
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TLazyProgressCanvas.Create(title: string; backgroundBasicColor: TBasicColor; foregroundBasicColor: TBasicColor);
-begin
-        inherited Create(title, backgroundBasicColor, foregroundBasicColor);
-end;
-    
+  function LazyProgressCanvas_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LazyProgressCanvas), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LazyProgressCanvas)
+      jresult => object
+    end select
+  end function
 
-procedure TLazyProgressCanvas.start;
-begin
-        inherited start();
-        Self.hasPainted := False;
-end;
-    
+  recursive function LazyProgressCanvas_jnew_3(j_title, j_backgroundBasicColor, j_foregroundBasicColor) result(this)
+    character(len=*), intent(in) :: j_title
+    class(BasicColor), target, optional :: j_backgroundBasicColor
+    class(BasicColor), target, optional :: j_foregroundBasicColor
+    class(LazyProgressCanvas), pointer :: this
+    allocate(this)
+    this%jclass = 'LazyProgressCanvas'
+        continue ! super()
+  end function
 
-procedure TLazyProgressCanvas.end_;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.END_METHOD_NAME);
-            Self.endActual();
-            Self.paintable := Self.GAUGE_PAINTABLE;
-            TImageCacheFactory.getInstance().runTask();
-            TImageCacheFactory.getInstance().progressEnded();
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.putF(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.END_METHOD_NAME);
-            end;
-        end;
-end;
-    
+  recursive subroutine LazyProgressCanvas_jm_start_0(this)
+    class(LazyProgressCanvas), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ProgressCanvas%jm_start_0()
+        this%f_hasPainted = .false.
+  end subroutine
 
-procedure TLazyProgressCanvas.inGame;
-begin
-        Self.inGameProcessor := TProcessor.getInstance();
-end;
-    
+  recursive subroutine LazyProgressCanvas_jm_end_0(this)
+    class(LazyProgressCanvas), target :: this
+    class(ImageCache), pointer :: jtemp1
+    class(ImageCache), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_END_METHOD_NAME)
+            call this%jm_endActual_0()
+            this%f_paintable => this%f_GAUGE_PAINTABLE
+            jtemp1 => ImageCacheFactory_jm_getInstance_0()
+            call jtemp1%jm_runTask_0()
+            jtemp2 => ImageCacheFactory_jm_getInstance_0()
+            call jtemp2%jm_progressEnded_0()
+  end subroutine
 
-procedure TLazyProgressCanvas.endFromInitialLazyLoadingComplete;
-begin
-        inherited endFromInitialLazyLoadingComplete();
-        Self.paintable := TNullPaintable.getInstance();
-end;
-    
+  recursive subroutine LazyProgressCanvas_jm_inGame_0(this)
+    class(LazyProgressCanvas), target :: this
+        this%f_inGameProcessor => Processor_jm_getInstance_0()
+  end subroutine
 
-procedure TLazyProgressCanvas.endIfPaintedSinceStart;
-begin
-        if ((Self.paintable) = (Self.GAUGE_PAINTABLE)) and (Self.hasPainted) then begin
-            Self.endFromInitialLazyLoadingComplete();
-        end;
-end;
+  recursive subroutine LazyProgressCanvas_jm_endFromInitialLazyLoadingComplete_0(this)
+    class(LazyProgressCanvas), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%ProgressCanvas%jm_endFromInitialLazyLoadingComplete_0()
+        this%f_paintable => NullPaintable_jm_getInstance_0()
+  end subroutine
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine LazyProgressCanvas_jm_endIfPaintedSinceStart_0(this)
+    class(LazyProgressCanvas), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if (((this%f_paintable == this%f_GAUGE_PAINTABLE) .and. this%f_hasPainted)) then
+            call this%jm_endFromInitialLazyLoadingComplete_0()
+        end if
+  end subroutine
+end module LazyProgressCanvas_m
 

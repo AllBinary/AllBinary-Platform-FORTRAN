@@ -136,6 +136,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'Health'
     
@@ -156,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_newHealth = (this%jm_getHealth_0() + j_ahealth)
         if ((j_newHealth > this%jm_getMaxHealth_0())) then
             call this%jm_setHealth_1(this%jm_getMaxHealth_0())
@@ -173,6 +175,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setHealth_1(this%jm_getMaxHealth_0())
   end subroutine
 
@@ -201,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_ahealth < 0)) then
             j_stringBuffer => StringMaker_jnew_0()
             jdiscardRef => j_stringBuffer%jm_append_1('******* Trying to heal when damaging. Damage: ')
@@ -250,6 +254,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((j_health > this%jm_getMaxHealth_0())) then
             this%f_health = this%jm_getMaxHealth_0()
         else if ((j_health < 0)) then
@@ -286,6 +291,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(Health_jstatic_HEALTH_LABEL())
         jdiscardRef => j_stringBuffer%jm_appendint_1(this%f_health)

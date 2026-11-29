@@ -14,6 +14,7 @@
 ! package org.allbinary
 module DisposalUtil_m
   use JR_m
+  use Image_m
   use Resource_m
   implicit none
 
@@ -86,6 +87,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. j_resource%jm_isDisposed_0())) then
             call j_resource%jm_dispose_0()
         end if

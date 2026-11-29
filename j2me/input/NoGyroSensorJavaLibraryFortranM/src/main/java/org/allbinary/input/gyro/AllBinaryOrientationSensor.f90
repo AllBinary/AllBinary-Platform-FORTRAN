@@ -27,8 +27,8 @@ module AllBinaryOrientationSensor_m
     procedure :: jm_getOrientation_0 => AllBinaryOrientationSensor_jm_getOrientation_0
   end type
 
-  class(AllBinaryOrientationSensor), pointer, save :: AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENTATION_SENSOR => null()
-  logical, save :: AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTATION_SENSOR = .false.
+  class(AllBinaryOrientationSensor), pointer, save :: AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENT_f8cee074 => null()
+  logical, save :: AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTA_6f8633ee = .false.
 
 contains
 
@@ -43,22 +43,22 @@ contains
     end select
   end function
 
-  function AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR() result(jresult)
+  function AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIE_842009c0() result(jresult)
     class(AllBinaryOrientationSensor), pointer :: jresult
-    if (.not. AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTATION_SENSOR) then
-      AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTATION_SENSOR = .true.
-      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENTATION_SENSOR => AllBinaryOrientationSensor_jnew_0()
+    if (.not. AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTA_6f8633ee) then
+      AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTA_6f8633ee = .true.
+      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENT_f8cee074 => AllBinaryOrientationSensor_jnew_0()
     end if
-    jresult => AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENTATION_SENSOR
+    jresult => AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENT_f8cee074
   end function
 
-  subroutine AllBinaryOrientationSensor_jsetstatic_NULL_ALLBINARY_ORIENTATION_SENSOR(jvalue)
+  subroutine AllBinaryOrientationSensor_jsetstatic_NULL_ALLBINARY_O_da69379c(jvalue)
     class(AllBinaryOrientationSensor), target, optional :: jvalue
-    AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTATION_SENSOR = .true.
+    AllBinaryOrientationSensor_jset_NULL_ALLBINARY_ORIENTA_6f8633ee = .true.
     if (present(jvalue)) then
-      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENTATION_SENSOR => jvalue
+      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENT_f8cee074 => jvalue
     else
-      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENTATION_SENSOR => null()
+      AllBinaryOrientationSensor_jcell_NULL_ALLBINARY_ORIENT_f8cee074 => null()
     end if
   end subroutine
 

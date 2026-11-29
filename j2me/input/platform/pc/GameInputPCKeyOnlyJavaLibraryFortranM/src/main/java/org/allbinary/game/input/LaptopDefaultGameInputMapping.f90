@@ -51,6 +51,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LaptopDefaultGameInputMapping'
         jtemp1 => GamePersistanceStrings_jm_getInstance_0()

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.tracking
 module Tracking_m
   use JR_m
+  use Graphics_m
   implicit none
 
   type, extends(JObject) :: Tracking

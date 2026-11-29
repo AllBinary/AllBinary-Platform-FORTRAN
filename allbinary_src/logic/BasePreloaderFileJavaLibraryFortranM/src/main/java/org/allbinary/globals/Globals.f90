@@ -20,7 +20,9 @@ module Globals_m
   use WebappClassLoaderInfo_m
   use CommonSeps_m
   use CommonStrings_m
+  use ClassLoader_m
   use AppUrlGlobals_m
+  use URLGLOBALS_m
   implicit none
 
   type, extends(JObject) :: Globals
@@ -97,12 +99,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         j_appUrlGlobals => AppUrlGlobals_jnew_0()
         call j_appUrlGlobals%jm_setWebappPath_1(j_pathString)
-        associate (jstatic_N67240 => _jstatic_URLGLOBALS())
-        call jstatic_N67240%jm_init_1(j_appUrlGlobals)
-        end associate
+        call URLGLOBALS_jm_init_1(j_appUrlGlobals)
         call WebappClassLoaderInfo_jm_setLoader_1(j_classLoader)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Setting Up AllBinary System Configuration Args: ')
@@ -122,16 +123,12 @@ contains
             jdiscardRef => j_stringBuffer%jm_append_1(jtemp3%f_EQUALS)
             jtemp4 => CommonSeps_jm_getInstance_0()
             jdiscardRef => j_stringBuffer%jm_append_1(jtemp4%f_SPACE)
-            associate (jstatic_N67885 => _jstatic_URLGLOBALS())
-            jdiscardRef => j_stringBuffer%jm_append_1(jstatic_N67885%jm_getWebappPath_0())
-            end associate
+            jdiscardRef => j_stringBuffer%jm_append_1(URLGLOBALS_jm_getWebappPath_0())
             call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_commonStrings%f_INIT)
         end if
         jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
         jdiscardRef => j_stringBuffer%jm_append_1('Webapp Path Set To: ')
-        associate (jstatic_N68062 => _jstatic_URLGLOBALS())
-        jdiscardRef => j_stringBuffer%jm_append_1(jstatic_N68062%jm_getWebappPath_0())
-        end associate
+        jdiscardRef => j_stringBuffer%jm_append_1(URLGLOBALS_jm_getWebappPath_0())
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_commonStrings%f_INIT)
   end subroutine
 end module Globals_m

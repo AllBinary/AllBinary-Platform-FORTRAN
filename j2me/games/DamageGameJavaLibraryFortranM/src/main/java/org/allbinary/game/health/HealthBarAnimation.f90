@@ -18,6 +18,7 @@ module HealthBarAnimation_m
   use BasicHudFactory_m
   use BasicColorFactory_m
   use AllBinaryLayer_m
+  use ViewPositionBase_m
   implicit none
 
   type, extends(Animation) :: HealthBarAnimation
@@ -50,6 +51,7 @@ contains
     integer(4), value :: j_location
     class(HealthBarAnimation), pointer :: this
     class(BasicHudFactory), pointer :: j_basicHudFactory
+    logical :: jsc_N67557
     allocate(this)
     this%jclass = 'HealthBarAnimation'
     this%f_basicColorFactory => BasicColorFactory_jm_getInstance_0()
@@ -60,7 +62,11 @@ contains
         this%f_allbinaryLayer => j_layerInterface
         this%f_location = j_location
         j_basicHudFactory => BasicHudFactory_jm_getInstance_0()
-        if (((this%f_location /= j_basicHudFactory%f_TOPLEFT) .and. (this%f_location /= j_basicHudFactory%f_BOTTOMLEFT))) then
+        jsc_N67557 = (this%f_location /= j_basicHudFactory%f_TOPLEFT)
+        if (jsc_N67557) then
+            jsc_N67557 = (this%f_location /= j_basicHudFactory%f_BOTTOMLEFT)
+        end if
+        if (jsc_N67557) then
             error stop JR_toString(JR_newJObject('Exception'))
         end if
         if ((j_layerInterface%jm_getWidth_0() > 40)) then

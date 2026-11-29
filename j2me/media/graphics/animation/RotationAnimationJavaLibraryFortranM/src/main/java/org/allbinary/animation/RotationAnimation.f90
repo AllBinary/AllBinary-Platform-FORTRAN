@@ -24,6 +24,7 @@ module RotationAnimation_m
   use IndexedAnimation_m
   use RotationAnimationInterface_m
   use AnimationBehavior_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(IndexedAnimation) :: RotationAnimation
@@ -53,9 +54,9 @@ module RotationAnimation_m
   type, extends(RotationAnimationInterface) :: RotationAnimation_jas_RotationAnimationInterface
     class(RotationAnimation), pointer :: jtarget => null()
   contains
-    procedure :: jm_nextRotation_0 => RotationAnimation_jas_RotationAnimationInterface_jm_nextRotation_0
-    procedure :: jm_previousRotation_0 => RotationAnimation_jas_RotationAnimationInterface_jm_previousRotation_0
-    procedure :: jm_getAngleInfoP_0 => RotationAnimation_jas_RotationAnimationInterface_jm_getAngleInfoP_0
+    procedure :: jm_nextRotation_0 => RotationAnimation_jas_RotationAnimationInterface_jm_ne_a8a3316e
+    procedure :: jm_previousRotation_0 => RotationAnimation_jas_RotationAnimationInterface_jm_pr_40c71672
+    procedure :: jm_getAngleInfoP_0 => RotationAnimation_jas_RotationAnimationInterface_jm_ge_7dc9fdca
   end type
 
 
@@ -69,6 +70,8 @@ contains
     select type (object)
     class is (RotationAnimation)
       jresult => object
+    class is (RotationAnimation_jas_RotationAnimationInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -80,17 +83,17 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine RotationAnimation_jas_RotationAnimationInterface_jm_nextRotation_0(this)
+  recursive subroutine RotationAnimation_jas_RotationAnimationInterface_jm_ne_a8a3316e(this)
     class(RotationAnimation_jas_RotationAnimationInterface), target :: this
     call this%jtarget%jm_nextRotation_0()
   end subroutine
 
-  recursive subroutine RotationAnimation_jas_RotationAnimationInterface_jm_previousRotation_0(this)
+  recursive subroutine RotationAnimation_jas_RotationAnimationInterface_jm_pr_40c71672(this)
     class(RotationAnimation_jas_RotationAnimationInterface), target :: this
     call this%jtarget%jm_previousRotation_0()
   end subroutine
 
-  recursive function RotationAnimation_jas_RotationAnimationInterface_jm_getAngleInfoP_0(this) result(jresult)
+  recursive function RotationAnimation_jas_RotationAnimationInterface_jm_ge_7dc9fdca(this) result(jresult)
     class(RotationAnimation_jas_RotationAnimationInterface), target :: this
     class(AngleInfo), pointer :: jresult
     jresult => this%jtarget%jm_getAngleInfoP_0()
@@ -131,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_angleInfo%jm_adjustAngle_1(this%f_circularIndexUtil%jm_next_0())
   end subroutine
 
@@ -143,6 +147,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_angleInfo%jm_adjustAngle_1(this%f_circularIndexUtil%jm_previous_0())
   end subroutine
 
@@ -167,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_circularIndexUtil%jm_setIndex_1(j_index)
         j_newFrame = this%f_circularIndexUtil%jm_getIndex_0()
         call this%f_angleInfo%jm_adjustAngle_1(j_newFrame)
@@ -183,6 +189,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_angle => this%f_directionUtil%jm_getFrameAngle_1(j_direction)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
@@ -197,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrameToAngle_1(j_angle)
   end subroutine
 
@@ -210,6 +218,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_adjustFrame_1(j_angle%jm_getValue_0())
   end subroutine
 
@@ -224,6 +233,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => this%f_angleInfo%jm_getAngleIncrementInfo_0()
         call this%jm_setFrame_1(this%f_frameUtil%jm_getFrameForAngle_2(j_angle, jtemp1%jm_getAngleIncrement_0()))
   end subroutine

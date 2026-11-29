@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.paint
 module StringLocationPaintable_m
   use JR_m
+  use Graphics_m
   use LocationPaintable_m
   implicit none
 
@@ -59,6 +60,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_drawString_4(this%f_value, j_x, j_y, 0)
   end subroutine
 end module StringLocationPaintable_m

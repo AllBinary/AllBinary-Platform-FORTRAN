@@ -17,6 +17,7 @@ module InitGameProcessor_m
   use Processor_m
   use ProgressCanvasFactory_m
   use AllBinaryGameCanvas_m
+  use ProgressCanvas_m
   implicit none
 
   type, extends(Processor) :: InitGameProcessor
@@ -50,7 +51,7 @@ contains
 
   recursive subroutine InitGameProcessor_jm_process_0(this)
     class(InitGameProcessor), target :: this
-    class(ProgressCanvasFactory), pointer :: jtemp1
+    class(ProgressCanvas), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -58,6 +59,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => ProgressCanvasFactory_jm_getInstance_0()
         if (jtemp1%jm_isInGame_0()) then
             call this%f_gameCanvas%jm_setProcessGameProcessorInit_0()

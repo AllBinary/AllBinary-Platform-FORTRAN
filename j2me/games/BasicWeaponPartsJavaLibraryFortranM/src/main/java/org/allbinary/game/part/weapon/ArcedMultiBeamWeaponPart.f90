@@ -88,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_increment = JR_i16(((((this%f_total - 1)) / this%f_TOTAL_ANGLE)))
         j_minAngle = JR_i16(((j_angle - (shifta(((j_increment * this%f_total)), iand(1, 31))))))
         j_next = 0

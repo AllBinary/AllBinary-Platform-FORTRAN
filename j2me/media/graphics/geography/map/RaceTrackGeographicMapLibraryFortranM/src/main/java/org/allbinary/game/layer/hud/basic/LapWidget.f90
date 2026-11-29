@@ -1,89 +1,103 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer.hud.basic
+module LapWidget_m
+  use JR_m
+  use Graphics_m
+  use StringMaker_m
+  use StringUtil_m
+  use BasicHud_m
+  use LapInfo_m
+  use BasicColor_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer.hud.basic
-unit LapWidget;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Graphics, BasicHud, LapInfo, BasicColor;
-
-type
-  {AB:TYPES}
-  TLapWidget = class(TBasicHud)
-  public
-    LAP_STR: string;
-    OF_STR: string;
-    string_: string;
-    procedure InitFields;
-        constructor Create(location: Integer; direction: Integer; basicColor_: TBasicColor);
-        procedure update(lapInfo_: TLapInfo); virtual;
-        procedure paint(graphics_: TGraphics); virtual;
-  end;
-
-implementation
-uses
-  StringMaker, StringUtil;
+  type, extends(BasicHud) :: LapWidget
+    character(len=:), allocatable :: f_LAP_STR
+    character(len=:), allocatable :: f_OF_STR
+    character(len=:), allocatable :: f_string
+  contains
+    procedure :: jm_update_1 => LapWidget_jm_update_1
+    procedure :: jm_paint_1 => LapWidget_jm_paint_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TLapWidget.InitFields;
-begin
-  Self.LAP_STR := 'Lap ';
-  Self.OF_STR := ' of ';
-  Self.string_ := TStringUtil.getInstance().EMPTY_STRING;
-end;
-    
+  function LapWidget_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LapWidget), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LapWidget)
+      jresult => object
+    end select
+  end function
 
-constructor TLapWidget.Create(location: Integer; direction: Integer; basicColor_: TBasicColor);
-begin
-        inherited Create(location, direction, 2, basicColor_);
-        InitFields;
-        Self.updateMaxHeight := 15;
-        Self.updateMaxWidth := 40;
-end;
-    
+  recursive function LapWidget_jnew_3(j_location, j_direction, j_basicColor) result(this)
+    integer(4), value :: j_location
+    integer(4), value :: j_direction
+    class(BasicColor), target, optional :: j_basicColor
+    class(LapWidget), pointer :: this
+    class(StringUtil), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'LapWidget'
+    this%f_LAP_STR = ''
+    this%f_OF_STR = ''
+    this%f_string = ''
+    this%f_LAP_STR = 'Lap '
+    this%f_OF_STR = ' of '
+    jtemp1 => StringUtil_jm_getInstance_0()
+    this%f_string = jtemp1%f_EMPTY_STRING
+        continue ! super()
+        this%f_updateMaxHeight = 15
+        this%f_updateMaxWidth = 40
+  end function
 
-procedure TLapWidget.update(lapInfo_: TLapInfo);
-var
-  stringBuffer: TStringMaker;
-begin
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.delete_(0, stringBuffer.length());
-        stringBuffer.append(Self.LAP_STR);
-        stringBuffer.appendint(Integer(Trunc(lapInfo_.getCurrentLap())));
-        stringBuffer.append(Self.OF_STR);
-        stringBuffer.appendint(Integer(Trunc(lapInfo_.getTotalLaps())));
-        Self.string_ := stringBuffer.toString();
-end;
-    
+  recursive subroutine LapWidget_jm_update_1(this, j_lapInfo)
+    class(LapWidget), target :: this
+    class(LapInfo), target, optional :: j_lapInfo
+    class(StringMaker), pointer :: j_stringBuffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_delete_2(0, j_stringBuffer%jm_length_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_LAP_STR)
+        jdiscardRef => j_stringBuffer%jm_appendint_1(j_lapInfo%jm_getCurrentLap_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_OF_STR)
+        jdiscardRef => j_stringBuffer%jm_appendint_1(j_lapInfo%jm_getTotalLaps_0())
+        this%f_string = j_stringBuffer%jm_toString_0()
+  end subroutine
 
-procedure TLapWidget.paint(graphics_: TGraphics);
-begin
-        inherited paintString(graphics_, Self.string_);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine LapWidget_jm_paint_1(this, j_graphics)
+    class(LapWidget), target :: this
+    class(Graphics), target, optional :: j_graphics
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%BasicHud%jm_paintString_2(j_graphics, this%f_string)
+  end subroutine
+end module LapWidget_m
 

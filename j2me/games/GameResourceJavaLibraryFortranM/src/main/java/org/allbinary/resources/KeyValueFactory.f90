@@ -82,7 +82,7 @@ contains
             jresult = j_key
             return
         end if
-        jresult = this%f_MAP%jm_get_1(j_key)
+        jresult = JR_toString(this%f_MAP%jm_get_1(j_key))
         return
   end function
 end module KeyValueFactory_m

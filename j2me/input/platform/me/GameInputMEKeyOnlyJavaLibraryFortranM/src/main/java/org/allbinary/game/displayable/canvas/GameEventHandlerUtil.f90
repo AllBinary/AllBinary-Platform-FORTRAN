@@ -51,6 +51,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => UpGameKeyEventHandler_jm_getInstance_0()
         call jtemp1%jm_removeAllListeners_0()
         jtemp2 => DownGameKeyEventHandler_jm_getInstance_0()

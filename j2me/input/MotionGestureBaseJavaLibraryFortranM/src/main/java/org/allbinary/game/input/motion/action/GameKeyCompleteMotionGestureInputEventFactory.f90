@@ -55,7 +55,7 @@ contains
     jresult => GameKeyCompleteMotionGestureInputEventFactory_jcell_SINGLETON
   end function
 
-  subroutine GameKeyCompleteMotionGestureInputEventFactory_jsetstatic_SINGLETON(jvalue)
+  subroutine GameKeyCompleteMotionGestureInputEventFactory_jsetstat_70faafa4(jvalue)
     class(GameKeyCompleteMotionGestureInputEventFactory), target, optional :: jvalue
     GameKeyCompleteMotionGestureInputEventFactory_jset_SINGLETON = .true.
     if (present(jvalue)) then
@@ -89,6 +89,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_eventList%jm_add_1(j_gameKeyCompleteMotionGestureInputEvent)
   end subroutine
 
@@ -107,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => CommonLabels_jm_getInstance_0()
         jtemp3 => StringMaker_jnew_0()
         jtemp2 => jtemp3%jm_append_1(jtemp4%f_START_LABEL)

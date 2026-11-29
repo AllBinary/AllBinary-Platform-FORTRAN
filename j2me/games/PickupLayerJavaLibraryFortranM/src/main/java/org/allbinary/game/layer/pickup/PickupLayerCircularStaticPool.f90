@@ -88,10 +88,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_pickupLayer => PickupLayer_jcast(this%jm_getNextInstance_0())
         call j_pickupLayer%jm_initXYZ_3(j_x, j_y, j_z)
         call j_pickupLayer%jm_init_2(j_pickedUpLayerInterfaceFactoryInterface, j_pickedUpLayerInterfaceFactoryInterface%jm_getAnimationInterface_0())
-        jresult => j_pickupLayer
+        jresult => PickupLayer_jas_PickedUpLayerInterface_jnew(j_pickupLayer)
         return
   end function
 end module PickupLayerCircularStaticPool_m

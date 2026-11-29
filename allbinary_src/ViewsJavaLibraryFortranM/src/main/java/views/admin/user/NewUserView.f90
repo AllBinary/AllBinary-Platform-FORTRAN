@@ -1,126 +1,137 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.user
+module NewUserView_m
+  use JR_m
+  use NewUserFactory_m
+  use LogUtil_m
+  use ValidationComponentInterface_m
+  use StringMaker_m
+  use TransformInfoInterface_m
+  use Document_m
+  use Node_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Boolean_m
+  use UserView_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.user
-unit NewUserView;
+  type, extends(UserView) :: NewUserView
+  contains
+    procedure :: jm_isValid_0 => NewUserView_jm_isValid_0
+    procedure :: jm_validationInfo_0 => NewUserView_jm_validationInfo_0
+    procedure :: jm_toValidationInfoDoc_0 => NewUserView_jm_toValidationInfoDoc_0
+    procedure :: jm_toValidationInfoNode_1 => NewUserView_jm_toValidationInfoNode_1
+    procedure :: jm_getTransformInfoInterface_0 => NewUserView_jm_getTransformInfoInterface_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ValidationComponentInterface, TransformInfoInterface, Document, Node, UserView;
-
-type
-  {AB:TYPES}
-  TNewUserView = class(TUserView, IValidationComponentInterface)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(transformInfoInterface_: ITransformInfoInterface);
-        function isValid: Boolean; virtual;
-        function validationInfo: string; virtual;
-        function toValidationInfoDoc: TDocument; virtual;
-        function toValidationInfoNode(document_: TDocument): TNode; virtual;
-        function getTransformInfoInterface: ITransformInfoInterface; virtual;
-  end;
-
-implementation
-uses
-  NewUserFactory, StringMaker;
+  ! NewUserView used as a ValidationComponentInterface
+  type, extends(ValidationComponentInterface) :: NewUserView_jas_ValidationComponentInterface
+    class(NewUserView), pointer :: jtarget => null()
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TNewUserView.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
+  function NewUserView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NewUserView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NewUserView)
+      jresult => object
+    class is (NewUserView_jas_ValidationComponentInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-function TNewUserView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  function NewUserView_jas_ValidationComponentInterface_jnew(object) result(jresult)
+    class(NewUserView), target :: object
+    class(NewUserView_jas_ValidationComponentInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'NewUserView'
+    jresult%jtarget => object
+  end function
 
-constructor TNewUserView.Create(transformInfoInterface_: ITransformInfoInterface);
-begin
-        inherited Create(transformInfoInterface_);
-        InitFields;
-        Self.user := TNewUserFactory.getInstance();
-end;
-    
+  recursive function NewUserView_jnew_1(j_transformInfoInterface) result(this)
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(NewUserView), pointer :: this
+    allocate(this)
+    this%jclass = 'NewUserView'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+        this%f_user => NewUserFactory_jm_getInstance_0()
+  end function
 
-function TNewUserView.isValid: Boolean;
-begin
-        try
-            Exit(True);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to validate', TJava.Box(Self), Self.commonStrings.IS_VALID, TJava.Box(e));
-            end;
-            Exit(False);
-            end;
-        end;
-end;
-    
+  recursive function NewUserView_jm_isValid_0(this) result(jresult)
+    class(NewUserView), target :: this
+    logical :: jresult
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jresult = .true.
+            return
+  end function
 
-function TNewUserView.validationInfo: string;
-var
-  stringBuffer: TStringMaker;
-begin
-        try
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append('Please Contact Administrator');
-            Exit(stringBuffer.toString());
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put('Failed to generate validation error info', TJava.Box(Self), 'validationInfo()', TJava.Box(e));
-            end;
-            Exit('Error Getting Validation Info');
-            end;
-        end;
-end;
-    
+  recursive function NewUserView_jm_validationInfo_0(this) result(jresult)
+    class(NewUserView), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1('Please Contact Administrator')
+            jresult = j_stringBuffer%jm_toString_0()
+            return
+  end function
 
-function TNewUserView.toValidationInfoDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
+  recursive function NewUserView_jm_toValidationInfoDoc_0(this) result(jresult)
+    class(NewUserView), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-function TNewUserView.toValidationInfoNode(document_: TDocument): TNode;
-begin
-        Exit(nil);
-end;
-    
+  recursive function NewUserView_jm_toValidationInfoNode_1(this, j_document) result(jresult)
+    class(NewUserView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TNewUserView.getTransformInfoInterface: ITransformInfoInterface;
-begin
-        Exit(inherited getTransformInfoInterface());
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function NewUserView_jm_getTransformInfoInterface_0(this) result(jresult)
+    class(NewUserView), target :: this
+    class(TransformInfoInterface), pointer :: jresult
+        jresult => this%UserView%jm_getTransformInfoInterface_0()
+        return
+  end function
+end module NewUserView_m
 

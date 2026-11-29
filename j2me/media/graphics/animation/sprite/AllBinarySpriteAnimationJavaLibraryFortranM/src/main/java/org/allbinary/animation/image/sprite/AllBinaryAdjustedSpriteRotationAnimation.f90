@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image.sprite
 module AllBinaryAdjustedSpriteRotationAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use AllBinarySpriteRotationAnimation_m
   implicit none
@@ -67,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setPosition_2((j_x + this%f_dx), (j_y + this%f_dy))
         call this%jm_paint_1(j_graphics)
   end subroutine

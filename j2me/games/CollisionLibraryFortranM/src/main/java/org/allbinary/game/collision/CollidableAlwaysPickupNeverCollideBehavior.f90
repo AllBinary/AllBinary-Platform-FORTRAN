@@ -22,7 +22,7 @@ module CollidableAlwaysPickupNeverCollideBehavior_m
 
   type, extends(CollidableNeverCollideBehavior) :: CollidableAlwaysPickupNeverCollideBehavior
   contains
-    procedure :: jm_getCollisionTypeWith_1 => CollidableAlwaysPickupNeverCollideBehavior_jm_getCollisionTypeWith_1
+    procedure :: jm_getCollisionTypeWith_1 => CollidableAlwaysPickupNeverCollideBehavior_jm_getColli_d4c56d1b
   end type
 
 
@@ -46,7 +46,7 @@ contains
         continue ! super()
   end function
 
-  recursive function CollidableAlwaysPickupNeverCollideBehavior_jm_getCollisionTypeWith_1(this, j_layerInterface) result(jresult)
+  recursive function CollidableAlwaysPickupNeverCollideBehavior_jm_getColli_d4c56d1b(this, j_layerInterface) result(jresult)
     class(CollidableAlwaysPickupNeverCollideBehavior), target :: this
     class(AllBinaryLayer), target, optional :: j_layerInterface
     class(CollisionType), pointer :: jresult

@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.form
 module CommandCurrentSelectionForm_m
   use JR_m
+  use Command_m
+  use Graphics_m
   use J2MEUtil_m
   use Animation_m
   use NullAnimationFactory_m
@@ -53,7 +55,7 @@ module CommandCurrentSelectionForm_m
   type, extends(UpdateMyFontInterface) :: CommandCurrentSelectionForm_jas_UpdateMyFontInterface
     class(CommandCurrentSelectionForm), pointer :: jtarget => null()
   contains
-    procedure :: jm_updateMeasurement_1 => CommandCurrentSelectionForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1
+    procedure :: jm_updateMeasurement_1 => CommandCurrentSelectionForm_jas_UpdateMyFontInterface__470b8e13
   end type
 
 
@@ -67,6 +69,8 @@ contains
     select type (object)
     class is (CommandCurrentSelectionForm)
       jresult => object
+    class is (CommandCurrentSelectionForm_jas_UpdateMyFontInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -78,7 +82,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine CommandCurrentSelectionForm_jas_UpdateMyFontInterface_jm_updateMeasurement_1(this, j_graphics)
+  recursive subroutine CommandCurrentSelectionForm_jas_UpdateMyFontInterface__470b8e13(this, j_graphics)
     class(CommandCurrentSelectionForm_jas_UpdateMyFontInterface), target :: this
     class(Graphics), target, optional :: j_graphics
     call this%jtarget%jm_updateMeasurement_1(j_graphics)
@@ -99,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CommandCurrentSelectionForm'
     this%f_selectedAnimationArray = JR_newRefArray(16)
@@ -118,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_updateAll_2(j_graphics, this%jm_getAllitems_0())
         call this%ScrollCurrentSelectionForm%jm_updateMeasurement_1(j_graphics)
   end subroutine
@@ -131,16 +137,18 @@ contains
     integer(4) :: jtemp3
         jtemp1 => NullAnimationFactory_jm_getFactoryInstance_0()
         j_nullAnimation => jtemp1%jm_getInstance_1(0)
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = size(this%f_selectedAnimationArray, 1)
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             this%f_selectedAnimationArray((j_index) + 1)%v => j_nullAnimation
         end do
-        j_index = j_index - 1
-        jtemp3 = j_index
         j_index = size(this%f_unSelectedAnimationArray, 1)
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             this%f_unSelectedAnimationArray((j_index) + 1)%v => j_nullAnimation
         end do
   end subroutine
@@ -157,10 +165,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp4 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(j_items, 1)
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             call this%jm_addAt_2(j_index, ABCustomItem_jcast(j_items((j_index) + 1)%v))
         end do
   end subroutine
@@ -178,6 +188,8 @@ contains
     integer(4) :: j_offset
     integer(4) :: j_rectWidth
     integer(4) :: j_rectHeight
+    logical :: jsc_N71115
+    logical :: jsc_N71369
         j_basicColorFactory => BasicColorFactory_jm_getInstance_0()
         j_buttonColor => j_basicColorFactory%f_TRANSPARENT_GREY
         j_selectedButtonColor => j_basicColorFactory%f_TRANSPARENT_RED
@@ -187,13 +199,21 @@ contains
         j_offset = (-((this%f_halfBorder + j_adjustedBorder)))
         j_rectWidth = ((j_width + this%f_border) - j_adjustedBorder)
         j_rectHeight = ((j_height + this%f_border) - j_adjustedBorder)
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N71115 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N71115) then
+            jsc_N71115 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N71115) then
             this%f_selectedAnimationArray((j_index) + 1)%v => RectangleAdjustedAnimation_jnew_5(j_rectWidth, j_rectHeight, j_offset, j_offset, j_selectedButtonColor)
         else
             this%f_selectedAnimationArray((j_index) + 1)%v => RectangleFilledAdjustedAnimation_jnew_5(j_rectWidth, j_rectHeight, j_offset, j_offset, j_selectedButtonColor)
         end if
         j_adjustedBorder = 4
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N71369 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N71369) then
+            jsc_N71369 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N71369) then
             this%f_unSelectedAnimationArray((j_index) + 1)%v => RectangleAdjustedAnimation_jnew_5(j_rectWidth, j_rectHeight, j_offset, j_offset, j_buttonColor)
         else
             this%f_unSelectedAnimationArray((j_index) + 1)%v => RectangleFilledAdjustedAnimation_jnew_5(j_rectWidth, j_rectHeight, j_offset, j_offset, j_buttonColor)
@@ -213,10 +233,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp5 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(j_items, 1)
-        do while ((jtemp5 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp5 = j_index
+            if (.not. ((jtemp5 >= 0))) exit
             associate (jstaticref1 => ABCustomItem_jcast(j_items((j_index) + 1)%v))
             call jstaticref1%jm_preMeasurement_1(j_graphics)
             end associate
@@ -239,6 +261,8 @@ contains
     integer(4) :: j_rectHeight
     class(RectangleFilledAdjustedAnimation), pointer :: j_rectangleAdjustedAnimation
     class(RectangleAdjustedAnimation), pointer :: j_rectangleAdjustedAnimation_t2
+    logical :: jsc_N72381
+    logical :: jsc_N72909
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -246,6 +270,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_basicColorFactory => BasicColorFactory_jm_getInstance_0()
         j_buttonColor => j_basicColorFactory%f_TRANSPARENT_GREY
         j_selectedButtonColor => j_basicColorFactory%f_TRANSPARENT_RED
@@ -255,7 +280,11 @@ contains
         j_offset = (-((this%f_halfBorder + j_adjustedBorder)))
         j_rectWidth = ((j_width + this%f_border) - j_adjustedBorder)
         j_rectHeight = ((j_height + this%f_border) - j_adjustedBorder)
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N72381 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N72381) then
+            jsc_N72381 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N72381) then
             j_rectangleAdjustedAnimation_t2 => RectangleAdjustedAnimation_jcast(Animation_jcast(this%f_selectedAnimationArray((j_index) + 1)%v))
             call j_rectangleAdjustedAnimation_t2%jm_setWidth_1(j_rectWidth)
             call j_rectangleAdjustedAnimation_t2%jm_setHeight_1(j_rectHeight)
@@ -271,7 +300,11 @@ contains
             call j_rectangleAdjustedAnimation%jm_setBasicColorP_1(j_selectedButtonColor)
         end if
         j_adjustedBorder = 4
-        if ((J2MEUtil_jm_isJ2ME_0() .or. J2MEUtil_jm_isHTML_0())) then
+        jsc_N72909 = J2MEUtil_jm_isJ2ME_0()
+        if (.not. jsc_N72909) then
+            jsc_N72909 = J2MEUtil_jm_isHTML_0()
+        end if
+        if (jsc_N72909) then
             j_rectangleAdjustedAnimation_t2 => RectangleAdjustedAnimation_jcast(Animation_jcast(this%f_unSelectedAnimationArray((j_index) + 1)%v))
             call j_rectangleAdjustedAnimation_t2%jm_setWidth_1(j_rectWidth)
             call j_rectangleAdjustedAnimation_t2%jm_setHeight_1(j_rectHeight)
@@ -311,6 +344,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_result = this%ScrollCurrentSelectionForm%jm_append_1(j_item)
         call this%jm_addAt_2(j_result, j_item)
         jresult = j_result
@@ -327,6 +361,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ScrollCurrentSelectionForm%jm_delete_1(j_itemNum)
   end subroutine
 
@@ -339,6 +374,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_initAnimations_0()
         call this%ScrollCurrentSelectionForm%jm_deleteAll_0()
   end subroutine
@@ -354,6 +390,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ScrollCurrentSelectionForm%jm_insert_2(j_itemNum, j_item)
   end subroutine
 
@@ -368,6 +405,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%ScrollCurrentSelectionForm%jm_set_2(j_itemNum, j_item)
   end subroutine
 
@@ -381,6 +419,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%ScrollCurrentSelectionForm%jm_paint_1(j_graphics)
   end subroutine
@@ -400,6 +439,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref2 => Animation_jcast(this%f_selectedAnimationArray((j_index) + 1)%v))
         call jstaticref2%jm_paintXY_3(j_graphics, j_x, j_y)
         end associate
@@ -422,6 +462,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         associate (jstaticref3 => Animation_jcast(this%f_unSelectedAnimationArray((j_index) + 1)%v))
         call jstaticref3%jm_paintXY_3(j_graphics, j_x, j_y)
         end associate

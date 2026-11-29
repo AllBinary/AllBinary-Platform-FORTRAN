@@ -43,6 +43,8 @@ contains
     select type (object)
     class is (NoGyroSensor)
       jresult => object
+    class is (NoGyroSensor_jas_AllBinarySensorListener)
+      jresult => object%jtarget
     end select
   end function
 
@@ -68,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'NoGyroSensor'
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_CONSTRUCTOR)

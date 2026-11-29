@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.tactical
 module BasicRandomAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use InputProbability_m
   use GameInput_m
@@ -23,6 +24,8 @@ module BasicRandomAI_m
   use Visitor_m
   use GameTickTimeDelayHelperFactory_m
   use Integer_m
+  use TimeDelayHelper_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(BasicAI) :: BasicRandomAI
@@ -78,7 +81,10 @@ contains
     integer(4) :: j_key
     integer(4) :: j_index
     class(TimeDelayHelper), pointer :: jtemp1
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp2
+    class(GameTickTimeDelayHelper), pointer :: jtemp2
+    logical :: jsc_N70466
+    logical :: jsc_N70878
+    logical :: jsc_N70944
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -86,13 +92,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         jtemp1 => this%f_inputProbability%jm_getTimeDelayHelper_0()
         if (jtemp1%jm_isTime_1(jtemp2%f_startTime)) then
             this%f_i_random = this%f_myRandomFactory%jm_getAbsoluteNextInt_1(this%f_inputProbability%jm_getMax_0())
             j_repeat = .false.
             j_repeatLikelyhoodIntegerArray = this%f_inputProbability%jm_getRepeatLikelyhoodIntegerArray_0()
-            if (((this%jm_getLastKey_0() /= (-1)) .and. (int(j_repeatLikelyhoodIntegerArray((this%jm_getLastKey_0()) + 1), 4) >= this%f_i_random))) then
+            jsc_N70466 = (this%jm_getLastKey_0() /= (-1))
+            if (jsc_N70466) then
+                jsc_N70466 = (int(j_repeatLikelyhoodIntegerArray((this%jm_getLastKey_0()) + 1), 4) >= this%f_i_random)
+            end if
+            if (jsc_N70466) then
                 j_repeat = .true.
             end if
             if ((.not. j_repeat)) then
@@ -104,8 +115,16 @@ contains
                 do while ((j_index < j_size))
                     j_key = this%f_keyArray((j_index) + 1)
                     j_likelyhoodIntegerKeyArray = j_likelyhoodIntegerArray((j_key) + 1, :)
-                    if (((size(j_likelyhoodIntegerArray, 1) >= j_key) .and. .true.)) then
-                        if (((this%f_i_random >= int(j_likelyhoodIntegerKeyArray((0) + 1), 4)) .and. (this%f_i_random < int(j_likelyhoodIntegerKeyArray((1) + 1), 4)))) then
+                    jsc_N70878 = (size(j_likelyhoodIntegerArray, 1) >= j_key)
+                    if (jsc_N70878) then
+                        jsc_N70878 = .true.
+                    end if
+                    if (jsc_N70878) then
+                        jsc_N70944 = (this%f_i_random >= int(j_likelyhoodIntegerKeyArray((0) + 1), 4))
+                        if (jsc_N70944) then
+                            jsc_N70944 = (this%f_i_random < int(j_likelyhoodIntegerKeyArray((1) + 1), 4))
+                        end if
+                        if (jsc_N70944) then
                             call this%jm_setLastKey_1(j_key)
                             exit
                         end if

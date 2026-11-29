@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.special
 module TitleAnimation_m
   use JR_m
+  use Graphics_m
   use AnimationBehavior_m
   use IndexedAnimation_m
   use IndexedAnimationBehavior_m
@@ -87,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'TitleAnimation'
     this%f_systemWrapper => ABSystemWrapper_jm_getInstance_0()
@@ -140,6 +142,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_currentTime = this%f_systemWrapper%jm_currentTimeMillis_0()
         j_totalTimeElapsed = (j_currentTime - this%f_lastFrameStartTime)
         j_indexedAnimationBehavior => IndexedAnimationBehavior_jcast(this%jm_getAnimationBehavior_0())
@@ -158,8 +161,18 @@ contains
     class(TitleAnimation), target :: this
     logical :: jresult
     class(IndexedAnimationBehavior), pointer :: j_indexedAnimationBehavior
+    logical :: jsc_N70324
+    logical :: jsc_N70328
         j_indexedAnimationBehavior => IndexedAnimationBehavior_jcast(this%jm_getAnimationBehavior_0())
-        if ((((j_indexedAnimationBehavior%f_loopTotal == (-1)) .or. (j_indexedAnimationBehavior%f_loopIndex < j_indexedAnimationBehavior%f_loopTotal)) .or. (this%jm_getFrame_0() /= 0))) then
+        jsc_N70328 = (j_indexedAnimationBehavior%f_loopTotal == (-1))
+        if (.not. jsc_N70328) then
+            jsc_N70328 = (j_indexedAnimationBehavior%f_loopIndex < j_indexedAnimationBehavior%f_loopTotal)
+        end if
+        jsc_N70324 = jsc_N70328
+        if (.not. jsc_N70324) then
+            jsc_N70324 = (this%jm_getFrame_0() /= 0)
+        end if
+        if (jsc_N70324) then
             jresult = .false.
             return
         else
@@ -202,7 +215,7 @@ contains
   recursive subroutine TitleAnimation_jm_setFrame_1(this, j_index)
     class(TitleAnimation), target :: this
     integer(4), value :: j_index
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -210,12 +223,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = 0
-        do while ((j_index < this%f_sizeP))
-            associate (jstaticref4 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_index_jv = 0
+        do while ((j_index_jv < this%f_sizeP))
+            associate (jstaticref4 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index_jv) + 1)%v))
             call jstaticref4%jm_setFrame_1(j_index)
             end associate
-            j_index = j_index + 1
+            j_index_jv = j_index_jv + 1
         end do
   end subroutine
 
@@ -228,6 +242,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1((this%jm_getSize_0() - 1))
   end subroutine
 
@@ -241,6 +256,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setLastFrame_0()
         j_indexedAnimationBehavior => IndexedAnimationBehavior_jcast(this%jm_getAnimationBehavior_0())
         call j_indexedAnimationBehavior%jm_reset_0()
@@ -256,6 +272,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = 0
         do while ((j_index < this%f_sizeP))
             associate (jstaticref5 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
@@ -278,6 +295,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1(j_frame)
         call this%jm_paintXY_3(j_graphics, j_x, j_y)
   end subroutine
@@ -287,7 +305,7 @@ contains
     class(Graphics), target, optional :: j_graphics
     integer(4), value :: j_x
     integer(4), value :: j_y
-    integer(4) :: j_x
+    integer(4) :: j_x_jv
     integer(4) :: j_deltaX
     integer(4) :: j_deltaY
     integer(4) :: j_index
@@ -298,15 +316,16 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_x = 0
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_x_jv = 0
         if ((this%f_widthP /= Integer_jstatic_MIN_VALUE())) then
-            j_x = ((((this%f_displayInfoSingleton%jm_getLastWidth_0() - this%f_widthP)) / 2))
+            j_x_jv = ((((this%f_displayInfoSingleton%jm_getLastWidth_0() - this%f_widthP)) / 2))
         end if
         continue
         continue
         j_index = 0
         do while ((j_index < this%f_sizeP))
-            j_deltaX = (this%f_dxArray((j_index) + 1) + j_x)
+            j_deltaX = (this%f_dxArray((j_index) + 1) + j_x_jv)
             j_deltaY = (this%f_dyArray((j_index) + 1) + this%f_y)
             if ((.not. JR_same(BasicColor_jcast(this%f_basicColorArray((j_index) + 1)%v), this%f_CLEAR_COLOR))) then
                 call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, BasicColor_jcast(this%f_basicColorArray((j_index) + 1)%v))

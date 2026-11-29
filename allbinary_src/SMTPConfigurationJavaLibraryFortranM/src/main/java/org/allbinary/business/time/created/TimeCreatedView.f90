@@ -1,99 +1,107 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.time.created
+module TimeCreatedView_m
+  use JR_m
+  use EntryData_m
+  use DomNodeHelper_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use Document_m
+  use Node_m
+  use TimeCreated_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.time.created
-unit TimeCreatedView;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DomNodeInterface, Document, Node, TimeCreated;
-
-type
-  {AB:TYPES}
-  TTimeCreatedView = class(TInterfacedObject, IDomNodeInterface)
-  public
-    timeCreated: TTimeCreated;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(timeCreated_: TTimeCreated); overload;
-        constructor Create(node_: TNode); overload;
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function getTimeCreated: TTimeCreated; virtual;
-        procedure setTimeCreated(timeCreated_: TTimeCreated); virtual;
-  end;
-
-implementation
-uses
-  EntryData, DomNodeHelper, ModDomHelper;
+  type, extends(DomNodeInterface) :: TimeCreatedView
+    class(TimeCreated), pointer :: f_timeCreated => null()
+  contains
+    procedure :: jm_toXmlNode_1 => TimeCreatedView_jm_toXmlNode_1
+    procedure :: jm_getTimeCreated_0 => TimeCreatedView_jm_getTimeCreated_0
+    procedure :: jm_setTimeCreated_1 => TimeCreatedView_jm_setTimeCreated_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TTimeCreatedView.InitFields;
-begin
-  
-end;
+  function TimeCreatedView_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TimeCreatedView), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TimeCreatedView)
+      jresult => object
+    end select
+  end function
 
-function TTimeCreatedView.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function TimeCreatedView_jnew_1(j_timeCreated) result(this)
+    class(TimeCreated), target, optional :: j_timeCreated
+    class(TimeCreatedView), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'TimeCreatedView'
     
+        call this%jm_setTimeCreated_1(j_timeCreated)
+  end function
 
-constructor TTimeCreatedView.Create(timeCreated_: TTimeCreated);
-begin
-    inherited Create;
-    InitFields;
-        Self.setTimeCreated(timeCreated_);
-end;
+  recursive function TimeCreatedView_jnew_1b(j_node) result(this)
+    class(Node), target, optional :: j_node
+    class(TimeCreatedView), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'TimeCreatedView'
     
+        call this%jm_setTimeCreated_1(TimeCreated_jnew_1(DomNodeHelper_jm_getTextNodeValue_1(j_node)))
+  end function
 
-constructor TTimeCreatedView.Create(node_: TNode);
-begin
-    inherited Create;
-    InitFields;
-        Self.setTimeCreated(TTimeCreated.Create(TDomNodeHelper.getTextNodeValue(node_)));
-end;
-    
+  recursive function TimeCreatedView_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(TimeCreatedView), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    class(EntryData), pointer :: jtemp1
+    class(TimeCreated), pointer :: jtemp2
+        jtemp1 => EntryData_jm_getInstance_0()
+        jtemp2 => this%jm_getTimeCreated_0()
+        jresult => ModDomHelper_jm_createTextNode_3(j_document, jtemp1%f_TIMECREATED, jtemp2%jm_toString_0())
+        return
+  end function
 
-// throws Exception
-function TTimeCreatedView.toXmlNode(document_: TDocument): TNode;
-begin
-        Exit(TModDomHelper.createTextNode(document_, TEntryData.getInstance().TIMECREATED, Self.getTimeCreated().toString()));
-end;
-    
+  recursive function TimeCreatedView_jm_getTimeCreated_0(this) result(jresult)
+    class(TimeCreatedView), target :: this
+    class(TimeCreated), pointer :: jresult
+        jresult => this%f_timeCreated
+        return
+  end function
 
-function TTimeCreatedView.getTimeCreated: TTimeCreated;
-begin
-        Exit(Self.timeCreated);
-end;
-    
-
-procedure TTimeCreatedView.setTimeCreated(timeCreated_: TTimeCreated);
-begin
-        Self.timeCreated := timeCreated_;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine TimeCreatedView_jm_setTimeCreated_1(this, j_timeCreated)
+    class(TimeCreatedView), target :: this
+    class(TimeCreated), target, optional :: j_timeCreated
+        this%f_timeCreated => j_timeCreated
+  end subroutine
+end module TimeCreatedView_m
 

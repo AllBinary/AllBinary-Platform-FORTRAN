@@ -14,7 +14,12 @@
 ! package org.allbinary.game.configuration
 module LoadGameForm_m
   use JR_m
+  use Choice_m
+  use ChoiceGroup_m
+  use CommandListener_m
+  use Item_m
   use NullImage_m
+  use StringItem_m
   use MIDPUtil_m
   use GameCommandsFactory_m
   use GamePersistanceSingleton_m
@@ -65,6 +70,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LoadGameForm'
     this%f_meUtil => MIDPUtil_jm_getInstance_0()
@@ -86,6 +92,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_gameCommandsFactory => GameCommandsFactory_jm_getInstance_0()
         call this%jm_removeAllCommands_0()
         call this%jm_addCommand_1(j_gameCommandsFactory%f_LOAD_FILE)
@@ -106,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GamePersistanceSingleton_jm_getInstance_0()
         j_list => jtemp1%jm_getIds_0()
         call this%jm_deleteAll_0()
@@ -114,7 +122,7 @@ contains
             this%f_areChoices = .true.
         else
             jtemp2 => StringUtil_jm_getInstance_0()
-            call this%f_meUtil%jm_appendItem_2(this, StringItem_jnew_3('No Saved Games', jtemp2%f_EMPTY_STRING, Item_jstatic_PLAIN()))
+            jdiscardInt = this%f_meUtil%jm_appendItem_2(this, StringItem_jnew_3('No Saved Games', jtemp2%f_EMPTY_STRING, Item_jstatic_PLAIN()))
             this%f_areChoices = .false.
         end if
         call this%CommandForm%jm_update_0()
@@ -133,11 +141,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_choiceGroup => this%jm_getChoiceGroup_3(j_list, j_name, j_option)
         if ((j_list%jm_size_0() > 0)) then
             call j_choiceGroup%jm_setSelectedIndex_2(0, .true.)
         end if
-        call this%f_meUtil%jm_appendItem_2(this, j_choiceGroup)
+        jdiscardInt = this%f_meUtil%jm_appendItem_2(this, j_choiceGroup)
   end subroutine
 
   recursive function LoadGameForm_jm_getChoiceGroup_3(this, j_list, j_name, j_option) result(jresult)
@@ -163,6 +172,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'getChoiceGroup'
         j_ADDING_CHOICE = 'Adding Choice: '
         jtemp3 => StringUtil_jm_getInstance_0()
@@ -175,7 +185,7 @@ contains
             jtemp5 => jtemp6%jm_append_1(j_ADDING_CHOICE)
             jtemp4 => jtemp5%jm_append_1(JR_toString(j_anyType))
             call this%f_logUtil%jm_putF_3(jtemp4%jm_toString_0(), this, j_METHOD_NAME)
-            call j_choiceGroup%jm_append_2(JR_toString(j_anyType), NullImage_jstatic_NULL_IMAGE())
+            jdiscardInt = j_choiceGroup%jm_append_2(JR_toString(j_anyType), NullImage_jstatic_NULL_IMAGE())
             j_index = j_index + 1
         end do
         jresult => j_choiceGroup
@@ -201,11 +211,11 @@ contains
     integer(4) :: jresult
     class(ChoiceGroup), pointer :: j_choiceGroup
     integer(4) :: j_value
-    class(JObject), pointer :: jtemp7
+    integer(4) :: jtemp7
         if (this%f_areChoices) then
             j_choiceGroup => ChoiceGroup_jcast(this%jm_get_1(0))
-            jtemp7 => j_choiceGroup%jm_getString_1(j_choiceGroup%jm_getSelectedIndex_0())
-            j_value = jtemp7%jm_intValue_0()
+            jtemp7 = Integer_jm_parseInt_1(j_choiceGroup%jm_getString_1(j_choiceGroup%jm_getSelectedIndex_0()))
+            j_value = int(jtemp7, 4)
             jresult = j_value
             return
         else

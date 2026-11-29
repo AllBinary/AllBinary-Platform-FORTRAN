@@ -119,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_list%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
@@ -173,6 +174,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
   end subroutine
 
@@ -191,6 +193,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp15 => CommonLabels_jm_getInstance_0()
         jtemp16 => StringUtil_jm_getInstance_0()
         jtemp14 => StringMaker_jnew_0()

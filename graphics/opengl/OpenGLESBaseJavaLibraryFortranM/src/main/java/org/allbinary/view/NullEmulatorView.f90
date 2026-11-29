@@ -14,6 +14,8 @@
 ! package org.allbinary.view
 module NullEmulatorView_m
   use JR_m
+  use Displayable_m
+  use MIDlet_m
   use EmulatorViewInterface_m
   implicit none
 

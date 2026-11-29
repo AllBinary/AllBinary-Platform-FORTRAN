@@ -1,102 +1,127 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.content
+module CommandUriAction_m
+  use JR_m
+  use Command_m
+  use StdUtil_m
+  use LogUtil_m
+  use CommonStrings_m
+  use ABHashtable_m
+  use Intent_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.content
-unit CommandUriAction;
+  type, extends(JObject) :: CommandUriAction
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    class(ABHashtable), pointer :: f_hashtable => null()
+  contains
+    procedure :: jm_add_2 => CommandUriAction_jm_add_2
+    procedure :: jm_process_1 => CommandUriAction_jm_process_1
+    procedure :: jm_getIntent_1 => CommandUriAction_jm_getIntent_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(CommandUriAction), pointer, save :: CommandUriAction_jcell_instance => null()
+  logical, save :: CommandUriAction_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Command, LogUtil, CommonStrings, ABHashtable, Intent;
+  function CommandUriAction_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(CommandUriAction), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (CommandUriAction)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TCommandUriAction = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    hashtable: TABHashtable<TObject, TObject>;
-    class var instance: TCommandUriAction;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TCommandUriAction; static;
-        procedure add(command_: TCommand; url: string); virtual;
-        procedure process(command_: TCommand); virtual;
-        function getIntent(command_: TCommand): TIntent; virtual;
-  end;
+  function CommandUriAction_jstatic_instance() result(jresult)
+    class(CommandUriAction), pointer :: jresult
+    if (.not. CommandUriAction_jset_instance) then
+      CommandUriAction_jset_instance = .true.
+      CommandUriAction_jcell_instance => CommandUriAction_jnew_0()
+    end if
+    jresult => CommandUriAction_jcell_instance
+  end function
 
-implementation
-uses
-  StdUtil;
+  subroutine CommandUriAction_jsetstatic_instance(jvalue)
+    class(CommandUriAction), target, optional :: jvalue
+    CommandUriAction_jset_instance = .true.
+    if (present(jvalue)) then
+      CommandUriAction_jcell_instance => jvalue
+    else
+      CommandUriAction_jcell_instance => null()
+    end if
+  end subroutine
 
+  function CommandUriAction_jnew_0() result(this)
+    class(CommandUriAction), pointer :: this
+    class(StdUtil), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'CommandUriAction'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    jtemp1 => StdUtil_jm_getInstance_0()
+    this%f_hashtable => jtemp1%jm_createHashtable_0()
+  end function
 
-{AB:CODE}
+  recursive function CommandUriAction_jm_getInstance_0() result(jresult)
+    class(CommandUriAction), pointer :: jresult
+        jresult => CommandUriAction_jstatic_instance()
+        return
+  end function
 
-procedure TCommandUriAction.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.hashtable := TStdUtil.getInstance().createHashtable();
-end;
+  recursive subroutine CommandUriAction_jm_add_2(this, j_command, j_url)
+    class(CommandUriAction), target :: this
+    class(Command), target, optional :: j_command
+    character(len=*), intent(in) :: j_url
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardRef => this%f_hashtable%jm_put_2(j_command, j_url)
+  end subroutine
 
-constructor TCommandUriAction.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive subroutine CommandUriAction_jm_process_1(this, j_command)
+    class(CommandUriAction), target :: this
+    class(Command), target, optional :: j_command
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            continue
+  end subroutine
 
-class function TCommandUriAction.getInstance: TCommandUriAction;
-begin
-        Exit(TCommandUriAction.instance);
-end;
-    
-
-procedure TCommandUriAction.add(command_: TCommand; url: string);
-begin
-        Self.hashtable.put(TJava.Box(command_), TJava.Box(url));
-end;
-    
-
-procedure TCommandUriAction.process(command_: TCommand);
-begin
-        try
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.PROCESS, TJava.Box(e));
-            end;
-        end;
-end;
-    
-
-function TCommandUriAction.getIntent(command_: TCommand): TIntent;
-var
-  url: string;
-begin
-        url := TJava.UnboxString(TJava.ToObject(Self.hashtable.get(TJava.Box(command_))));
-        Exit(Self.intent);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TCommandUriAction.instance := TCommandUriAction.Create();
-  {AB:END}
-
-end.
+  recursive function CommandUriAction_jm_getIntent_1(this, j_command) result(jresult)
+    class(CommandUriAction), target :: this
+    class(Command), target, optional :: j_command
+    class(Intent), pointer :: jresult
+    character(len=:), allocatable :: j_url
+        j_url = JR_toString(this%f_hashtable%jm_get_1(j_command))
+        jresult => this%f_intent
+        return
+  end function
+end module CommandUriAction_m
 

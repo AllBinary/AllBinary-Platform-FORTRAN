@@ -2,6 +2,7 @@
 ! package org.allbinary.graphics.font
 module FontDebugBase_m
   use JR_m
+  use Font_m
   use StringMaker_m
   implicit none
 

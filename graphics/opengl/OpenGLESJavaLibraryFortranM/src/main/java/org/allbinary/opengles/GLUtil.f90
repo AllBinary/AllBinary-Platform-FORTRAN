@@ -1,165 +1,214 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.opengles
+module GLUtil_m
+  use JR_m
+  use Buffer_m
+  use ByteBuffer_m
+  use ByteOrder_m
+  use FloatBuffer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.opengles
-unit GLUtil;
+  type, extends(JObject) :: GLUtil
+    integer(4) :: f_BYTES_PER_FLOAT = 0
+    class(FloatBuffer), pointer :: f_NULL_FLOAT_BUFFER => null()
+  contains
+    procedure :: jm_makeFloatBuffer3_3 => GLUtil_jm_makeFloatBuffer3_3
+    procedure :: jm_makeFloatBuffer4_4 => GLUtil_jm_makeFloatBuffer4_4
+    procedure :: jm_makeFloatBuffer_1 => GLUtil_jm_makeFloatBuffer_1
+    procedure :: jm_position_2 => GLUtil_jm_position_2
+    procedure :: jm_rotateUVs_4 => GLUtil_jm_rotateUVs_4
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(GLUtil), pointer, save :: GLUtil_jcell_instance => null()
+  logical, save :: GLUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function GLUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(GLUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (GLUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TGLUtil = class(TObject)
-  public
-    BYTES_PER_FLOAT: Integer;
-    NULL_FLOAT_BUFFER: TFloatBuffer;
-    class var instance: TGLUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TGLUtil; static;
-        function makeFloatBuffer3(p_a: Single; p_b: Single; p_c: Single): TFloatBuffer; virtual;
-        function makeFloatBuffer4(p_a: Single; p_b: Single; p_c: Single; p_d: Single): TFloatBuffer; virtual;
-        function makeFloatBuffer(byteBuffer_: TByteBuffer): TFloatBuffer; virtual;
-        function position(buffer_: TBuffer; newPosition: Integer): TBuffer; virtual;
-        procedure rotateUVs(uvs: TArray<Single>; angleDegrees: Single; pivotU: Single; pivotV: Single); virtual;
-  end;
+  function GLUtil_jstatic_instance() result(jresult)
+    class(GLUtil), pointer :: jresult
+    if (.not. GLUtil_jset_instance) then
+      GLUtil_jset_instance = .true.
+      GLUtil_jcell_instance => GLUtil_jnew_0()
+    end if
+    jresult => GLUtil_jcell_instance
+  end function
 
-implementation
+  subroutine GLUtil_jsetstatic_instance(jvalue)
+    class(GLUtil), target, optional :: jvalue
+    GLUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      GLUtil_jcell_instance => jvalue
+    else
+      GLUtil_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function GLUtil_jnew_0() result(this)
+    class(GLUtil), pointer :: this
+    class(JObject), pointer :: jtemp1
+    allocate(this)
+    this%jclass = 'GLUtil'
+    this%f_BYTES_PER_FLOAT = 4
+    jtemp1 => ByteBuffer_jm_allocateDirect_1(0)
+    this%f_NULL_FLOAT_BUFFER => jtemp1%jm_asFloatBuffer_0()
+  end function
 
-procedure TGLUtil.InitFields;
-begin
-  Self.BYTES_PER_FLOAT := 4;
-  Self.NULL_FLOAT_BUFFER := TByteBuffer.allocateDirect(0).asFloatBuffer();
-end;
+  recursive function GLUtil_jm_getInstance_0() result(jresult)
+    class(GLUtil), pointer :: jresult
+        jresult => GLUtil_jstatic_instance()
+        return
+  end function
 
-constructor TGLUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
+  recursive function GLUtil_jm_makeFloatBuffer3_3(this, j_p_a, j_p_b, j_p_c) result(jresult)
+    class(GLUtil), target :: this
+    real(4), value :: j_p_a
+    real(4), value :: j_p_b
+    real(4), value :: j_p_c
+    class(FloatBuffer), pointer :: jresult
+    class(ByteBuffer), pointer :: j_b
+    class(FloatBuffer), pointer :: j_buffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_b => ByteBuffer_jm_allocateDirect_1((3 * this%f_BYTES_PER_FLOAT))
+        call j_b%jm_order_1(ByteOrder_jm_nativeOrder_0())
+        j_buffer => j_b%jm_asFloatBuffer_0()
+        jdiscardRef => j_buffer%jm_put_1(j_p_a)
+        jdiscardRef => j_buffer%jm_put_1(j_p_b)
+        jdiscardRef => j_buffer%jm_put_1(j_p_c)
+        jdiscardRef => this%jm_position_2(j_buffer, 0)
+        jresult => j_buffer
+        return
+  end function
 
-class function TGLUtil.getInstance: TGLUtil;
-begin
-        Exit(TGLUtil.instance);
-end;
-    
+  recursive function GLUtil_jm_makeFloatBuffer4_4(this, j_p_a, j_p_b, j_p_c, j_p_d) result(jresult)
+    class(GLUtil), target :: this
+    real(4), value :: j_p_a
+    real(4), value :: j_p_b
+    real(4), value :: j_p_c
+    real(4), value :: j_p_d
+    class(FloatBuffer), pointer :: jresult
+    class(ByteBuffer), pointer :: j_b
+    class(FloatBuffer), pointer :: j_buffer
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_b => ByteBuffer_jm_allocateDirect_1((4 * this%f_BYTES_PER_FLOAT))
+        call j_b%jm_order_1(ByteOrder_jm_nativeOrder_0())
+        j_buffer => j_b%jm_asFloatBuffer_0()
+        jdiscardRef => j_buffer%jm_put_1(j_p_a)
+        jdiscardRef => j_buffer%jm_put_1(j_p_b)
+        jdiscardRef => j_buffer%jm_put_1(j_p_c)
+        jdiscardRef => j_buffer%jm_put_1(j_p_d)
+        jdiscardRef => this%jm_position_2(j_buffer, 0)
+        jresult => j_buffer
+        return
+  end function
 
-function TGLUtil.makeFloatBuffer3(p_a: Single; p_b: Single; p_c: Single): TFloatBuffer;
-var
-  b: TByteBuffer;
-  buffer_: TFloatBuffer;
-begin
-        b := TByteBuffer.allocateDirect((3) * (Self.BYTES_PER_FLOAT));
-        b.order(TByteOrder.nativeOrder());
-        buffer_ := b.asFloatBuffer();
-        buffer_.put(p_a);
-        buffer_.put(p_b);
-        buffer_.put(p_c);
-        Self.position(buffer_, 0);
-        Exit(buffer_);
-end;
-    
+  recursive function GLUtil_jm_makeFloatBuffer_1(this, j_byteBuffer) result(jresult)
+    class(GLUtil), target :: this
+    class(ByteBuffer), target, optional :: j_byteBuffer
+    class(FloatBuffer), pointer :: jresult
+    class(ByteBuffer), pointer :: j_b
+    class(FloatBuffer), pointer :: j_buffer
+    integer(4) :: j_unsigned
+    real(4) :: j_v
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_b => ByteBuffer_jm_allocateDirect_1((j_byteBuffer%jm_limit_0() * this%f_BYTES_PER_FLOAT))
+        call j_b%jm_order_1(ByteOrder_jm_nativeOrder_0())
+        j_buffer => j_b%jm_asFloatBuffer_0()
+        continue
+        continue
+        do while (j_byteBuffer%jm_hasRemaining_0())
+            j_unsigned = iand((j_byteBuffer%jm_get_0()), int(z'FF', 4))
+            j_v = ((real(j_unsigned, 4)) / 255.0)
+            jdiscardRef => j_buffer%jm_put_1(j_v)
+        end do
+        jdiscardRef => this%jm_position_2(j_buffer, 0)
+        jresult => j_buffer
+        return
+  end function
 
-function TGLUtil.makeFloatBuffer4(p_a: Single; p_b: Single; p_c: Single; p_d: Single): TFloatBuffer;
-var
-  b: TByteBuffer;
-  buffer_: TFloatBuffer;
-begin
-        b := TByteBuffer.allocateDirect((4) * (Self.BYTES_PER_FLOAT));
-        b.order(TByteOrder.nativeOrder());
-        buffer_ := b.asFloatBuffer();
-        buffer_.put(p_a);
-        buffer_.put(p_b);
-        buffer_.put(p_c);
-        buffer_.put(p_d);
-        Self.position(buffer_, 0);
-        Exit(buffer_);
-end;
-    
+  recursive function GLUtil_jm_position_2(this, j_buffer, j_newPosition) result(jresult)
+    class(GLUtil), target :: this
+    class(Buffer), target, optional :: j_buffer
+    integer(4), value :: j_newPosition
+    class(Buffer), pointer :: jresult
+        jresult => j_buffer%jm_position_1(j_newPosition)
+        return
+  end function
 
-function TGLUtil.makeFloatBuffer(byteBuffer_: TByteBuffer): TFloatBuffer;
-var
-  b: TByteBuffer;
-  buffer_: TFloatBuffer;
-  unsigned: Integer;
-  v: Single;
-begin
-        b := TByteBuffer.allocateDirect((byteBuffer_.limit()) * (Self.BYTES_PER_FLOAT));
-        b.order(TByteOrder.nativeOrder());
-        buffer_ := b.asFloatBuffer();
-        
-        
-        while byteBuffer_.hasRemaining() do begin
-            unsigned := ((Integer(Trunc(byteBuffer_.get())))) and ($FF);
-            v := ((unsigned)) / (255.0);
-            buffer_.put(v);
-        end;
-        Self.position(buffer_, 0);
-        Exit(buffer_);
-end;
-    
-
-function TGLUtil.position(buffer_: TBuffer; newPosition: Integer): TBuffer;
-begin
-        Exit(buffer_.position(newPosition));
-end;
-    
-
-procedure TGLUtil.rotateUVs(uvs: TArray<Single>; angleDegrees: Single; pivotU: Single; pivotV: Single);
-var
-  angleRad: Double;
-  cosA: Double;
-  sinA: Double;
-  u: Single;
-  v: Single;
-  du: Single;
-  dv: Single;
-  ru: Single;
-  rv: Single;
-  i: Integer;
-begin
-        angleRad := DegToRad(angleDegrees);
-        cosA := Cos(angleRad);
-        sinA := Sin(angleRad);
-        i := 0;
-        while (i) < (System.Length(uvs)) do begin
-            u := uvs[i];
-            v := uvs[(i) + (1)];
-            du := (u) - (pivotU);
-            dv := (v) - (pivotV);
-            ru := (TJava.ToFloat((((du) * (cosA)) - ((dv) * (sinA))))) + (pivotU);
-            rv := (TJava.ToFloat((((du) * (sinA)) + ((dv) * (cosA))))) + (pivotV);
-            uvs[i] := ru;
-            uvs[(i) + (1)] := rv;
-            i := (i) + (2);
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TGLUtil.instance := TGLUtil.Create();
-  {AB:END}
-
-end.
+  recursive subroutine GLUtil_jm_rotateUVs_4(this, j_uvs, j_angleDegrees, j_pivotU, j_pivotV)
+    class(GLUtil), target :: this
+    real(4) :: j_uvs(:)
+    real(4), value :: j_angleDegrees
+    real(4), value :: j_pivotU
+    real(4), value :: j_pivotV
+    real(8) :: j_angleRad
+    real(8) :: j_cosA
+    real(8) :: j_sinA
+    real(4) :: j_u
+    real(4) :: j_v
+    real(4) :: j_du
+    real(4) :: j_dv
+    real(4) :: j_ru
+    real(4) :: j_rv
+    integer(4) :: j_i
+        j_angleRad = toRadians(real(j_angleDegrees, 8))
+        j_cosA = cos(j_angleRad)
+        j_sinA = sin(j_angleRad)
+        j_i = 0
+        do while ((j_i < size(j_uvs, 1)))
+            j_u = j_uvs((j_i) + 1)
+            j_v = j_uvs(((j_i + 1)) + 1)
+            j_du = (j_u - j_pivotU)
+            j_dv = (j_v - j_pivotV)
+            j_ru = (real((((real(j_du, 8) * j_cosA) - (real(j_dv, 8) * j_sinA))), 4) + j_pivotU)
+            j_rv = (real((((real(j_du, 8) * j_sinA) + (real(j_dv, 8) * j_cosA))), 4) + j_pivotV)
+            j_uvs((j_i) + 1) = j_ru
+            j_uvs(((j_i + 1)) + 1) = j_rv
+            j_i = (j_i + 2)
+        end do
+  end subroutine
+end module GLUtil_m
 

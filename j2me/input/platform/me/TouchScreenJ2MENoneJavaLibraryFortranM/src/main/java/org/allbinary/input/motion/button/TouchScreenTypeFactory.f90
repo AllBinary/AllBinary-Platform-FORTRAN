@@ -18,8 +18,6 @@ module TouchScreenTypeFactory_m
   implicit none
 
   type, extends(JObject) :: TouchScreenTypeFactory
-  contains
-    procedure :: jm_TouchScreenTypeFactory_0 => TouchScreenTypeFactory_jm_TouchScreenTypeFactory_0
   end type
 
   class(TouchScreenTypeFactory), pointer, save :: TouchScreenTypeFactory_jcell_instance => null()
@@ -57,20 +55,8 @@ contains
     end if
   end subroutine
 
-  function TouchScreenTypeFactory_jnew_0() result(this)
+  recursive function TouchScreenTypeFactory_jnew_0() result(this)
     class(TouchScreenTypeFactory), pointer :: this
-    allocate(this)
-    this%jclass = 'TouchScreenTypeFactory'
-  end function
-
-  recursive function TouchScreenTypeFactory_jm_getInstance_0() result(jresult)
-    class(TouchScreenTypeFactory), pointer :: jresult
-        jresult => TouchScreenTypeFactory_jstatic_instance()
-        return
-  end function
-
-  recursive subroutine TouchScreenTypeFactory_jm_TouchScreenTypeFactory_0(this)
-    class(TouchScreenTypeFactory), target :: this
     class(TouchScreenFactory), pointer :: j_touchScreenFactory
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -79,8 +65,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'TouchScreenTypeFactory'
         j_touchScreenFactory => TouchScreenFactory_jm_getInstance_0()
         call j_touchScreenFactory%jm_setTouch_1(.false.)
-  end subroutine
+  end function
+
+  recursive function TouchScreenTypeFactory_jm_getInstance_0() result(jresult)
+    class(TouchScreenTypeFactory), pointer :: jresult
+        jresult => TouchScreenTypeFactory_jstatic_instance()
+        return
+  end function
 end module TouchScreenTypeFactory_m
 

@@ -1,52 +1,60 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module
+module NewInputAutomationModulesData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module
-unit NewInputAutomationModulesData;
+  type, extends(JObject) :: NewInputAutomationModulesData
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: NewInputAutomationModulesData_jcell_NAME
+  logical, save :: NewInputAutomationModulesData_jset_NAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function NewInputAutomationModulesData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(NewInputAutomationModulesData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (NewInputAutomationModulesData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TNewInputAutomationModulesData = class(TObject)
-  public
-    class var NAME: string;
-        constructor Create;
-  end;
+  function NewInputAutomationModulesData_jstatic_NAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. NewInputAutomationModulesData_jset_NAME) then
+      NewInputAutomationModulesData_jset_NAME = .true.
+      NewInputAutomationModulesData_jcell_NAME = 'NEW_INPUT_AUTOMATION_MODULES'
+    end if
+    jresult = NewInputAutomationModulesData_jcell_NAME
+  end function
 
-implementation
+  subroutine NewInputAutomationModulesData_jsetstatic_NAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    NewInputAutomationModulesData_jset_NAME = .true.
+    NewInputAutomationModulesData_jcell_NAME = jvalue
+  end subroutine
 
-{AB:CODE}
-    
-
-constructor TNewInputAutomationModulesData.Create;
-begin
-    inherited Create;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TNewInputAutomationModulesData.NAME := 'NEW_INPUT_AUTOMATION_MODULES';
-  {AB:END}
-
-end.
+  recursive function NewInputAutomationModulesData_jnew_0() result(this)
+    class(NewInputAutomationModulesData), pointer :: this
+    allocate(this)
+    this%jclass = 'NewInputAutomationModulesData'
+        continue
+  end function
+end module NewInputAutomationModulesData_m
 

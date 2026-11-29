@@ -30,6 +30,8 @@ module TouchButtonRecognizer_m
   use MultitouchReleaseHelper_m
   use TouchButtonFactory_m
   use TouchButton_m
+  use UpGameKeyEventHandlerBase_m
+  use DownGameKeyEventHandlerBase_m
   implicit none
 
   type, extends(JObject) :: TouchButtonRecognizer
@@ -95,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_releaseHelper%jm_release_2(j_touchButtonInput, j_deviceId)
         j_gameKeyEvent => j_touchButtonInput%jm_getGameKeyEvent_0()
         call this%f_upGameKeyEventHandler%jm_fireEvent_1(j_gameKeyEvent)
@@ -124,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_touchButtonInput => this%f_lastPressedTouchButtonInput
         if (this%f_currentlyPressedTouchButtonSingleton%jm_contains_1(j_touchButtonInput)) then
             jtemp5 => BasicTouchInputFactory_jm_getInstance_0()
@@ -177,6 +181,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => TouchButtonFactory_jm_getInstance_0()
         j_list => jtemp6%jm_getList_0()
         continue

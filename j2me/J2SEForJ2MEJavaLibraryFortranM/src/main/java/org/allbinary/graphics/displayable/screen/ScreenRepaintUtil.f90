@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable.screen
 module ScreenRepaintUtil_m
   use JR_m
+  use Displayable_m
   implicit none
 
   type, extends(JObject) :: ScreenRepaintUtil

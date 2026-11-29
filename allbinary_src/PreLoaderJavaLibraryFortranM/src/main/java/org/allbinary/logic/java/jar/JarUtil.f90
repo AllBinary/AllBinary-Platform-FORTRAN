@@ -1,114 +1,115 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.java.jar
+module JarUtil_m
+  use JR_m
+  use IOException_m
+  use URL_m
+  use URLConnection_m
+  use JarEntry_m
+  use JarInputStream_m
+  use System_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.java.jar
-unit JarUtil;
+  type, extends(JObject) :: JarUtil
+    class(URL), pointer :: f_jarURL => null()
+  contains
+    procedure :: jm_show_0 => JarUtil_jm_show_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function JarUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(JarUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (JarUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TJarUtil = class(TObject)
-  public
-    jarURL: TURL;
-    procedure InitFields;
-        constructor Create(jarURL: TURL);
-        procedure show; virtual;
-        class procedure main(args: TArray<string>); static;
-  end;
-
-implementation
-
-{AB:CODE}
-
-procedure TJarUtil.InitFields;
-begin
-  
-end;
+  recursive function JarUtil_jnew_1(j_jarURL) result(this)
+    class(URL), target, optional :: j_jarURL
+    class(JarUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'JarUtil'
     
+        this%f_jarURL => j_jarURL
+  end function
 
-constructor TJarUtil.Create(jarURL: TURL);
-begin
-    inherited Create;
-    InitFields;
-        Self.jarURL := jarURL;
-end;
-    
+  recursive subroutine JarUtil_jm_show_0(this)
+    class(JarUtil), target :: this
+    integer(4), allocatable :: j_cache(:)
+    class(URLConnection), pointer :: j_conn
+    class(JarInputStream), pointer :: j_jis
+    class(JarEntry), pointer :: j_entry
+    integer(4) :: j_offset
+    integer(4) :: j_i
+    integer(4), allocatable :: j_newcache(:)
+    integer(4), allocatable :: j_tmp(:)
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_cache = JR_newIntArray(1024)
+        continue ! try
+            j_conn => this%f_jarURL%jm_openConnection_0()
+            j_jis => JarInputStream_jnew_1(j_conn%jm_getInputStream_0())
+            do while (.true.)
+                j_entry => j_jis%jm_getNextJarEntry_0()
+                if (associated(j_entry)) then
+                    if ((.not. j_entry%jm_isDirectory_0())) then
+                        j_offset = 0
+                        j_i = 0
+                        do while (((j_i = j_jis%jm_read_3(j_cache, j_offset, (size(j_cache, 1) - j_offset))) /= (-1)))
+                            j_offset = (j_offset + j_i)
+                            if ((j_offset >= size(j_cache, 1))) then
+                                j_newcache = JR_newIntArray((size(j_cache, 1) + 1024))
+                                call JR_arraycopy(JR_boxIntArray(j_cache), 0, JR_boxIntArray(j_newcache), 0, size(j_cache, 1))
+                                j_cache = j_newcache
+                            end if
+                        end do
+                        j_tmp = JR_newIntArray(j_offset)
+                        call JR_arraycopy(JR_boxIntArray(j_cache), 0, JR_boxIntArray(j_tmp), 0, j_offset)
+                        call JR_println(j_entry%jm_getName_0())
+                    end if
+                else
+                    exit
+                end if
+            end do
+  end subroutine
 
-procedure TJarUtil.show;
-var
-  cache: TArray<ShortInt>;
-  conn: TURLConnection;
-  jis: TJarInputStream;
-  entry: TJarEntry;
-  offset: Integer;
-  i: Integer;
-  newcache: TArray<ShortInt>;
-  tmp: TArray<ShortInt>;
-begin
-        cache := TJava.NewArray<ShortInt>(1024);
-        try
-            conn := Self.jarURL.openConnection();
-            jis := TJarInputStream.Create(conn.getInputStream());
-            while True do begin
-                entry := jis.getNextJarEntry();
-                if (entry) <> (nil) then begin
-                    if not (entry.isDirectory()) then begin
-                        offset := 0;
-                        i := 0;
-                        while ((TJava.Assign(i, jis.read(cache, offset, (System.Length(cache)) - (offset))))) <> (-1) do begin
-                            offset := (offset) + (i);
-                            if (offset) >= (System.Length(cache)) then begin
-                                newcache := TJava.NewArray<ShortInt>((System.Length(cache)) + (1024));
-                                TJava.ArrayCopy<ShortInt>(cache, 0, newcache, 0, System.Length(cache));
-                                cache := newcache;
-                            end;
-                        end;
-                        tmp := TJava.NewArray<ShortInt>(offset);
-                        TJava.ArrayCopy<ShortInt>(cache, 0, tmp, 0, offset);
-                        WriteLn(entry.getName());
-                    end;
-                end else begin
-                    Break;
-                end;
-            end;
-        except
-            on ex: TIOException do begin
-            WriteLn(ex);
-            WriteLn(ex.Message);
-            end;
-        end;
-end;
-    
-
-// throws Exception
-class procedure TJarUtil.main(args: TArray<string>);
-begin
-        TJarUtil.Create(TURL.Create('file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar')).show();
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine JarUtil_jm_main_1(j_args)
+    type(JString) :: j_args(:)
+    class(JarUtil), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => JarUtil_jnew_1(URL_jnew_1('file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar'))
+        call jtemp1%jm_show_0()
+  end subroutine
+end module JarUtil_m
 

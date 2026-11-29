@@ -1,112 +1,110 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input
+module KeySingletonFactory_m
+  use JR_m
+  use KeyEvent_m
+  use StdUtil_m
+  use LogUtil_m
+  use CommonStrings_m
+  use ABHashtable_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input
-unit KeySingletonFactory;
+  type, extends(JObject) :: KeySingletonFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ABHashtable), pointer, save :: KeySingletonFactory_jcell_keyStringHashtable => null()
+  logical, save :: KeySingletonFactory_jset_keyStringHashtable = .false.
+  integer(4), allocatable, save :: KeySingletonFactory_jcell_keyArray(:)
+  logical, save :: KeySingletonFactory_jset_keyArray = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ABHashtable;
+  function KeySingletonFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(KeySingletonFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (KeySingletonFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TKeySingletonFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var keyStringHashtable: TABHashtable<TObject, TObject>;
-    class var keyArray: TArray<Integer>;
-    procedure InitFields;
-    class procedure StaticInitializer; static;
-        constructor Create;
-        class function getHashtable: TABHashtable<TObject, TObject>; static;
-        class function getInstance(index: Integer): Integer; static;
-        class function getArray: TArray<Integer>; static;
-  end;
+  function KeySingletonFactory_jstatic_keyStringHashtable() result(jresult)
+    class(ABHashtable), pointer :: jresult
+    class(StdUtil), pointer :: jtemp1
+    if (.not. KeySingletonFactory_jset_keyStringHashtable) then
+      KeySingletonFactory_jset_keyStringHashtable = .true.
+      jtemp1 => StdUtil_jm_getInstance_0()
+    KeySingletonFactory_jcell_keyStringHashtable => jtemp1%jm_createHashtable_0()
+    end if
+    jresult => KeySingletonFactory_jcell_keyStringHashtable
+  end function
 
-implementation
-uses
-  StdUtil, CommonStrings;
+  subroutine KeySingletonFactory_jsetstatic_keyStringHashtable(jvalue)
+    class(ABHashtable), target, optional :: jvalue
+    KeySingletonFactory_jset_keyStringHashtable = .true.
+    if (present(jvalue)) then
+      KeySingletonFactory_jcell_keyStringHashtable => jvalue
+    else
+      KeySingletonFactory_jcell_keyStringHashtable => null()
+    end if
+  end subroutine
 
+  function KeySingletonFactory_jstatic_keyArray() result(jresult)
+    integer(4), allocatable :: jresult(:)
+    if (.not. KeySingletonFactory_jset_keyArray) then
+      KeySingletonFactory_jset_keyArray = .true.
+      KeySingletonFactory_jcell_keyArray = [integer(4) :: KeyEvent_jstatic_VK_0(), KeyEvent_jstatic_VK_1(), KeyEvent_jstatic_VK_2(), KeyEvent_jstatic_VK_3(), KeyEvent_jstatic_VK_4(), KeyEvent_jstatic_VK_5(), KeyEvent_jstatic_VK_6(), KeyEvent_jstatic_VK_7(), KeyEvent_jstatic_VK_8(), KeyEvent_jstatic_VK_9(), KeyEvent_jstatic_VK_A(), KeyEvent_jstatic_VK_B(), KeyEvent_jstatic_VK_C(), KeyEvent_jstatic_VK_D(), KeyEvent_jstatic_VK_E(), KeyEvent_jstatic_VK_F(), KeyEvent_jstatic_VK_G(), KeyEvent_jstatic_VK_H(), KeyEvent_jstatic_VK_I(), KeyEvent_jstatic_VK_J(), KeyEvent_jstatic_VK_K(), KeyEvent_jstatic_VK_L(), KeyEvent_jstatic_VK_M(), KeyEvent_jstatic_VK_N(), KeyEvent_jstatic_VK_O(), KeyEvent_jstatic_VK_Q(), KeyEvent_jstatic_VK_R(), KeyEvent_jstatic_VK_S(), KeyEvent_jstatic_VK_T(), KeyEvent_jstatic_VK_U(), KeyEvent_jstatic_VK_V(), KeyEvent_jstatic_VK_W(), KeyEvent_jstatic_VK_X(), KeyEvent_jstatic_VK_Y(), KeyEvent_jstatic_VK_Z(), KeyEvent_jstatic_VK_NUMPAD0(), KeyEvent_jstatic_VK_NUMPAD1(), KeyEvent_jstatic_VK_NUMPAD2(), KeyEvent_jstatic_VK_NUMPAD3(), KeyEvent_jstatic_VK_NUMPAD4(), KeyEvent_jstatic_VK_NUMPAD5(), KeyEvent_jstatic_VK_NUMPAD6(), KeyEvent_jstatic_VK_NUMPAD7(), KeyEvent_jstatic_VK_NUMPAD8(), KeyEvent_jstatic_VK_NUMPAD9(), KeyEvent_jstatic_VK_NUM_LOCK(), KeyEvent_jstatic_VK_F1(), KeyEvent_jstatic_VK_F2(), KeyEvent_jstatic_VK_F3(), KeyEvent_jstatic_VK_F4(), KeyEvent_jstatic_VK_F5(), KeyEvent_jstatic_VK_F6(), KeyEvent_jstatic_VK_F7(), KeyEvent_jstatic_VK_F8(), KeyEvent_jstatic_VK_F9(), KeyEvent_jstatic_VK_F10(), KeyEvent_jstatic_VK_F11(), KeyEvent_jstatic_VK_F12(), KeyEvent_jstatic_VK_F13(), KeyEvent_jstatic_VK_F14(), KeyEvent_jstatic_VK_F15(), KeyEvent_jstatic_VK_F16(), KeyEvent_jstatic_VK_F17(), KeyEvent_jstatic_VK_F18(), KeyEvent_jstatic_VK_F19(), KeyEvent_jstatic_VK_F20(), KeyEvent_jstatic_VK_F21(), KeyEvent_jstatic_VK_F22(), KeyEvent_jstatic_VK_F23(), KeyEvent_jstatic_VK_F24(), KeyEvent_jstatic_VK_ACCEPT(), KeyEvent_jstatic_VK_ADD(), KeyEvent_jstatic_VK_AGAIN(), KeyEvent_jstatic_VK_ALL_CANDIDATES(), KeyEvent_jstatic_VK_ALPHANUMERIC(), KeyEvent_jstatic_VK_ALT(), KeyEvent_jstatic_VK_ALT_GRAPH(), KeyEvent_jstatic_VK_AMPERSAND(), KeyEvent_jstatic_VK_ASTERISK(), KeyEvent_jstatic_VK_AT(), KeyEvent_jstatic_VK_BACK_QUOTE(), KeyEvent_jstatic_VK_BACK_SLASH(), KeyEvent_jstatic_VK_BACK_SPACE(), KeyEvent_jstatic_VK_BEGIN(), KeyEvent_jstatic_VK_BRACELEFT(), KeyEvent_jstatic_VK_BRACERIGHT(), KeyEvent_jstatic_VK_CANCEL(), KeyEvent_jstatic_VK_CAPS_LOCK(), KeyEvent_jstatic_VK_CIRCUMFLEX(), KeyEvent_jstatic_VK_CLEAR(), KeyEvent_jstatic_VK_CLOSE_BRACKET(), KeyEvent_jstatic_VK_CODE_INPUT(), KeyEvent_jstatic_VK_COLON(), KeyEvent_jstatic_VK_COMMA(), KeyEvent_jstatic_VK_COMPOSE(), KeyEvent_jstatic_VK_CONTEXT_MENU(), KeyEvent_jstatic_VK_CONTROL(), KeyEvent_jstatic_VK_CONVERT(), KeyEvent_jstatic_VK_COPY(), KeyEvent_jstatic_VK_CUT(), KeyEvent_jstatic_VK_DEAD_ABOVEDOT(), KeyEvent_jstatic_VK_DEAD_ABOVERING(), KeyEvent_jstatic_VK_DEAD_ACUTE(), KeyEvent_jstatic_VK_DEAD_BREVE(), KeyEvent_jstatic_VK_DEAD_CARON(), KeyEvent_jstatic_VK_DEAD_CEDILLA(), KeyEvent_jstatic_VK_DEAD_CIRCUMFLEX(), KeyEvent_jstatic_VK_DEAD_DIAERESIS(), KeyEvent_jstatic_VK_DEAD_DOUBLEACUTE(), KeyEvent_jstatic_VK_DEAD_GRAVE(), KeyEvent_jstatic_VK_DEAD_IOTA(), KeyEvent_jstatic_VK_DEAD_MACRON(), KeyEvent_jstatic_VK_DEAD_OGONEK(), KeyEvent_jstatic_VK_DEAD_SEMIVOICED_SOUND(), KeyEvent_jstatic_VK_DEAD_TILDE(), KeyEvent_jstatic_VK_DEAD_VOICED_SOUND(), KeyEvent_jstatic_VK_DECIMAL(), KeyEvent_jstatic_VK_DELETE(), KeyEvent_jstatic_VK_DIVIDE(), KeyEvent_jstatic_VK_DOLLAR(), KeyEvent_jstatic_VK_DOWN(), KeyEvent_jstatic_VK_END(), KeyEvent_jstatic_VK_ENTER(), KeyEvent_jstatic_VK_EQUALS(), KeyEvent_jstatic_VK_ESCAPE(), KeyEvent_jstatic_VK_EURO_SIGN(), KeyEvent_jstatic_VK_EXCLAMATION_MARK(), KeyEvent_jstatic_VK_FINAL(), KeyEvent_jstatic_VK_FIND(), KeyEvent_jstatic_VK_FULL_WIDTH(), KeyEvent_jstatic_VK_GREATER(), KeyEvent_jstatic_VK_HALF_WIDTH(), KeyEvent_jstatic_VK_HELP(), KeyEvent_jstatic_VK_HIRAGANA(), KeyEvent_jstatic_VK_HOME(), KeyEvent_jstatic_VK_INPUT_METHOD_ON_OFF(), KeyEvent_jstatic_VK_INSERT(), KeyEvent_jstatic_VK_INVERTED_EXCLAMATION_MARK(), KeyEvent_jstatic_VK_JAPANESE_HIRAGANA(), KeyEvent_jstatic_VK_JAPANESE_KATAKANA(), KeyEvent_jstatic_VK_JAPANESE_ROMAN(), KeyEvent_jstatic_VK_KANA(), KeyEvent_jstatic_VK_KANA_LOCK(), KeyEvent_jstatic_VK_KANJI(), KeyEvent_jstatic_VK_KATAKANA(), KeyEvent_jstatic_VK_KP_DOWN(), KeyEvent_jstatic_VK_KP_LEFT(), KeyEvent_jstatic_VK_KP_RIGHT(), KeyEvent_jstatic_VK_KP_UP(), KeyEvent_jstatic_VK_LEFT(), KeyEvent_jstatic_VK_LEFT_PARENTHESIS(), KeyEvent_jstatic_VK_LESS(), KeyEvent_jstatic_VK_META(), KeyEvent_jstatic_VK_MINUS(), KeyEvent_jstatic_VK_MODECHANGE(), KeyEvent_jstatic_VK_MULTIPLY(), KeyEvent_jstatic_VK_NONCONVERT(), KeyEvent_jstatic_VK_NUMBER_SIGN(), KeyEvent_jstatic_VK_OPEN_BRACKET(), KeyEvent_jstatic_VK_PAGE_DOWN(), KeyEvent_jstatic_VK_PAGE_UP(), KeyEvent_jstatic_VK_PASTE(), KeyEvent_jstatic_VK_PAUSE(), KeyEvent_jstatic_VK_PERIOD(), KeyEvent_jstatic_VK_PLUS(), KeyEvent_jstatic_VK_PREVIOUS_CANDIDATE(), KeyEvent_jstatic_VK_PRINTSCREEN(), KeyEvent_jstatic_VK_PROPS(), KeyEvent_jstatic_VK_QUOTE(), KeyEvent_jstatic_VK_QUOTEDBL(), KeyEvent_jstatic_VK_RIGHT(), KeyEvent_jstatic_VK_RIGHT_PARENTHESIS(), KeyEvent_jstatic_VK_SCROLL_LOCK(), KeyEvent_jstatic_VK_SEMICOLON(), KeyEvent_jstatic_VK_SEPARATER(), KeyEvent_jstatic_VK_SEPARATOR(), KeyEvent_jstatic_VK_SHIFT(), KeyEvent_jstatic_VK_SLASH(), KeyEvent_jstatic_VK_SPACE(), KeyEvent_jstatic_VK_STOP(), KeyEvent_jstatic_VK_SUBTRACT(), KeyEvent_jstatic_VK_TAB(), KeyEvent_jstatic_VK_UNDEFINED(), KeyEvent_jstatic_VK_UNDERSCORE(), KeyEvent_jstatic_VK_UNDO(), KeyEvent_jstatic_VK_UP(), KeyEvent_jstatic_VK_WINDOWS()]
+    end if
+    jresult = KeySingletonFactory_jcell_keyArray
+  end function
 
-{AB:CODE}
+  subroutine KeySingletonFactory_jsetstatic_keyArray(jvalue)
+    integer(4) :: jvalue(:)
+    KeySingletonFactory_jset_keyArray = .true.
+    KeySingletonFactory_jcell_keyArray = jvalue
+  end subroutine
 
-procedure TKeySingletonFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  recursive function KeySingletonFactory_jnew_0() result(this)
+    class(KeySingletonFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'KeySingletonFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-class procedure TKeySingletonFactory.StaticInitializer;
-var
-  logUtil_: TLogUtil;
-  commonStrings_: TCommonStrings;
-  STATIC_BLOCK: string;
-  keyAsString: string;
-  index: Integer;
-begin
-        logUtil_ := TLogUtil.getInstance();
-        commonStrings_ := TCommonStrings.getInstance();
-        STATIC_BLOCK := 'Static Block';
-        try
-            for index := 0 to System.Length(TKeySingletonFactory.keyArray) - 1 do begin
-                keyAsString := TKeyEvent.getKeyText(TKeySingletonFactory.keyArray[index]);
-                TKeySingletonFactory.keyStringHashtable.put(TJava.Box(keyAsString), TJava.Box(TKeySingletonFactory.keyArray[index]));
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            logUtil_.put(commonStrings_.EXCEPTION, TJava.Box('KeySingleFactory'), STATIC_BLOCK, TJava.Box(e));
-            end;
-        end;
-end;
-    
+  recursive function KeySingletonFactory_jm_getHashtable_0() result(jresult)
+    class(ABHashtable), pointer :: jresult
+        jresult => KeySingletonFactory_jstatic_keyStringHashtable()
+        return
+  end function
 
-constructor TKeySingletonFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function KeySingletonFactory_jm_getInstance_1(j_index) result(jresult)
+    integer(4), value :: j_index
+    integer(4) :: jresult
+        jresult = JR_intString(j_index)
+        return
+  end function
 
-class function TKeySingletonFactory.getHashtable: TABHashtable<TObject, TObject>;
-begin
-        Exit(TKeySingletonFactory.keyStringHashtable);
-end;
-    
-
-class function TKeySingletonFactory.getInstance(index: Integer): Integer;
-begin
-        Exit(IntToStr(index));
-end;
-    
-
-class function TKeySingletonFactory.getArray: TArray<Integer>;
-begin
-        Exit(TKeySingletonFactory.keyArray);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TKeySingletonFactory.keyStringHashtable := TStdUtil.getInstance().createHashtable();
-  TKeySingletonFactory.keyArray := TArray<Integer>.Create(TKeyEvent.VK_0, TKeyEvent.VK_1, TKeyEvent.VK_2, TKeyEvent.VK_3, TKeyEvent.VK_4, TKeyEvent.VK_5, TKeyEvent.VK_6, TKeyEvent.VK_7, TKeyEvent.VK_8, TKeyEvent.VK_9, TKeyEvent.VK_A, TKeyEvent.VK_B, TKeyEvent.VK_C, TKeyEvent.VK_D, TKeyEvent.VK_E, TKeyEvent.VK_F, TKeyEvent.VK_G, TKeyEvent.VK_H, TKeyEvent.VK_I, TKeyEvent.VK_J, TKeyEvent.VK_K, TKeyEvent.VK_L, TKeyEvent.VK_M, TKeyEvent.VK_N, TKeyEvent.VK_O, TKeyEvent.VK_Q, TKeyEvent.VK_R, TKeyEvent.VK_S, TKeyEvent.VK_T, TKeyEvent.VK_U, TKeyEvent.VK_V, TKeyEvent.VK_W, TKeyEvent.VK_X, TKeyEvent.VK_Y, TKeyEvent.VK_Z, TKeyEvent.VK_NUMPAD0, TKeyEvent.VK_NUMPAD1, TKeyEvent.VK_NUMPAD2, TKeyEvent.VK_NUMPAD3, TKeyEvent.VK_NUMPAD4, TKeyEvent.VK_NUMPAD5, TKeyEvent.VK_NUMPAD6, TKeyEvent.VK_NUMPAD7, TKeyEvent.VK_NUMPAD8, TKeyEvent.VK_NUMPAD9, TKeyEvent.VK_NUM_LOCK, TKeyEvent.VK_F1, TKeyEvent.VK_F2, TKeyEvent.VK_F3, TKeyEvent.VK_F4, TKeyEvent.VK_F5, TKeyEvent.VK_F6, TKeyEvent.VK_F7, TKeyEvent.VK_F8, TKeyEvent.VK_F9, TKeyEvent.VK_F10, TKeyEvent.VK_F11, TKeyEvent.VK_F12, TKeyEvent.VK_F13, TKeyEvent.VK_F14, TKeyEvent.VK_F15, TKeyEvent.VK_F16, TKeyEvent.VK_F17, TKeyEvent.VK_F18, TKeyEvent.VK_F19, TKeyEvent.VK_F20, TKeyEvent.VK_F21, TKeyEvent.VK_F22, TKeyEvent.VK_F23, TKeyEvent.VK_F24, TKeyEvent.VK_ACCEPT, TKeyEvent.VK_ADD, TKeyEvent.VK_AGAIN, TKeyEvent.VK_ALL_CANDIDATES, TKeyEvent.VK_ALPHANUMERIC, TKeyEvent.VK_ALT, TKeyEvent.VK_ALT_GRAPH, TKeyEvent.VK_AMPERSAND, TKeyEvent.VK_ASTERISK, TKeyEvent.VK_AT, TKeyEvent.VK_BACK_QUOTE, TKeyEvent.VK_BACK_SLASH, TKeyEvent.VK_BACK_SPACE, TKeyEvent.VK_BEGIN, TKeyEvent.VK_BRACELEFT, TKeyEvent.VK_BRACERIGHT, TKeyEvent.VK_CANCEL, TKeyEvent.VK_CAPS_LOCK, TKeyEvent.VK_CIRCUMFLEX, TKeyEvent.VK_CLEAR, TKeyEvent.VK_CLOSE_BRACKET, TKeyEvent.VK_CODE_INPUT, TKeyEvent.VK_COLON, TKeyEvent.VK_COMMA, TKeyEvent.VK_COMPOSE, TKeyEvent.VK_CONTEXT_MENU, TKeyEvent.VK_CONTROL, TKeyEvent.VK_CONVERT, TKeyEvent.VK_COPY, TKeyEvent.VK_CUT, TKeyEvent.VK_DEAD_ABOVEDOT, TKeyEvent.VK_DEAD_ABOVERING, TKeyEvent.VK_DEAD_ACUTE, TKeyEvent.VK_DEAD_BREVE, TKeyEvent.VK_DEAD_CARON, TKeyEvent.VK_DEAD_CEDILLA, TKeyEvent.VK_DEAD_CIRCUMFLEX, TKeyEvent.VK_DEAD_DIAERESIS, TKeyEvent.VK_DEAD_DOUBLEACUTE, TKeyEvent.VK_DEAD_GRAVE, TKeyEvent.VK_DEAD_IOTA, TKeyEvent.VK_DEAD_MACRON, TKeyEvent.VK_DEAD_OGONEK, TKeyEvent.VK_DEAD_SEMIVOICED_SOUND, TKeyEvent.VK_DEAD_TILDE, TKeyEvent.VK_DEAD_VOICED_SOUND, TKeyEvent.VK_DECIMAL, TKeyEvent.VK_DELETE, TKeyEvent.VK_DIVIDE, TKeyEvent.VK_DOLLAR, TKeyEvent.VK_DOWN, TKeyEvent.VK_END, TKeyEvent.VK_ENTER, TKeyEvent.VK_EQUALS, TKeyEvent.VK_ESCAPE, TKeyEvent.VK_EURO_SIGN, TKeyEvent.VK_EXCLAMATION_MARK, TKeyEvent.VK_FINAL, TKeyEvent.VK_FIND, TKeyEvent.VK_FULL_WIDTH, TKeyEvent.VK_GREATER, TKeyEvent.VK_HALF_WIDTH, TKeyEvent.VK_HELP, TKeyEvent.VK_HIRAGANA, TKeyEvent.VK_HOME, TKeyEvent.VK_INPUT_METHOD_ON_OFF, TKeyEvent.VK_INSERT, TKeyEvent.VK_INVERTED_EXCLAMATION_MARK, TKeyEvent.VK_JAPANESE_HIRAGANA, TKeyEvent.VK_JAPANESE_KATAKANA, TKeyEvent.VK_JAPANESE_ROMAN, TKeyEvent.VK_KANA, TKeyEvent.VK_KANA_LOCK, TKeyEvent.VK_KANJI, TKeyEvent.VK_KATAKANA, TKeyEvent.VK_KP_DOWN, TKeyEvent.VK_KP_LEFT, TKeyEvent.VK_KP_RIGHT, TKeyEvent.VK_KP_UP, TKeyEvent.VK_LEFT, TKeyEvent.VK_LEFT_PARENTHESIS, TKeyEvent.VK_LESS, TKeyEvent.VK_META, TKeyEvent.VK_MINUS, TKeyEvent.VK_MODECHANGE, TKeyEvent.VK_MULTIPLY, TKeyEvent.VK_NONCONVERT, TKeyEvent.VK_NUMBER_SIGN, TKeyEvent.VK_OPEN_BRACKET, TKeyEvent.VK_PAGE_DOWN, TKeyEvent.VK_PAGE_UP, TKeyEvent.VK_PASTE, TKeyEvent.VK_PAUSE, TKeyEvent.VK_PERIOD, TKeyEvent.VK_PLUS, TKeyEvent.VK_PREVIOUS_CANDIDATE, TKeyEvent.VK_PRINTSCREEN, TKeyEvent.VK_PROPS, TKeyEvent.VK_QUOTE, TKeyEvent.VK_QUOTEDBL, TKeyEvent.VK_RIGHT, TKeyEvent.VK_RIGHT_PARENTHESIS, TKeyEvent.VK_SCROLL_LOCK, TKeyEvent.VK_SEMICOLON, TKeyEvent.VK_SEPARATER, TKeyEvent.VK_SEPARATOR, TKeyEvent.VK_SHIFT, TKeyEvent.VK_SLASH, TKeyEvent.VK_SPACE, TKeyEvent.VK_STOP, TKeyEvent.VK_SUBTRACT, TKeyEvent.VK_TAB, TKeyEvent.VK_UNDEFINED, TKeyEvent.VK_UNDERSCORE, TKeyEvent.VK_UNDO, TKeyEvent.VK_UP, TKeyEvent.VK_WINDOWS);
-  TKeySingletonFactory.StaticInitializer;
-  {AB:END}
-
-end.
+  recursive function KeySingletonFactory_jm_getArray_0() result(jresult)
+    integer(4), allocatable :: jresult(:)
+        jresult = KeySingletonFactory_jstatic_keyArray()
+        return
+  end function
+end module KeySingletonFactory_m
 

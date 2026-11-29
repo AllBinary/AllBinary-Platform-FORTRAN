@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.opengles
 module CurrentDisplayableFactory_m
   use JR_m
+  use Displayable_m
   use J2MEUtil_m
   use Features_m
   use AllBinaryGameCanvas_m
@@ -111,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'CurrentDisplayableFactory'
     this%f_SET_DISPLAYABLE = ''
@@ -159,6 +161,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((JR_className(this%f_displayable) == 'MyCanvas')) then
             if (j_displayable%jm_hasChild_1(MyCanvas_jcast(this%f_displayable))) then
                 jtemp3 => StringMaker_jnew_0()
@@ -181,6 +184,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_displayable => j_displayable
         call this%jm_setOpenGlReadydisplayable_1(j_displayable)
   end subroutine
@@ -195,6 +199,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_openGlReadydisplayable => j_openGlReadydisplayable
         call this%jm_update_0()
   end subroutine
@@ -222,6 +227,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => StringMaker_jnew_0()
         jtemp5 => jtemp6%jm_append_1(this%f_RUNNABLE_u8)
         jtemp4 => jtemp5%jm_append_1(this%f_stringUtil%jm_toString_1(j_runnable))
@@ -249,6 +255,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp12 => StringMaker_jnew_0()
         jtemp11 => jtemp12%jm_append_1(this%f_RUNNABLE_u8)
         jtemp10 => jtemp11%jm_append_1(this%f_stringUtil%jm_toString_1(NullRunnable_jm_getInstance_0()))
@@ -282,6 +289,8 @@ contains
     class(StringMaker), pointer :: jtemp31
     class(StringMaker), pointer :: jtemp32
     class(StringMaker), pointer :: jtemp33
+    logical :: jsc_N81949
+    logical :: jsc_N82040
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -289,13 +298,18 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! synchronized
             j_commonSeps => CommonSeps_jm_getInstance_0()
             j_features => Features_jm_getInstance_0()
             j_stringMaker => StringMaker_jnew_0()
             jdiscardRef => j_stringMaker%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_openGlReadydisplayable))
-            jtemp13 => OpenGLFeatureFactory_jm_getInstance_0()
-            if ((SWTUtil_jstatic_isSWT() .and. (.not. j_features%jm_isDefault_1(jtemp13%f_OPENGL)))) then
+            jsc_N81949 = SWTUtil_jstatic_isSWT()
+            if (jsc_N81949) then
+                jtemp13 => OpenGLFeatureFactory_jm_getInstance_0()
+                jsc_N81949 = (.not. j_features%jm_isDefault_1(jtemp13%f_OPENGL))
+            end if
+            if (jsc_N81949) then
                 jtemp33 => j_stringMaker%jm_append_1(j_commonSeps%f_SPACE)
                 jtemp32 => jtemp33%jm_append_1(SWTUtil_jstatic_SWT())
                 jtemp31 => jtemp32%jm_append_1(j_commonSeps%f_SPACE)
@@ -312,10 +326,16 @@ contains
                 jtemp23 => jtemp24%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_runnable_u0))
                 call PreLogUtil_jm_put_3(jtemp23%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
                 call this%jm_setUsedRunnable_1(this%f_runnable_u0)
-            else if ((((JR_className(this%f_openGlReadydisplayable) == 'DemoCanvas') .or. (JR_className(this%f_openGlReadydisplayable) == 'AllBinaryGameCanvas')) .or. j_features%jm_isDefault_1(jtemp14%f_OPENGL))) then
+            else
+                jsc_N82040 = ((JR_className(this%f_openGlReadydisplayable) == 'DemoCanvas') .or. (JR_className(this%f_openGlReadydisplayable) == 'AllBinaryGameCanvas'))
+            if (.not. jsc_N82040) then
+                jtemp14 => OpenGLFeatureFactory_jm_getInstance_0()
+                jsc_N82040 = j_features%jm_isDefault_1(jtemp14%f_OPENGL)
+            end if
+            if (jsc_N82040) then
                 jtemp22 => OpenGLFeatureFactory_jm_getInstance_0()
                 jtemp21 => j_stringMaker%jm_append_1(j_commonSeps%f_SPACE)
-                jtemp20 => jtemp21%jm_append_1(JR_toString(jtemp22%f_OPENGL))
+                jtemp20 => jtemp21%jm_append_1(jtemp22%f_OPENGL%jm_toString_0())
                 jtemp19 => jtemp20%jm_append_1(j_commonSeps%f_SPACE)
                 jtemp18 => jtemp19%jm_append_1(this%f_RUNNABLE_u8)
                 jtemp17 => jtemp18%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_runnable_u0))
@@ -326,6 +346,7 @@ contains
                 jtemp15 => jtemp16%jm_append_1(this%f_stringUtil%jm_toString_1(NullRunnable_jm_getInstance_0()))
                 call PreLogUtil_jm_put_3(jtemp15%jm_toString_0(), this, this%f_commonStrings%f_UPDATE)
                 call this%jm_setUsedRunnable_1(NullWaitGameRunnable_jm_getInstance_0())
+            end if
             end if
   end subroutine
 
@@ -359,6 +380,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp38 => StringMaker_jnew_0()
         jtemp39 => CommonSeps_jm_getInstance_0()
         jtemp37 => jtemp38%jm_append_1(this%f_RUNNABLE_u8)

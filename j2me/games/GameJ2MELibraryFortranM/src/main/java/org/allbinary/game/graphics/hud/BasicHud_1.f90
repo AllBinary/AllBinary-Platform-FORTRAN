@@ -14,6 +14,7 @@
 ! package org.allbinary.game.graphics.hud
 module BasicHud_1_m
   use JR_m
+  use Graphics_m
   use Anchor_m
   use GPoint_m
   use PointFactory_m
@@ -111,6 +112,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicHud_1'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -154,6 +156,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             this%f_hudGraphicsPosition => this%jm_getHudGraphicsPositionWH_4(this%f_displayInfo%jm_getLastWidth_0(), this%f_displayInfo%jm_getLastHeight_0(), this%f_updateMaxWidth, this%f_updateMaxHeight)
             jtemp3 => this%f_hudGraphicsPosition%jm_getPoint_0()
@@ -236,6 +239,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp5 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp5%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -348,6 +352,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%jm_getBasicColorP_0())
         call j_graphics%jm_drawString_4(j_string, this%f_x, this%jm_getY_0(), this%f_hudGraphicsPosition%jm_getAnchor_0())
@@ -368,6 +373,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call j_graphics%jm_setColor_1(this%jm_getColor_0())
         call j_graphics%jm_drawString_4(j_string, (this%f_x + j_offset), this%jm_getY_0(), this%f_hudGraphicsPosition%jm_getAnchor_0())
@@ -393,6 +399,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%jm_getBasicColorP_0())
         j_y = this%jm_getY_0()
@@ -418,6 +425,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%jm_getBasicColorP_0())
         j_y = this%jm_getY_0()
@@ -439,6 +447,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%jm_getBasicColorP_0())
         j_y = this%jm_getY_0()
@@ -457,6 +466,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         call this%f_basicSetColorUtil%jm_setBasicColorP_2(j_graphics, this%jm_getBasicColorP_0())
         j_y = (this%jm_getY_0() + this%f_offsetY)

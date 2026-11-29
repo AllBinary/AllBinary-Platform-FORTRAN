@@ -15,6 +15,7 @@
 module ImageCacheBase_m
   use JR_m
   use InputStream_m
+  use Image_m
   use NullImage_m
   use StdUtil_m
   use LogUtil_m
@@ -123,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = (size(this%f_listOfList, 1) - 1)
         do while ((j_index >= 0))
             associate (jstaticref1 => BasicArrayList_jcast(this%f_availableListOfList((j_index) + 1)%v))
@@ -147,11 +149,16 @@ contains
     integer(4) :: j_foundIndex
     integer(4) :: j_size
     integer(4) :: j_index
+    logical :: jsc_N68836
         j_foundIndex = (-1)
         j_size = size(this%f_widths, 1)
         j_index = 0
         do while ((j_index < j_size))
-            if (((this%f_widths((j_index) + 1) == j_width) .and. (this%f_heights((j_index) + 1) == j_height))) then
+            jsc_N68836 = (this%f_widths((j_index) + 1) == j_width)
+            if (jsc_N68836) then
+                jsc_N68836 = (this%f_heights((j_index) + 1) == j_height)
+            end if
+            if (jsc_N68836) then
                 j_foundIndex = j_index
                 jresult = j_foundIndex
                 return
@@ -235,6 +242,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_index = (this%f_nextIndex - 1)
         do while ((j_index >= 0))

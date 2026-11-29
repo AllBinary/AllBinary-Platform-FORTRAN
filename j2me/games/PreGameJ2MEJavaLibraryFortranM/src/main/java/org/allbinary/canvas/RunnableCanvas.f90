@@ -14,6 +14,7 @@
 ! package org.allbinary.canvas
 module RunnableCanvas_m
   use JR_m
+  use CommandListener_m
   use TsUtil_m
   use NullWaitGameRunnable_m
   use MyCanvas_m
@@ -32,6 +33,7 @@ module RunnableCanvas_m
   use Thread_m
   use Processor_m
   use RunnableCanvasRefreshHelper_m
+  use GameRunnable_m
   implicit none
 
   type, extends(MyCanvas) :: RunnableCanvas
@@ -100,6 +102,8 @@ contains
     select type (object)
     class is (RunnableCanvas)
       jresult => object
+    class is (RunnableCanvas_jas_RunnableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -138,7 +142,7 @@ contains
     class(StringMaker), pointer :: jtemp3
     class(StringMaker), pointer :: jtemp4
     class(StringMaker), pointer :: jtemp5
-    class(NullWaitGameRunnable), pointer :: jtemp1
+    class(GameRunnable), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -146,6 +150,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'RunnableCanvas'
     this%f_SET_RUNNING = ''
@@ -202,6 +207,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_NOT_IMPLEMENTED, this, 'initCommands')
   end subroutine
 
@@ -236,6 +242,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_running = j_running
         if ((.not. this%f_running)) then
             this%f_thread_u0 => NullThread_jstatic_NULL_THREAD()
@@ -260,6 +267,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (JR_same(this%f_thread_u0, this%f_currentThread)) then
             jresult = this%f_running
             return
@@ -300,6 +308,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_loopTimeHelper%f_delay = j_wait
         this%f_pauseWait = (int(j_wait, 8) * 3_8)
         jtemp12 => StringMaker_jnew_0()
@@ -334,6 +343,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             call this%jm_stopWaiting_0()
   end subroutine
@@ -347,6 +357,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_notified = .true.
         continue ! synchronized
             call this%f_threadObjectUtil%jm_notifyObject_1(this)
@@ -363,6 +374,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_notified)) then
             if ((j_wait > 0_8)) then
                 call this%f_threadObjectUtil%jm_waitObjectFor_2(this, j_wait)
@@ -381,6 +393,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call Thread_jm_sleep_1(this%f_pauseWait)
   end subroutine
 
@@ -401,6 +414,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call Thread_jm_sleep_1(j_sleep)
   end subroutine
 
@@ -416,6 +430,9 @@ contains
     class(StringMaker), pointer :: jtemp16
     class(StringMaker), pointer :: jtemp17
     class(StringMaker), pointer :: jtemp18
+    logical :: jsc_N73110
+    logical :: jsc_N73575
+    logical :: jsc_N73579
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -423,10 +440,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_runnableCanvasRefreshHelper%jm_process_0()
         if (this%jm_isPaused_0()) then
             j_stringMaker => StringMaker_jnew_0()
-            if ((this%jm_isRunning_0() .and. (.not. this%jm_isSingleThread_0()))) then
+            jsc_N73110 = this%jm_isRunning_0()
+            if (jsc_N73110) then
+                jsc_N73110 = (.not. this%jm_isSingleThread_0())
+            end if
+            if (jsc_N73110) then
                 jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
                 j_currentTimeMillis = this%f_systemWrapper%jm_currentTimeMillis_0()
                 jtemp16 => j_stringMaker%jm_append_1(this%f_START_PAUSE)
@@ -434,7 +456,16 @@ contains
                 jtemp14 => jtemp15%jm_append_1(this%f_PAUSE_SLEEP)
                 jtemp13 => jtemp14%jm_appendlong_1(this%f_pauseWait)
                 call this%f_logUtil%jm_putF_3(jtemp13%jm_toString_0(), this, this%f_PROCESS_LOOP_SLEEP)
-                do while (((this%jm_isPaused_0() .and. this%jm_isRunning_0()) .and. (.not. this%jm_isSingleThread_0())))
+                do
+                    jsc_N73579 = this%jm_isPaused_0()
+                    if (jsc_N73579) then
+                        jsc_N73579 = this%jm_isRunning_0()
+                    end if
+                    jsc_N73575 = jsc_N73579
+                    if (jsc_N73575) then
+                        jsc_N73575 = (.not. this%jm_isSingleThread_0())
+                    end if
+                    if (.not. (jsc_N73575)) exit
                     call this%jm_processSleep_0()
                     if ((.not. this%jm_isPausable_0())) then
                         jdiscardRef => j_stringMaker%jm_delete_2(0, j_stringMaker%jm_length_0())
@@ -471,6 +502,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setCurrentThread_0()
   end subroutine
 

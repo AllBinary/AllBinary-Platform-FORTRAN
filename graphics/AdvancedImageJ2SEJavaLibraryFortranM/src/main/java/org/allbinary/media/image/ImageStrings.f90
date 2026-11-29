@@ -1,68 +1,75 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2022 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageStrings;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2022 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageStrings_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: ImageStrings
+    character(len=:), allocatable :: f_PNG
+    character(len=:), allocatable :: f_PNG_EXTENSION
+  end type
 
-interface
+  class(ImageStrings), pointer, save :: ImageStrings_jcell_instance => null()
+  logical, save :: ImageStrings_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TImageStrings = class(TObject)
-  public
-    PNG: string;
-    PNG_EXTENSION: string;
-    class var instance: TImageStrings;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TImageStrings; static;
-  end;
+  function ImageStrings_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageStrings), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageStrings)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function ImageStrings_jstatic_instance() result(jresult)
+    class(ImageStrings), pointer :: jresult
+    if (.not. ImageStrings_jset_instance) then
+      ImageStrings_jset_instance = .true.
+      ImageStrings_jcell_instance => ImageStrings_jnew_0()
+    end if
+    jresult => ImageStrings_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine ImageStrings_jsetstatic_instance(jvalue)
+    class(ImageStrings), target, optional :: jvalue
+    ImageStrings_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageStrings_jcell_instance => jvalue
+    else
+      ImageStrings_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TImageStrings.InitFields;
-begin
-  Self.PNG := 'PNG';
-  Self.PNG_EXTENSION := '.png';
-end;
+  function ImageStrings_jnew_0() result(this)
+    class(ImageStrings), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageStrings'
+    this%f_PNG = ''
+    this%f_PNG_EXTENSION = ''
+    this%f_PNG = 'PNG'
+    this%f_PNG_EXTENSION = '.png'
+  end function
 
-constructor TImageStrings.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TImageStrings.getInstance: TImageStrings;
-begin
-        Exit(TImageStrings.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageStrings.instance := TImageStrings.Create();
-  {AB:END}
-
-end.
+  recursive function ImageStrings_jm_getInstance_0() result(jresult)
+    class(ImageStrings), pointer :: jresult
+        jresult => ImageStrings_jstatic_instance()
+        return
+  end function
+end module ImageStrings_m
 

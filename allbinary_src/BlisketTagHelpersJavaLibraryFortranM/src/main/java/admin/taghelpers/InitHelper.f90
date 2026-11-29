@@ -1,179 +1,189 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module InitHelper_m
+  use JR_m
+  use HashMap_m
+  use InitInfoEntity_m
+  use LogUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use BasicTable_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit InitHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, BasicTable;
-
-type
-  {AB:TYPES}
-  TInitHelper = class(TBasicTable)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        function drop: string; virtual;
-        function create_: string; virtual;
-        function view: string; virtual;
-        function restore: string; virtual;
-        function backup: string; virtual;
-  end;
-
-implementation
-uses
-  InitInfoEntity;
+  type, extends(BasicTable) :: InitHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_drop_0 => InitHelper_jm_drop_0
+    procedure :: jm_create_0 => InitHelper_jm_create_0
+    procedure :: jm_view_0 => InitHelper_jm_view_0
+    procedure :: jm_restore_0 => InitHelper_jm_restore_0
+    procedure :: jm_backup_0 => InitHelper_jm_backup_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TInitHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function InitHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InitHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InitHelper)
+      jresult => object
+    end select
+  end function
 
-constructor TInitHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function InitHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(InitHelper), pointer :: this
+    allocate(this)
+    this%jclass = 'InitHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-function TInitHelper.drop: string;
-var
-  error: string;
-begin
-        try
-            if TInitInfoEntity.Create().dropTable() then begin
-                Exit('Table Dropped Successfully');
-            end else begin
-                Exit('Failed To Drop Table');
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to drop log table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.DROP, TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function InitHelper_jm_drop_0(this) result(jresult)
+    class(InitHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_error
+    class(InitInfoEntity), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => InitInfoEntity_jnew_0()
+            if (jtemp1%jm_dropTable_0()) then
+                jresult = 'Table Dropped Successfully'
+            return
+            else
+                jresult = 'Failed To Drop Table'
+            return
+            end if
+  end function
 
-function TInitHelper.create_: string;
-var
-  error: string;
-begin
-        try
-            Exit(TInitInfoEntity.Create().createTable());
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to create new log table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'create()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function InitHelper_jm_create_0(this) result(jresult)
+    class(InitHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_error
+    class(InitInfoEntity), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp3 => InitInfoEntity_jnew_0()
+            jresult = jtemp3%jm_createTable_0()
+            return
+  end function
 
-function TInitHelper.view: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := 'Fix Me';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'view()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to view Log table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function InitHelper_jm_view_0(this) result(jresult)
+    class(InitHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Fix Me'
+            associate (jstatic_N71368 => LogConfigTypes_jstatic_LOGGING())
+            jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71368%jm_contains_1(jtemp5%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'view()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TInitHelper.restore: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := 'Fix Me';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'restore()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to restore backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'restore()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function InitHelper_jm_restore_0(this) result(jresult)
+    class(InitHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            j_result = 'Fix Me'
+            associate (jstatic_N71786 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71786%jm_contains_1(jtemp7%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'restore()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
 
-function TInitHelper.backup: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := 'Fix Me';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'backup()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to make backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'backup()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function InitHelper_jm_backup_0(this) result(jresult)
+    class(InitHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp9
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            j_result = 'Fix Me'
+            associate (jstatic_N72200 => LogConfigTypes_jstatic_LOGGING())
+            jtemp9 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72200%jm_contains_1(jtemp9%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'backup()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
+end module InitHelper_m
 

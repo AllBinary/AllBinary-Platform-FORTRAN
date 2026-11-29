@@ -1,58 +1,65 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module ScrollMapLeftGameInputProcessor_m
+  use JR_m
+  use GameKeyEvent_m
+  use AllBinaryLayerManager_m
+  use ScrollMapGameInputProcessor_m
+  use ScrollMapPlayerGameInput_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit ScrollMapLeftGameInputProcessor;
+  type, extends(ScrollMapGameInputProcessor) :: ScrollMapLeftGameInputProcessor
+  contains
+    procedure :: jm_processEvent_2 => ScrollMapLeftGameInputProcessor_jm_processEvent_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GameKeyEvent, AllBinaryLayerManager, ScrollMapPlayerGameInput, ScrollMapGameInputProcessor;
+  function ScrollMapLeftGameInputProcessor_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ScrollMapLeftGameInputProcessor), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ScrollMapLeftGameInputProcessor)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TScrollMapLeftGameInputProcessor = class(TScrollMapGameInputProcessor)
-  public
-        constructor Create(scrollMapPlayerGameInput_: TScrollMapPlayerGameInput);
-        procedure processEvent(allbinaryLayerManager_: TAllBinaryLayerManager; gameKeyEvent_: TGameKeyEvent); override;
-  end;
+  recursive function ScrollMapLeftGameInputProcessor_jnew_1(j_scrollMapPlayerGameInput) result(this)
+    class(ScrollMapPlayerGameInput), target, optional :: j_scrollMapPlayerGameInput
+    class(ScrollMapLeftGameInputProcessor), pointer :: this
+    allocate(this)
+    this%jclass = 'ScrollMapLeftGameInputProcessor'
+        continue ! super()
+  end function
 
-implementation
-
-{AB:CODE}
-    
-
-constructor TScrollMapLeftGameInputProcessor.Create(scrollMapPlayerGameInput_: TScrollMapPlayerGameInput);
-begin
-        inherited Create(scrollMapPlayerGameInput_);
-end;
-    
-
-// throws Exception
-procedure TScrollMapLeftGameInputProcessor.processEvent(allbinaryLayerManager_: TAllBinaryLayerManager; gameKeyEvent_: TGameKeyEvent);
-begin
-        Self.scrollMapPlayerGameInput.left();
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine ScrollMapLeftGameInputProcessor_jm_processEvent_2(this, j_allbinaryLayerManager, j_gameKeyEvent)
+    class(ScrollMapLeftGameInputProcessor), target :: this
+    class(AllBinaryLayerManager), target, optional :: j_allbinaryLayerManager
+    class(GameKeyEvent), target, optional :: j_gameKeyEvent
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_scrollMapPlayerGameInput%jm_left_0()
+  end subroutine
+end module ScrollMapLeftGameInputProcessor_m
 

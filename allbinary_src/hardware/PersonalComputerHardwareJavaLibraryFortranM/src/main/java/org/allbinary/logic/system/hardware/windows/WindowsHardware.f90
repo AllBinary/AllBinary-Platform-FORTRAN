@@ -1,256 +1,301 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.hardware.windows
+module WindowsHardware_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use StdUtil_m
+  use StringMaker_m
+  use HardwareInterface_m
+  use ComponentFactory_m
+  use BridgeInterface_m
+  use CpuInterface_m
+  use EthernetInterface_m
+  use FireWireInterface_m
+  use HardDriveControllerInterface_m
+  use HardDriveInterface_m
+  use HardwareComponentInterface_m
+  use MachineAccessControlAddressInterface_m
+  use MediaInterface_m
+  use MonitorInterface_m
+  use UsbInterface_m
+  use VideoInterface_m
+  use CommonSeps_m
+  use ABHashtable_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.hardware.windows
-unit WindowsHardware;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, HardwareInterface, ComponentFactory, BridgeInterface, CpuInterface, EthernetInterface, FireWireInterface, HardDriveControllerInterface, HardDriveInterface, HardwareComponentInterface, MachineAccessControlAddressInterface, MediaInterface, MonitorInterface, UsbInterface, VideoInterface, ABHashtable;
-
-type
-  {AB:TYPES}
-  TWindowsHardware = class(TInterfacedObject, IHardwareInterface)
-  public
-    componentInterfaceVector: TBasicArrayList;
-    videoInterfaceVector: TBasicArrayList;
-    hardDriveControllerInterfaceVector: TBasicArrayList;
-    cpuInterfaceVector: TBasicArrayList;
-    usbInterfaceVector: TBasicArrayList;
-    ethernetInterfaceVector: TBasicArrayList;
-    multimediaInterfaceVector: TBasicArrayList;
-    fireWireInterfaceVector: TBasicArrayList;
-    bridgeInterfaceVector: TBasicArrayList;
-    hardDriveInterfaceVector: TBasicArrayList;
-    macInterfaceVector: TBasicArrayList;
-    monitorInterfaceVector: TBasicArrayList;
-    NAME: string;
-    MINHARDWARE: Integer;
-    componentFactory: TComponentFactory;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function getComponentType(component: string): string;
-        function getMultimedia(index: Integer): IMediaInterface; virtual;
-        function getBridge(index: Integer): IBridgeInterface; virtual;
-        function getCpu(index: Integer): ICpuInterface; virtual;
-        function getEthernet(index: Integer): IEthernetInterface; virtual;
-        function getFireWire(index: Integer): IFireWireInterface; virtual;
-        function getHardDriveController(index: Integer): IHardDriveControllerInterface; virtual;
-        function getHardDrive(index: Integer): IHardDriveInterface; virtual;
-        function getMachineAccessControlAddress(index: Integer): IMachineAccessControlAddressInterface; virtual;
-        function getMonitor(index: Integer): IMonitorInterface; virtual;
-        function getUsb(index: Integer): IUsbInterface; virtual;
-        function getVideo(index: Integer): IVideoInterface; virtual;
-        function getComponent(index: Integer): IHardwareComponentInterface; virtual;
-        function toString: string; virtual;
-        function compareTo(hardwareInterface_: IHardwareInterface): Boolean; virtual;
-        function difference(hardwareInterface_: IHardwareInterface): TABHashtable<TObject, TObject>; virtual;
-  end;
-
-implementation
-uses
-  BasicArrayListD, StdUtil, StringMaker, CommonSeps;
+  type, extends(HardwareInterface) :: WindowsHardware
+    class(BasicArrayList), pointer :: f_componentInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_videoInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_hardDriveControllerInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_cpuInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_usbInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_ethernetInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_multimediaInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_fireWireInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_bridgeInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_hardDriveInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_macInterfaceVector => null()
+    class(BasicArrayList), pointer :: f_monitorInterfaceVector => null()
+    character(len=:), allocatable :: f_NAME
+    integer(4) :: f_MINHARDWARE = 0
+    class(ComponentFactory), pointer :: f_componentFactory => null()
+  contains
+    procedure :: jm_getComponentType_1 => WindowsHardware_jm_getComponentType_1
+    procedure :: jm_getMultimedia_1 => WindowsHardware_jm_getMultimedia_1
+    procedure :: jm_getBridge_1 => WindowsHardware_jm_getBridge_1
+    procedure :: jm_getCpu_1 => WindowsHardware_jm_getCpu_1
+    procedure :: jm_getEthernet_1 => WindowsHardware_jm_getEthernet_1
+    procedure :: jm_getFireWire_1 => WindowsHardware_jm_getFireWire_1
+    procedure :: jm_getHardDriveController_1 => WindowsHardware_jm_getHardDriveController_1
+    procedure :: jm_getHardDrive_1 => WindowsHardware_jm_getHardDrive_1
+    procedure :: jm_getMachineAccessControlAddress_1 => WindowsHardware_jm_getMachineAccessControlAddress_1
+    procedure :: jm_getMonitor_1 => WindowsHardware_jm_getMonitor_1
+    procedure :: jm_getUsb_1 => WindowsHardware_jm_getUsb_1
+    procedure :: jm_getVideo_1 => WindowsHardware_jm_getVideo_1
+    procedure :: jm_getComponent_1 => WindowsHardware_jm_getComponent_1
+    procedure :: jm_toString_0 => WindowsHardware_jm_toString_0
+    procedure :: jm_compareTo_1 => WindowsHardware_jm_compareTo_1
+    procedure :: jm_difference_1 => WindowsHardware_jm_difference_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TWindowsHardware.InitFields;
-begin
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  Self.NAME := 'Windows Hardware Profile';
-  Self.MINHARDWARE := 0;
-  Self.componentFactory := TComponentFactory.getInstance();
-end;
+  function WindowsHardware_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(WindowsHardware), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (WindowsHardware)
+      jresult => object
+    end select
+  end function
 
-function TWindowsHardware.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function WindowsHardware_jnew_0() result(this)
+    class(WindowsHardware), pointer :: this
+    allocate(this)
+    this%jclass = 'WindowsHardware'
+    this%f_NAME = ''
     
-
-constructor TWindowsHardware.Create;
-begin
-    inherited Create;
-    InitFields;
-        try
-            Self.componentInterfaceVector := TBasicArrayListD.Create();
-            Self.videoInterfaceVector := TBasicArrayListD.Create();
-            Self.hardDriveControllerInterfaceVector := TBasicArrayListD.Create();
-            Self.cpuInterfaceVector := TBasicArrayListD.Create();
-            Self.usbInterfaceVector := TBasicArrayListD.Create();
-            Self.ethernetInterfaceVector := TBasicArrayListD.Create();
-            Self.multimediaInterfaceVector := TBasicArrayListD.Create();
-            Self.fireWireInterfaceVector := TBasicArrayListD.Create();
-            Self.bridgeInterfaceVector := TBasicArrayListD.Create();
-            Self.hardDriveInterfaceVector := TBasicArrayListD.Create();
-            Self.macInterfaceVector := TBasicArrayListD.Create();
-            Self.monitorInterfaceVector := TBasicArrayListD.Create();
-            if (Self.componentInterfaceVector.size()) < (Self.MINHARDWARE) then begin
-                raise SysUtils.Exception.Create('Not Enough Data For A Valid License On Windows');
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            raise e;
-            end;
-        end;
-end;
     
-
-function TWindowsHardware.getComponentType(component: string): string;
-begin
-        if ((Pos(TJava.ToString(Self.componentFactory.ETHERNET.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.ETHERNET.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.BRIDGE.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.BRIDGE.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.IDE.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.IDE.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.MULTIMEDIA.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.MULTIMEDIA.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.SCSI.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.SCSI.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.USB.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.USB.toString());
-        end else if ((Pos(TJava.ToString(Self.componentFactory.VGA.toString()), component) - 1)) >= (0) then begin
-            Exit(Self.componentFactory.VGA.toString());
-        end else begin
-            Exit(nil);
-        end;
-end;
     
-
-function TWindowsHardware.getMultimedia(index: Integer): IMediaInterface;
-begin
-        Exit((TJava.ToObject(Self.multimediaInterfaceVector.get(index)) as IMediaInterface));
-end;
     
-
-function TWindowsHardware.getBridge(index: Integer): IBridgeInterface;
-begin
-        Exit((TJava.ToObject(Self.bridgeInterfaceVector.get(index)) as IBridgeInterface));
-end;
     
-
-function TWindowsHardware.getCpu(index: Integer): ICpuInterface;
-begin
-        Exit((TJava.ToObject(Self.cpuInterfaceVector.get(index)) as ICpuInterface));
-end;
     
-
-function TWindowsHardware.getEthernet(index: Integer): IEthernetInterface;
-begin
-        Exit((TJava.ToObject(Self.ethernetInterfaceVector.get(index)) as IEthernetInterface));
-end;
     
-
-function TWindowsHardware.getFireWire(index: Integer): IFireWireInterface;
-begin
-        Exit((TJava.ToObject(Self.fireWireInterfaceVector.get(index)) as IFireWireInterface));
-end;
     
-
-function TWindowsHardware.getHardDriveController(index: Integer): IHardDriveControllerInterface;
-begin
-        Exit((TJava.ToObject(Self.hardDriveControllerInterfaceVector.get(index)) as IHardDriveControllerInterface));
-end;
     
-
-function TWindowsHardware.getHardDrive(index: Integer): IHardDriveInterface;
-begin
-        Exit((TJava.ToObject(Self.hardDriveInterfaceVector.get(index)) as IHardDriveInterface));
-end;
     
-
-function TWindowsHardware.getMachineAccessControlAddress(index: Integer): IMachineAccessControlAddressInterface;
-begin
-        Exit((TJava.ToObject(Self.macInterfaceVector.get(index)) as IMachineAccessControlAddressInterface));
-end;
     
-
-function TWindowsHardware.getMonitor(index: Integer): IMonitorInterface;
-begin
-        Exit((TJava.ToObject(Self.monitorInterfaceVector.get(index)) as IMonitorInterface));
-end;
     
+    this%f_NAME = 'Windows Hardware Profile'
+    this%f_MINHARDWARE = 0
+    this%f_componentFactory => ComponentFactory_jm_getInstance_0()
+        continue ! try
+            this%f_componentInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_videoInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_hardDriveControllerInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_cpuInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_usbInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_ethernetInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_multimediaInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_fireWireInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_bridgeInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_hardDriveInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_macInterfaceVector => BasicArrayListD_jnew_0()
+            this%f_monitorInterfaceVector => BasicArrayListD_jnew_0()
+            if ((this%f_componentInterfaceVector%jm_size_0() < this%f_MINHARDWARE)) then
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+  end function
 
-function TWindowsHardware.getUsb(index: Integer): IUsbInterface;
-begin
-        Exit((TJava.ToObject(Self.usbInterfaceVector.get(index)) as IUsbInterface));
-end;
-    
+  recursive function WindowsHardware_jm_getComponentType_1(this, j_component) result(jresult)
+    class(WindowsHardware), target :: this
+    character(len=*), intent(in) :: j_component
+    character(len=:), allocatable :: jresult
+        if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_ETHERNET)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_ETHERNET)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_BRIDGE)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_BRIDGE)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_IDE)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_IDE)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_MULTIMEDIA)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_MULTIMEDIA)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_SCSI)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_SCSI)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_USB)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_USB)
+            return
+        else if ((JR_indexOf(j_component, JR_toString(this%f_componentFactory%f_VGA)) >= 0)) then
+            jresult = JR_toString(this%f_componentFactory%f_VGA)
+            return
+        else
+            jresult = null()
+        return
+        end if
+  end function
 
-function TWindowsHardware.getVideo(index: Integer): IVideoInterface;
-begin
-        Exit((TJava.ToObject(Self.videoInterfaceVector.get(index)) as IVideoInterface));
-end;
-    
+  recursive function WindowsHardware_jm_getMultimedia_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(MediaInterface), pointer :: jresult
+        jresult => MediaInterface_jcast(this%f_multimediaInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-function TWindowsHardware.getComponent(index: Integer): IHardwareComponentInterface;
-begin
-        Exit((TJava.ToObject(Self.componentInterfaceVector.get(index)) as IHardwareComponentInterface));
-end;
-    
+  recursive function WindowsHardware_jm_getBridge_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(BridgeInterface), pointer :: jresult
+        jresult => BridgeInterface_jcast(this%f_bridgeInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-function TWindowsHardware.toString: string;
-var
-  hardwareBuffer: TStringMaker;
-  size: Integer;
-  componentInterface: IHardwareComponentInterface;
-  index: Integer;
-begin
-        hardwareBuffer := TStringMaker.Create();
-        size := Self.componentInterfaceVector.size();
-        for index := 0 to size - 1 do begin
-            componentInterface := (TJava.ToObject(Self.componentInterfaceVector.get(index)) as IHardwareComponentInterface);
-            hardwareBuffer.append(TJava.ToString(TJava.ToObject(componentInterface)));
-            hardwareBuffer.append(TCommonSeps.getInstance().NEW_LINE);
-        end;
-        Exit(hardwareBuffer.toString());
-end;
-    
+  recursive function WindowsHardware_jm_getCpu_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(CpuInterface), pointer :: jresult
+        jresult => CpuInterface_jcast(this%f_cpuInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-function TWindowsHardware.compareTo(hardwareInterface_: IHardwareInterface): Boolean;
-begin
-        Exit(True);
-end;
-    
+  recursive function WindowsHardware_jm_getEthernet_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(EthernetInterface), pointer :: jresult
+        jresult => EthernetInterface_jcast(this%f_ethernetInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-function TWindowsHardware.difference(hardwareInterface_: IHardwareInterface): TABHashtable<TObject, TObject>;
-begin
-        Exit(TStdUtil.getInstance().NULL_TABLE);
-end;
+  recursive function WindowsHardware_jm_getFireWire_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(FireWireInterface), pointer :: jresult
+        jresult => FireWireInterface_jcast(this%f_fireWireInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  recursive function WindowsHardware_jm_getHardDriveController_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(HardDriveControllerInterface), pointer :: jresult
+        jresult => HardDriveControllerInterface_jcast(this%f_hardDriveControllerInterfaceVector%jm_get_1(j_index))
+        return
+  end function
 
-end.
+  recursive function WindowsHardware_jm_getHardDrive_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(HardDriveInterface), pointer :: jresult
+        jresult => HardDriveInterface_jcast(this%f_hardDriveInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_getMachineAccessControlAddress_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(MachineAccessControlAddressInterface), pointer :: jresult
+        jresult => MachineAccessControlAddressInterface_jcast(this%f_macInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_getMonitor_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(MonitorInterface), pointer :: jresult
+        jresult => MonitorInterface_jcast(this%f_monitorInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_getUsb_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(UsbInterface), pointer :: jresult
+        jresult => UsbInterface_jcast(this%f_usbInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_getVideo_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(VideoInterface), pointer :: jresult
+        jresult => VideoInterface_jcast(this%f_videoInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_getComponent_1(this, j_index) result(jresult)
+    class(WindowsHardware), target :: this
+    integer(4), value :: j_index
+    class(HardwareComponentInterface), pointer :: jresult
+        jresult => HardwareComponentInterface_jcast(this%f_componentInterfaceVector%jm_get_1(j_index))
+        return
+  end function
+
+  recursive function WindowsHardware_jm_toString_0(this) result(jresult)
+    class(WindowsHardware), target :: this
+    character(len=:), allocatable :: jresult
+    class(StringMaker), pointer :: j_hardwareBuffer
+    integer(4) :: j_size
+    class(HardwareComponentInterface), pointer :: j_componentInterface
+    integer(4) :: j_index
+    class(CommonSeps), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_hardwareBuffer => StringMaker_jnew_0()
+        j_size = this%f_componentInterfaceVector%jm_size_0()
+        j_index = 0
+        do while ((j_index < j_size))
+            j_componentInterface => HardwareComponentInterface_jcast(this%f_componentInterfaceVector%jm_get_1(j_index))
+            jdiscardRef => j_hardwareBuffer%jm_append_1(j_componentInterface%jm_toString_0())
+            jtemp1 => CommonSeps_jm_getInstance_0()
+            jdiscardRef => j_hardwareBuffer%jm_append_1(jtemp1%f_NEW_LINE)
+            j_index = j_index + 1
+        end do
+        jresult = j_hardwareBuffer%jm_toString_0()
+        return
+  end function
+
+  recursive function WindowsHardware_jm_compareTo_1(this, j_hardwareInterface) result(jresult)
+    class(WindowsHardware), target :: this
+    class(HardwareInterface), target, optional :: j_hardwareInterface
+    logical :: jresult
+        jresult = .true.
+        return
+  end function
+
+  recursive function WindowsHardware_jm_difference_1(this, j_hardwareInterface) result(jresult)
+    class(WindowsHardware), target :: this
+    class(HardwareInterface), target, optional :: j_hardwareInterface
+    class(ABHashtable), pointer :: jresult
+    class(StdUtil), pointer :: jtemp2
+        jtemp2 => StdUtil_jm_getInstance_0()
+        jresult => jtemp2%f_NULL_TABLE
+        return
+  end function
+end module WindowsHardware_m
 

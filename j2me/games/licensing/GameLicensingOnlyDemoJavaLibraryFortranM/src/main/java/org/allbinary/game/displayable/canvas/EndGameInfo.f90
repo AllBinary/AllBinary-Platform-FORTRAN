@@ -76,6 +76,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_gameInfo%jm_isLastLevel_0()) then
             call this%jm_setWinStr_1(this%f_TEASER_DEMO_GAME_END_LAST_LEVEL)
             call this%jm_setGameOverStr_1(this%f_TEASER_DEMO_GAME_END_LAST_LEVEL)

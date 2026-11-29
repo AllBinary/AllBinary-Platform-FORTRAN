@@ -1,176 +1,229 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.transform
+module TransformFactory_m
+  use JR_m
+  use HashMap_m
+  use TransformInfoEntity_m
+  use TransformInfoEntityBuilder_m
+  use LogUtil_m
+  use StringMaker_m
+  use AbeClientInformationInterface_m
+  use TransformInfoData_m
+  use TransformInfoHttpFactory_m
+  use TransformInfoHttpInterface_m
+  use TransformInfoInterface_m
+  use TransformInfoObjectFactory_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use TransformInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.transform
-unit TransformFactory;
+  type, extends(JObject) :: TransformFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+  contains
+    procedure :: jm_getInstance_3 => TransformFactory_jm_getInstance_3
+    procedure :: jm_getInstance_3b => TransformFactory_jm_getInstance_3b
+    procedure :: jm_getInstance_2 => TransformFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(TransformFactory), pointer, save :: TransformFactory_jcell_instance => null()
+  logical, save :: TransformFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, AbeClientInformationInterface, TransformInfoInterface, CommonStrings, TransformInterface;
+  function TransformFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TransformFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TransformFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTransformFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    class var instance: TTransformFactory;
-    procedure InitFields;
-        class function getInstance: TTransformFactory; overload; static;
-        constructor Create;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; viewName: string; ownerTransformInfoInterface: ITransformInfoInterface): ITransformInterface; overload; virtual;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): ITransformInterface; overload; virtual;
-        function getInstance(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface): ITransformInterface; overload; virtual;
-  end;
+  function TransformFactory_jstatic_instance() result(jresult)
+    class(TransformFactory), pointer :: jresult
+    if (.not. TransformFactory_jset_instance) then
+      TransformFactory_jset_instance = .true.
+      TransformFactory_jcell_instance => TransformFactory_jnew_0()
+    end if
+    jresult => TransformFactory_jcell_instance
+  end function
 
-implementation
-uses
-  TransformInfoEntity, TransformInfoEntityBuilder, StringMaker, TransformInfoData, TransformInfoHttpFactory, TransformInfoHttpInterface, TransformInfoObjectFactory;
+  subroutine TransformFactory_jsetstatic_instance(jvalue)
+    class(TransformFactory), target, optional :: jvalue
+    TransformFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      TransformFactory_jcell_instance => jvalue
+    else
+      TransformFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function TransformFactory_jnew_0() result(this)
+    class(TransformFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TransformFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function TransformFactory_jm_getInstance_0() result(jresult)
+    class(TransformFactory), pointer :: jresult
+        jresult => TransformFactory_jstatic_instance()
+        return
+  end function
 
-procedure TTransformFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-end;
-    
+  recursive function TransformFactory_jm_getInstance_3(this, j_abeClientInformation, j_viewName, j_ownerTransformInfoInterface) result(jresult)
+    class(TransformFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    character(len=*), intent(in) :: j_viewName
+    class(TransformInfoInterface), target, optional :: j_ownerTransformInfoInterface
+    class(TransformInterface), pointer :: jresult
+    class(TransformInfoHttpInterface), pointer :: j_ownerTransformInfoHttpInterface
+    class(TransformInfoEntity), pointer :: j_transformInfoEntity
+    class(TransformInfoInterface), pointer :: j_transformInfoInterface
+    class(JObject), pointer :: j_anyType
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(TransformInfoObjectFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N73402 => LogConfigTypes_jstatic_LOGGING())
+            jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N73402%jm_contains_1(jtemp1%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Creating Transform: ' // j_viewName), this, this%f_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            j_ownerTransformInfoHttpInterface => TransformInfoHttpInterface_jcast(j_ownerTransformInfoInterface)
+            j_transformInfoEntity => TransformInfoEntityBuilder_jm_getInstance_0()
+            j_transformInfoInterface => j_transformInfoEntity%jm_get_3(j_viewName, j_ownerTransformInfoHttpInterface%jm_getPropertiesHashMap_0(), j_ownerTransformInfoHttpInterface%jm_getPageContext_0())
+            if ((.not. associated(j_transformInfoInterface))) then
+                error stop JR_toString(JR_newJObject('Exception'))
+            end if
+            call j_transformInfoInterface%jm_setChild_0()
+            jtemp2 => TransformInfoObjectFactory_jm_getInstance_0()
+            j_anyType => jtemp2%jm_getInstance_2(j_abeClientInformation, j_transformInfoInterface)
+            associate (jstatic_N73865 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N73865%jm_contains_1(jtemp3%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Created Transform: ' // j_viewName), this, this%f_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            jresult => TransformInterface_jcast(j_anyType)
+            return
+  end function
 
-class function TTransformFactory.getInstance: TTransformFactory;
-begin
-        Exit(TTransformFactory.instance);
-end;
-    
+  recursive function TransformFactory_jm_getInstance_3b(this, j_abeClientInformation, j_propertiesHashMap, j_pageContext) result(jresult)
+    class(TransformFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(HashMap), target, optional :: j_propertiesHashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(TransformInterface), pointer :: jresult
+    class(TransformInfoData), pointer :: j_transformInfoData
+    class(TransformInfoEntity), pointer :: j_transformInfoEntity
+    class(TransformInfoInterface), pointer :: j_transformInfoInterface
+    class(JObject), pointer :: j_anyType
+    class(StringMaker), pointer :: j_stringBuffer
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(TransformInfoObjectFactory), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(TransformInfoData), pointer :: jtemp9
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_transformInfoData => TransformInfoData_jm_getInstance_0()
+            associate (jstatic_N74382 => LogConfigTypes_jstatic_LOGGING())
+            jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N74382%jm_contains_1(jtemp5%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Creating Transform: ' // j_propertiesHashMap%jm_get_1(j_transformInfoData%f_NAME)), this, this%f_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            j_transformInfoEntity => TransformInfoEntityBuilder_jm_getInstance_0()
+            j_transformInfoInterface => j_transformInfoEntity%jm_get_3(JR_toString(j_propertiesHashMap%jm_get_1(j_transformInfoData%f_NAME)), j_propertiesHashMap, j_pageContext)
+            if (associated(j_transformInfoInterface)) then
+                call j_transformInfoInterface%jm_override_1(j_propertiesHashMap)
+            else
+                j_transformInfoInterface => TransformInfoInterface_jcast(TransformInfoHttpFactory_jm_getInstance_2(j_propertiesHashMap, j_pageContext))
+            end if
+            jtemp6 => TransformInfoObjectFactory_jm_getInstance_0()
+            j_anyType => jtemp6%jm_getInstance_2(j_abeClientInformation, j_transformInfoInterface)
+            associate (jstatic_N74901 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N74901%jm_contains_1(jtemp7%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Created Transform: ' // j_propertiesHashMap%jm_get_1(j_transformInfoData%f_NAME)), this, this%f_commonStrings%f_GET_INSTANCE)
+            end if
+            end associate
+            jresult => TransformInterface_jcast(j_anyType)
+            return
+  end function
 
-constructor TTransformFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TTransformFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; viewName: string; ownerTransformInfoInterface: ITransformInfoInterface): ITransformInterface;
-var
-  ownerTransformInfoHttpInterface: ITransformInfoHttpInterface;
-  transformInfoEntity_: TTransformInfoEntity;
-  transformInfoInterface_: ITransformInfoInterface;
-  anyType: TObject;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Creating Transform: ' + viewName, TJava.Box(Self), Self.commonStrings.GET_INSTANCE);
-            end;
-            ownerTransformInfoHttpInterface := (TJava.ToObject(ownerTransformInfoInterface) as ITransformInfoHttpInterface);
-            transformInfoEntity_ := TTransformInfoEntityBuilder.getInstance();
-            transformInfoInterface_ := transformInfoEntity_.get(viewName, ownerTransformInfoHttpInterface.getPropertiesHashMap(), ownerTransformInfoHttpInterface.getPageContext());
-            if (transformInfoInterface_) = (nil) then begin
-                raise SysUtils.Exception.Create('No Such View In DB: ' + viewName);
-            end;
-            transformInfoInterface_.setChild();
-            anyType := TJava.Box(TTransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_));
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Created Transform: ' + viewName, TJava.Box(Self), Self.commonStrings.GET_INSTANCE);
-            end;
-            Exit((TJava.ToObject(anyType) as ITransformInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-    
-
-// throws Exception
-function TTransformFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; propertiesHashMap: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): ITransformInterface;
-var
-  transformInfoData_: TTransformInfoData;
-  transformInfoEntity_: TTransformInfoEntity;
-  transformInfoInterface_: ITransformInfoInterface;
-  anyType: TObject;
-  stringBuffer: TStringMaker;
-begin
-        try
-            transformInfoData_ := TTransformInfoData.getInstance();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Creating Transform: ' + TJava.ToString(propertiesHashMap.get(TJava.Box(transformInfoData_.NAME))), TJava.Box(Self), Self.commonStrings.GET_INSTANCE);
-            end;
-            transformInfoEntity_ := TTransformInfoEntityBuilder.getInstance();
-            transformInfoInterface_ := transformInfoEntity_.get(TJava.UnboxString(TJava.ToObject(propertiesHashMap.get(TJava.Box(transformInfoData_.NAME)))), propertiesHashMap, pageContext_);
-            if (transformInfoInterface_) <> (nil) then begin
-                transformInfoInterface_.override_(propertiesHashMap);
-            end else begin
-                transformInfoInterface_ := (TJava.ToObject(TTransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext_)) as ITransformInfoInterface);
-            end;
-            anyType := TJava.Box(TTransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_));
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Created Transform: ' + TJava.ToString(propertiesHashMap.get(TJava.Box(transformInfoData_.NAME))), TJava.Box(Self), Self.commonStrings.GET_INSTANCE);
-            end;
-            Exit((TJava.ToObject(anyType) as ITransformInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Failed To Get Instance: ');
-                stringBuffer.append(TJava.UnboxString(TJava.ToObject(propertiesHashMap.get(TJava.Box(TTransformInfoData.getInstance().NAME)))));
-                stringBuffer.append('->TransformFactory');
-                Self.logUtil.put(stringBuffer.toString(), TJava.Box(Self), Self.commonStrings.GET_INSTANCE, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-    
-
-// throws Exception
-function TTransformFactory.getInstance(abeClientInformation: IAbeClientInformationInterface; transformInfoInterface_: ITransformInfoInterface): ITransformInterface;
-var
-  anyType: TObject;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Creating Transform: ' + transformInfoInterface_.getName(), TJava.Box(Self), 'getInstance(TransformInfoInterface)');
-            end;
-            anyType := TJava.Box(TTransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface_));
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY) then begin
-                Self.logUtil.putF('Created Transform: ' + transformInfoInterface_.getName(), TJava.Box(Self), 'getInstance(TransformInfoInterface)');
-            end;
-            Exit((TJava.ToObject(anyType) as ITransformInterface));
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'getInstance(TransformInfoInterface)', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTransformFactory.instance := TTransformFactory.Create();
-  {AB:END}
-
-end.
+  recursive function TransformFactory_jm_getInstance_2(this, j_abeClientInformation, j_transformInfoInterface) result(jresult)
+    class(TransformFactory), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(TransformInfoInterface), target, optional :: j_transformInfoInterface
+    class(TransformInterface), pointer :: jresult
+    class(JObject), pointer :: j_anyType
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(TransformInfoObjectFactory), pointer :: jtemp11
+    class(LogConfigTypeFactory), pointer :: jtemp12
+    class(LogConfigTypeFactory), pointer :: jtemp13
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N75562 => LogConfigTypes_jstatic_LOGGING())
+            jtemp10 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75562%jm_contains_1(jtemp10%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Creating Transform: ' // j_transformInfoInterface%jm_getName_0()), this, 'getInstance(TransformInfoInterface)')
+            end if
+            end associate
+            jtemp11 => TransformInfoObjectFactory_jm_getInstance_0()
+            j_anyType => jtemp11%jm_getInstance_2(j_abeClientInformation, j_transformInfoInterface)
+            associate (jstatic_N75759 => LogConfigTypes_jstatic_LOGGING())
+            jtemp12 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75759%jm_contains_1(jtemp12%f_TAGHELPERFACTORY)) then
+                call this%f_logUtil%jm_putF_3(('Created Transform: ' // j_transformInfoInterface%jm_getName_0()), this, 'getInstance(TransformInfoInterface)')
+            end if
+            end associate
+            jresult => TransformInterface_jcast(j_anyType)
+            return
+  end function
+end module TransformFactory_m
 

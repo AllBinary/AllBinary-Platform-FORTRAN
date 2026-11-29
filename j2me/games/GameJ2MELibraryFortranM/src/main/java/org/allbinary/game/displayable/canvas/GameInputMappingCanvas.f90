@@ -14,6 +14,9 @@
 ! package org.allbinary.game.displayable.canvas
 module GameInputMappingCanvas_m
   use JR_m
+  use Command_m
+  use CommandListener_m
+  use Graphics_m
   use GameCommandsFactory_m
   use GameKey_m
   use GameKeyFactory_m
@@ -35,6 +38,7 @@ module GameInputMappingCanvas_m
   use Integer_m
   use GameCommandCanvas_m
   use GameInputMappingInstructionsCanvas_m
+  use InputToGameKeyMapping_m
   implicit none
 
   type, extends(GameCommandCanvas) :: GameInputMappingCanvas
@@ -69,7 +73,7 @@ module GameInputMappingCanvas_m
   type, extends(InputMappingInterface) :: GameInputMappingCanvas_jas_InputMappingInterface
     class(GameInputMappingCanvas), pointer :: jtarget => null()
   contains
-    procedure :: jm_processInputMapping_2 => GameInputMappingCanvas_jas_InputMappingInterface_jm_processInputMapping_2
+    procedure :: jm_processInputMapping_2 => GameInputMappingCanvas_jas_InputMappingInterface_jm_pr_ec906068
   end type
 
   character(len=:), allocatable, save :: GameInputMappingCanvas_jcell_NAME
@@ -89,6 +93,8 @@ contains
     select type (object)
     class is (GameInputMappingCanvas)
       jresult => object
+    class is (GameInputMappingCanvas_jas_InputMappingInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -100,7 +106,7 @@ contains
     jresult%jtarget => object
   end function
 
-  recursive subroutine GameInputMappingCanvas_jas_InputMappingInterface_jm_processInputMapping_2(this, j_gameKey, j_input)
+  recursive subroutine GameInputMappingCanvas_jas_InputMappingInterface_jm_pr_ec906068(this, j_gameKey, j_input)
     class(GameInputMappingCanvas_jas_InputMappingInterface), target :: this
     class(GameKey), target, optional :: j_gameKey
     class(Input), target, optional :: j_input
@@ -180,6 +186,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameInputMappingCanvas'
     
@@ -215,6 +222,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%GameCommandCanvas%jm_close_0()
         call this%f_paintable%jm_process_0()
         this%f_selectedGameKey => this%f_NONE
@@ -233,6 +241,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         jtemp6 => GameCommandsFactory_jm_getInstance_0()
         call this%jm_addCommand_1(jtemp6%f_CLOSE_AND_SHOW_GAME_CANVAS)
@@ -251,6 +260,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyPressedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -264,6 +274,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyReleasedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -277,6 +288,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_keyRepeatedByDevice_2(j_keyCode, 0)
   end subroutine
 
@@ -291,6 +303,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_addGameKey_2(j_keyCode, .false.)
         call this%GameCommandCanvas%jm_keyPressedByDevice_2(j_keyCode, 0)
   end subroutine
@@ -311,6 +324,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jtemp9 => StringMaker_jnew_0()
             jtemp8 => jtemp9%jm_append_1('Raw Device Key Code: ')
@@ -333,11 +347,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Start Passed GameKey: ')
-        jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(j_gameKey))
         jdiscardRef => j_stringBuffer%jm_append_1(' Input: ')
-        jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(j_input))
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, this%f_commonStrings%f_PROCESS)
         if ((.not. JR_same(this%f_selectedGameKey, this%f_NONE))) then
             call this%jm_gameActionCrud_2(j_gameKey, j_input)
@@ -359,9 +374,10 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp12 => StringMaker_jnew_0()
         jtemp11 => jtemp12%jm_append_1('Selected GameKey: ')
-        jtemp10 => jtemp11%jm_append_1(JR_toString(this%f_stringUtil))
+        jtemp10 => jtemp11%jm_append_1(this%f_stringUtil%jm_toString_1(j_gameKey))
         call this%f_logUtil%jm_putF_3(jtemp10%jm_toString_0(), this, 'setSelectedAction')
         this%f_selectedGameKey => j_gameKey
         this%f_selectedInput => this%f_NONE
@@ -387,11 +403,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('Start GameKey: ')
-        jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedGameKey))
         jdiscardRef => j_stringBuffer%jm_append_1(' Input: ')
-        jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedInput))
         call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'gameActionCrud')
         if (JR_same(this%f_selectedInput, this%f_NONE)) then
             jtemp13 => this%f_inputMapping%jm_getInputMapping_0()
@@ -400,7 +417,7 @@ contains
             if (j_isInputAlreadyMappedToSelectedAction) then
                 jtemp16 => StringMaker_jnew_0()
                 jtemp15 => jtemp16%jm_append_1('Already Mapped Input: ')
-                jtemp14 => jtemp15%jm_append_1(JR_toString(this%f_stringUtil))
+                jtemp14 => jtemp15%jm_append_1(this%f_stringUtil%jm_toString_1(j_input))
                 call this%f_logUtil%jm_putF_3(jtemp14%jm_toString_0(), this, 'gameActionCrud')
                 this%f_selectedInput => j_input
                 call this%f_helpPaintable%jm_update_2(this%f_selectedGameKey, this%f_selectedInput)
@@ -424,6 +441,7 @@ contains
     class(StringMaker), pointer :: j_stringBuffer
     class(InputToGameKeyMapping), pointer :: jtemp17
     class(InputToGameKeyMapping), pointer :: jtemp18
+    logical :: jsc_N79431
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -431,16 +449,21 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'addNewMapping'
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, j_METHOD_NAME)
         jtemp17 => this%f_inputMapping%jm_getInputMapping_0()
         j_isInputAlreadyMapped = jtemp17%jm_isMapped_1(j_input)
-        if (((.not. j_isInputAlreadyMapped) .and. (.not. this%f_inputMapping%jm_isSystemInput_1(j_input)))) then
+        jsc_N79431 = (.not. j_isInputAlreadyMapped)
+        if (jsc_N79431) then
+            jsc_N79431 = (.not. this%f_inputMapping%jm_isSystemInput_1(j_input))
+        end if
+        if (jsc_N79431) then
             j_stringBuffer => StringMaker_jnew_0()
             jdiscardRef => j_stringBuffer%jm_append_1('Add Key Mapping : GameKey: ')
-            jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedGameKey))
             jdiscardRef => j_stringBuffer%jm_append_1(' Input: ')
-            jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedInput))
             call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_METHOD_NAME)
             jtemp18 => this%f_inputMapping%jm_getInputMapping_0()
             call jtemp18%jm_add_2(this%f_selectedGameKey, j_input)
@@ -466,6 +489,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_METHOD_NAME = 'deleteCurrentMapping'
         jtemp19 => this%f_inputMapping%jm_getInputMapping_0()
         j_list => jtemp19%jm_getMappedInput_1(this%f_selectedGameKey)
@@ -473,9 +497,9 @@ contains
             j_stringBuffer => StringMaker_jnew_0()
             jdiscardRef => j_stringBuffer%jm_append_1('Start GameKey: ')
             jdiscardRef => j_stringBuffer%jm_append_1('Remove Key Mapping: GameKey: ')
-            jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedGameKey))
             jdiscardRef => j_stringBuffer%jm_append_1(' Input: ')
-            jdiscardRef => j_stringBuffer%jm_append_1(JR_toString(this%f_stringUtil))
+            jdiscardRef => j_stringBuffer%jm_append_1(this%f_stringUtil%jm_toString_1(this%f_selectedInput))
             call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, j_METHOD_NAME)
             jtemp20 => this%f_inputMapping%jm_getInputMapping_0()
             call jtemp20%jm_remove_2(this%f_selectedGameKey, this%f_selectedInput)
@@ -495,6 +519,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_inputMapping%jm_setDefault_1(this%f_abeClientInformation)
         call this%f_helpPaintable%jm_update_2(this%f_NONE, this%f_NONE)
         call this%f_repaintBehavior%jm_onChangeRepaint_1(this)
@@ -509,14 +534,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_inputMapping%jm_update_1(this%f_abeClientInformation)
         call this%f_helpPaintable%jm_update_2(this%f_selectedGameKey, this%f_selectedInput)
         call this%f_repaintBehavior%jm_onChangeRepaint_1(this)
   end subroutine
 
-  recursive subroutine GameInputMappingCanvas_jm_paint_1(this, j_graphics)
+  recursive subroutine GameInputMappingCanvas_jm_paint_1(this, j_g)
     class(GameInputMappingCanvas), target :: this
-    class(Graphics), target, optional :: j_graphics
+    class(Graphics), target, optional :: j_g
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -524,10 +550,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%f_colorFillPaintable%jm_paint_1(j_graphics)
-        call this%f_helpPaintable%jm_paint_1(j_graphics)
-        call this%f_paintable%jm_paint_1(j_graphics)
-        call this%GameCommandCanvas%jm_paint_1(j_graphics)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_colorFillPaintable%jm_paint_1(j_g)
+        call this%f_helpPaintable%jm_paint_1(j_g)
+        call this%f_paintable%jm_paint_1(j_g)
+        call this%GameCommandCanvas%jm_paint_1(j_g)
   end subroutine
 end module GameInputMappingCanvas_m
 

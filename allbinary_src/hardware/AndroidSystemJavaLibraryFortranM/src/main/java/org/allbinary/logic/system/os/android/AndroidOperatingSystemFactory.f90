@@ -1,105 +1,120 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.system.os.android
+module AndroidOperatingSystemFactory_m
+  use JR_m
+  use TsUtil_m
+  use LogUtil_m
+  use GenericOperatingSystem_m
+  use NoOperatingSystem_m
+  use OperatingSystems_m
+  use SystemProperties_m
+  use CommonStrings_m
+  use AndroidOS_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.system.os.android
-unit AndroidOperatingSystemFactory;
+  type, extends(JObject) :: AndroidOperatingSystemFactory
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(TsUtil), pointer :: f_tsUtil => null()
+  contains
+    procedure :: jm_getOperatingSystemInstance_0 => AndroidOperatingSystemFactory_jm_getOperatingSystemInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(AndroidOperatingSystemFactory), pointer, save :: AndroidOperatingSystemFactory_jcell_instance => null()
+  logical, save :: AndroidOperatingSystemFactory_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TsUtil, LogUtil, GenericOperatingSystem;
+  function AndroidOperatingSystemFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AndroidOperatingSystemFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AndroidOperatingSystemFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TAndroidOperatingSystemFactory = class(TObject)
-  public
-    logUtil: TLogUtil;
-    tsUtil: TTsUtil;
-    class var instance: TAndroidOperatingSystemFactory;
-    procedure InitFields;
-        class function getInstance: TAndroidOperatingSystemFactory; static;
-        constructor Create;
-        function getOperatingSystemInstance: TGenericOperatingSystem; virtual;
-  end;
+  function AndroidOperatingSystemFactory_jstatic_instance() result(jresult)
+    class(AndroidOperatingSystemFactory), pointer :: jresult
+    if (.not. AndroidOperatingSystemFactory_jset_instance) then
+      AndroidOperatingSystemFactory_jset_instance = .true.
+      AndroidOperatingSystemFactory_jcell_instance => AndroidOperatingSystemFactory_jnew_0()
+    end if
+    jresult => AndroidOperatingSystemFactory_jcell_instance
+  end function
 
-implementation
-uses
-  AndroidOS, NoOperatingSystem, OperatingSystems, SystemProperties, CommonStrings;
+  subroutine AndroidOperatingSystemFactory_jsetstatic_instance(jvalue)
+    class(AndroidOperatingSystemFactory), target, optional :: jvalue
+    AndroidOperatingSystemFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      AndroidOperatingSystemFactory_jcell_instance => jvalue
+    else
+      AndroidOperatingSystemFactory_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function AndroidOperatingSystemFactory_jnew_0() result(this)
+    class(AndroidOperatingSystemFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'AndroidOperatingSystemFactory'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_tsUtil => TsUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function AndroidOperatingSystemFactory_jm_getInstance_0() result(jresult)
+    class(AndroidOperatingSystemFactory), pointer :: jresult
+        jresult => AndroidOperatingSystemFactory_jstatic_instance()
+        return
+  end function
 
-procedure TAndroidOperatingSystemFactory.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.tsUtil := TTsUtil.getInstance();
-end;
-    
-
-class function TAndroidOperatingSystemFactory.getInstance: TAndroidOperatingSystemFactory;
-begin
-        Exit(TAndroidOperatingSystemFactory.instance);
-end;
-    
-
-constructor TAndroidOperatingSystemFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TAndroidOperatingSystemFactory.getOperatingSystemInstance: TGenericOperatingSystem;
-var
-  GenericOperatingSystem: TGenericOperatingSystem;
-  systemProperties_: TSystemProperties;
-  osName: string;
-  commonStrings_: TCommonStrings;
-begin
-        try
-            
-            systemProperties_ := TSystemProperties.getInstance();
-            osName := systemProperties_.getName();
-            if (Self.tsUtil.compareTo(osName, TOperatingSystems.getInstance().ANDROID)) = (0) then begin
-                GenericOperatingSystem := TAndroidOS.Create();
-            end else begin
-                if TOperatingSystems.getInstance().isUnknownSpecificOSAllowed() then begin
-                    GenericOperatingSystem := TAndroidOS.Create();
-                end else begin
-                    raise SysUtils.Exception.Create('Specific Android OS Not Supported: ' + osName);
-                end;
-            end;
-            Exit(GenericOperatingSystem);
-        except
-            on e: SysUtils.Exception do begin
-            commonStrings_ := TCommonStrings.getInstance();
-            Self.logUtil.put('Failed to get OperatingSystem returning NoOperatingSystem', TJava.Box(Self), commonStrings_.GET_INSTANCE, TJava.Box(e));
-            Exit(TNoOperatingSystem.NO_OPERATING_SYSTEM);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAndroidOperatingSystemFactory.instance := TAndroidOperatingSystemFactory.Create();
-  {AB:END}
-
-end.
+  recursive function AndroidOperatingSystemFactory_jm_getOperatingSystemInstance_0(this) result(jresult)
+    class(AndroidOperatingSystemFactory), target :: this
+    class(GenericOperatingSystem), pointer :: jresult
+    class(GenericOperatingSystem), pointer :: j_GenericOperatingSystem
+    class(SystemProperties), pointer :: j_systemProperties
+    character(len=:), allocatable :: j_osName
+    class(CommonStrings), pointer :: j_commonStrings
+    class(OperatingSystems), pointer :: jtemp1
+    class(OperatingSystems), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            continue
+            j_systemProperties => SystemProperties_jm_getInstance_0()
+            j_osName = j_systemProperties%jm_getName_0()
+            jtemp1 => OperatingSystems_jm_getInstance_0()
+            if ((this%f_tsUtil%jm_compareTo_2(j_osName, jtemp1%f_ANDROID) == 0)) then
+                j_GenericOperatingSystem => AndroidOS_jnew_0()
+            else
+                jtemp2 => OperatingSystems_jm_getInstance_0()
+                if (jtemp2%jm_isUnknownSpecificOSAllowed_0()) then
+                    j_GenericOperatingSystem => AndroidOS_jnew_0()
+                else
+                    error stop JR_toString(JR_newJObject('Exception'))
+                end if
+            end if
+            jresult => j_GenericOperatingSystem
+            return
+  end function
+end module AndroidOperatingSystemFactory_m
 

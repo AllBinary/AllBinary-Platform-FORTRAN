@@ -72,6 +72,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         j_logUtil => LogUtil_jm_getInstance_0()
         j_highScoresCanvas => this%f_highScoresCanvas

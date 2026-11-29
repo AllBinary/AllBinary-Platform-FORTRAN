@@ -15,6 +15,7 @@
 module ImageFactory_m
   use JR_m
   use InputStream_m
+  use Image_m
   use MIDPUtil_m
   implicit none
 

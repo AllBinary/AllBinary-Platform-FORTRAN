@@ -19,6 +19,7 @@ module ArtificialIntelligenceLayerProcessor_m
   use LayerProcessor_m
   use ArtificialIntelligenceLayerManager_m
   use ArtificialIntelligenceCompositeInterface_m
+  use ArtificialIntelligenceInterface_m
   implicit none
 
   type, extends(LayerProcessor) :: ArtificialIntelligenceLayerProcessor
@@ -62,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_artificialIntelligenceCompositeInterface => ArtificialIntelligenceCompositeInterface_jcast(j_layerInterface)
         jtemp1 => j_artificialIntelligenceCompositeInterface%jm_getArtificialIntelligenceInterface_0()
         call jtemp1%jm_processAI_1(j_allBinaryLayerManager)

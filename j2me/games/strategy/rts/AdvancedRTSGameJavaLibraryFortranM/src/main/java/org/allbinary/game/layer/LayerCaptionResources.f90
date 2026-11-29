@@ -1,67 +1,73 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2002 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.game.layer
-unit LayerCaptionResources;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2002 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.game.layer
+module LayerCaptionResources_m
+  use JR_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: LayerCaptionResources
+    character(len=:), allocatable :: f_RESOURCE
+  end type
 
-interface
+  class(LayerCaptionResources), pointer, save :: LayerCaptionResources_jcell_instance => null()
+  logical, save :: LayerCaptionResources_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+contains
 
-type
-  {AB:TYPES}
-  TLayerCaptionResources = class(TObject)
-  public
-    RESOURCE: string;
-    class var instance: TLayerCaptionResources;
-    procedure InitFields;
-        class function getInstance: TLayerCaptionResources; static;
-        constructor Create;
-  end;
+  function LayerCaptionResources_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(LayerCaptionResources), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (LayerCaptionResources)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function LayerCaptionResources_jstatic_instance() result(jresult)
+    class(LayerCaptionResources), pointer :: jresult
+    if (.not. LayerCaptionResources_jset_instance) then
+      LayerCaptionResources_jset_instance = .true.
+      LayerCaptionResources_jcell_instance => LayerCaptionResources_jnew_0()
+    end if
+    jresult => LayerCaptionResources_jcell_instance
+  end function
 
-{AB:CODE}
+  subroutine LayerCaptionResources_jsetstatic_instance(jvalue)
+    class(LayerCaptionResources), target, optional :: jvalue
+    LayerCaptionResources_jset_instance = .true.
+    if (present(jvalue)) then
+      LayerCaptionResources_jcell_instance => jvalue
+    else
+      LayerCaptionResources_jcell_instance => null()
+    end if
+  end subroutine
 
-procedure TLayerCaptionResources.InitFields;
-begin
-  Self.RESOURCE := '/unit_message_bubbled_box.png';
-end;
-    
+  recursive function LayerCaptionResources_jnew_0() result(this)
+    class(LayerCaptionResources), pointer :: this
+    allocate(this)
+    this%jclass = 'LayerCaptionResources'
+    this%f_RESOURCE = ''
+    this%f_RESOURCE = '/unit_message_bubbled_box.png'
+        continue
+  end function
 
-class function TLayerCaptionResources.getInstance: TLayerCaptionResources;
-begin
-        Exit(TLayerCaptionResources.instance);
-end;
-    
-
-constructor TLayerCaptionResources.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TLayerCaptionResources.instance := TLayerCaptionResources.Create();
-  {AB:END}
-
-end.
+  recursive function LayerCaptionResources_jm_getInstance_0() result(jresult)
+    class(LayerCaptionResources), pointer :: jresult
+        jresult => LayerCaptionResources_jstatic_instance()
+        return
+  end function
+end module LayerCaptionResources_m
 

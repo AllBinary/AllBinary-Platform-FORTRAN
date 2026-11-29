@@ -16,6 +16,7 @@ module OpenGLESImage_m
   use JR_m
   use GL_m
   use GL10_m
+  use Image_m
   use NullImage_m
   use PlatformBitmapBase_m
   use PlatformBitmapBaseFactory_m
@@ -64,7 +65,7 @@ contains
     class(OpenGLESImage), pointer :: jresult
     if (.not. OpenGLESImage_jset_NULL_OPENGL_IMAGE) then
       OpenGLESImage_jset_NULL_OPENGL_IMAGE = .true.
-      OpenGLESImage_jcell_NULL_OPENGL_IMAGE => OpenGLESImage_jnew_3(NullImage_jstatic_NULL_IMAGE(), PlatformBitmapBaseFactory_jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory_jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
+      OpenGLESImage_jcell_NULL_OPENGL_IMAGE => OpenGLESImage_jnew_3(NullImage_jstatic_NULL_IMAGE(), PlatformBitmapBaseFactory_jstatic_NULL_PLATFORM_BITMAP_a2948709(), PlatformTextureBaseFactory_jstatic_NULL_PLATFORM_TEXTU_a54eda49())
     end if
     jresult => OpenGLESImage_jcell_NULL_OPENGL_IMAGE
   end function

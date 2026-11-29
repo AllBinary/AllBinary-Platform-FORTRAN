@@ -43,12 +43,12 @@ contains
     class(AllBinaryOrientationSensor), pointer :: jresult
     if (.not. AccelerometerSensorFactory_jset_allBinaryAccelerometerSensor) then
       AccelerometerSensorFactory_jset_allBinaryAccelerometerSensor = .true.
-      AccelerometerSensorFactory_jcell_allBinaryAccelerometerSensor => AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR()
+      AccelerometerSensorFactory_jcell_allBinaryAccelerometerSensor => AllBinaryOrientationSensor_jstatic_NULL_ALLBINARY_ORIE_842009c0()
     end if
     jresult => AccelerometerSensorFactory_jcell_allBinaryAccelerometerSensor
   end function
 
-  subroutine AccelerometerSensorFactory_jsetstatic_allBinaryAccelerometerSensor(jvalue)
+  subroutine AccelerometerSensorFactory_jsetstatic_allBinaryAcceler_d5805fc2(jvalue)
     class(AllBinaryOrientationSensor), target, optional :: jvalue
     AccelerometerSensorFactory_jset_allBinaryAccelerometerSensor = .true.
     if (present(jvalue)) then
@@ -74,7 +74,7 @@ contains
         else if (j_features%jm_isFeature_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)) then
             error stop JR_toString(JR_newJObject('Exception'))
         else if (j_features%jm_isFeature_1(j_sensorFeatureFactory%f_NO_ORIENTATION)) then
-            call AccelerometerSensorFactory_jsetstatic_allBinaryAccelerometerSensor(NoAccelerometerSensor_jnew_0())
+            call AccelerometerSensorFactory_jsetstatic_allBinaryAcceler_d5805fc2(NoAccelerometerSensor_jnew_0())
         else
             error stop JR_toString(JR_newJObject('Exception'))
         end if

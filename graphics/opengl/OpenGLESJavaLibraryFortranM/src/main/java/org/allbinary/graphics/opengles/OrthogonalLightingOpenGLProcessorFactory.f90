@@ -1,71 +1,75 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2025 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot 
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-unit OrthogonalLightingOpenGLProcessorFactory;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2025 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot 
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles
+module OrthogonalLightingOpenGLProcessorFactory_m
+  use JR_m
+  use NullOpenGLProcessorFactory_m
+  use OpenGLProcessor_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(JObject) :: OrthogonalLightingOpenGLProcessorFactory
+    class(OpenGLProcessor), pointer :: f_sceneLightingOrthogonalModeOpenGLProcessor => null()
+    class(OpenGLProcessor), pointer :: f_sceneLightsOrthogonalModeOpenGLProcessor => null()
+  end type
 
-interface
+  class(OrthogonalLightingOpenGLProcessorFactory), pointer, save :: OrthogonalLightingOpenGLProcessorFactory_jcell_instance => null()
+  logical, save :: OrthogonalLightingOpenGLProcessorFactory_jset_instance = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, OpenGLProcessor;
+contains
 
-type
-  {AB:TYPES}
-  TOrthogonalLightingOpenGLProcessorFactory = class(TObject)
-  public
-    sceneLightingOrthogonalModeOpenGLProcessor: TOpenGLProcessor;
-    sceneLightsOrthogonalModeOpenGLProcessor: TOpenGLProcessor;
-    class var instance: TOrthogonalLightingOpenGLProcessorFactory;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TOrthogonalLightingOpenGLProcessorFactory; static;
-  end;
+  function OrthogonalLightingOpenGLProcessorFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OrthogonalLightingOpenGLProcessorFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OrthogonalLightingOpenGLProcessorFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  NullOpenGLProcessorFactory;
+  function OrthogonalLightingOpenGLProcessorFactory_jstatic_instance() result(jresult)
+    class(OrthogonalLightingOpenGLProcessorFactory), pointer :: jresult
+    if (.not. OrthogonalLightingOpenGLProcessorFactory_jset_instance) then
+      OrthogonalLightingOpenGLProcessorFactory_jset_instance = .true.
+      OrthogonalLightingOpenGLProcessorFactory_jcell_instance => OrthogonalLightingOpenGLProcessorFactory_jnew_0()
+    end if
+    jresult => OrthogonalLightingOpenGLProcessorFactory_jcell_instance
+  end function
 
+  subroutine OrthogonalLightingOpenGLProcessorFactory_jsetstatic_instance(jvalue)
+    class(OrthogonalLightingOpenGLProcessorFactory), target, optional :: jvalue
+    OrthogonalLightingOpenGLProcessorFactory_jset_instance = .true.
+    if (present(jvalue)) then
+      OrthogonalLightingOpenGLProcessorFactory_jcell_instance => jvalue
+    else
+      OrthogonalLightingOpenGLProcessorFactory_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  function OrthogonalLightingOpenGLProcessorFactory_jnew_0() result(this)
+    class(OrthogonalLightingOpenGLProcessorFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OrthogonalLightingOpenGLProcessorFactory'
+    this%f_sceneLightingOrthogonalModeOpenGLProcessor => NullOpenGLProcessorFactory_jm_getInstance_0()
+    this%f_sceneLightsOrthogonalModeOpenGLProcessor => NullOpenGLProcessorFactory_jm_getInstance_0()
+  end function
 
-procedure TOrthogonalLightingOpenGLProcessorFactory.InitFields;
-begin
-  Self.sceneLightingOrthogonalModeOpenGLProcessor := TNullOpenGLProcessorFactory.getInstance();
-  Self.sceneLightsOrthogonalModeOpenGLProcessor := TNullOpenGLProcessorFactory.getInstance();
-end;
-
-constructor TOrthogonalLightingOpenGLProcessorFactory.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TOrthogonalLightingOpenGLProcessorFactory.getInstance: TOrthogonalLightingOpenGLProcessorFactory;
-begin
-        Exit(TOrthogonalLightingOpenGLProcessorFactory.instance);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOrthogonalLightingOpenGLProcessorFactory.instance := TOrthogonalLightingOpenGLProcessorFactory.Create();
-  {AB:END}
-
-end.
+  recursive function OrthogonalLightingOpenGLProcessorFactory_jm_getInstance_0() result(jresult)
+    class(OrthogonalLightingOpenGLProcessorFactory), pointer :: jresult
+        jresult => OrthogonalLightingOpenGLProcessorFactory_jstatic_instance()
+        return
+  end function
+end module OrthogonalLightingOpenGLProcessorFactory_m
 

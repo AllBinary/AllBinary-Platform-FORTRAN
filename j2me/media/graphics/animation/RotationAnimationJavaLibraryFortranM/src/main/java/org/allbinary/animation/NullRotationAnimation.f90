@@ -7,6 +7,7 @@ module NullRotationAnimation_m
   use CircularIndexUtil_m
   use RotationAnimation_m
   use AnimationBehavior_m
+  use AngleIncrementInfo_m
   implicit none
 
   type, extends(RotationAnimation) :: NullRotationAnimation

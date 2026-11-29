@@ -1,282 +1,339 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module PaymentGatewayHelper_m
+  use JR_m
+  use HashMap_m
+  use Portion_m
+  use PaymentGatewayInterface_m
+  use PaymentGatewayInterfaceFactory_m
+  use BasicPaymentTypeUtil_m
+  use PaymentGatewayEntityFactory_m
+  use WeblisketSession_m
+  use LogUtil_m
+  use AbSqlTableUtil_m
+  use StringMaker_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use BasicTable_m
+  use PaymentGatewayEntity_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit PaymentGatewayHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Portion, WeblisketSession, LogUtil, BasicTable;
-
-type
-  {AB:TYPES}
-  TPaymentGatewayHelper = class(TBasicTable)
-  public
-    logUtil: TLogUtil;
-    weblisketSession: TWeblisketSession;
-    httpServletRequest: THttpServletRequest;
-    portion: TPortion;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        function insert: string; virtual;
-        function update: string; virtual;
-        function delete_: string; virtual;
-        function drop: string; virtual;
-        function create_: string; virtual;
-        function restore: string; virtual;
-        function backup: string; virtual;
-  end;
-
-implementation
-uses
-  PaymentGatewayInterface, PaymentGatewayInterfaceFactory, BasicPaymentTypeUtil, PaymentGatewayEntityFactory, AbSqlTableUtil, StringMaker;
+  type, extends(BasicTable) :: PaymentGatewayHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(WeblisketSession), pointer :: f_weblisketSession => null()
+    class(HttpServletRequest), pointer :: f_httpServletRequest => null()
+    class(Portion), pointer :: f_portion => null()
+  contains
+    procedure :: jm_insert_0 => PaymentGatewayHelper_jm_insert_0
+    procedure :: jm_update_0 => PaymentGatewayHelper_jm_update_0
+    procedure :: jm_delete_0 => PaymentGatewayHelper_jm_delete_0
+    procedure :: jm_drop_0 => PaymentGatewayHelper_jm_drop_0
+    procedure :: jm_create_0 => PaymentGatewayHelper_jm_create_0
+    procedure :: jm_restore_0 => PaymentGatewayHelper_jm_restore_0
+    procedure :: jm_backup_0 => PaymentGatewayHelper_jm_backup_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TPaymentGatewayHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-  
-  
-end;
+  function PaymentGatewayHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(PaymentGatewayHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (PaymentGatewayHelper)
+      jresult => object
+    end select
+  end function
+
+  recursive function PaymentGatewayHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(PaymentGatewayHelper), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'PaymentGatewayHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
-
-constructor TPaymentGatewayHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-begin
-    inherited Create;
-    InitFields;
-        try
-            Self.weblisketSession := TWeblisketSession.Create(hashMap_, pageContext_);
-            Self.httpServletRequest := THttpServletRequest(TJava.ToObject(pageContext_.getRequest()));
-            Self.portion := TPortion.Create(hashMap_);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PAYMENTERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_, TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
     
-
-function TPaymentGatewayHelper.insert: string;
-var
-  paymentGatewayInterface_: IPaymentGatewayInterface;
-  success: string;
-  error: string;
-begin
-        try
-            paymentGatewayInterface_ := TPaymentGatewayInterfaceFactory.Create().getInstance(Self.httpServletRequest);
-            paymentGatewayInterface_.setStoreName(Self.weblisketSession.getStoreName());
-            TPaymentGatewayEntityFactory.getInstance().add(TJava.ToObject(paymentGatewayInterface_));
-            success := 'Successfully Added New Payment Gateway';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'insert()');
-            end;
-            Exit(success + '<br/>');
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to add';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'add()', TJava.Box(e));
-            end;
-            Exit(error + '<br>' + 'Exception: ' + TJava.ToString(e) + '<br>');
-            end;
-        end;
-end;
     
+        continue ! try
+            this%f_weblisketSession => WeblisketSession_jnew_2(j_hashMap, j_pageContext)
+            this%f_httpServletRequest => HttpServletRequest_jcast(j_pageContext%jm_getRequest_0())
+            this%f_portion => Portion_jnew_1(j_hashMap)
+  end function
 
-function TPaymentGatewayHelper.update: string;
-var
-  paymentGatewayInterface_: IPaymentGatewayInterface;
-  stringBuffer: TStringMaker;
-  success: string;
-  error: string;
-begin
-        try
-            paymentGatewayInterface_ := TPaymentGatewayInterfaceFactory.Create().getInstance(Self.httpServletRequest);
-            paymentGatewayInterface_.setStoreName(Self.weblisketSession.getStoreName());
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                stringBuffer := TStringMaker.Create();
-                stringBuffer.append('Gateway Name: ');
-                stringBuffer.append(paymentGatewayInterface_.getName());
-                stringBuffer.append(' HashMap=');
-                stringBuffer.append(paymentGatewayInterface_.toHashMap(True).toString());
-                Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), 'update()');
-            end;
-            TPaymentGatewayEntityFactory.getInstance().update(paymentGatewayInterface_);
-            success := 'Successfully Updated Payment Gateway information';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'update()');
-            end;
-            Exit(success + '<br/>');
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to update payment gateway information';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'update()', TJava.Box(e));
-            end;
-            Exit(error + '<br/>' + 'Exception: ' + TJava.ToString(e) + '<br/>');
-            end;
-        end;
-end;
-    
+  recursive function PaymentGatewayHelper_jm_insert_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(PaymentGatewayInterface), pointer :: j_paymentGatewayInterface
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(PaymentGatewayInterfaceFactory), pointer :: jtemp2
+    class(PaymentGatewayEntity), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp2 => PaymentGatewayInterfaceFactory_jnew_0()
+            j_paymentGatewayInterface => jtemp2%jm_getInstance_1(this%f_httpServletRequest)
+            call j_paymentGatewayInterface%jm_setStoreName_1(this%f_weblisketSession%jm_getStoreName_0())
+            jtemp3 => PaymentGatewayEntityFactory_jm_getInstance_0()
+            call jtemp3%jm_add_1(j_paymentGatewayInterface)
+            j_success = 'Successfully Added New Payment Gateway'
+            associate (jstatic_N71916 => LogConfigTypes_jstatic_LOGGING())
+            jtemp4 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N71916%jm_contains_1(jtemp4%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'insert()')
+            end if
+            end associate
+            jresult = (j_success // '<br/>')
+            return
+  end function
 
-function TPaymentGatewayHelper.delete_: string;
-var
-  paymentGatewayInterface_: IPaymentGatewayInterface;
-  storeName: string;
-  gatewayName: string;
-  stringBuffer: TStringMaker;
-  success: string;
-  error: string;
-begin
-        try
-            paymentGatewayInterface_ := TPaymentGatewayInterfaceFactory.Create().getInstance(Self.httpServletRequest);
-            paymentGatewayInterface_.setStoreName(Self.weblisketSession.getStoreName());
-            storeName := paymentGatewayInterface_.getStoreName();
-            gatewayName := paymentGatewayInterface_.getName();
-            TPaymentGatewayEntityFactory.getInstance().remove(storeName, TBasicPaymentTypeUtil.getInstance().get(gatewayName));
-            stringBuffer := TStringMaker.Create();
-            stringBuffer.append('Successfully Removed payment gateway where store name=');
-            stringBuffer.append(storeName);
-            stringBuffer.append(' and gateway name=');
-            stringBuffer.append(gatewayName);
-            success := stringBuffer.toString();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'delete()');
-            end;
-            Exit(success + '<br/>');
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to remove payment gateway from table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'remove()', TJava.Box(e));
-            end;
-            Exit(error + '<br/>' + 'Exception: ' + TJava.ToString(e) + '<br>');
-            end;
-        end;
-end;
-    
+  recursive function PaymentGatewayHelper_jm_update_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(PaymentGatewayInterface), pointer :: j_paymentGatewayInterface
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(PaymentGatewayInterfaceFactory), pointer :: jtemp6
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(HashMap), pointer :: jtemp8
+    class(PaymentGatewayEntity), pointer :: jtemp9
+    class(LogConfigTypeFactory), pointer :: jtemp10
+    class(LogConfigTypeFactory), pointer :: jtemp11
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp6 => PaymentGatewayInterfaceFactory_jnew_0()
+            j_paymentGatewayInterface => jtemp6%jm_getInstance_1(this%f_httpServletRequest)
+            call j_paymentGatewayInterface%jm_setStoreName_1(this%f_weblisketSession%jm_getStoreName_0())
+            associate (jstatic_N72420 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72420%jm_contains_1(jtemp7%f_SQLTAGS)) then
+                j_stringBuffer => StringMaker_jnew_0()
+                jdiscardRef => j_stringBuffer%jm_append_1('Gateway Name: ')
+                jdiscardRef => j_stringBuffer%jm_append_1(j_paymentGatewayInterface%jm_getName_0())
+                jdiscardRef => j_stringBuffer%jm_append_1(' HashMap=')
+                jtemp8 => j_paymentGatewayInterface%jm_toHashMap_1(.true.)
+                jdiscardRef => j_stringBuffer%jm_append_1(jtemp8%jm_toString_0())
+                call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, 'update()')
+            end if
+            end associate
+            jtemp9 => PaymentGatewayEntityFactory_jm_getInstance_0()
+            call jtemp9%jm_update_1(j_paymentGatewayInterface)
+            j_success = 'Successfully Updated Payment Gateway information'
+            associate (jstatic_N72787 => LogConfigTypes_jstatic_LOGGING())
+            jtemp10 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N72787%jm_contains_1(jtemp10%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'update()')
+            end if
+            end associate
+            jresult = (j_success // '<br/>')
+            return
+  end function
 
-function TPaymentGatewayHelper.drop: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := TPaymentGatewayEntityFactory.getInstance().dropTable();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), Self.commonStrings.DROP);
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to drop payment transaction result table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.DROP, TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function PaymentGatewayHelper_jm_delete_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    class(PaymentGatewayInterface), pointer :: j_paymentGatewayInterface
+    character(len=:), allocatable :: j_storeName
+    character(len=:), allocatable :: j_gatewayName
+    class(StringMaker), pointer :: j_stringBuffer
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(PaymentGatewayInterfaceFactory), pointer :: jtemp12
+    class(PaymentGatewayEntity), pointer :: jtemp13
+    class(BasicPaymentTypeUtil), pointer :: jtemp14
+    class(LogConfigTypeFactory), pointer :: jtemp15
+    class(LogConfigTypeFactory), pointer :: jtemp16
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp12 => PaymentGatewayInterfaceFactory_jnew_0()
+            j_paymentGatewayInterface => jtemp12%jm_getInstance_1(this%f_httpServletRequest)
+            call j_paymentGatewayInterface%jm_setStoreName_1(this%f_weblisketSession%jm_getStoreName_0())
+            j_storeName = j_paymentGatewayInterface%jm_getStoreName_0()
+            j_gatewayName = j_paymentGatewayInterface%jm_getName_0()
+            jtemp14 => BasicPaymentTypeUtil_jm_getInstance_0()
+            jtemp13 => PaymentGatewayEntityFactory_jm_getInstance_0()
+            call jtemp13%jm_remove_2(j_storeName, jtemp14%jm_get_1(j_gatewayName))
+            j_stringBuffer => StringMaker_jnew_0()
+            jdiscardRef => j_stringBuffer%jm_append_1('Successfully Removed payment gateway where store name=')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_storeName)
+            jdiscardRef => j_stringBuffer%jm_append_1(' and gateway name=')
+            jdiscardRef => j_stringBuffer%jm_append_1(j_gatewayName)
+            j_success = j_stringBuffer%jm_toString_0()
+            associate (jstatic_N73649 => LogConfigTypes_jstatic_LOGGING())
+            jtemp15 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N73649%jm_contains_1(jtemp15%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'delete()')
+            end if
+            end associate
+            jresult = (j_success // '<br/>')
+            return
+  end function
 
-function TPaymentGatewayHelper.create_: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := TPaymentGatewayEntityFactory.getInstance().createTable();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'create()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to create payment transaction result table';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'create()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function PaymentGatewayHelper_jm_drop_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(PaymentGatewayEntity), pointer :: jtemp17
+    class(LogConfigTypeFactory), pointer :: jtemp18
+    class(LogConfigTypeFactory), pointer :: jtemp19
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp17 => PaymentGatewayEntityFactory_jm_getInstance_0()
+            j_success = jtemp17%jm_dropTable_0()
+            associate (jstatic_N74101 => LogConfigTypes_jstatic_LOGGING())
+            jtemp18 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N74101%jm_contains_1(jtemp18%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, this%f_commonStrings%f_DROP)
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TPaymentGatewayHelper.restore: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := TAbSqlTableUtil.getInstance().restoreTable(TPaymentGatewayEntityFactory.getInstance(), Self.portion);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'restore()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to restore backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'restore()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function PaymentGatewayHelper_jm_create_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(PaymentGatewayEntity), pointer :: jtemp20
+    class(LogConfigTypeFactory), pointer :: jtemp21
+    class(LogConfigTypeFactory), pointer :: jtemp22
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp20 => PaymentGatewayEntityFactory_jm_getInstance_0()
+            j_success = jtemp20%jm_createTable_0()
+            associate (jstatic_N74534 => LogConfigTypes_jstatic_LOGGING())
+            jtemp21 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N74534%jm_contains_1(jtemp21%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'create()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TPaymentGatewayHelper.backup: string;
-var
-  success: string;
-  result_: string;
-  error: string;
-begin
-        try
-            success := 'Restore Successful';
-            result_ := TAbSqlTableUtil.getInstance().backupTable(TPaymentGatewayEntityFactory.getInstance());
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'backup()');
-            end;
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to make backup';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'backup()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
+  recursive function PaymentGatewayHelper_jm_restore_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(AbSqlTableUtil), pointer :: jtemp23
+    class(LogConfigTypeFactory), pointer :: jtemp24
+    class(LogConfigTypeFactory), pointer :: jtemp25
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            jtemp23 => AbSqlTableUtil_jm_getInstance_0()
+            j_result = jtemp23%jm_restoreTable_2(PaymentGatewayEntityFactory_jm_getInstance_0(), this%f_portion)
+            associate (jstatic_N75012 => LogConfigTypes_jstatic_LOGGING())
+            jtemp24 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75012%jm_contains_1(jtemp24%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'restore()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function PaymentGatewayHelper_jm_backup_0(this) result(jresult)
+    class(PaymentGatewayHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(AbSqlTableUtil), pointer :: jtemp26
+    class(LogConfigTypeFactory), pointer :: jtemp27
+    class(LogConfigTypeFactory), pointer :: jtemp28
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Restore Successful'
+            jtemp26 => AbSqlTableUtil_jm_getInstance_0()
+            j_result = jtemp26%jm_backupTable_1(PaymentGatewayEntityFactory_jm_getInstance_0())
+            associate (jstatic_N75479 => LogConfigTypes_jstatic_LOGGING())
+            jtemp27 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N75479%jm_contains_1(jtemp27%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'backup()')
+            end if
+            end associate
+            jresult = j_result
+            return
+  end function
+end module PaymentGatewayHelper_m
 

@@ -22,7 +22,7 @@ module ImageArrayRotationAnimationCacheableInterfaceFactory_m
 
   type, extends(CacheableInterfaceFactoryInterface) :: ImageArrayRotationAnimationCacheableInterfaceFactory
   contains
-    procedure :: jm_getInstance_1 => ImageArrayRotationAnimationCacheableInterfaceFactory_jm_getInstance_1
+    procedure :: jm_getInstance_1 => ImageArrayRotationAnimationCacheableInterfaceFactory_j_95e2fefb
   end type
 
 
@@ -45,11 +45,11 @@ contains
     this%jclass = 'ImageArrayRotationAnimationCacheableInterfaceFactory'
   end function
 
-  recursive function ImageArrayRotationAnimationCacheableInterfaceFactory_jm_getInstance_1(this, j_key) result(jresult)
+  recursive function ImageArrayRotationAnimationCacheableInterfaceFactory_j_95e2fefb(this, j_key) result(jresult)
     class(ImageArrayRotationAnimationCacheableInterfaceFactory), target :: this
     class(JObject), target, optional :: j_key
     class(CacheableInterface), pointer :: jresult
-        jresult => ImageArrayRotationAnimationCacheable_jnew_2(j_key, AnimationBehavior_jm_getInstance_0())
+        jresult => ImageArrayRotationAnimationCacheable_jas_CacheableInte_7949f58a(ImageArrayRotationAnimationCacheable_jnew_2(j_key, AnimationBehavior_jm_getInstance_0()))
         return
   end function
 end module ImageArrayRotationAnimationCacheableInterfaceFactory_m

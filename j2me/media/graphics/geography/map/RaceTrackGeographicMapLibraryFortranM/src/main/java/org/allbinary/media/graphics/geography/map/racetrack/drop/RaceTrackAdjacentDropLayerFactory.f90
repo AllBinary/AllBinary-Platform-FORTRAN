@@ -1,100 +1,124 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map.racetrack.drop
+module RaceTrackAdjacentDropLayerFactory_m
+  use JR_m
+  use BasicArrayList_m
+  use BasicArrayListD_m
+  use BasicArrayListUtil_m
+  use LayerInterfaceFactoryInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack.drop
-unit RaceTrackAdjacentDropLayerFactory;
+  type, extends(JObject) :: RaceTrackAdjacentDropLayerFactory
+    class(BasicArrayList), pointer :: f_list => null()
+    class(BasicArrayListUtil), pointer :: f_basicArrayListUtil => null()
+  contains
+    procedure :: jm_clear_0 => RaceTrackAdjacentDropLayerFactory_jm_clear_0
+    procedure :: jm_getSize_0 => RaceTrackAdjacentDropLayerFactory_jm_getSize_0
+    procedure :: jm_getRandomInstance_0 => RaceTrackAdjacentDropLayerFactory_jm_getRandomInstance_0
+    procedure :: jm_add_1 => RaceTrackAdjacentDropLayerFactory_jm_add_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(RaceTrackAdjacentDropLayerFactory), pointer, save :: RaceTrackAdjacentDropLayerFactory_jcell_DROP_LAYER_FACTORY => null()
+  logical, save :: RaceTrackAdjacentDropLayerFactory_jset_DROP_LAYER_FACTORY = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList, BasicArrayListUtil, LayerInterfaceFactoryInterface;
+  function RaceTrackAdjacentDropLayerFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(RaceTrackAdjacentDropLayerFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (RaceTrackAdjacentDropLayerFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TRaceTrackAdjacentDropLayerFactory = class(TObject)
-  public
-    list: TBasicArrayList;
-    basicArrayListUtil: TBasicArrayListUtil;
-    class var DROP_LAYER_FACTORY: TRaceTrackAdjacentDropLayerFactory;
-    procedure InitFields;
-        constructor Create;
-        procedure clear; virtual;
-        class function getInstance: TRaceTrackAdjacentDropLayerFactory; static;
-        function getSize: Integer; virtual;
-        function getRandomInstance: ILayerInterfaceFactoryInterface; virtual;
-        procedure add(layerInterfaceFactoryInterface_: ILayerInterfaceFactoryInterface); virtual;
-  end;
+  function RaceTrackAdjacentDropLayerFactory_jstatic_DROP_LAYER_FACTORY() result(jresult)
+    class(RaceTrackAdjacentDropLayerFactory), pointer :: jresult
+    if (.not. RaceTrackAdjacentDropLayerFactory_jset_DROP_LAYER_FACTORY) then
+      RaceTrackAdjacentDropLayerFactory_jset_DROP_LAYER_FACTORY = .true.
+      RaceTrackAdjacentDropLayerFactory_jcell_DROP_LAYER_FACTORY => RaceTrackAdjacentDropLayerFactory_jnew_0()
+    end if
+    jresult => RaceTrackAdjacentDropLayerFactory_jcell_DROP_LAYER_FACTORY
+  end function
 
-implementation
-uses
-  BasicArrayListD;
+  subroutine RaceTrackAdjacentDropLayerFactory_jsetstatic_DROP_LAYER_FACTORY(jvalue)
+    class(RaceTrackAdjacentDropLayerFactory), target, optional :: jvalue
+    RaceTrackAdjacentDropLayerFactory_jset_DROP_LAYER_FACTORY = .true.
+    if (present(jvalue)) then
+      RaceTrackAdjacentDropLayerFactory_jcell_DROP_LAYER_FACTORY => jvalue
+    else
+      RaceTrackAdjacentDropLayerFactory_jcell_DROP_LAYER_FACTORY => null()
+    end if
+  end subroutine
 
+  recursive function RaceTrackAdjacentDropLayerFactory_jnew_0() result(this)
+    class(RaceTrackAdjacentDropLayerFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'RaceTrackAdjacentDropLayerFactory'
+    this%f_list => BasicArrayListD_jnew_0()
+    this%f_basicArrayListUtil => BasicArrayListUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive subroutine RaceTrackAdjacentDropLayerFactory_jm_clear_0(this)
+    class(RaceTrackAdjacentDropLayerFactory), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_list%jm_clear_0()
+  end subroutine
 
-procedure TRaceTrackAdjacentDropLayerFactory.InitFields;
-begin
-  Self.list := TBasicArrayListD.Create();
-  Self.basicArrayListUtil := TBasicArrayListUtil.getInstance();
-end;
-    
+  recursive function RaceTrackAdjacentDropLayerFactory_jm_getInstance_0() result(jresult)
+    class(RaceTrackAdjacentDropLayerFactory), pointer :: jresult
+        jresult => RaceTrackAdjacentDropLayerFactory_jstatic_DROP_LAYER_FACTORY()
+        return
+  end function
 
-constructor TRaceTrackAdjacentDropLayerFactory.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
+  recursive function RaceTrackAdjacentDropLayerFactory_jm_getSize_0(this) result(jresult)
+    class(RaceTrackAdjacentDropLayerFactory), target :: this
+    integer(4) :: jresult
+        jresult = this%f_list%jm_size_0()
+        return
+  end function
 
-procedure TRaceTrackAdjacentDropLayerFactory.clear;
-begin
-        Self.list.clear();
-end;
-    
+  recursive function RaceTrackAdjacentDropLayerFactory_jm_getRandomInstance_0(this) result(jresult)
+    class(RaceTrackAdjacentDropLayerFactory), target :: this
+    class(LayerInterfaceFactoryInterface), pointer :: jresult
+        jresult => LayerInterfaceFactoryInterface_jcast(this%f_basicArrayListUtil%jm_getRandom_1(this%f_list))
+        return
+  end function
 
-class function TRaceTrackAdjacentDropLayerFactory.getInstance: TRaceTrackAdjacentDropLayerFactory;
-begin
-        Exit(TRaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY);
-end;
-    
-
-function TRaceTrackAdjacentDropLayerFactory.getSize: Integer;
-begin
-        Exit(Self.list.size());
-end;
-    
-
-function TRaceTrackAdjacentDropLayerFactory.getRandomInstance: ILayerInterfaceFactoryInterface;
-begin
-        Exit((TJava.ToObject(Self.basicArrayListUtil.getRandom(Self.list)) as ILayerInterfaceFactoryInterface));
-end;
-    
-
-procedure TRaceTrackAdjacentDropLayerFactory.add(layerInterfaceFactoryInterface_: ILayerInterfaceFactoryInterface);
-begin
-        Self.list.add(TJava.Box(layerInterfaceFactoryInterface_));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TRaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY := TRaceTrackAdjacentDropLayerFactory.Create();
-  {AB:END}
-
-end.
+  recursive subroutine RaceTrackAdjacentDropLayerFactory_jm_add_1(this, j_layerInterfaceFactoryInterface)
+    class(RaceTrackAdjacentDropLayerFactory), target :: this
+    class(LayerInterfaceFactoryInterface), target, optional :: j_layerInterfaceFactoryInterface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jdiscardBoolean = this%f_list%jm_add_1(j_layerInterfaceFactoryInterface)
+  end subroutine
+end module RaceTrackAdjacentDropLayerFactory_m
 

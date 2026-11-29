@@ -16,6 +16,9 @@ module AbCrypt_m
   use JR_m
   use Security_m
   use KeySpec_m
+  use Cipher_m
+  use SecretKey_m
+  use SecretKeyFactory_m
   use TsUtil_m
   use CryptInterface_m
   use NullUtil_m
@@ -80,6 +83,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonStrings => CommonStrings_jm_getInstance_0()
         continue ! try
             continue ! try
@@ -105,6 +109,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult = this%f_secretComposite%jm_encrypt_1(j_array)
             return
@@ -122,6 +127,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jresult = this%f_secretComposite%jm_decrypt_1(j_array)
             return

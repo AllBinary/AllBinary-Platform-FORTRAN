@@ -18,6 +18,9 @@ module HighScoreNamePersistanceSingleton_m
   use ByteArrayOutputStream_m
   use DataInputStream_m
   use DataOutputStream_m
+  use RecordEnumeration_m
+  use RecordStore_m
+  use RecordStoreException_m
   use TsUtil_m
   use GameInfo_m
   use NullRecordComparator_m
@@ -134,6 +137,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = this%f_nameBasicArrayList%jm_size_0()
         j_index = 0
         do while ((j_index < j_size))
@@ -168,16 +172,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp5 => StringMaker_jnew_0()
             jtemp4 => jtemp5%jm_append_1('Deleting: ')
             jtemp3 => jtemp4%jm_appendint_1(j_deleteId)
-            call this%f_logUtil%jm_putF_3(jtemp3%jm_toString_0(), this, this%f_commonStrings%f_delete)
+            call this%f_logUtil%jm_putF_3(jtemp3%jm_toString_0(), this, this%f_commonStrings%f_delete_u0)
             j_recordStore => RecordStore_jm_openRecordStore_2(this%jm_getRecordId_1(j_abeClientInformation), .true.)
             call j_recordStore%jm_deleteRecord_1(j_deleteId)
             if (associated(j_recordStore)) then
-                call PreLogUtil_jm_put_3('Closing RecordStore', this, this%f_commonStrings%f_delete)
+                call PreLogUtil_jm_put_3('Closing RecordStore', this, this%f_commonStrings%f_delete_u0)
                 call j_recordStore%jm_closeRecordStore_0()
             end if
   end subroutine
@@ -217,6 +222,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp6 => StringUtil_jm_getInstance_0()
@@ -240,7 +246,7 @@ contains
                     do while ((j_inputStream%jm_available_0() > 0))
                         this%f_name = j_inputStream%jm_readUTF_0()
                     end do
-                    jdiscardBoolean = this%f_nameBasicArrayList%jm_add_1(j_smallIntegerSingletonFactory%jm_getAt_1(j_id))
+                    jdiscardBoolean = this%f_nameBasicArrayList%jm_add_1(JR_boxInt(j_smallIntegerSingletonFactory%jm_getAt_1(j_id)))
                 end do
             end if
             continue ! try
@@ -271,6 +277,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_recordStore => NullRecordStore_jstatic_NULL_RECORD_STORE()
         continue ! try
             jtemp16 => StringMaker_jnew_0()
@@ -282,7 +289,7 @@ contains
             j_outputStream => DataOutputStream_jnew_1(j_byteArrayOutputStream)
             call j_outputStream%jm_writeUTF_1(j_name)
             j_savedGameBytes = j_byteArrayOutputStream%jm_toByteArray_0()
-            call j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
+            jdiscardInt = j_recordStore%jm_addRecord_3(j_savedGameBytes, 0, size(j_savedGameBytes, 1))
             this%f_name = j_name
             continue ! try
                 if (associated(j_recordStore)) then

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.layer.hud.basic.health
 module HealthHudWidget_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use BasicHud_m
   use Health_m
@@ -71,6 +72,10 @@ contains
     select type (object)
     class is (HealthHudWidget)
       jresult => object
+    class is (HealthHudWidget_jas_PaintableInterface)
+      jresult => object%jtarget
+    class is (HealthHudWidget_jas_HealthListenerInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -121,6 +126,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'HealthHudWidget'
     
@@ -168,15 +174,21 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%BasicHud%jm_setX_1(j_x)
         call this%jm_update_0()
   end subroutine
 
   recursive subroutine HealthHudWidget_jm_onHealthChange_0(this)
     class(HealthHudWidget), target :: this
+    logical :: jsc_N70095
         this%f_max = ((this%f_healthInterface%jm_getHealth_0() / this%f_healthScale))
         this%f_timeDelayHelper => NoTimeDelayHelper_jstatic_SINGLETON()
-        if (((this%f_max <= 1) .and. this%f_healthInterface%jm_isAlive_0())) then
+        jsc_N70095 = (this%f_max <= 1)
+        if (jsc_N70095) then
+            jsc_N70095 = this%f_healthInterface%jm_isAlive_0()
+        end if
+        if (jsc_N70095) then
             this%f_max = 1
             if (((this%f_healthScale - this%f_healthInterface%jm_getHealth_0()) > (((this%f_healthScale * 2)) / 3))) then
                 this%f_timeDelayHelper => this%f_slowBeatTimeDelayHelper
@@ -199,6 +211,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_myFontProcessor%jm_process_1(j_graphics)
         j_index = 0
         do while ((j_index < this%f_max))

@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.vector
 module LineAnimation_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use BasicColor_m
   use ColorCompositeInterface_m
@@ -59,6 +60,10 @@ contains
     select type (object)
     class is (LineAnimation)
       jresult => object
+    class is (LineAnimation_jas_ColorCompositeInterface)
+      jresult => object%jtarget
+    class is (LineAnimation_jas_PositionInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -103,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'LineAnimation'
     this%f_newLine = JR_newIntArray2(2, 2)
@@ -152,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_currentLine = this%f_line
         call this%f_basicSetColorUtil%jm_setBasicColorP3_3(j_graphics, this%jm_getBasicColorP_0(), this%jm_getColor_0())
         call j_graphics%jm_drawLine_4(j_currentLine((0) + 1, (0) + 1), j_currentLine((0) + 1, (1) + 1), j_currentLine((1) + 1, (0) + 1), j_currentLine((1) + 1, (1) + 1))
@@ -179,6 +186,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%Animation%jm_setBasicColorP_1(j_basicColor)
   end subroutine
 end module LineAnimation_m

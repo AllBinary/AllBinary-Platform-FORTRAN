@@ -93,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp6 => CommonLabels_jm_getInstance_0()
         jtemp5 => StringMaker_jnew_0()
         jtemp7 => StringUtil_jm_getInstance_0()

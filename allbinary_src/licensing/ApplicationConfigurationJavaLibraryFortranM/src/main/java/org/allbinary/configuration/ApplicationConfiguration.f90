@@ -88,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'ApplicationConfiguration'
     this%f_FILE = ''
@@ -132,6 +133,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_fileInputStreamFactory => FileStreamFactory_jm_getInstance_0()
         jtemp4 => StringUtil_jm_getInstance_0()
         j_fileInputStream => j_fileInputStreamFactory%jm_getFileInputStreamInstance_2(jtemp4%f_EMPTY_STRING, this%f_FILE)
@@ -178,6 +180,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_closeable => NullCloseable_jstatic_NULL_CLOSEABLE()
         continue ! try
             call this%f_logUtil%jm_putF_3(('Write Configuration: ' // this%jm_toString_0()), this, 'write')
@@ -218,6 +221,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp7 => MainFeatureFactory_jm_getInstance_0()
         if (JR_same(j_gameFeature, jtemp7%f_FULL_SCREEN)) then
             j_features => Features_jm_getInstance_0()
@@ -285,6 +289,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1('isFullscreen: ')
         jdiscardRef => j_stringBuffer%jm_appendboolean_1(this%jm_isFullscreen_0())

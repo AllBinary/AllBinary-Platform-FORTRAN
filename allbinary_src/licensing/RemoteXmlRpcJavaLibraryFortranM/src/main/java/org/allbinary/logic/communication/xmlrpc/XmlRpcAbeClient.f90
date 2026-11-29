@@ -1,235 +1,306 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.xmlrpc
+module XmlRpcAbeClient_m
+  use JR_m
+  use MyRandomFactory_m
+  use NullUtil_m
+  use ForcedLogUtil_m
+  use LogUtil_m
+  use StringMaker_m
+  use AbeClientInformationInterface_m
+  use CommonLabels_m
+  use CommonSeps_m
+  use CommonStrings_m
+  use NullXmlRpcHandler_m
+  use XmlRpcClient_m
+  use XmlRpcHandler_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.xmlrpc
-unit XmlRpcAbeClient;
+  type, extends(JObject) :: XmlRpcAbeClient
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_remoteMethod
+    class(AbeClientInformationInterface), pointer :: f_clientInfo => null()
+    class(XmlRpcHandler), pointer :: f_client => null()
+    integer(4) :: f_server = 0
+    integer(4) :: f_start = 0
+    integer(4) :: f_maxServers = 0
+    logical :: f_isDone = .false.
+    character(len=:), allocatable :: f_START_SERVER
+    character(len=:), allocatable :: f_TRYING
+    character(len=:), allocatable :: f_SEP
+    character(len=:), allocatable :: f_CLIENT_INFO
+    character(len=:), allocatable :: f_RESULT
+    character(len=:), allocatable :: f_INVALID
+    character(len=:), allocatable :: f_EXCEPTION_IN_CLIENT
+    character(len=:), allocatable :: f_SERVER_REPORTED_ERROR
+    character(len=:), allocatable :: f_UNKNOWN_ERROR
+    character(len=:), allocatable :: f_TRYING_OTHER_SERVERS
+    character(len=:), allocatable :: f_HOST_NOT_RESOLVED_MSG
+    character(len=:), allocatable :: f_HOST_NOT_RESOLVED
+    class(MyRandomFactory), pointer :: f_myRandomFactory => null()
+  contains
+    procedure :: jm_get_1 => XmlRpcAbeClient_jm_get_1
+    procedure :: jm_tryAnother_1 => XmlRpcAbeClient_jm_tryAnother_1
+    procedure :: jm_getClientInfo_0 => XmlRpcAbeClient_jm_getClientInfo_0
+    procedure :: jm_getClient_0 => XmlRpcAbeClient_jm_getClient_0
+    procedure :: jm_setClient_1 => XmlRpcAbeClient_jm_setClient_1
+    procedure :: jm_getServer_0 => XmlRpcAbeClient_jm_getServer_0
+    procedure :: jm_setServer_1 => XmlRpcAbeClient_jm_setServer_1
+    procedure :: jm_getStart_0 => XmlRpcAbeClient_jm_getStart_0
+    procedure :: jm_setStart_1 => XmlRpcAbeClient_jm_setStart_1
+    procedure :: jm_getMaxServers_0 => XmlRpcAbeClient_jm_getMaxServers_0
+    procedure :: jm_setMaxServers_1 => XmlRpcAbeClient_jm_setMaxServers_1
+    procedure :: jm_isIsDone_0 => XmlRpcAbeClient_jm_isIsDone_0
+    procedure :: jm_setIsDone_1 => XmlRpcAbeClient_jm_setIsDone_1
+    procedure :: jm_getRemoteMethod_0 => XmlRpcAbeClient_jm_getRemoteMethod_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  logical, save :: XmlRpcAbeClient_jcell_isOnline
+  logical, save :: XmlRpcAbeClient_jset_isOnline = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, MyRandomFactory, LogUtil, AbeClientInformationInterface, CommonStrings, XmlRpcClient, XmlRpcHandler;
+  function XmlRpcAbeClient_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(XmlRpcAbeClient), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (XmlRpcAbeClient)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TXmlRpcAbeClient = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    remoteMethod: string;
-    clientInfo: IAbeClientInformationInterface;
-    client: IXmlRpcHandler;
-    server: Integer;
-    start: Integer;
-    maxServers: Integer;
-    isDone: Boolean;
-    START_SERVER: string;
-    TRYING: string;
-    SEP: string;
-    CLIENT_INFO: string;
-    RESULT_: string;
-    INVALID: string;
-    EXCEPTION_IN_CLIENT: string;
-    SERVER_REPORTED_ERROR: string;
-    UNKNOWN_ERROR: string;
-    TRYING_OTHER_SERVERS: string;
-    HOST_NOT_RESOLVED_MSG: string;
-    HOST_NOT_RESOLVED: string;
-    myRandomFactory: TMyRandomFactory;
-    class var isOnline: Boolean;
-    procedure InitFields;
-        constructor Create(clientInfo: IAbeClientInformationInterface; remoteMethod: string);
-        function get(anyType: TObject): TObject; virtual;
-        function tryAnother(anyType: TObject): TObject; virtual;
-        function getClientInfo: IAbeClientInformationInterface; virtual;
-        function getClient: IXmlRpcHandler; virtual;
-        procedure setClient(client: TXmlRpcClient); virtual;
-        function getServer: Integer; virtual;
-        procedure setServer(server: Integer); virtual;
-        function getStart: Integer; virtual;
-        procedure setStart(start: Integer); virtual;
-        function getMaxServers: Integer; virtual;
-        procedure setMaxServers(maxServers: Integer); virtual;
-        function isIsDone: Boolean; virtual;
-        procedure setIsDone(isDone: Boolean); virtual;
-        function getRemoteMethod: string; virtual;
-  end;
+  function XmlRpcAbeClient_jstatic_isOnline() result(jresult)
+    logical :: jresult
+    if (.not. XmlRpcAbeClient_jset_isOnline) then
+      XmlRpcAbeClient_jset_isOnline = .true.
+      XmlRpcAbeClient_jcell_isOnline = .true.
+    end if
+    jresult = XmlRpcAbeClient_jcell_isOnline
+  end function
 
-implementation
-uses
-  NullUtil, ForcedLogUtil, StringMaker, CommonLabels, CommonSeps, NullXmlRpcHandler;
+  subroutine XmlRpcAbeClient_jsetstatic_isOnline(jvalue)
+    logical, value :: jvalue
+    XmlRpcAbeClient_jset_isOnline = .true.
+    XmlRpcAbeClient_jcell_isOnline = jvalue
+  end subroutine
 
-
-{AB:CODE}
-
-procedure TXmlRpcAbeClient.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-  Self.client := TNullXmlRpcHandler.NULL_XML_RPC_HANDLER;
-  
-  
-  
-  
-  Self.START_SERVER := 'Start With Server #';
-  Self.TRYING := 'Trying Server #';
-  Self.SEP := TCommonLabels.getInstance().COLON_SEP;
-  Self.CLIENT_INFO := 'Client Info: '#10'';
-  Self.RESULT_ := (TCommonLabels.getInstance().RESULT_) + (TCommonSeps.getInstance().NEW_LINE);
-  Self.INVALID := 'License data is Invalid Trying Other Servers';
-  Self.EXCEPTION_IN_CLIENT := 'Exception in client';
-  Self.SERVER_REPORTED_ERROR := 'Server reported error';
-  Self.UNKNOWN_ERROR := 'Unknown License Retrieval Failure';
-  Self.TRYING_OTHER_SERVERS := 'IOException Trying Other Servers';
-  Self.HOST_NOT_RESOLVED_MSG := 'Not Trying Again Since Host Unresolved';
-  Self.HOST_NOT_RESOLVED := 'Host is unresolved';
-  Self.myRandomFactory := TMyRandomFactory.getInstance();
-end;
+  recursive function XmlRpcAbeClient_jnew_2(j_clientInfo, j_remoteMethod) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_clientInfo
+    character(len=*), intent(in) :: j_remoteMethod
+    class(XmlRpcAbeClient), pointer :: this
+    class(StringMaker), pointer :: j_stringBuffer
+    class(CommonLabels), pointer :: jtemp1
+    class(CommonLabels), pointer :: jtemp2
+    class(CommonSeps), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'XmlRpcAbeClient'
+    this%f_remoteMethod = ''
+    this%f_START_SERVER = ''
+    this%f_TRYING = ''
+    this%f_SEP = ''
+    this%f_CLIENT_INFO = ''
+    this%f_RESULT = ''
+    this%f_INVALID = ''
+    this%f_EXCEPTION_IN_CLIENT = ''
+    this%f_SERVER_REPORTED_ERROR = ''
+    this%f_UNKNOWN_ERROR = ''
+    this%f_TRYING_OTHER_SERVERS = ''
+    this%f_HOST_NOT_RESOLVED_MSG = ''
+    this%f_HOST_NOT_RESOLVED = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TXmlRpcAbeClient.Create(clientInfo: IAbeClientInformationInterface; remoteMethod: string);
-var
-  stringBuffer: TStringMaker;
-begin
-    inherited Create;
-    InitFields;
-        Self.remoteMethod := remoteMethod;
-        Self.clientInfo := clientInfo;
-        if (clientInfo.getNumberOfLicenseServers()) > (1) then begin
-            Self.maxServers := (clientInfo.getNumberOfLicenseServers()) - (2);
-            Self.start := (Self.myRandomFactory.getAbsoluteNextInt(Self.maxServers)) + (1);
-        end else if (clientInfo.getNumberOfLicenseServers()) = (1) then begin
-            Self.maxServers := 0;
-            Self.start := 0;
-        end;
-        Self.isDone := False;
-        Self.server := Self.start;
-        stringBuffer := TStringMaker.Create();
-        stringBuffer.append(Self.START_SERVER);
-        stringBuffer.appendint(Self.getServer());
-        stringBuffer.append(Self.SEP);
-        stringBuffer.append(clientInfo.getLicenseServer(Self.getServer()));
-        Self.logUtil.putF(stringBuffer.toString(), TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-end;
     
-
-// throws Exception
-function TXmlRpcAbeClient.get(anyType: TObject): TObject;
-begin
-        TForcedLogUtil.log(Self.commonStrings.NOT_IMPLEMENTED, TJava.Box(Self));
-        Exit(TJava.Box(TNullUtil.getInstance().NULL_OBJECT));
-end;
+    this%f_client => NullXmlRpcHandler_jstatic_NULL_XML_RPC_HANDLER()
     
-
-// throws Exception
-function TXmlRpcAbeClient.tryAnother(anyType: TObject): TObject;
-begin
-        if (Self.getServer()) < (Self.getMaxServers()) then begin
-            Self.setServer((Self.getServer()) + (1));
-        end else begin
-            Self.setServer(0);
-        end;
-        if ((Self.getServer()) <> (Self.getStart())) and (not (Self.isIsDone())) then begin
-            Exit(TJava.Box(Self.get(anyType)));
-        end else begin
-            Self.setIsDone(True);
-        end;
-        raise SysUtils.Exception.Create('Tried All Servers But Still Failed');
-end;
     
-
-function TXmlRpcAbeClient.getClientInfo: IAbeClientInformationInterface;
-begin
-        Exit(Self.clientInfo);
-end;
     
-
-function TXmlRpcAbeClient.getClient: IXmlRpcHandler;
-begin
-        Exit(Self.client);
-end;
     
+    this%f_START_SERVER = 'Start With Server #'
+    this%f_TRYING = 'Trying Server #'
+    jtemp1 => CommonLabels_jm_getInstance_0()
+    this%f_SEP = jtemp1%f_COLON_SEP
+    this%f_CLIENT_INFO = JR_unescape('Client Info: \n')
+    jtemp2 => CommonLabels_jm_getInstance_0()
+    jtemp3 => CommonSeps_jm_getInstance_0()
+    this%f_RESULT = (jtemp2%f_RESULT_ // jtemp3%f_NEW_LINE)
+    this%f_INVALID = 'License data is Invalid Trying Other Servers'
+    this%f_EXCEPTION_IN_CLIENT = 'Exception in client'
+    this%f_SERVER_REPORTED_ERROR = 'Server reported error'
+    this%f_UNKNOWN_ERROR = 'Unknown License Retrieval Failure'
+    this%f_TRYING_OTHER_SERVERS = 'IOException Trying Other Servers'
+    this%f_HOST_NOT_RESOLVED_MSG = 'Not Trying Again Since Host Unresolved'
+    this%f_HOST_NOT_RESOLVED = 'Host is unresolved'
+    this%f_myRandomFactory => MyRandomFactory_jm_getInstance_0()
+        this%f_remoteMethod = j_remoteMethod
+        this%f_clientInfo => j_clientInfo
+        if ((j_clientInfo%jm_getNumberOfLicenseServers_0() > 1)) then
+            this%f_maxServers = (j_clientInfo%jm_getNumberOfLicenseServers_0() - 2)
+            this%f_start = (this%f_myRandomFactory%jm_getAbsoluteNextInt_1(this%f_maxServers) + 1)
+        else if ((j_clientInfo%jm_getNumberOfLicenseServers_0() == 1)) then
+            this%f_maxServers = 0
+            this%f_start = 0
+        end if
+        this%f_isDone = .false.
+        this%f_server = this%f_start
+        j_stringBuffer => StringMaker_jnew_0()
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_START_SERVER)
+        jdiscardRef => j_stringBuffer%jm_appendint_1(this%jm_getServer_0())
+        jdiscardRef => j_stringBuffer%jm_append_1(this%f_SEP)
+        jdiscardRef => j_stringBuffer%jm_append_1(j_clientInfo%jm_getLicenseServer_1(this%jm_getServer_0()))
+        call this%f_logUtil%jm_putF_3(j_stringBuffer%jm_toString_0(), this, this%f_commonStrings%f_CONSTRUCTOR)
+  end function
 
-procedure TXmlRpcAbeClient.setClient(client: TXmlRpcClient);
-begin
-        Self.client := client;
-end;
-    
+  recursive function XmlRpcAbeClient_jm_get_1(this, j_anyType) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+    class(NullUtil), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call ForcedLogUtil_jm_log_2(this%f_commonStrings%f_NOT_IMPLEMENTED, this)
+        jtemp4 => NullUtil_jm_getInstance_0()
+        jresult => jtemp4%f_NULL_OBJECT
+        return
+  end function
 
-function TXmlRpcAbeClient.getServer: Integer;
-begin
-        Exit(Self.server);
-end;
-    
+  recursive function XmlRpcAbeClient_jm_tryAnother_1(this, j_anyType) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    class(JObject), target, optional :: j_anyType
+    class(JObject), pointer :: jresult
+    logical :: jsc_N71743
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        if ((this%jm_getServer_0() < this%jm_getMaxServers_0())) then
+            call this%jm_setServer_1((this%jm_getServer_0() + 1))
+        else
+            call this%jm_setServer_1(0)
+        end if
+        jsc_N71743 = (this%jm_getServer_0() /= this%jm_getStart_0())
+        if (jsc_N71743) then
+            jsc_N71743 = (.not. this%jm_isIsDone_0())
+        end if
+        if (jsc_N71743) then
+            jresult => this%jm_get_1(j_anyType)
+            return
+        else
+            call this%jm_setIsDone_1(.true.)
+        end if
+        error stop JR_toString(JR_newJObject('Exception'))
+  end function
 
-procedure TXmlRpcAbeClient.setServer(server: Integer);
-begin
-        Self.server := server;
-end;
-    
+  recursive function XmlRpcAbeClient_jm_getClientInfo_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    class(AbeClientInformationInterface), pointer :: jresult
+        jresult => this%f_clientInfo
+        return
+  end function
 
-function TXmlRpcAbeClient.getStart: Integer;
-begin
-        Exit(Self.start);
-end;
-    
+  recursive function XmlRpcAbeClient_jm_getClient_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    class(XmlRpcHandler), pointer :: jresult
+        jresult => this%f_client
+        return
+  end function
 
-procedure TXmlRpcAbeClient.setStart(start: Integer);
-begin
-        Self.start := start;
-end;
-    
+  recursive subroutine XmlRpcAbeClient_jm_setClient_1(this, j_client)
+    class(XmlRpcAbeClient), target :: this
+    class(XmlRpcClient), target, optional :: j_client
+        this%f_client => j_client
+  end subroutine
 
-function TXmlRpcAbeClient.getMaxServers: Integer;
-begin
-        Exit(Self.maxServers);
-end;
-    
+  recursive function XmlRpcAbeClient_jm_getServer_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    integer(4) :: jresult
+        jresult = this%f_server
+        return
+  end function
 
-procedure TXmlRpcAbeClient.setMaxServers(maxServers: Integer);
-begin
-        Self.maxServers := maxServers;
-end;
-    
+  recursive subroutine XmlRpcAbeClient_jm_setServer_1(this, j_server)
+    class(XmlRpcAbeClient), target :: this
+    integer(4), value :: j_server
+        this%f_server = j_server
+  end subroutine
 
-function TXmlRpcAbeClient.isIsDone: Boolean;
-begin
-        Exit(Self.isDone);
-end;
-    
+  recursive function XmlRpcAbeClient_jm_getStart_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    integer(4) :: jresult
+        jresult = this%f_start
+        return
+  end function
 
-procedure TXmlRpcAbeClient.setIsDone(isDone: Boolean);
-begin
-        Self.isDone := isDone;
-end;
-    
+  recursive subroutine XmlRpcAbeClient_jm_setStart_1(this, j_start)
+    class(XmlRpcAbeClient), target :: this
+    integer(4), value :: j_start
+        this%f_start = j_start
+  end subroutine
 
-function TXmlRpcAbeClient.getRemoteMethod: string;
-begin
-        Exit(Self.remoteMethod);
-end;
+  recursive function XmlRpcAbeClient_jm_getMaxServers_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    integer(4) :: jresult
+        jresult = this%f_maxServers
+        return
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  TXmlRpcAbeClient.isOnline := True;
-  {AB:END}
+  recursive subroutine XmlRpcAbeClient_jm_setMaxServers_1(this, j_maxServers)
+    class(XmlRpcAbeClient), target :: this
+    integer(4), value :: j_maxServers
+        this%f_maxServers = j_maxServers
+  end subroutine
 
-end.
+  recursive function XmlRpcAbeClient_jm_isIsDone_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    logical :: jresult
+        jresult = this%f_isDone
+        return
+  end function
+
+  recursive subroutine XmlRpcAbeClient_jm_setIsDone_1(this, j_isDone)
+    class(XmlRpcAbeClient), target :: this
+    logical, value :: j_isDone
+        this%f_isDone = j_isDone
+  end subroutine
+
+  recursive function XmlRpcAbeClient_jm_getRemoteMethod_0(this) result(jresult)
+    class(XmlRpcAbeClient), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = this%f_remoteMethod
+        return
+  end function
+end module XmlRpcAbeClient_m
 

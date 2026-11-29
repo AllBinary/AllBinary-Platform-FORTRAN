@@ -14,6 +14,8 @@
 ! package org.allbinary.graphics.form
 module ScrollSelectionForm_m
   use JR_m
+  use Canvas_m
+  use Graphics_m
   use GPoint_m
   use Rectangle_m
   use BasicColor_m
@@ -58,7 +60,7 @@ module ScrollSelectionForm_m
     procedure :: jm_paintItemTempHorizontal_5 => ScrollSelectionForm_jm_paintItemTempHorizontal_5
     procedure :: jm_getSelectedIndexForPointHorizontalDx_4 => ScrollSelectionForm_jm_getSelectedIndexForPointHorizontalDx_4
     procedure :: jm_getSelectedIndexForPointVerticalDx_4 => ScrollSelectionForm_jm_getSelectedIndexForPointVerticalDx_4
-    procedure :: jm_getSelectedIndexForPointTempHorizontalDx_4 => ScrollSelectionForm_jm_getSelectedIndexForPointTempHorizontalDx_4
+    procedure :: jm_getSelectedIndexForPointTempHorizontalDx_4 => ScrollSelectionForm_jm_getSelectedIndexForPointTempHor_58306109
     procedure :: jm_append_1 => ScrollSelectionForm_jm_append_1
     procedure :: jm_getSelectedItem_1 => ScrollSelectionForm_jm_getSelectedItem_1
     procedure :: jm_getItemIndex_1 => ScrollSelectionForm_jm_getItemIndex_1
@@ -120,7 +122,7 @@ contains
     end if
   end subroutine
 
-  function ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM() result(jresult)
+  function ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORI_4423538f() result(jresult)
     class(JObject), pointer :: jresult
     class(NullUtil), pointer :: jtemp6
     if (.not. ScrollSelectionForm_jset_NULL_SCROLL_SELECTION_HORIZONTAL_FORM) then
@@ -131,7 +133,7 @@ contains
     jresult => ScrollSelectionForm_jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM
   end function
 
-  subroutine ScrollSelectionForm_jsetstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(jvalue)
+  subroutine ScrollSelectionForm_jsetstatic_NULL_SCROLL_SELECTION_H_b273a4d5(jvalue)
     class(JObject), target, optional :: jvalue
     ScrollSelectionForm_jset_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = .true.
     if (present(jvalue)) then
@@ -230,6 +232,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (JR_same(j_formPaintableFactory, ItemPaintableFactory_jm_getInstance_0())) then
                 jresult => ScrollSelectionForm_jnew_7(j_title, j_items, j_formPaintableFactory, j_border, (-3), j_backgroundBasicColor, j_foregroundBasicColor)
@@ -267,13 +270,13 @@ contains
     class(BasicColorFactory), pointer :: jtemp9
     class(BasicColorFactory), pointer :: jtemp10
         jtemp7 => NullUtil_jm_getInstance_0()
-        if (JR_same(ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(), jtemp7%f_NULL_OBJECT)) then
+        if (JR_same(ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORI_4423538f(), jtemp7%f_NULL_OBJECT)) then
             jtemp8 => StringUtil_jm_getInstance_0()
             jtemp9 => BasicColorFactory_jm_getInstance_0()
             jtemp10 => BasicColorFactory_jm_getInstance_0()
-            call ScrollSelectionForm_jsetstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(ScrollSelectionForm_jm_createForm_6(jtemp8%f_EMPTY_STRING, JR_newRefArray(0), ItemPaintableFactory_jm_getInstance_0(), 0, jtemp9%f_BLACK, jtemp10%f_WHITE))
+            call ScrollSelectionForm_jsetstatic_NULL_SCROLL_SELECTION_H_b273a4d5(ScrollSelectionForm_jm_createForm_6(jtemp8%f_EMPTY_STRING, JR_newRefArray(0), ItemPaintableFactory_jm_getInstance_0(), 0, jtemp9%f_BLACK, jtemp10%f_WHITE))
         end if
-        jresult => ScrollSelectionForm_jcast(ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM())
+        jresult => ScrollSelectionForm_jcast(ScrollSelectionForm_jstatic_NULL_SCROLL_SELECTION_HORI_4423538f())
         return
   end function
 
@@ -289,6 +292,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%PaintableForm%jm_init_2(j_rectangle, j_formType)
         j_formTypeFactory => FormTypeFactory_jm_getInstance_0()
         if (JR_same(j_formType, j_formTypeFactory%f_HORIZONTAL_FORM)) then
@@ -369,7 +373,7 @@ contains
         return
   end function
 
-  recursive function ScrollSelectionForm_jm_getSelectedIndexForPointTempHorizontalDx_4(this, j_index, j_item, j_dx, j_dy) result(jresult)
+  recursive function ScrollSelectionForm_jm_getSelectedIndexForPointTempHor_58306109(this, j_index, j_item, j_dx, j_dy) result(jresult)
     class(ScrollSelectionForm), target :: this
     integer(4), value :: j_index
     class(ABCustomItem), target, optional :: j_item
@@ -457,6 +461,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_start = this%jm_getStartIndex_0()
         j_size = this%jm_size_0()
         j_dx = this%jm_getDx_0()
@@ -493,17 +498,17 @@ contains
                 jresult = j_index
                 return
             end if
-            if ((this%f_formType == j_formTypeFactory%f_HORIZONTAL_FORM)) then
+            if (JR_same(this%f_formType, j_formTypeFactory%f_HORIZONTAL_FORM)) then
                 j_dx = ((j_dx + j_width) + this%f_border)
                 if ((j_dx > this%f_rectangle%jm_getMaxX_0())) then
                     exit
                 end if
-            else if ((this%f_formType == j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
+            else if (JR_same(this%f_formType, j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
                 j_dy = ((j_dy + j_height) + this%f_border)
                 if ((j_dy > this%f_rectangle%jm_getMaxY_0())) then
                     exit
                 end if
-            else if ((this%f_formType == j_formTypeFactory%f_NULL_FORM_TYPE)) then
+            else if (JR_same(this%f_formType, j_formTypeFactory%f_NULL_FORM_TYPE)) then
                 continue
             else
                 error stop JR_toString(JR_newJObject('Exception'))
@@ -521,6 +526,7 @@ contains
     class(FormTypeFactory), pointer :: j_formTypeFactory
     integer(4) :: j_index
     integer(4) :: j_max
+    logical :: jsc_N76281
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -528,25 +534,30 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_formTypeFactory => FormTypeFactory_jm_getInstance_0()
         if ((this%jm_size_0() == 0)) then
             jresult = (-1)
             return
         end if
         j_index = this%jm_getSelectedIndex_0()
-        if (((this%f_formType == j_formTypeFactory%f_HORIZONTAL_FORM) .or. (this%f_formType == j_formTypeFactory%f_TEMP_HORIZONTAL_FORM))) then
+        jsc_N76281 = JR_same(this%f_formType, j_formTypeFactory%f_HORIZONTAL_FORM)
+        if (.not. jsc_N76281) then
+            jsc_N76281 = JR_same(this%f_formType, j_formTypeFactory%f_TEMP_HORIZONTAL_FORM)
+        end if
+        if (jsc_N76281) then
             if ((j_gameKeyCode == Canvas_jstatic_RIGHT())) then
                 j_index = j_index + 1
             else if ((j_gameKeyCode == Canvas_jstatic_LEFT())) then
                 j_index = j_index - 1
             end if
-        else if ((this%f_formType == j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
+        else if (JR_same(this%f_formType, j_formTypeFactory%f_VERTICAL_CENTER_FORM)) then
             if ((j_gameKeyCode == Canvas_jstatic_DOWN())) then
                 j_index = j_index + 1
             else if ((j_gameKeyCode == Canvas_jstatic_UP())) then
                 j_index = j_index - 1
             end if
-        else if ((this%f_formType == j_formTypeFactory%f_NULL_FORM_TYPE)) then
+        else if (JR_same(this%f_formType, j_formTypeFactory%f_NULL_FORM_TYPE)) then
             continue
         else
             error stop JR_toString(JR_newJObject('Exception'))
@@ -578,6 +589,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (this%f_rectangleCollisionUtil%jm_isInside_6(this%f_x, (this%f_y - this%f_halfBorder), (this%f_rectangle%jm_getMaxX_0() + this%f_border), (this%f_rectangle%jm_getMaxY_0() + this%f_border), j_point%jm_getX_0(), j_point%jm_getY_0())) then
             jtemp16 => StringUtil_jm_getInstance_0()
             jtemp15 => StringMaker_jnew_0()
@@ -610,6 +622,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_item%jm_paintXY_3(j_graphics, j_x, j_y)
         j_width = j_item%jm_getMinimumWidth_0()
         j_height = j_item%jm_getMinimumHeight_0()
@@ -637,6 +650,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp18 => this%jm_getButtonBasicColor_0()
         call j_graphics%jm_setColor_1(jtemp18%jm_intValue_0())
         call j_item%jm_paintUnselected_3(j_graphics, j_x, j_y)

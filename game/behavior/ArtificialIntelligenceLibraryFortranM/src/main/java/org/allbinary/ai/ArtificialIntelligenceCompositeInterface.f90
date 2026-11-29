@@ -19,7 +19,7 @@ module ArtificialIntelligenceCompositeInterface_m
 
   type, extends(JObject) :: ArtificialIntelligenceCompositeInterface
   contains
-    procedure :: jm_getArtificialIntelligenceInterface_0 => ArtificialIntelligenceCompositeInterface_jm_getArtificialIntelligenceInterface_0
+    procedure :: jm_getArtificialIntelligenceInterface_0 => ArtificialIntelligenceCompositeInterface_jm_getArtific_d51587e3
   end type
 
 
@@ -42,7 +42,7 @@ contains
     this%jclass = 'ArtificialIntelligenceCompositeInterface'
   end function
 
-  recursive function ArtificialIntelligenceCompositeInterface_jm_getArtificialIntelligenceInterface_0(this) result(jresult)
+  recursive function ArtificialIntelligenceCompositeInterface_jm_getArtific_d51587e3(this) result(jresult)
     class(ArtificialIntelligenceCompositeInterface), target :: this
     class(ArtificialIntelligenceInterface), pointer :: jresult
     error stop 'AbstractMethodError: ArtificialIntelligenceCompositeInterface.getArtificialIntelligenceInterface'

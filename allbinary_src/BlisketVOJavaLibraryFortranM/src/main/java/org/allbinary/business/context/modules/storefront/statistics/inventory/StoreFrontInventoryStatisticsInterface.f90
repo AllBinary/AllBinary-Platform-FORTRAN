@@ -1,45 +1,60 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.context.modules.storefront.statistics.inventory
+module StoreFrontInventoryStatisticsInterface_m
+  use JR_m
+  use Money_m
+  use TableMappingInterface_m
+  use Long_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.context.modules.storefront.statistics.inventory
-unit StoreFrontInventoryStatisticsInterface;
+  type, extends(TableMappingInterface) :: StoreFrontInventoryStatisticsInterface
+  contains
+    procedure :: jm_getNumber_0 => StoreFrontInventoryStatisticsInterface_jm_getNumber_0
+    procedure :: jm_getTotal_0 => StoreFrontInventoryStatisticsInterface_jm_getTotal_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Money, TableMappingInterface;
+  function StoreFrontInventoryStatisticsInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreFrontInventoryStatisticsInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreFrontInventoryStatisticsInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IStoreFrontInventoryStatisticsInterface = interface(ITableMappingInterface) ['IStoreFrontInventoryStatisticsInterface']
-        function getNumber: Int64;
-        function getTotal: TMoney;
-  end;
-  TStoreFrontInventoryStatisticsInterface = IStoreFrontInventoryStatisticsInterface;
+  function StoreFrontInventoryStatisticsInterface_jnew_0() result(this)
+    class(StoreFrontInventoryStatisticsInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreFrontInventoryStatisticsInterface'
+  end function
 
-implementation
+  recursive function StoreFrontInventoryStatisticsInterface_jm_getNumber_0(this) result(jresult)
+    class(StoreFrontInventoryStatisticsInterface), target :: this
+    integer(8) :: jresult
+    error stop 'AbstractMethodError: StoreFrontInventoryStatisticsInterface.getNumber'
+  end function
 
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreFrontInventoryStatisticsInterface_jm_getTotal_0(this) result(jresult)
+    class(StoreFrontInventoryStatisticsInterface), target :: this
+    class(Money), pointer :: jresult
+    error stop 'AbstractMethodError: StoreFrontInventoryStatisticsInterface.getTotal'
+  end function
+end module StoreFrontInventoryStatisticsInterface_m
 

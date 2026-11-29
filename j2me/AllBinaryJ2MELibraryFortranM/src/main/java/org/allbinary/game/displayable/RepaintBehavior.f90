@@ -14,6 +14,7 @@
 ! package org.allbinary.game.displayable
 module RepaintBehavior_m
   use JR_m
+  use Canvas_m
   use Features_m
   use DisplayInfoSingleton_m
   use OpenGLFeatureFactory_m
@@ -100,6 +101,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_features => Features_jm_getInstance_0()
         j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
         if (j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL)) then

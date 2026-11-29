@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai.scroller
 module BasePatrolAI_m
   use JR_m
+  use Canvas_m
   use BasicAI_m
   use GameInput_m
   use BasicVelocityProperties_m
@@ -23,6 +24,7 @@ module BasePatrolAI_m
   use SmallIntegerSingletonFactory_m
   use ABHashtable_m
   use Integer_m
+  use BasicDecimal_m
   implicit none
 
   type, extends(BasicAI) :: BasePatrolAI
@@ -155,6 +157,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_updateTotalDistance_0()
         call this%jm_changeDirectionIfReachedPacingAreaMax_0()
   end subroutine
@@ -181,6 +184,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_mathUtil => MathUtil_jm_getInstance_0()
         j_totalDistance = j_mathUtil%jm_abs_1(this%f_xTotalDistance)
         if ((j_totalDistance > this%f_currentDistance)) then

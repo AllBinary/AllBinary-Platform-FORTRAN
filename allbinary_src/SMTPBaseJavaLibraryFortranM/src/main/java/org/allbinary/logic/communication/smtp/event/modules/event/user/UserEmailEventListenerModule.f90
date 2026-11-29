@@ -1,99 +1,108 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.communication.smtp.event.modules.event.user
+module UserEmailEventListenerModule_m
+  use JR_m
+  use UserInterface_m
+  use LogUtil_m
+  use BasicEmail_m
+  use EmailInterface_m
+  use EmailEvent_m
+  use UserEmailEventListenerInterface_m
+  use EmailQueueFactory_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use EmailQueueInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.communication.smtp.event.modules.event.user
-unit UserEmailEventListenerModule;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, UserInterface, LogUtil, EmailEvent, UserEmailEventListenerInterface;
-
-type
-  {AB:TYPES}
-  TUserEmailEventListenerModule = class(TInterfacedObject, IUserEmailEventListenerInterface)
-  public
-    logUtil: TLogUtil;
-    userInterface: IUserInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(userInterface_: IUserInterface);
-        procedure onEmailSendFailure(emailEvent_: TEmailEvent); virtual;
-        procedure onEmailSendRequest(emailEvent_: TEmailEvent); virtual;
-  end;
-
-implementation
-uses
-  BasicEmail, EmailInterface, EmailQueueFactory;
+  type, extends(UserEmailEventListenerInterface) :: UserEmailEventListenerModule
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(UserInterface), pointer :: f_userInterface => null()
+  contains
+    procedure :: jm_onEmailSendFailure_1 => UserEmailEventListenerModule_jm_onEmailSendFailure_1
+    procedure :: jm_onEmailSendRequest_1 => UserEmailEventListenerModule_jm_onEmailSendRequest_1
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserEmailEventListenerModule.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function UserEmailEventListenerModule_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserEmailEventListenerModule), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserEmailEventListenerModule)
+      jresult => object
+    end select
+  end function
 
-function TUserEmailEventListenerModule.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserEmailEventListenerModule_jnew_1(j_userInterface) result(this)
+    class(UserInterface), target, optional :: j_userInterface
+    class(UserEmailEventListenerModule), pointer :: this
+    allocate(this)
+    this%jclass = 'UserEmailEventListenerModule'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        this%f_userInterface => j_userInterface
+  end function
 
-constructor TUserEmailEventListenerModule.Create(userInterface_: IUserInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.userInterface := userInterface_;
-end;
-    
+  recursive subroutine UserEmailEventListenerModule_jm_onEmailSendFailure_1(this, j_emailEvent)
+    class(UserEmailEventListenerModule), target :: this
+    class(EmailEvent), target, optional :: j_emailEvent
+    character(len=:), allocatable :: j_to
+    class(BasicEmail), pointer :: j_email
+    class(EmailQueueInterface), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_to = this%f_userInterface%jm_getSecondaryEmail_0()
+        j_email => BasicEmail_jnew_2(j_emailEvent%jm_getEmailInfo_0(), j_to)
+        jtemp1 => EmailQueueFactory_jm_getInstance_0()
+        jdiscardBoolean = jtemp1%jm_offer_1(EmailInterface_jcast(j_email%jm_getEmail_0()))
+  end subroutine
 
-// throws Exception
-procedure TUserEmailEventListenerModule.onEmailSendFailure(emailEvent_: TEmailEvent);
-var
-  to_: string;
-  email: TBasicEmail;
-begin
-        to_ := Self.userInterface.getSecondaryEmail();
-        email := TBasicEmail.Create(emailEvent_.getEmailInfo(), to_);
-        TEmailQueueFactory.getInstance().offer((TJava.ToObject(email.getEmail()) as IEmailInterface));
-end;
-    
-
-// throws Exception
-procedure TUserEmailEventListenerModule.onEmailSendRequest(emailEvent_: TEmailEvent);
-var
-  to_: string;
-  email: TBasicEmail;
-begin
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().EMAILLOGGING) then begin
-            Self.logUtil.putF('Add Email To Que For Sending: ' + emailEvent_.toString(), TJava.Box(Self), 'onEmailSendRequest');
-        end;
-        to_ := Self.userInterface.getMainEmail();
-        email := TBasicEmail.Create(emailEvent_.getEmailInfo(), to_);
-        TEmailQueueFactory.getInstance().offer((TJava.ToObject(email.getEmail()) as IEmailInterface));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine UserEmailEventListenerModule_jm_onEmailSendRequest_1(this, j_userEmailInfoEvent)
+    class(UserEmailEventListenerModule), target :: this
+    class(EmailEvent), target, optional :: j_userEmailInfoEvent
+    character(len=:), allocatable :: j_to
+    class(BasicEmail), pointer :: j_email
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(EmailQueueInterface), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstatic_N69878 => LogConfigTypes_jstatic_LOGGING())
+        jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N69878%jm_contains_1(jtemp2%f_EMAILLOGGING)) then
+            call this%f_logUtil%jm_putF_3(('Add Email To Que For Sending: ' // j_userEmailInfoEvent%jm_toString_0()), this, 'onEmailSendRequest')
+        end if
+        end associate
+        j_to = this%f_userInterface%jm_getMainEmail_0()
+        j_email => BasicEmail_jnew_2(j_userEmailInfoEvent%jm_getEmailInfo_0(), j_to)
+        jtemp3 => EmailQueueFactory_jm_getInstance_0()
+        jdiscardBoolean = jtemp3%jm_offer_1(EmailInterface_jcast(j_email%jm_getEmail_0()))
+  end subroutine
+end module UserEmailEventListenerModule_m
 

@@ -19,7 +19,7 @@ module ResourceAnimationInterfaceFactoryInterface_m
 
   type, extends(JObject) :: ResourceAnimationInterfaceFactoryInterface
   contains
-    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => ResourceAnimationInterfaceFactoryInterface_jm_getBasicAnimationInterfaceFactoryInstance_1
+    procedure :: jm_getBasicAnimationInterfaceFactoryInstance_1 => ResourceAnimationInterfaceFactoryInterface_jm_getBasic_bacfb315
   end type
 
 
@@ -42,7 +42,7 @@ contains
     this%jclass = 'ResourceAnimationInterfaceFactoryInterface'
   end function
 
-  recursive function ResourceAnimationInterfaceFactoryInterface_jm_getBasicAnimationInterfaceFactoryInstance_1(this, j_resource) result(jresult)
+  recursive function ResourceAnimationInterfaceFactoryInterface_jm_getBasic_bacfb315(this, j_resource) result(jresult)
     class(ResourceAnimationInterfaceFactoryInterface), target :: this
     character(len=*), intent(in) :: j_resource
     class(BasicAnimationInterfaceFactoryInterface), pointer :: jresult

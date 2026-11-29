@@ -1,140 +1,165 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.media.image.capture
+module ScreenCaptureImagesWorker_m
+  use JR_m
+  use BufferedImage_m
+  use LogUtil_m
+  use BasicEventHandler_m
+  use BufferedImageFrameCacheable_m
+  use CommonLabels_m
+  use CommonStrings_m
+  use TimeDelayHelper_m
+  use Long_m
+  use Thread_m
+  use CaptureWorkerInterface_m
+  use ScreenScavangerRobot_m
+  use ProcessingFrameIndexFactory_m
+  use CapturedBufferedImagesCacheSingleton_m
+  use CapturedImageWorkerResultsEvent_m
+  use CacheInterface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.media.image.capture
-unit ScreenCaptureImagesWorker;
+  type, extends(BasicEventHandler) :: ScreenCaptureImagesWorker
+    logical :: f_running = .false.
+    class(ScreenScavangerRobot), pointer :: f_screenScavangerRobot => null()
+  contains
+    procedure :: jm_isRunning_0 => ScreenCaptureImagesWorker_jm_isRunning_0
+    procedure :: jm_setRunning_1 => ScreenCaptureImagesWorker_jm_setRunning_1
+    procedure :: jm_setThread_1 => ScreenCaptureImagesWorker_jm_setThread_1
+    procedure :: jm_run_0 => ScreenCaptureImagesWorker_jm_run_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  ! ScreenCaptureImagesWorker used as a CaptureWorkerInterface
+  type, extends(CaptureWorkerInterface) :: ScreenCaptureImagesWorker_jas_CaptureWorkerInterface
+    class(ScreenCaptureImagesWorker), pointer :: jtarget => null()
+  end type
 
-interface
+  integer(8), save :: ScreenCaptureImagesWorker_jcell_index
+  logical, save :: ScreenCaptureImagesWorker_jset_index = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, BasicEventHandler, CommonStrings, ScreenScavangerRobot, CaptureWorkerInterface;
+contains
 
-type
-  {AB:TYPES}
-  TScreenCaptureImagesWorker = class(TBasicEventHandler, ICaptureWorkerInterface)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    running: Boolean;
-    screenScavangerRobot: TScreenScavangerRobot;
-    class var index: Int64;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create;
-        function isRunning: Boolean; virtual;
-        procedure setRunning(running: Boolean); virtual;
-        procedure setThread(thread: TThread); virtual;
-        procedure run; virtual;
-  end;
+  function ScreenCaptureImagesWorker_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ScreenCaptureImagesWorker), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ScreenCaptureImagesWorker)
+      jresult => object
+    class is (ScreenCaptureImagesWorker_jas_CaptureWorkerInterface)
+      jresult => object%jtarget
+    end select
+  end function
 
-implementation
-uses
-  ProcessingFrameIndexFactory, CapturedBufferedImagesCacheSingleton, CapturedImageWorkerResultsEvent, BufferedImageFrameCacheable, CommonLabels, TimeDelayHelper;
+  function ScreenCaptureImagesWorker_jas_CaptureWorkerInterface_jnew(object) result(jresult)
+    class(ScreenCaptureImagesWorker), target :: object
+    class(ScreenCaptureImagesWorker_jas_CaptureWorkerInterface), pointer :: jresult
+    allocate(jresult)
+    jresult%jclass = 'ScreenCaptureImagesWorker'
+    jresult%jtarget => object
+  end function
 
+  function ScreenCaptureImagesWorker_jstatic_index() result(jresult)
+    integer(8) :: jresult
+    if (.not. ScreenCaptureImagesWorker_jset_index) then
+      ScreenCaptureImagesWorker_jset_index = .true.
+    end if
+    jresult = ScreenCaptureImagesWorker_jcell_index
+  end function
 
-{AB:CODE}
+  subroutine ScreenCaptureImagesWorker_jsetstatic_index(jvalue)
+    integer(8), value :: jvalue
+    ScreenCaptureImagesWorker_jset_index = .true.
+    ScreenCaptureImagesWorker_jcell_index = jvalue
+  end subroutine
 
-procedure TScreenCaptureImagesWorker.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  
-  
-end;
-
-function TScreenCaptureImagesWorker.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function ScreenCaptureImagesWorker_jnew_0() result(this)
+    class(ScreenCaptureImagesWorker), pointer :: this
+    allocate(this)
+    this%jclass = 'ScreenCaptureImagesWorker'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
     
-
-constructor TScreenCaptureImagesWorker.Create;
-begin
-    inherited Create;
-    InitFields;
-        Self.screenScavangerRobot := TScreenScavangerRobot.Create();
-        TScreenCaptureImagesWorker.index := TProcessingFrameIndexFactory.next();
-end;
     
+        this%f_screenScavangerRobot => ScreenScavangerRobot_jnew_0()
+        call ScreenCaptureImagesWorker_jsetstatic_index(ProcessingFrameIndexFactory_jm_next_0())
+  end function
 
-function TScreenCaptureImagesWorker.isRunning: Boolean;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Exit(Self.running);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive function ScreenCaptureImagesWorker_jm_isRunning_0(this) result(jresult)
+    class(ScreenCaptureImagesWorker), target :: this
+    logical :: jresult
+        jresult = this%f_running
+        return
+  end function
 
-procedure TScreenCaptureImagesWorker.setRunning(running: Boolean);
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Self.running := running;
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-    
+  recursive subroutine ScreenCaptureImagesWorker_jm_setRunning_1(this, j_running)
+    class(ScreenCaptureImagesWorker), target :: this
+    logical, value :: j_running
+        this%f_running = j_running
+  end subroutine
 
-// throws Exception
-procedure TScreenCaptureImagesWorker.setThread(thread: TThread);
-begin
-end;
-    
+  recursive subroutine ScreenCaptureImagesWorker_jm_setThread_1(this, j_thread)
+    class(ScreenCaptureImagesWorker), target :: this
+    class(Thread), target, optional :: j_thread
+    continue
+  end subroutine
 
-procedure TScreenCaptureImagesWorker.run;
-var
-  timeHelper: TTimeDelayHelper;
-  bufferedImage_: TBufferedImage;
-  frame: Int64;
-  capturedImageEvent: TCapturedImageWorkerResultsEvent;
-begin
-        try
-            Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), Self.commonStrings.RUN);
-            Self.setRunning(True);
-            timeHelper := TTimeDelayHelper.Create(1000);
-            while Self.isRunning() do begin
-                timeHelper.setStartTimeTNT();
-                bufferedImage_ := Self.screenScavangerRobot.getScreenAsBufferedImages()[0];
-                frame := TScreenCaptureImagesWorker.index;
-                Inc(TScreenCaptureImagesWorker.index);
-                TCapturedBufferedImagesCacheSingleton.getInstance().add(TBufferedImageFrameCacheable.Create(bufferedImage_, frame));
-                capturedImageEvent := TCapturedImageWorkerResultsEvent.Create(Self, frame, bufferedImage_);
-                Self.fireEvent(capturedImageEvent);
-                Self.logUtil.putF((TCommonLabels.getInstance().ELAPSED) + (timeHelper.getElapsedTNT()), TJava.Box(Self), Self.commonStrings.RUN);
-                Self.setRunning(False);
-            end;
-            Self.logUtil.putF(Self.commonStrings.END_, TJava.Box(Self), Self.commonStrings.RUN);
-        except
-            on e: SysUtils.Exception do begin
-            Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), Self.commonStrings.RUN, TJava.Box(e));
-            end;
-        end;
-end;
+  recursive subroutine ScreenCaptureImagesWorker_jm_run_0(this)
+    class(ScreenCaptureImagesWorker), target :: this
+    class(TimeDelayHelper), pointer :: j_timeHelper
+    class(BufferedImage), pointer :: j_bufferedImage
+    integer(8) :: j_frame
+    class(CapturedImageWorkerResultsEvent), pointer :: j_capturedImageEvent
+    class(CacheInterface), pointer :: jtemp1
+    class(CommonLabels), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_RUN)
+            call this%jm_setRunning_1(.true.)
+            j_timeHelper => TimeDelayHelper_jnew_1(1000)
+            do while (this%jm_isRunning_0())
+                call j_timeHelper%jm_setStartTimeTNT_0()
+                associate (jstaticref1 => this%f_screenScavangerRobot%jm_getScreenAsBufferedImages_0())
+                j_bufferedImage => jstaticref1((0) + 1)
+                end associate
+                j_frame = ScreenCaptureImagesWorker_jstatic_index()
+                call ScreenCaptureImagesWorker_jsetstatic_index(ScreenCaptureImagesWorker_jstatic_index() + 1)
+                jtemp1 => CapturedBufferedImagesCacheSingleton_jm_getInstance_0()
+                call jtemp1%jm_add_1(BufferedImageFrameCacheable_jnew_2(j_bufferedImage, j_frame))
+                j_capturedImageEvent => CapturedImageWorkerResultsEvent_jnew_3(this, j_frame, j_bufferedImage)
+                call this%jm_fireEvent_1(j_capturedImageEvent)
+                jtemp2 => CommonLabels_jm_getInstance_0()
+                call this%f_logUtil%jm_putF_3((jtemp2%f_ELAPSED // JR_longString(j_timeHelper%jm_getElapsedTNT_0())), this, this%f_commonStrings%f_RUN)
+                call this%jm_setRunning_1(.false.)
+            end do
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_END, this, this%f_commonStrings%f_RUN)
+  end subroutine
+end module ScreenCaptureImagesWorker_m
 
-initialization
-  {AB:INITIALIZATION}
-  
-  {AB:END}
-
-end.
+function ScreenCaptureImagesWorker_jnew_0_jext() result(this)
+  use ScreenCaptureImagesWorker_m, only: JObject, ScreenCaptureImagesWorker_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => ScreenCaptureImagesWorker_jnew_0()
+end function
 

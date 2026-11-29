@@ -1,131 +1,158 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.graphics.opengles
+module OpenGLESStrings_m
+  use JR_m
+  use GL10_m
+  use Graphics_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-    
-}
-// Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-unit OpenGLESStrings;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GL10, Graphics;
-
-type
-  {AB:TYPES}
-  TOpenGLESStrings = class(TObject)
-  public
-    constructor Create;
-        procedure set_(gl: IGL10); virtual;
-        procedure initFont(gl: IGL10; width: Integer; height: Integer); virtual;
-        procedure update(gl: IGL10; width: Integer; height: Integer); virtual;
-        procedure drawChar(gl: IGL10; graphics_: TGraphics; character: WideChar; x: Integer; y: Integer; anchor: Integer); virtual;
-        procedure drawChars(gl: IGL10; graphics_: TGraphics; data: TArray<WideChar>; offset: Integer; length: Integer; x: Integer; y: Integer; anchor: Integer); virtual;
-        procedure drawString(gl: IGL10; graphics_: TGraphics; string_: string; x: Integer; y: Integer; anchor: Integer); virtual;
-        procedure drawSubstring(gl: IGL10; graphics_: TGraphics; string_: string; offset: Integer; len: Integer; x: Integer; y: Integer; anchor: Integer); virtual;
-        function charWidth(ch: WideChar): Integer; virtual;
-        function charsWidth(ch: TArray<WideChar>; offset: Integer; length: Integer): Integer; virtual;
-        function stringWidth(string_: string): Integer; overload; virtual;
-        function stringWidth(string_: string; offset: Integer; len: Integer): Integer; overload; virtual;
-  end;
-
-implementation
-uses
-  Font;
+  type, extends(JObject) :: OpenGLESStrings
+  contains
+    procedure :: jm_set_1 => OpenGLESStrings_jm_set_1
+    procedure :: jm_initFont_3 => OpenGLESStrings_jm_initFont_3
+    procedure :: jm_update_3 => OpenGLESStrings_jm_update_3
+    procedure :: jm_drawChar_6 => OpenGLESStrings_jm_drawChar_6
+    procedure :: jm_drawChars_8 => OpenGLESStrings_jm_drawChars_8
+    procedure :: jm_drawString_6 => OpenGLESStrings_jm_drawString_6
+    procedure :: jm_drawSubstring_8 => OpenGLESStrings_jm_drawSubstring_8
+    procedure :: jm_charWidth_1 => OpenGLESStrings_jm_charWidth_1
+    procedure :: jm_charsWidth_3 => OpenGLESStrings_jm_charsWidth_3
+    procedure :: jm_stringWidth_1 => OpenGLESStrings_jm_stringWidth_1
+    procedure :: jm_stringWidth_3 => OpenGLESStrings_jm_stringWidth_3
+  end type
 
 
-{AB:CODE}
+contains
 
-constructor TOpenGLESStrings.Create;
-begin
-  inherited Create;
-end;
-    
+  function OpenGLESStrings_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLESStrings), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLESStrings)
+      jresult => object
+    end select
+  end function
 
-// throws Exception
-procedure TOpenGLESStrings.set_(gl: IGL10);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  function OpenGLESStrings_jnew_0() result(this)
+    class(OpenGLESStrings), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLESStrings'
+  end function
 
-procedure TOpenGLESStrings.initFont(gl: IGL10; width: Integer; height: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_set_1(this, j_gl)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-// throws Exception
-procedure TOpenGLESStrings.update(gl: IGL10; width: Integer; height: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_initFont_3(this, j_gl, j_width, j_height)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-procedure TOpenGLESStrings.drawChar(gl: IGL10; graphics_: TGraphics; character: WideChar; x: Integer; y: Integer; anchor: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_update_3(this, j_gl, j_width, j_height)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-procedure TOpenGLESStrings.drawChars(gl: IGL10; graphics_: TGraphics; data: TArray<WideChar>; offset: Integer; length: Integer; x: Integer; y: Integer; anchor: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_drawChar_6(this, j_gl, j_graphics, j_character, j_x, j_y, j_anchor)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    class(Graphics), target, optional :: j_graphics
+    integer(4), value :: j_character
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_anchor
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-procedure TOpenGLESStrings.drawString(gl: IGL10; graphics_: TGraphics; string_: string; x: Integer; y: Integer; anchor: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_drawChars_8(this, j_gl, j_graphics, j_data, j_offset, j_length, j_x, j_y, j_anchor)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    class(Graphics), target, optional :: j_graphics
+    integer(4) :: j_data(:)
+    integer(4), value :: j_offset
+    integer(4), value :: j_length
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_anchor
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-procedure TOpenGLESStrings.drawSubstring(gl: IGL10; graphics_: TGraphics; string_: string; offset: Integer; len: Integer; x: Integer; y: Integer; anchor: Integer);
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_drawString_6(this, j_gl, j_graphics, j_string, j_x, j_y, j_anchor)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    class(Graphics), target, optional :: j_graphics
+    character(len=*), intent(in) :: j_string
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_anchor
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-function TOpenGLESStrings.charWidth(ch: WideChar): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive subroutine OpenGLESStrings_jm_drawSubstring_8(this, j_gl, j_graphics, j_string, j_offset, j_len, j_x, j_y, j_anchor)
+    class(OpenGLESStrings), target :: this
+    class(GL10), target, optional :: j_gl
+    class(Graphics), target, optional :: j_graphics
+    character(len=*), intent(in) :: j_string
+    integer(4), value :: j_offset
+    integer(4), value :: j_len
+    integer(4), value :: j_x
+    integer(4), value :: j_y
+    integer(4), value :: j_anchor
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end subroutine
 
-function TOpenGLESStrings.charsWidth(ch: TArray<WideChar>; offset: Integer; length: Integer): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLESStrings_jm_charWidth_1(this, j_ch) result(jresult)
+    class(OpenGLESStrings), target :: this
+    integer(4), value :: j_ch
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TOpenGLESStrings.stringWidth(string_: string): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
-    
+  recursive function OpenGLESStrings_jm_charsWidth_3(this, j_ch, j_offset, j_length) result(jresult)
+    class(OpenGLESStrings), target :: this
+    integer(4) :: j_ch(:)
+    integer(4), value :: j_offset
+    integer(4), value :: j_length
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-function TOpenGLESStrings.stringWidth(string_: string; offset: Integer; len: Integer): Integer;
-begin
-        raise SysUtils.Exception.Create('');
-end;
+  recursive function OpenGLESStrings_jm_stringWidth_1(this, j_string) result(jresult)
+    class(OpenGLESStrings), target :: this
+    character(len=*), intent(in) :: j_string
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function OpenGLESStrings_jm_stringWidth_3(this, j_string, j_offset, j_len) result(jresult)
+    class(OpenGLESStrings), target :: this
+    character(len=*), intent(in) :: j_string
+    integer(4), value :: j_offset
+    integer(4), value :: j_len
+    integer(4) :: jresult
+        error stop JR_toString(JR_newJObject('RuntimeException'))
+  end function
+end module OpenGLESStrings_m
 

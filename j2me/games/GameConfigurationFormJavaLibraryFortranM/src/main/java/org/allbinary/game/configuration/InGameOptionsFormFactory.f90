@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration
 module InGameOptionsFormFactory_m
   use JR_m
+  use CommandListener_m
   use BasicColor_m
   use CommandForm_m
   use Init_m
@@ -102,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if (JR_same(this%f_SINGLETON, CommandForm_jm_getNullCommandForm_0())) then
                 call j_initInterface%jm_init_0()

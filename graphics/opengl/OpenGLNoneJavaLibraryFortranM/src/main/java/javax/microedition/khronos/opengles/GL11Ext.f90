@@ -6,6 +6,7 @@ module GL11Ext_m
   use FloatBuffer_m
   use IntBuffer_m
   use ShortBuffer_m
+  use GL_m
   implicit none
 
   type, extends(GL) :: GL11Ext

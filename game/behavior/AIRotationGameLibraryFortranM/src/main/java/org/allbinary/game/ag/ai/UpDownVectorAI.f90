@@ -57,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'UpDownVectorAI'
     
@@ -81,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp2 => this%jm_getOwnerLayerInterface_0()
         j_y = (jtemp2%jm_getHeight_0() * 270)
         if ((this%f_index < 5)) then

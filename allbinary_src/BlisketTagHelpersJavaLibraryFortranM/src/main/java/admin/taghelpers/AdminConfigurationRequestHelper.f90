@@ -1,147 +1,168 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module AdminConfigurationRequestHelper_m
+  use JR_m
+  use HashMap_m
+  use AdminConfiguration_m
+  use AdminConfigurationInterface_m
+  use LogUtil_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use ModifyTable_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit AdminConfigurationRequestHelper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ModifyTable;
-
-type
-  {AB:TYPES}
-  TAdminConfigurationRequestHelper = class(TModifyTable)
-  public
-    logUtil: TLogUtil;
-    request: THttpServletRequest;
-    procedure InitFields;
-        constructor Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-        function insert: string; virtual;
-        function delete_: string; virtual;
-        function update: string; virtual;
-  end;
-
-implementation
-uses
-  AdminConfiguration, AdminConfigurationInterface;
+  type, extends(ModifyTable) :: AdminConfigurationRequestHelper
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(HttpServletRequest), pointer :: f_request => null()
+  contains
+    procedure :: jm_insert_0 => AdminConfigurationRequestHelper_jm_insert_0
+    procedure :: jm_delete_0 => AdminConfigurationRequestHelper_jm_delete_0
+    procedure :: jm_update_0 => AdminConfigurationRequestHelper_jm_update_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAdminConfigurationRequestHelper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  
-end;
+  function AdminConfigurationRequestHelper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AdminConfigurationRequestHelper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AdminConfigurationRequestHelper)
+      jresult => object
+    end select
+  end function
+
+  recursive function AdminConfigurationRequestHelper_jnew_2(j_hashMap, j_pageContext) result(this)
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(AdminConfigurationRequestHelper), pointer :: this
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'AdminConfigurationRequestHelper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
     
+        associate (jstatic_N68528 => LogConfigTypes_jstatic_LOGGING())
+        jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+        if (jstatic_N68528%jm_contains_1(jtemp1%f_SQLTAGS)) then
+            call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_CONSTRUCTOR, this, this%f_commonStrings%f_CONSTRUCTOR)
+        end if
+        end associate
+        this%f_request => HttpServletRequest_jcast(j_pageContext%jm_getRequest_0())
+  end function
 
-constructor TAdminConfigurationRequestHelper.Create(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext);
-begin
-    inherited Create;
-    InitFields;
-        if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-            Self.logUtil.putF(Self.commonStrings.CONSTRUCTOR_, TJava.Box(Self), Self.commonStrings.CONSTRUCTOR_);
-        end;
-        Self.request := THttpServletRequest(TJava.ToObject(pageContext_.getRequest()));
-end;
-    
+  recursive function AdminConfigurationRequestHelper_jm_insert_0(this) result(jresult)
+    class(AdminConfigurationRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    class(AdminConfigurationInterface), pointer :: j_adminConfigurationInterface
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(LogConfigTypeFactory), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            associate (jstatic_N68772 => LogConfigTypes_jstatic_LOGGING())
+            jtemp2 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N68772%jm_contains_1(jtemp2%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, 'insert()')
+            end if
+            end associate
+            j_success = 'Successfully inserted AdminConfiguration'
+            j_adminConfigurationInterface => AdminConfigurationInterface_jcast(AdminConfiguration_jnew_1(this%f_request))
+            call j_adminConfigurationInterface%jm_write_0()
+            associate (jstatic_N69002 => LogConfigTypes_jstatic_LOGGING())
+            jtemp3 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69002%jm_contains_1(jtemp3%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'insert()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TAdminConfigurationRequestHelper.insert: string;
-var
-  success: string;
-  adminConfigurationInterface_: IAdminConfigurationInterface;
-  error: string;
-begin
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(Self.commonStrings.START, TJava.Box(Self), 'insert()');
-            end;
-            success := 'Successfully inserted AdminConfiguration';
-            adminConfigurationInterface_ := (TJava.ToObject(TAdminConfiguration.Create(Self.request)) as IAdminConfigurationInterface);
-            adminConfigurationInterface_.write();
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'insert()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to created AdminConfiguration';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'insert()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
+  recursive function AdminConfigurationRequestHelper_jm_delete_0(this) result(jresult)
+    class(AdminConfigurationRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(LogConfigTypeFactory), pointer :: jtemp6
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Successfully deleted AdminConfiguration'
+            associate (jstatic_N69385 => LogConfigTypes_jstatic_LOGGING())
+            jtemp5 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69385%jm_contains_1(jtemp5%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'delete()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
 
-function TAdminConfigurationRequestHelper.delete_: string;
-var
-  success: string;
-  error: string;
-begin
-        try
-            success := 'Successfully deleted AdminConfiguration';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'delete()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to delete';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'delete()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-    
-
-function TAdminConfigurationRequestHelper.update: string;
-var
-  success: string;
-  adminConfigurationInterface_: IAdminConfigurationInterface;
-  error: string;
-begin
-        try
-            success := 'Updated AdminConfiguration Successful';
-            adminConfigurationInterface_ := (TJava.ToObject(TAdminConfiguration.Create(Self.request)) as IAdminConfigurationInterface);
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGS) then begin
-                Self.logUtil.putF(success, TJava.Box(Self), 'update()');
-            end;
-            Exit(success);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Failed to update';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                Self.logUtil.put(Self.commonStrings.EXCEPTION, TJava.Box(Self), 'update()', TJava.Box(e));
-            end;
-            Exit(error);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function AdminConfigurationRequestHelper_jm_update_0(this) result(jresult)
+    class(AdminConfigurationRequestHelper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_success
+    class(AdminConfigurationInterface), pointer :: j_adminConfigurationInterface
+    character(len=:), allocatable :: j_error
+    class(LogConfigTypeFactory), pointer :: jtemp7
+    class(LogConfigTypeFactory), pointer :: jtemp8
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            j_success = 'Updated AdminConfiguration Successful'
+            j_adminConfigurationInterface => AdminConfigurationInterface_jcast(AdminConfiguration_jnew_1(this%f_request))
+            associate (jstatic_N69833 => LogConfigTypes_jstatic_LOGGING())
+            jtemp7 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69833%jm_contains_1(jtemp7%f_SQLTAGS)) then
+                call this%f_logUtil%jm_putF_3(j_success, this, 'update()')
+            end if
+            end associate
+            jresult = j_success
+            return
+  end function
+end module AdminConfigurationRequestHelper_m
 

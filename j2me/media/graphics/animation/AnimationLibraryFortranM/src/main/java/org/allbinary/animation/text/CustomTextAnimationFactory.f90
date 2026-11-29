@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.text
 module CustomTextAnimationFactory_m
   use JR_m
+  use Font_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use AnimationInterfaceFactoryInterface_m
@@ -110,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         if (((this%f_dx /= 0) .or. (this%f_dy /= 0))) then
             j_customTextAnimation => AdjustCustomTextAnimation_jnew_5(this%f_text, this%f_scaleProperties%f_scaleHeight, this%f_dx, this%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())

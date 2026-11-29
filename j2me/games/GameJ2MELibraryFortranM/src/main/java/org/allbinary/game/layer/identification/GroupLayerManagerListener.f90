@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GroupLayerManagerListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -122,6 +123,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         j_size = this%f_list%jm_size_0()
         j_index = (j_size - 1)
@@ -202,6 +204,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_id = j_groupInterface%jm_getGroupId_0()
         j_size = this%f_list%jm_size_0()
         j_index = (j_size - 1)
@@ -241,7 +244,7 @@ contains
         continue
         j_index = (j_size - 1)
         do while ((j_index >= 0))
-            j_groupInterfaceArray = j_excludeGroupList%f_objectArray((j_index) + 1)%v
+            j_groupInterfaceArray = JR_unboxRefArray(j_excludeGroupList%f_objectArray((j_index) + 1)%v)
             j_size2 = size(j_groupInterfaceArray, 1)
             j_index2 = 0
             do while ((j_index2 < j_size2))
@@ -293,6 +296,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         do while ((this%f_list%jm_size_0() <= (j_total + 1)))
             jdiscardBoolean = this%f_list%jm_add_1(BasicArrayListD_jnew_0())
         end do
@@ -309,6 +313,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp5 => EventStrings_jm_getInstance_0()
         call ForcedLogUtil_jm_log_2(jtemp5%f_PERFORMANCE_MESSAGE, this)
   end subroutine
@@ -332,6 +337,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerInterface => j_layerManagerEvent%jm_getLayerInterface_0()
         j_groupInterfaceArray = j_layerInterface%jm_getGroupInterface_0()
         j_size = size(j_groupInterfaceArray, 1)
@@ -374,6 +380,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_layerInterface => j_layerManagerEvent%jm_getLayerInterface_0()
         j_groupInterfaceArray = j_layerInterface%jm_getGroupInterface_0()
         j_size = size(j_groupInterfaceArray, 1)
@@ -408,6 +415,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         j_GROUP = 'Group: '
         jtemp9 => CommonSeps_jm_getInstance_0()

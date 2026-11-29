@@ -1,63 +1,74 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.installer
+module DynamicInitDb_m
+  use JR_m
+  use DatabaseConnectionInfoInterface_m
+  use InitDbHelperFactory_m
+  use AbeClientInformationInterface_m
+  use LicensingException_m
+  use InitDb_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.installer
-unit DynamicInitDb;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, DatabaseConnectionInfoInterface, AbeClientInformationInterface, InitDb;
-
-type
-  {AB:TYPES}
-  // Warning you must have sql root access
-  TDynamicInitDb = class(TInitDb)
-  public
-        constructor Create(abeClientInformation: IAbeClientInformationInterface); overload;
-        constructor Create(abeClientInformation: IAbeClientInformationInterface; databaseConnectionInfoInterface_: IDatabaseConnectionInfoInterface); overload;
-  end;
-
-implementation
-uses
-  InitDbHelperFactory, LicensingException;
+  type, extends(InitDb) :: DynamicInitDb
+  end type
 
 
-{AB:CODE}
-    
+contains
 
-constructor TDynamicInitDb.Create(abeClientInformation: IAbeClientInformationInterface);
-begin
-    inherited Create;
-        Self.setHelper(TInitDbHelperFactory.getInstance(abeClientInformation));
-end;
-    
+  function DynamicInitDb_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(DynamicInitDb), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (DynamicInitDb)
+      jresult => object
+    end select
+  end function
 
-constructor TDynamicInitDb.Create(abeClientInformation: IAbeClientInformationInterface; databaseConnectionInfoInterface_: IDatabaseConnectionInfoInterface);
-begin
-    inherited Create;
-        Self.setHelper(TInitDbHelperFactory.getInstance(abeClientInformation, databaseConnectionInfoInterface_));
-end;
+  recursive function DynamicInitDb_jnew_1(j_abeClientInformation) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(DynamicInitDb), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'DynamicInitDb'
+        call this%jm_setHelper_1(InitDbHelperFactory_jm_getInstance_1(j_abeClientInformation))
+  end function
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function DynamicInitDb_jnew_2(j_abeClientInformation, j_databaseConnectionInfoInterface) result(this)
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(DatabaseConnectionInfoInterface), target, optional :: j_databaseConnectionInfoInterface
+    class(DynamicInitDb), pointer :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+    allocate(this)
+    this%jclass = 'DynamicInitDb'
+        call this%jm_setHelper_1(InitDbHelperFactory_jm_getInstance_2(j_abeClientInformation, j_databaseConnectionInfoInterface))
+  end function
+end module DynamicInitDb_m
 

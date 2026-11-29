@@ -94,6 +94,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'BasicDecimal'
     
@@ -123,6 +124,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = int(j_value, 8)
         call this%jm_updateScaled_0()
   end subroutine
@@ -137,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = j_value
         call this%jm_updateScaled_0()
   end subroutine
@@ -151,6 +154,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = j_bigDecimal%jm_getUnscaled_0()
         call this%jm_updateScaled_0()
   end subroutine
@@ -165,6 +169,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units + int(j_value, 8))
         call this%jm_updateScaled_0()
   end subroutine
@@ -179,6 +184,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units + j_value)
         call this%jm_updateScaled_0()
   end subroutine
@@ -193,6 +199,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units + j_bigDecimal%jm_getUnscaled_0())
         call this%jm_updateScaled_0()
   end subroutine
@@ -207,6 +214,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units - int(j_value, 8))
         call this%jm_updateScaled_0()
   end subroutine
@@ -221,6 +229,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units - j_value)
         call this%jm_updateScaled_0()
   end subroutine
@@ -235,6 +244,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units - j_bigDecimal%jm_getUnscaled_0())
         call this%jm_updateScaled_0()
   end subroutine
@@ -249,6 +259,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units * int(j_value, 8))
         call this%jm_updateScaled_0()
   end subroutine
@@ -263,6 +274,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units * j_value)
         call this%jm_updateScaled_0()
   end subroutine
@@ -277,6 +289,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units * j_bigDecimal%jm_getUnscaled_0())
         call this%jm_updateScaled_0()
   end subroutine
@@ -291,6 +304,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units / int(j_value, 8))
         call this%jm_updateScaled_0()
   end subroutine
@@ -305,6 +319,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units / j_value)
         call this%jm_updateScaled_0()
   end subroutine
@@ -319,6 +334,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_units = (this%f_units / j_bigDecimal%jm_getUnscaled_0())
         call this%jm_updateScaled_0()
   end subroutine

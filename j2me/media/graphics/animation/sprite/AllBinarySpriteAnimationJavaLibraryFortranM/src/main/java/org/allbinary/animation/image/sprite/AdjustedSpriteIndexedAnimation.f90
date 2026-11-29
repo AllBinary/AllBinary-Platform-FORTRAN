@@ -14,6 +14,9 @@
 ! package org.allbinary.animation.image.sprite
 module AdjustedSpriteIndexedAnimation_m
   use JR_m
+  use Graphics_m
+  use Image_m
+  use Sprite_m
   use AnimationBehavior_m
   use BasicColor_m
   use SpriteIndexedAnimation_m
@@ -72,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setFrame_1(j_frame)
         call this%f_sprite%jm_setPosition_2((j_x + this%f_dx), (j_y + this%f_dy))
         call this%SpriteIndexedAnimation%jm_paint_1(j_graphics)
@@ -89,6 +93,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setPosition_2((j_x + this%f_dx), (j_y + this%f_dy))
         call this%SpriteIndexedAnimation%jm_paint_1(j_graphics)
   end subroutine
@@ -103,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_sprite%jm_setPosition_2(this%f_dx, this%f_dy)
         call this%SpriteIndexedAnimation%jm_paint_1(j_graphics)
   end subroutine

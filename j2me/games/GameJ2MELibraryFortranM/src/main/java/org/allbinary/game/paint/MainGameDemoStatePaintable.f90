@@ -14,6 +14,7 @@
 ! package org.allbinary.game.paint
 module MainGameDemoStatePaintable_m
   use JR_m
+  use Graphics_m
   use Paintable_m
   implicit none
 
@@ -62,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_menuPaintableInterface%jm_paint_1(j_graphics)
         call this%f_ownershipPaintableInterface%jm_paint_1(j_graphics)
   end subroutine

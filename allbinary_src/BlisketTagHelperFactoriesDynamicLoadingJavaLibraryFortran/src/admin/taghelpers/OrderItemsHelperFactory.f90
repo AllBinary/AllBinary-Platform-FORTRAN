@@ -1,71 +1,92 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package admin.taghelpers
+module OrderItemsHelperFactory_m
+  use JR_m
+  use HashMap_m
+  use LicensingException_m
+  use TagHelperFactoryInterface_m
+  use HelperFactory_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package admin.taghelpers
-unit OrderItemsHelperFactory;
+  type, extends(TagHelperFactoryInterface) :: OrderItemsHelperFactory
+  contains
+    procedure :: jm_getInstance_2 => OrderItemsHelperFactory_jm_getInstance_2
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: OrderItemsHelperFactory_jcell_CLASSNAME
+  logical, save :: OrderItemsHelperFactory_jset_CLASSNAME = .false.
+  character(len=:), allocatable, save :: OrderItemsHelperFactory_jcell_FACTORYNAME
+  logical, save :: OrderItemsHelperFactory_jset_FACTORYNAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TagHelperFactoryInterface;
+  function OrderItemsHelperFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OrderItemsHelperFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OrderItemsHelperFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TOrderItemsHelperFactory = class(TInterfacedObject, ITagHelperFactoryInterface)
-  public
-    class var CLASSNAME: string;
-    class var FACTORYNAME: string;
-    function JavaObject: TObject;
-        constructor Create;
-        function getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject; virtual;
-  end;
+  function OrderItemsHelperFactory_jstatic_CLASSNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. OrderItemsHelperFactory_jset_CLASSNAME) then
+      OrderItemsHelperFactory_jset_CLASSNAME = .true.
+      OrderItemsHelperFactory_jcell_CLASSNAME = 'admin.taghelpers.OrderItemsHelper'
+    end if
+    jresult = OrderItemsHelperFactory_jcell_CLASSNAME
+  end function
 
-implementation
-uses
-  HelperFactory, LicensingException;
+  subroutine OrderItemsHelperFactory_jsetstatic_CLASSNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    OrderItemsHelperFactory_jset_CLASSNAME = .true.
+    OrderItemsHelperFactory_jcell_CLASSNAME = jvalue
+  end subroutine
 
+  function OrderItemsHelperFactory_jstatic_FACTORYNAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. OrderItemsHelperFactory_jset_FACTORYNAME) then
+      OrderItemsHelperFactory_jset_FACTORYNAME = .true.
+      OrderItemsHelperFactory_jcell_FACTORYNAME = 'OrderItemsHelperFactory'
+    end if
+    jresult = OrderItemsHelperFactory_jcell_FACTORYNAME
+  end function
 
-{AB:CODE}
+  subroutine OrderItemsHelperFactory_jsetstatic_FACTORYNAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    OrderItemsHelperFactory_jset_FACTORYNAME = .true.
+    OrderItemsHelperFactory_jcell_FACTORYNAME = jvalue
+  end subroutine
 
-function TOrderItemsHelperFactory.JavaObject: TObject;
-begin
-  Result := Self;
-end;
-    
+  recursive function OrderItemsHelperFactory_jnew_0() result(this)
+    class(OrderItemsHelperFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OrderItemsHelperFactory'
+        continue
+  end function
 
-constructor TOrderItemsHelperFactory.Create;
-begin
-    inherited Create;
-end;
-    
-
-// throws LicensingException
-function TOrderItemsHelperFactory.getInstance(hashMap_: TJavaHashMap<TObject, TObject>; pageContext_: TPageContext): TObject;
-begin
-        Exit(TJava.Box(THelperFactory.getInstance(TOrderItemsHelperFactory.FACTORYNAME, TOrderItemsHelperFactory.CLASSNAME, hashMap_, pageContext_)));
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOrderItemsHelperFactory.CLASSNAME := 'admin.taghelpers.OrderItemsHelper';
-  TOrderItemsHelperFactory.FACTORYNAME := 'OrderItemsHelperFactory';
-  {AB:END}
-
-end.
+  recursive function OrderItemsHelperFactory_jm_getInstance_2(this, j_hashMap, j_pageContext) result(jresult)
+    class(OrderItemsHelperFactory), target :: this
+    class(HashMap), target, optional :: j_hashMap
+    class(PageContext), target, optional :: j_pageContext
+    class(JObject), pointer :: jresult
+        jresult => HelperFactory_jm_getInstance_4(OrderItemsHelperFactory_jstatic_FACTORYNAME(), OrderItemsHelperFactory_jstatic_CLASSNAME(), j_hashMap, j_pageContext)
+        return
+  end function
+end module OrderItemsHelperFactory_m
 

@@ -1,94 +1,111 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views
+module ValidationOnlyTempUtil_m
+  use JR_m
+  use LogUtil_m
+  use ValidationComponentInterface_m
+  use StringUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views
-unit ValidationOnlyTempUtil;
+  type, extends(JObject) :: ValidationOnlyTempUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_view_1 => ValidationOnlyTempUtil_jm_view_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ValidationOnlyTempUtil), pointer, save :: ValidationOnlyTempUtil_jcell_instance => null()
+  logical, save :: ValidationOnlyTempUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, ValidationComponentInterface;
+  function ValidationOnlyTempUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ValidationOnlyTempUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ValidationOnlyTempUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // Replace when validation node is added
-  TValidationOnlyTempUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TValidationOnlyTempUtil;
-    procedure InitFields;
-        class function getInstance: TValidationOnlyTempUtil; static;
-        constructor Create;
-        function view(validationComponentInterface_: IValidationComponentInterface): string; virtual;
-  end;
+  function ValidationOnlyTempUtil_jstatic_instance() result(jresult)
+    class(ValidationOnlyTempUtil), pointer :: jresult
+    if (.not. ValidationOnlyTempUtil_jset_instance) then
+      ValidationOnlyTempUtil_jset_instance = .true.
+      ValidationOnlyTempUtil_jcell_instance => ValidationOnlyTempUtil_jnew_0()
+    end if
+    jresult => ValidationOnlyTempUtil_jcell_instance
+  end function
 
-implementation
-uses
-  StringUtil, CommonStrings;
+  subroutine ValidationOnlyTempUtil_jsetstatic_instance(jvalue)
+    class(ValidationOnlyTempUtil), target, optional :: jvalue
+    ValidationOnlyTempUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ValidationOnlyTempUtil_jcell_instance => jvalue
+    else
+      ValidationOnlyTempUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function ValidationOnlyTempUtil_jnew_0() result(this)
+    class(ValidationOnlyTempUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ValidationOnlyTempUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function ValidationOnlyTempUtil_jm_getInstance_0() result(jresult)
+    class(ValidationOnlyTempUtil), pointer :: jresult
+        jresult => ValidationOnlyTempUtil_jstatic_instance()
+        return
+  end function
 
-procedure TValidationOnlyTempUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
-
-class function TValidationOnlyTempUtil.getInstance: TValidationOnlyTempUtil;
-begin
-        Exit(TValidationOnlyTempUtil.instance);
-end;
-    
-
-constructor TValidationOnlyTempUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TValidationOnlyTempUtil.view(validationComponentInterface_: IValidationComponentInterface): string;
-var
-  commonStrings_: TCommonStrings;
-begin
-        commonStrings_ := TCommonStrings.getInstance();
-        try
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEW) then begin
-                Self.logUtil.putF('View Name: ' + validationComponentInterface_.getTransformInfoInterface().getName(), TJava.Box(Self), 'view()');
-            end;
-            Exit(TStringUtil.getInstance().EMPTY_STRING);
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().VIEWERROR) then begin
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), 'view()', TJava.Box(e));
-            end;
-            raise e;
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TValidationOnlyTempUtil.instance := TValidationOnlyTempUtil.Create();
-  {AB:END}
-
-end.
+  recursive function ValidationOnlyTempUtil_jm_view_1(this, j_validationComponentInterface) result(jresult)
+    class(ValidationOnlyTempUtil), target :: this
+    class(ValidationComponentInterface), target, optional :: j_validationComponentInterface
+    character(len=:), allocatable :: jresult
+    class(CommonStrings), pointer :: j_commonStrings
+    class(LogConfigTypeFactory), pointer :: jtemp1
+    class(JObject), pointer :: jtemp2
+    class(StringUtil), pointer :: jtemp3
+    class(LogConfigTypeFactory), pointer :: jtemp4
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_commonStrings => CommonStrings_jm_getInstance_0()
+        continue ! try
+            associate (jstatic_N69040 => LogConfigTypes_jstatic_LOGGING())
+            jtemp1 => LogConfigTypeFactory_jm_getInstance_0()
+            if (jstatic_N69040%jm_contains_1(jtemp1%f_VIEW)) then
+                jtemp2 => j_validationComponentInterface%jm_getTransformInfoInterface_0()
+                call this%f_logUtil%jm_putF_3(('View Name: ' // jtemp2%jm_getName_0()), this, 'view()')
+            end if
+            end associate
+            jtemp3 => StringUtil_jm_getInstance_0()
+            jresult = jtemp3%f_EMPTY_STRING
+            return
+  end function
+end module ValidationOnlyTempUtil_m
 

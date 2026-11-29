@@ -1,90 +1,99 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.input.automation.module.game.test
+module TestModuleFactory_m
+  use JR_m
+  use AbstractInputAutomationFactory_m
+  use InputAutomationModuleData_m
+  use BlankModuleConfigurationJPanel_m
+  use RunnableInterface_m
+  use JPanel_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.input.automation.module.game.test
-unit TestModuleFactory;
+  type, extends(AbstractInputAutomationFactory) :: TestModuleFactory
+    class(BlankModuleConfigurationJPanel), pointer :: f_blankModuleConfigurationJPanel => null()
+  contains
+    procedure :: jm_getName_0 => TestModuleFactory_jm_getName_0
+    procedure :: jm_getConfigurationJPanel_0 => TestModuleFactory_jm_getConfigurationJPanel_0
+    procedure :: jm_getInstance_0 => TestModuleFactory_jm_getInstance_0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  character(len=:), allocatable, save :: TestModuleFactory_jcell_NAME
+  logical, save :: TestModuleFactory_jset_NAME = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbstractInputAutomationFactory, BlankModuleConfigurationJPanel, RunnableInterface, JPanel;
+  function TestModuleFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(TestModuleFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (TestModuleFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TTestModuleFactory = class(TAbstractInputAutomationFactory)
-  public
-    blankModuleConfigurationJPanel: TBlankModuleConfigurationJPanel;
-    class var NAME: string;
-    procedure InitFields;
-        constructor Create;
-        function getName: string; virtual;
-        function getConfigurationJPanel: TJPanel; virtual;
-        function getInstance: IRunnableInterface; virtual;
-  end;
+  function TestModuleFactory_jstatic_NAME() result(jresult)
+    character(len=:), allocatable :: jresult
+    if (.not. TestModuleFactory_jset_NAME) then
+      TestModuleFactory_jset_NAME = .true.
+      TestModuleFactory_jcell_NAME = ('Test New Game' // InputAutomationModuleData_jstatic_MODULE_NAME_END())
+    end if
+    jresult = TestModuleFactory_jcell_NAME
+  end function
 
-implementation
-uses
-  InputAutomationModuleData;
+  subroutine TestModuleFactory_jsetstatic_NAME(jvalue)
+    character(len=*), intent(in) :: jvalue
+    TestModuleFactory_jset_NAME = .true.
+    TestModuleFactory_jcell_NAME = jvalue
+  end subroutine
 
-
-{AB:CODE}
-
-procedure TTestModuleFactory.InitFields;
-begin
-  
-end;
+  recursive function TestModuleFactory_jnew_0() result(this)
+    class(TestModuleFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'TestModuleFactory'
     
+        continue ! super()
+  end function
 
-constructor TTestModuleFactory.Create;
-begin
-        inherited Create(TTestModuleFactory.NAME, TBlankModuleConfigurationJPanel.Create());
-        InitFields;
-end;
-    
+  recursive function TestModuleFactory_jm_getName_0(this) result(jresult)
+    class(TestModuleFactory), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = TestModuleFactory_jstatic_NAME()
+        return
+  end function
 
-function TTestModuleFactory.getName: string;
-begin
-        Exit(TTestModuleFactory.NAME);
-end;
-    
+  recursive function TestModuleFactory_jm_getConfigurationJPanel_0(this) result(jresult)
+    class(TestModuleFactory), target :: this
+    class(JPanel), pointer :: jresult
+        jresult => this%f_blankModuleConfigurationJPanel
+        return
+  end function
 
-function TTestModuleFactory.getConfigurationJPanel: TJPanel;
-begin
-        Exit(Self.blankModuleConfigurationJPanel);
-end;
-    
+  recursive function TestModuleFactory_jm_getInstance_0(this) result(jresult)
+    class(TestModuleFactory), target :: this
+    class(RunnableInterface), pointer :: jresult
+        jresult => null()
+        return
+  end function
+end module TestModuleFactory_m
 
-// throws Exception
-function TTestModuleFactory.getInstance: IRunnableInterface;
-begin
-    TJava.MonitorEnter(Self);
-    try
-        Exit(nil);
-    finally
-    TJava.MonitorExit(Self);
-    end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TTestModuleFactory.NAME := 'Test New Game' + TJava.ToString(TInputAutomationModuleData.MODULE_NAME_END);
-  {AB:END}
-
-end.
+function TestModuleFactory_jnew_0_jext() result(this)
+  use TestModuleFactory_m, only: JObject, TestModuleFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => TestModuleFactory_jnew_0()
+end function
 

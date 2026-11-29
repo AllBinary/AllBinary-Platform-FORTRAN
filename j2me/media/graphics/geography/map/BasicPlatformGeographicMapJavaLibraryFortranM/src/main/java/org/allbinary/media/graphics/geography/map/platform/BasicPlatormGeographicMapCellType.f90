@@ -1,114 +1,120 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!   
+! Generated Code Do Not Modify
+! package org.allbinary.media.graphics.geography.map.platform
+module BasicPlatormGeographicMapCellType_m
+  use JR_m
+  use SmallIntegerSingletonFactory_m
+  use GeographicMapCellType_m
+  use BasicArrayList_m
+  use BasicArrayListS_m
+  use Integer_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
+  type, extends(JObject) :: BasicPlatormGeographicMapCellType
+    integer(4), allocatable :: f_types(:)
+  contains
+    procedure :: jm_isType_1 => BasicPlatormGeographicMapCellType_jm_isType_1
+    procedure :: jm_hasType_1 => BasicPlatormGeographicMapCellType_jm_hasType_1
+  end type
+
+
+contains
+
+  function BasicPlatormGeographicMapCellType_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BasicPlatormGeographicMapCellType), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BasicPlatormGeographicMapCellType)
+      jresult => object
+    end select
+  end function
+
+  recursive function BasicPlatormGeographicMapCellType_jnew_1(j_types) result(this)
+    class(BasicArrayList), target, optional :: j_types
+    class(BasicPlatormGeographicMapCellType), pointer :: this
+    integer(4) :: j_size
+    integer(4), allocatable :: j_typeArray(:)
+    integer(4) :: j_typeAsInteger
+    integer(4) :: j_type
+    integer(4) :: j_index
+    allocate(this)
+    this%jclass = 'BasicPlatormGeographicMapCellType'
     
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.platform
-unit BasicPlatormGeographicMapCellType;
+        j_size = j_types%jm_size_0()
+        j_typeArray = JR_newIntArray(j_size)
+        continue
+        continue
+        j_index = 0
+        do while ((j_index < j_size))
+            j_typeAsInteger = JR_unboxInt(j_types%jm_get_1(j_index))
+            j_type = int(j_typeAsInteger, 4)
+            GeographicMapCellType_jnew_2(j_type, 0)
+            j_typeArray((j_index) + 1) = j_type
+            j_index = j_index + 1
+        end do
+        this%f_types = j_typeArray
+  end function
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  recursive function BasicPlatormGeographicMapCellType_jm_createType_1(j_type) result(jresult)
+    integer(4), value :: j_type
+    class(BasicPlatormGeographicMapCellType), pointer :: jresult
+    class(BasicArrayList), pointer :: j_types
+    class(BasicPlatormGeographicMapCellType), pointer :: j_basicPlatormGeographicMapCellType
+    class(SmallIntegerSingletonFactory), pointer :: jtemp1
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_types => BasicArrayListS_jnew_1(1)
+        jtemp1 => SmallIntegerSingletonFactory_jm_getInstance_0()
+        jdiscardBoolean = j_types%jm_add_1(JR_boxInt(jtemp1%jm_getAt_1(j_type)))
+        j_basicPlatormGeographicMapCellType => BasicPlatormGeographicMapCellType_jnew_1(j_types)
+        jresult => j_basicPlatormGeographicMapCellType
+        return
+  end function
 
-interface
+  recursive function BasicPlatormGeographicMapCellType_jm_isType_1(this, j_type) result(jresult)
+    class(BasicPlatormGeographicMapCellType), target :: this
+    class(GeographicMapCellType), target, optional :: j_type
+    logical :: jresult
+        jresult = this%jm_hasType_1(j_type%jm_getType_0())
+        return
+  end function
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, GeographicMapCellType, BasicArrayList;
-
-type
-  {AB:TYPES}
-  TBasicPlatormGeographicMapCellType = class(TObject)
-  public
-    types: TArray<Integer>;
-    procedure InitFields;
-        class function createType(type_: Integer): TBasicPlatormGeographicMapCellType; static;
-        constructor Create(types: TBasicArrayList);
-        function isType(type_: TGeographicMapCellType): Boolean; virtual;
-        function hasType(type_: Integer): Boolean; virtual;
-  end;
-
-implementation
-uses
-  SmallIntegerSingletonFactory, BasicArrayListS;
-
-
-{AB:CODE}
-
-procedure TBasicPlatormGeographicMapCellType.InitFields;
-begin
-  
-end;
-    
-
-class function TBasicPlatormGeographicMapCellType.createType(type_: Integer): TBasicPlatormGeographicMapCellType;
-var
-  types: TBasicArrayList;
-  basicPlatormGeographicMapCellType_: TBasicPlatormGeographicMapCellType;
-begin
-        types := TBasicArrayListS.Create(1);
-        types.add(TJava.Box(TSmallIntegerSingletonFactory.getInstance().getAt(type_)));
-        basicPlatormGeographicMapCellType_ := TBasicPlatormGeographicMapCellType.Create(types);
-        Exit(basicPlatormGeographicMapCellType_);
-end;
-    
-
-constructor TBasicPlatormGeographicMapCellType.Create(types: TBasicArrayList);
-var
-  size: Integer;
-  typeArray: TArray<Integer>;
-  typeAsInteger: Integer;
-  type_: Integer;
-  index: Integer;
-begin
-    inherited Create;
-    InitFields;
-        size := types.size();
-        typeArray := TJava.NewArray<Integer>(size);
-        
-        
-        for index := 0 to size - 1 do begin
-            typeAsInteger := (Integer(types.get(index)));
-            type_ := (typeAsInteger);
-            TGeographicMapCellType.Create(type_, 0);
-            typeArray[index] := type_;
-        end;
-        Self.types := typeArray;
-end;
-    
-
-function TBasicPlatormGeographicMapCellType.isType(type_: TGeographicMapCellType): Boolean;
-begin
-        Exit(Self.hasType(type_.getType()));
-end;
-    
-
-function TBasicPlatormGeographicMapCellType.hasType(type_: Integer): Boolean;
-var
-  size: Integer;
-  index: Integer;
-begin
-        size := System.Length(Self.types);
-        for index := 0 to size - 1 do begin
-            if (Self.types[index]) = (type_) then begin
-                Exit(True);
-            end;
-        end;
-        Exit(False);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function BasicPlatormGeographicMapCellType_jm_hasType_1(this, j_type) result(jresult)
+    class(BasicPlatormGeographicMapCellType), target :: this
+    integer(4), value :: j_type
+    logical :: jresult
+    integer(4) :: j_size
+    integer(4) :: j_index
+        j_size = size(this%f_types, 1)
+        j_index = 0
+        do while ((j_index < j_size))
+            if ((this%f_types((j_index) + 1) == j_type)) then
+                jresult = .true.
+                return
+            end if
+            j_index = j_index + 1
+        end do
+        jresult = .false.
+        return
+  end function
+end module BasicPlatormGeographicMapCellType_m
 

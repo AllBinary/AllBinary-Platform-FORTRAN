@@ -1,68 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.image.opengles
+module OpenGLImageCacheFactory_m
+  use JR_m
+  use ImageCache_m
+  use OpenGLImageCache_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-unit OpenGLImageCacheFactory;
+  type, extends(JObject) :: OpenGLImageCacheFactory
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ImageCache), pointer, save :: OpenGLImageCacheFactory_jcell_IMAGE_CACHE => null()
+  logical, save :: OpenGLImageCacheFactory_jset_IMAGE_CACHE = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, ImageCache;
+  function OpenGLImageCacheFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(OpenGLImageCacheFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (OpenGLImageCacheFactory)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  // ImageCacheOpenGLESJavaLibrary
-  TOpenGLImageCacheFactory = class(TObject)
-  public
-    class var IMAGE_CACHE: TImageCache;
-    constructor Create;
-        class function getInstance: TImageCache; static;
-        class procedure init; static;
-  end;
+  function OpenGLImageCacheFactory_jstatic_IMAGE_CACHE() result(jresult)
+    class(ImageCache), pointer :: jresult
+    if (.not. OpenGLImageCacheFactory_jset_IMAGE_CACHE) then
+      OpenGLImageCacheFactory_jset_IMAGE_CACHE = .true.
+      OpenGLImageCacheFactory_jcell_IMAGE_CACHE => OpenGLImageCache_jnew_0()
+    end if
+    jresult => OpenGLImageCacheFactory_jcell_IMAGE_CACHE
+  end function
 
-implementation
-uses
-  OpenGLImageCache;
+  subroutine OpenGLImageCacheFactory_jsetstatic_IMAGE_CACHE(jvalue)
+    class(ImageCache), target, optional :: jvalue
+    OpenGLImageCacheFactory_jset_IMAGE_CACHE = .true.
+    if (present(jvalue)) then
+      OpenGLImageCacheFactory_jcell_IMAGE_CACHE => jvalue
+    else
+      OpenGLImageCacheFactory_jcell_IMAGE_CACHE => null()
+    end if
+  end subroutine
 
+  function OpenGLImageCacheFactory_jnew_0() result(this)
+    class(OpenGLImageCacheFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'OpenGLImageCacheFactory'
+  end function
 
-{AB:CODE}
+  recursive function OpenGLImageCacheFactory_jm_getInstance_0() result(jresult)
+    class(ImageCache), pointer :: jresult
+        jresult => OpenGLImageCacheFactory_jstatic_IMAGE_CACHE()
+        return
+  end function
 
-constructor TOpenGLImageCacheFactory.Create;
-begin
-  inherited Create;
-end;
-    
-
-class function TOpenGLImageCacheFactory.getInstance: TImageCache;
-begin
-        Exit(TOpenGLImageCacheFactory.IMAGE_CACHE);
-end;
-    
-
-class procedure TOpenGLImageCacheFactory.init;
-begin
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TOpenGLImageCacheFactory.IMAGE_CACHE := TOpenGLImageCache.Create();
-  {AB:END}
-
-end.
+  recursive subroutine OpenGLImageCacheFactory_jm_init_0()
+    continue
+  end subroutine
+end module OpenGLImageCacheFactory_m
 

@@ -14,6 +14,7 @@
 ! package org.allbinary.graphics.displayable.screen
 module ScreenRepaintProcessor_m
   use JR_m
+  use Displayable_m
   use Processor_m
   use ScreenRepaintUtil_m
   implicit none
@@ -56,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ScreenRepaintUtil_jm_repaint_1(this%f_displayable)
   end subroutine
 end module ScreenRepaintProcessor_m

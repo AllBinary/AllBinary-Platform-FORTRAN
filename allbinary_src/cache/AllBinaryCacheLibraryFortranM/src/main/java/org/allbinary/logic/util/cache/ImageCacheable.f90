@@ -54,7 +54,7 @@ contains
   recursive function ImageCacheable_jm_getKey_0(this) result(jresult)
     class(ImageCacheable), target :: this
     class(JObject), pointer :: jresult
-        jresult => this%f_name
+        jresult => JR_boxString(this%f_name)
         return
   end function
 

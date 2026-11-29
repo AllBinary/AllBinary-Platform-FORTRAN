@@ -1,69 +1,75 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.visual.dhtml.style
+module StyleData_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.visual.dhtml.style
-unit StyleData;
+  type, extends(JObject) :: StyleData
+    character(len=:), allocatable :: f_NAME
+    integer(4) :: f_NAMEMAXLEN = 0
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(StyleData), pointer, save :: StyleData_jcell_instance => null()
+  logical, save :: StyleData_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function StyleData_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StyleData), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StyleData)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TStyleData = class(TObject)
-  public
-    NAME: string;
-    NAMEMAXLEN: Integer;
-    class var instance: TStyleData;
-    procedure InitFields;
-        class function getInstance: TStyleData; static;
-        constructor Create;
-  end;
+  function StyleData_jstatic_instance() result(jresult)
+    class(StyleData), pointer :: jresult
+    if (.not. StyleData_jset_instance) then
+      StyleData_jset_instance = .true.
+      StyleData_jcell_instance => StyleData_jnew_0()
+    end if
+    jresult => StyleData_jcell_instance
+  end function
 
-implementation
+  subroutine StyleData_jsetstatic_instance(jvalue)
+    class(StyleData), target, optional :: jvalue
+    StyleData_jset_instance = .true.
+    if (present(jvalue)) then
+      StyleData_jcell_instance => jvalue
+    else
+      StyleData_jcell_instance => null()
+    end if
+  end subroutine
 
-{AB:CODE}
+  recursive function StyleData_jnew_0() result(this)
+    class(StyleData), pointer :: this
+    allocate(this)
+    this%jclass = 'StyleData'
+    this%f_NAME = ''
+    this%f_NAME = 'STYLE_NAME'
+    this%f_NAMEMAXLEN = 255
+        continue
+  end function
 
-procedure TStyleData.InitFields;
-begin
-  Self.NAME := 'STYLE_NAME';
-  Self.NAMEMAXLEN := 255;
-end;
-    
-
-class function TStyleData.getInstance: TStyleData;
-begin
-        Exit(TStyleData.instance);
-end;
-    
-
-constructor TStyleData.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TStyleData.instance := TStyleData.Create();
-  {AB:END}
-
-end.
+  recursive function StyleData_jm_getInstance_0() result(jresult)
+    class(StyleData), pointer :: jresult
+        jresult => StyleData_jstatic_instance()
+        return
+  end function
+end module StyleData_m
 

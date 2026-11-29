@@ -1,133 +1,153 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.io
+module AbFileOutputStream_m
+  use JR_m
+  use FileNotFoundException_m
+  use FileOutputStream_m
+  use IOException_m
+  use OutputStream_m
+  use FileChannel_m
+  use AbFile_m
+  use AbFileNativeUtil_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.io
-unit AbFileOutputStream;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AbFile;
-
-type
-  {AB:TYPES}
-  TAbFileOutputStream = class(TOutputStream)
-  public
-    fileOutputStream: TFileOutputStream;
-    procedure InitFields;
-        class function createFromAbFile(file_: TAbFile): TAbFileOutputStream; static;
-        class function createFromAbFileAppend(file_: TAbFile; append: Boolean): TAbFileOutputStream; static;
-        class function createFromFilePath(name: string): TAbFileOutputStream; static;
-        class function createFromFilePathAppend(name: string; append: Boolean): TAbFileOutputStream; static;
-        constructor Create(fileOutputStream_: TFileOutputStream);
-        procedure close; override;
-        function getChannel: TFileChannel; virtual;
-        procedure write(buffer: TArray<ShortInt>); overload; override;
-        procedure write(buffer: TArray<ShortInt>; offset: Integer; count: Integer); overload; override;
-        procedure write(b: Integer); overload; override;
-  end;
-
-implementation
-uses
-  AbFileNativeUtil;
+  type, extends(OutputStream) :: AbFileOutputStream
+    class(FileOutputStream), pointer :: f_fileOutputStream => null()
+  contains
+    procedure :: jm_close_0 => AbFileOutputStream_jm_close_0
+    procedure :: jm_getChannel_0 => AbFileOutputStream_jm_getChannel_0
+    procedure :: jm_write_1 => AbFileOutputStream_jm_write_1
+    procedure :: jm_write_3 => AbFileOutputStream_jm_write_3
+    procedure :: jm_write_1b => AbFileOutputStream_jm_write_1b
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TAbFileOutputStream.InitFields;
-begin
-  
-end;
+  function AbFileOutputStream_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AbFileOutputStream), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AbFileOutputStream)
+      jresult => object
+    end select
+  end function
+
+  recursive function AbFileOutputStream_jnew_1(j_fileOutputStream) result(this)
+    class(FileOutputStream), target, optional :: j_fileOutputStream
+    class(AbFileOutputStream), pointer :: this
+    allocate(this)
+    this%jclass = 'AbFileOutputStream'
     
+        this%f_fileOutputStream => j_fileOutputStream
+  end function
 
-// throws FileNotFoundException
-class function TAbFileOutputStream.createFromAbFile(file_: TAbFile): TAbFileOutputStream;
-begin
-        Exit(TAbFileOutputStream.Create(TFileOutputStream.Create(TAbFileNativeUtil.get(file_))));
-end;
-    
+  recursive function AbFileOutputStream_jm_createFromAbFile_1(j_file) result(jresult)
+    class(AbFile), target, optional :: j_file
+    class(AbFileOutputStream), pointer :: jresult
+        jresult => AbFileOutputStream_jnew_1(FileOutputStream_jnew_1(AbFileNativeUtil_jm_get_1(j_file)))
+        return
+  end function
 
-// throws FileNotFoundException
-class function TAbFileOutputStream.createFromAbFileAppend(file_: TAbFile; append: Boolean): TAbFileOutputStream;
-begin
-        Exit(TAbFileOutputStream.Create(TFileOutputStream.Create(file_.getPath())));
-end;
-    
+  recursive function AbFileOutputStream_jm_createFromAbFileAppend_2(j_file, j_append) result(jresult)
+    class(AbFile), target, optional :: j_file
+    logical, value :: j_append
+    class(AbFileOutputStream), pointer :: jresult
+        jresult => AbFileOutputStream_jnew_1(FileOutputStream_jnew_1(j_file%jm_getPath_0()))
+        return
+  end function
 
-// throws FileNotFoundException
-class function TAbFileOutputStream.createFromFilePath(name: string): TAbFileOutputStream;
-begin
-        Exit(TAbFileOutputStream.Create(TFileOutputStream.Create(name)));
-end;
-    
+  recursive function AbFileOutputStream_jm_createFromFilePath_1(j_name) result(jresult)
+    character(len=*), intent(in) :: j_name
+    class(AbFileOutputStream), pointer :: jresult
+        jresult => AbFileOutputStream_jnew_1(FileOutputStream_jnew_1(j_name))
+        return
+  end function
 
-// throws FileNotFoundException
-class function TAbFileOutputStream.createFromFilePathAppend(name: string; append: Boolean): TAbFileOutputStream;
-begin
-        Exit(TAbFileOutputStream.Create(TFileOutputStream.Create(name)));
-end;
-    
+  recursive function AbFileOutputStream_jm_createFromFilePathAppend_2(j_name, j_append) result(jresult)
+    character(len=*), intent(in) :: j_name
+    logical, value :: j_append
+    class(AbFileOutputStream), pointer :: jresult
+        jresult => AbFileOutputStream_jnew_1(FileOutputStream_jnew_1(j_name))
+        return
+  end function
 
-constructor TAbFileOutputStream.Create(fileOutputStream_: TFileOutputStream);
-begin
-    inherited Create;
-    InitFields;
-        Self.fileOutputStream := fileOutputStream_;
-end;
-    
+  recursive subroutine AbFileOutputStream_jm_close_0(this)
+    class(AbFileOutputStream), target :: this
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileOutputStream%jm_close_0()
+  end subroutine
 
-// throws IOException
-procedure TAbFileOutputStream.close;
-begin
-        Self.fileOutputStream.close();
-end;
-    
+  recursive function AbFileOutputStream_jm_getChannel_0(this) result(jresult)
+    class(AbFileOutputStream), target :: this
+    class(FileChannel), pointer :: jresult
+        jresult => this%f_fileOutputStream%jm_getChannel_0()
+        return
+  end function
 
-function TAbFileOutputStream.getChannel: TFileChannel;
-begin
-        Exit(Self.fileOutputStream.getChannel());
-end;
-    
+  recursive subroutine AbFileOutputStream_jm_write_1(this, j_theByte)
+    class(AbFileOutputStream), target :: this
+    integer(4) :: j_theByte(:)
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileOutputStream%jm_write_1b(j_theByte)
+  end subroutine
 
-// throws IOException
-procedure TAbFileOutputStream.write(buffer: TArray<ShortInt>);
-begin
-        Self.fileOutputStream.write(buffer);
-end;
-    
+  recursive subroutine AbFileOutputStream_jm_write_3(this, j_theBytes, j_off, j_len)
+    class(AbFileOutputStream), target :: this
+    integer(4) :: j_theBytes(:)
+    integer(4), value :: j_off
+    integer(4), value :: j_len
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileOutputStream%jm_write_3(j_theBytes, j_off, j_len)
+  end subroutine
 
-// throws IOException
-procedure TAbFileOutputStream.write(buffer: TArray<ShortInt>; offset: Integer; count: Integer);
-begin
-        Self.fileOutputStream.write(buffer, offset, count);
-end;
-    
-
-// throws IOException
-procedure TAbFileOutputStream.write(b: Integer);
-begin
-        Self.fileOutputStream.write(b);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive subroutine AbFileOutputStream_jm_write_1b(this, j_theByte)
+    class(AbFileOutputStream), target :: this
+    integer(4), value :: j_theByte
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        call this%f_fileOutputStream%jm_write_1b(j_theByte)
+  end subroutine
+end module AbFileOutputStream_m
 

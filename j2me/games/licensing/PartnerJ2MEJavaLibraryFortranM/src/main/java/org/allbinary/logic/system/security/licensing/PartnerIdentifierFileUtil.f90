@@ -98,6 +98,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_resourceUtil => ResourceUtil_jm_getInstance_0()
             j_inputStream => j_resourceUtil%jm_getResourceAsStream_1(this%f_FILE_NAME)

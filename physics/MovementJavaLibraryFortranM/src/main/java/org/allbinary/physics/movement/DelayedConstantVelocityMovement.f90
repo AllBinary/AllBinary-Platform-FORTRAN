@@ -20,6 +20,7 @@ module DelayedConstantVelocityMovement_m
   use GameTickTimeDelayHelperFactory_m
   use TimeDelayHelper_m
   use BasicConstantVelocityMovement_m
+  use GameTickTimeDelayHelper_m
   implicit none
 
   type, extends(BasicConstantVelocityMovement) :: DelayedConstantVelocityMovement
@@ -64,7 +65,7 @@ contains
   recursive subroutine DelayedConstantVelocityMovement_jm_process_1(this, j_layer)
     class(DelayedConstantVelocityMovement), target :: this
     class(AllBinaryGameLayer), target, optional :: j_layer
-    class(GameTickTimeDelayHelperFactory), pointer :: jtemp1
+    class(GameTickTimeDelayHelper), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -72,6 +73,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => GameTickTimeDelayHelperFactory_jm_getInstance_0()
         if (this%f_timeDelayHelper%jm_isTime_1(jtemp1%f_startTime)) then
             call this%BasicConstantVelocityMovement%jm_process_1(j_layer)

@@ -41,10 +41,10 @@ module GameMotionGestureListener_m
     procedure :: jm_onDownMotionGestureEvent_1 => GameMotionGestureListener_jm_onDownMotionGestureEvent_1
     procedure :: jm_onLeftMotionGestureEvent_1 => GameMotionGestureListener_jm_onLeftMotionGestureEvent_1
     procedure :: jm_onRightMotionGestureEvent_1 => GameMotionGestureListener_jm_onRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalDownRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalDownLeftMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalUpRightMotionGestureEvent_1
-    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalUpLeftMotionGestureEvent_1
+    procedure :: jm_onDiagonalDownRightMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalDownRightMotion_4d557c6d
+    procedure :: jm_onDiagonalDownLeftMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalDownLeftMotionG_403c62a8
+    procedure :: jm_onDiagonalUpRightMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalUpRightMotionGe_289e8b14
+    procedure :: jm_onDiagonalUpLeftMotionGestureEvent_1 => GameMotionGestureListener_jm_onDiagonalUpLeftMotionGes_57d36321
     procedure :: jm_onPressedMotionGestureEvent_1 => GameMotionGestureListener_jm_onPressedMotionGestureEvent_1
     procedure :: jm_released_1 => GameMotionGestureListener_jm_released_1
     procedure :: jm_onScrolledMotionGestureEvent_1 => GameMotionGestureListener_jm_onScrolledMotionGestureEvent_1
@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'GameMotionGestureListener'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -96,6 +97,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call ForcedLogUtil_jm_log_2(this%f_commonStrings%f_NOT_IMPLEMENTED, this)
   end subroutine
 
@@ -109,6 +111,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
@@ -122,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
@@ -135,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
@@ -148,10 +153,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine GameMotionGestureListener_jm_onDiagonalDownRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine GameMotionGestureListener_jm_onDiagonalDownRightMotion_4d557c6d(this, j_ev)
     class(GameMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -161,10 +167,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine GameMotionGestureListener_jm_onDiagonalDownLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine GameMotionGestureListener_jm_onDiagonalDownLeftMotionG_403c62a8(this, j_ev)
     class(GameMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -174,10 +181,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine GameMotionGestureListener_jm_onDiagonalUpRightMotionGestureEvent_1(this, j_ev)
+  recursive subroutine GameMotionGestureListener_jm_onDiagonalUpRightMotionGe_289e8b14(this, j_ev)
     class(GameMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -187,10 +195,11 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
-  recursive subroutine GameMotionGestureListener_jm_onDiagonalUpLeftMotionGestureEvent_1(this, j_ev)
+  recursive subroutine GameMotionGestureListener_jm_onDiagonalUpLeftMotionGes_57d36321(this, j_ev)
     class(GameMotionGestureListener), target :: this
     class(MotionGestureEvent), target, optional :: j_ev
     class(JObject), pointer :: jdiscardRef
@@ -200,6 +209,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_onMotionGestureEvent_1(j_ev)
   end subroutine
 
@@ -213,6 +223,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_touchGestureCollection%jm_add_1(j_ev%jm_getMotionGesture_0())
   end subroutine
 
@@ -228,6 +239,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             jdiscardBoolean = this%f_touchGestureCollection%jm_add_1(j_ev%jm_getMotionGesture_0())
             call this%f_signed%jm_onMotionGestureCompleted_1(this%f_touchGestureCollection)
@@ -255,18 +267,22 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_motionGestureInput => j_motionGestureEvent%jm_getMotionGesture_0()
             jtemp2 => TouchMotionGestureFactory_jm_getInstance_0()
             if (JR_same(j_motionGestureInput, jtemp2%f_PRESSED)) then
                 call this%jm_onPressedMotionGestureEvent_1(j_motionGestureEvent)
-            else if (JR_same(j_motionGestureInput, jtemp3%f_RELEASED)) then
+            else
+                jtemp3 => TouchMotionGestureFactory_jm_getInstance_0()
+            if (JR_same(j_motionGestureInput, jtemp3%f_RELEASED)) then
                 call this%jm_released_1(j_motionGestureEvent)
             else
                 jdiscardBoolean = this%f_motionGestureCollection%jm_add_1(j_motionGestureInput)
                 call this%f_signed%jm_onMotionGestureCompleted_1(this%f_motionGestureCollection)
                 call this%f_motionGestureCollection%jm_clear_0()
                 call this%f_touchGestureCollection%jm_clear_0()
+            end if
             end if
   end subroutine
 end module GameMotionGestureListener_m

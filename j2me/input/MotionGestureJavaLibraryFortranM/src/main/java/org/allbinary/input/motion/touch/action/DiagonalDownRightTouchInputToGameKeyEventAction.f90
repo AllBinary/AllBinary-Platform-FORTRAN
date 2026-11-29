@@ -18,6 +18,7 @@ module DiagonalDownRightTouchInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use TouchMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: DiagonalDownRightTouchInputToGameKeyEventAction
@@ -39,7 +40,7 @@ contains
     end select
   end function
 
-  function DiagonalDownRightTouchInputToGameKeyEventAction_jstatic_instance() result(jresult)
+  function DiagonalDownRightTouchInputToGameKeyEventAction_jstati_c3879e2d() result(jresult)
     class(JObject), pointer :: jresult
     class(NullUtil), pointer :: jtemp1
     if (.not. DiagonalDownRightTouchInputToGameKeyEventAction_jset_instance) then
@@ -50,7 +51,7 @@ contains
     jresult => DiagonalDownRightTouchInputToGameKeyEventAction_jcell_instance
   end function
 
-  subroutine DiagonalDownRightTouchInputToGameKeyEventAction_jsetstatic_instance(jvalue)
+  subroutine DiagonalDownRightTouchInputToGameKeyEventAction_jsetst_54137e5d(jvalue)
     class(JObject), target, optional :: jvalue
     DiagonalDownRightTouchInputToGameKeyEventAction_jset_instance = .true.
     if (present(jvalue)) then
@@ -73,14 +74,14 @@ contains
         continue ! super()
   end function
 
-  recursive function DiagonalDownRightTouchInputToGameKeyEventAction_jm_getInstance_0() result(jresult)
+  recursive function DiagonalDownRightTouchInputToGameKeyEventAction_jm_get_b861e191() result(jresult)
     class(GameKeyCompleteMotionGestureInputEvent), pointer :: jresult
     class(NullUtil), pointer :: jtemp2
         jtemp2 => NullUtil_jm_getInstance_0()
-        if (JR_same(DiagonalDownRightTouchInputToGameKeyEventAction_jstatic_instance(), jtemp2%f_NULL_OBJECT)) then
-            call DiagonalDownRightTouchInputToGameKeyEventAction_jsetstatic_instance(DiagonalDownRightTouchInputToGameKeyEventAction_jnew_0())
+        if (JR_same(DiagonalDownRightTouchInputToGameKeyEventAction_jstati_c3879e2d(), jtemp2%f_NULL_OBJECT)) then
+            call DiagonalDownRightTouchInputToGameKeyEventAction_jsetst_54137e5d(DiagonalDownRightTouchInputToGameKeyEventAction_jnew_0())
         end if
-        jresult => GameKeyCompleteMotionGestureInputEvent_jcast(DiagonalDownRightTouchInputToGameKeyEventAction_jstatic_instance())
+        jresult => GameKeyCompleteMotionGestureInputEvent_jcast(DiagonalDownRightTouchInputToGameKeyEventAction_jstati_c3879e2d())
         return
   end function
 end module DiagonalDownRightTouchInputToGameKeyEventAction_m

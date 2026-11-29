@@ -140,7 +140,12 @@ contains
     integer(4), value :: j_min
     integer(4), value :: j_max
     logical :: jresult
-        if (((len(j_value) < j_min) .or. (len(j_value) > j_max))) then
+    logical :: jsc_N66880
+        jsc_N66880 = (len(j_value) < j_min)
+        if (.not. jsc_N66880) then
+            jsc_N66880 = (len(j_value) > j_max)
+        end if
+        if (jsc_N66880) then
             jresult = .false.
             return
         end if
@@ -154,7 +159,17 @@ contains
     integer(4), value :: j_min
     integer(4), value :: j_max
     logical :: jresult
-        if (((this%jm_isEmpty_1(j_value) .or. (len(j_value) < j_min)) .or. (len(j_value) > j_max))) then
+    logical :: jsc_N67050
+    logical :: jsc_N67054
+        jsc_N67054 = this%jm_isEmpty_1(j_value)
+        if (.not. jsc_N67054) then
+            jsc_N67054 = (len(j_value) < j_min)
+        end if
+        jsc_N67050 = jsc_N67054
+        if (.not. jsc_N67050) then
+            jsc_N67050 = (len(j_value) > j_max)
+        end if
+        if (jsc_N67050) then
             jresult = .false.
             return
         end if
@@ -172,8 +187,13 @@ contains
     integer(4), value :: j_min
     integer(4), value :: j_max
     logical :: jresult
+    logical :: jsc_N67322
         if ((len(j_value) > 0)) then
-            if (((len(j_value) < j_min) .or. (len(j_value) > j_max))) then
+            jsc_N67322 = (len(j_value) < j_min)
+            if (.not. jsc_N67322) then
+                jsc_N67322 = (len(j_value) > j_max)
+            end if
+            if (jsc_N67322) then
                 jresult = .false.
                 return
             end if
@@ -188,8 +208,18 @@ contains
     integer(4), value :: j_min
     integer(4), value :: j_max
     logical :: jresult
+    logical :: jsc_N67528
+    logical :: jsc_N67532
         if ((len(j_value) > 0)) then
-            if ((((this%f_tsUtil%jm_compareTo_2(j_value, this%f_stringUtil%f_NULL_STRING) == 0) .or. (len(j_value) < j_min)) .or. (len(j_value) > j_max))) then
+            jsc_N67532 = (this%f_tsUtil%jm_compareTo_2(j_value, this%f_stringUtil%f_NULL_STRING) == 0)
+            if (.not. jsc_N67532) then
+                jsc_N67532 = (len(j_value) < j_min)
+            end if
+            jsc_N67528 = jsc_N67532
+            if (.not. jsc_N67528) then
+                jsc_N67528 = (len(j_value) > j_max)
+            end if
+            if (jsc_N67528) then
                 jresult = .false.
                 return
             end if
@@ -206,7 +236,12 @@ contains
     class(StringValidationUtil), target :: this
     character(len=*), intent(in) :: j_string
     logical :: jresult
-        if (((this%f_tsUtil%jm_compareTo_2(j_string, this%f_stringUtil%f_NULL_STRING) /= 0) .and. (this%f_tsUtil%jm_compareTo_2(j_string, this%f_stringUtil%f_EMPTY_STRING) /= 0))) then
+    logical :: jsc_N67802
+        jsc_N67802 = (this%f_tsUtil%jm_compareTo_2(j_string, this%f_stringUtil%f_NULL_STRING) /= 0)
+        if (jsc_N67802) then
+            jsc_N67802 = (this%f_tsUtil%jm_compareTo_2(j_string, this%f_stringUtil%f_EMPTY_STRING) /= 0)
+        end if
+        if (jsc_N67802) then
             jresult = .false.
             return
         else

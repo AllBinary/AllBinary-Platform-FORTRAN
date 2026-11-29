@@ -96,6 +96,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_newAngle = ((this%f_angleIncrementInfo%jm_getAngleIncrement_0() * j_frame) - 90)
         call this%jm_setAngle_1(JR_i16(this%f_frameUtil%jm_adjustAngleToFrameAngle_1(j_newAngle)))
   end subroutine
@@ -133,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(AngleInfo_jstatic_ANGLE())
         jdiscardRef => j_stringBuffer%jm_appendshort_1(this%f_angle_u0)

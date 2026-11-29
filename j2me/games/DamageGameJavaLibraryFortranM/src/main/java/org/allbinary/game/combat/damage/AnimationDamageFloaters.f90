@@ -14,6 +14,7 @@
 ! package org.allbinary.game.combat.damage
 module AnimationDamageFloaters_m
   use JR_m
+  use Graphics_m
   use IndexedAnimation_m
   use CanvasStrings_m
   use AllBinaryLayer_m
@@ -64,6 +65,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'AnimationDamageFloaters'
     this%f_logUtil => LogUtil_jm_getInstance_0()
@@ -97,6 +99,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_i = this%f_circularIndexUtil%jm_getIndex_0()
         associate (jstaticref2 => IndexedAnimation_jcast(this%f_animationInterfaceArray((j_i) + 1)%v))
         call jstaticref2%jm_setFrame_1(0)
@@ -122,6 +125,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_viewPosition => this%f_layerInterface%jm_getViewPosition_0()
             j_x = j_viewPosition%jm_getX_0()

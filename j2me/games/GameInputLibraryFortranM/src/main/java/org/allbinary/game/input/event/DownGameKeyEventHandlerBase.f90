@@ -104,6 +104,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%f_list%jm_contains_1(j_playerGameInput))) then
             jdiscardBoolean = this%f_list%jm_add_1(j_playerGameInput)
         end if
@@ -118,6 +119,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
         call this%BasicEventHandler%jm_removeAllListeners_0()
   end subroutine
@@ -132,6 +134,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_remove_1(j_eventListenerInterface)
         call this%BasicEventHandler%jm_removeListenerSingleThreaded_1(j_eventListenerInterface)
   end subroutine
@@ -146,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardBoolean = this%f_list%jm_remove_1(j_eventListenerInterface)
         call this%BasicEventHandler%jm_removeListener_1(j_eventListenerInterface)
   end subroutine
@@ -164,10 +168,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp2 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = this%f_list%jm_size_0()
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             continue ! try
                 j_playerGameInput => PlayerGameInput_jcast(this%f_list%f_objectArray((j_index) + 1)%v)
                 call j_playerGameInput%jm_onDownGameKeyEvent_1(GameKeyEvent_jcast(j_eventObject))
@@ -187,6 +193,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_downGameKeyEventListenerInterface => DownGameKeyEventListenerInterface_jcast(j_eventListenerInterface)
         call j_downGameKeyEventListenerInterface%jm_onDownGameKeyEvent_1(GameKeyEvent_jcast(j_eventObject))
   end subroutine
@@ -205,6 +212,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%BasicEventHandler%jm_toString_0())
         jdiscardRef => j_stringBuffer%jm_append_1(DownGameKeyEventHandlerBase_jstatic_TOTAL_LISTENERS())

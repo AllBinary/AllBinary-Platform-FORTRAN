@@ -82,6 +82,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => j_velocityProperties%jm_getVelocityXBasicDecimalP_0()
         if ((jtemp1%jm_getUnscaled_0() /= 0_8)) then
             j_basicDecimal => j_velocityProperties%jm_getVelocityXBasicDecimalP_0()
@@ -109,6 +110,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_basicDecimal => j_velocityProperties%jm_getVelocityXBasicDecimalP_0()
         if ((j_basicDecimal%jm_getUnscaled_0() /= 0_8)) then
             call j_basicDecimal%jm_multiplyint_1(j_nominator)
@@ -130,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp3 => j_velocityProperties%jm_getVelocityYBasicDecimalP_0()
         if ((jtemp3%jm_getUnscaled_0() /= 0_8)) then
             j_basicDecimal => j_velocityProperties%jm_getVelocityYBasicDecimalP_0()

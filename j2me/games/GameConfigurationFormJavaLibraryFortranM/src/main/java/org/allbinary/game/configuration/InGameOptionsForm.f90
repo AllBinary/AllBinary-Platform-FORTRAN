@@ -14,6 +14,9 @@
 ! package org.allbinary.game.configuration
 module InGameOptionsForm_m
   use JR_m
+  use Choice_m
+  use Command_m
+  use CommandListener_m
   use GameCommandsFactory_m
   use GameFeatureFormUtil_m
   use InGameFeatureChoiceGroups_m
@@ -126,6 +129,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'InGameOptionsForm'
         continue ! super()
@@ -149,6 +153,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_removeAllCommands_0()
         jtemp6 => GameCommandsFactory_jm_getInstance_0()
         call this%jm_addCommand_1(jtemp6%f_CLOSE_AND_SHOW_GAME_CANVAS)

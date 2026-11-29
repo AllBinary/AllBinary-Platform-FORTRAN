@@ -1,45 +1,58 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.admin.inventory.listings
+module ProductListingInterface_m
+  use JR_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.admin.inventory.listings
-unit ProductListingInterface;
+  type, extends(JObject) :: ProductListingInterface
+  contains
+    procedure :: jm_generateAll_0 => ProductListingInterface_jm_generateAll_0
+    procedure :: jm_generateAll_1 => ProductListingInterface_jm_generateAll_1
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto;
+  function ProductListingInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ProductListingInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ProductListingInterface)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  IProductListingInterface = interface(IJavaObject) ['IProductListingInterface']
-        function generateAll: string; overload;
-        function generateAll(storeName: string): string; overload;
-  end;
-  TProductListingInterface = IProductListingInterface;
+  function ProductListingInterface_jnew_0() result(this)
+    class(ProductListingInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'ProductListingInterface'
+  end function
 
-implementation
+  recursive function ProductListingInterface_jm_generateAll_0(this) result(jresult)
+    class(ProductListingInterface), target :: this
+    character(len=:), allocatable :: jresult
+    error stop 'AbstractMethodError: ProductListingInterface.generateAll'
+  end function
 
-{AB:CODE}
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function ProductListingInterface_jm_generateAll_1(this, j_storeName) result(jresult)
+    class(ProductListingInterface), target :: this
+    character(len=*), intent(in) :: j_storeName
+    character(len=:), allocatable :: jresult
+    error stop 'AbstractMethodError: ProductListingInterface.generateAll'
+  end function
+end module ProductListingInterface_m
 

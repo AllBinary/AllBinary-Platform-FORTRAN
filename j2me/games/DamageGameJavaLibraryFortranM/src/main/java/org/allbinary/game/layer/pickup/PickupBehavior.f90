@@ -31,6 +31,7 @@ module PickupBehavior_m
   use CountedPickedUpLayerInterfaceFactoryInterface_m
   use PickedUpLayerInterface_m
   use CountedPickedUpLayerInterfaceFactory_m
+  use Health_m
   implicit none
 
   type, extends(PickupBehaviorInterface) :: PickupBehavior
@@ -42,7 +43,7 @@ module PickupBehavior_m
     procedure :: jm_doPickupLayer_1 => PickupBehavior_jm_doPickupLayer_1
     procedure :: jm_add_1 => PickupBehavior_jm_add_1
     procedure :: jm_addAt_2 => PickupBehavior_jm_addAt_2
-    procedure :: jm_getFirstAvailableCountedLayerInterfaceFactory_1 => PickupBehavior_jm_getFirstAvailableCountedLayerInterfaceFactory_1
+    procedure :: jm_getFirstAvailableCountedLayerInterfaceFactory_1 => PickupBehavior_jm_getFirstAvailableCountedLayerInterfa_edd8dd0a
     procedure :: jm_getCountedLayerInterfaceFactoryForSlot_1 => PickupBehavior_jm_getCountedLayerInterfaceFactoryForSlot_1
     procedure :: jm_getCountedIndex_0 => PickupBehavior_jm_getCountedIndex_0
   end type
@@ -121,6 +122,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_healthInterfaceCompositeInterface => HealthInterfaceCompositeInterface_jcast(this%f_ownerLayerInterface)
             jtemp3 => j_healthInterfaceCompositeInterface%jm_getHealthInterface_0()
@@ -138,6 +140,9 @@ contains
     class(PickupProcessorInterface), pointer :: j_pickupProcessorInterface
     class(CollidableDestroyableDamageableLayer), pointer :: j_collidableDestroyableDamageableLayer
     class(CommonStrings), pointer :: j_commonStrings
+    logical :: jsc_N70937
+    logical :: jsc_N70941
+    logical :: jsc_N70945
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -145,13 +150,26 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_pickedUpLayerInterfaceFactoryInterface => j_pickupLayerInterface%jm_getPickedUpLayerInterfaceFactoryInterface_0()
             j_pickedUpLayerType => j_pickedUpLayerInterfaceFactoryInterface%jm_getPickedUpLayerType_0()
             j_pickedUpLayerTypeFactory => PickedUpLayerTypeFactory_jm_getInstance_0()
-            if ((((JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_BEAM) .or. JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_MINE)) .or. JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_PROJECTILE)) .or. JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_ENHANCEMENT))) then
+            jsc_N70945 = JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_BEAM)
+            if (.not. jsc_N70945) then
+                jsc_N70945 = JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_MINE)
+            end if
+            jsc_N70941 = jsc_N70945
+            if (.not. jsc_N70941) then
+                jsc_N70941 = JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_PROJECTILE)
+            end if
+            jsc_N70937 = jsc_N70941
+            if (.not. jsc_N70937) then
+                jsc_N70937 = JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_ENHANCEMENT)
+            end if
+            if (jsc_N70937) then
                 call this%jm_add_1(CountedPickedUpLayerInterfaceFactoryInterface_jcast(j_pickedUpLayerInterfaceFactoryInterface))
-            else if ((j_pickedUpLayerInterfaceFactoryInterface%jm_getPickedUpLayerType_0() == j_pickedUpLayerTypeFactory%f_PART)) then
+            else if (JR_same(j_pickedUpLayerInterfaceFactoryInterface%jm_getPickedUpLayerType_0(), j_pickedUpLayerTypeFactory%f_PART)) then
                 j_collidableDestroyableDamageableLayer => CollidableDestroyableDamageableLayer_jcast(this%f_ownerLayerInterface)
                 call j_collidableDestroyableDamageableLayer%jm_addPart_1(j_pickedUpLayerInterfaceFactoryInterface)
             else if (JR_same(j_pickedUpLayerType, j_pickedUpLayerTypeFactory%f_NONE)) then
@@ -174,6 +192,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_partIndex = (j_countedPickedUpLayerInterfaceFactoryInterface%jm_getId_0() + this%f_countedIndex)
         call this%jm_addAt_2(j_countedPickedUpLayerInterfaceFactoryInterface, j_partIndex)
   end subroutine
@@ -191,12 +210,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_collidableDestroyableDamageableLayer => CollidableDestroyableDamageableLayer_jcast(this%f_ownerLayerInterface)
-        j_countedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0()((j_partIndex) + 1))
+        associate (jstaticref1 => j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0())
+        j_countedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(jstaticref1((j_partIndex) + 1)%v)
+        end associate
         call j_countedLayerInterfaceFactory%jm_setTotal_1((j_countedLayerInterfaceFactory%jm_getTotal_0() + j_countedPickedUpLayerInterfaceFactoryInterface%jm_getTotal_0()))
   end subroutine
 
-  recursive function PickupBehavior_jm_getFirstAvailableCountedLayerInterfaceFactory_1(this, j_pickedUpLayerTypeArray) result(jresult)
+  recursive function PickupBehavior_jm_getFirstAvailableCountedLayerInterfa_edd8dd0a(this, j_pickedUpLayerTypeArray) result(jresult)
     class(PickupBehavior), target :: this
     type(JRef) :: j_pickedUpLayerTypeArray(:)
     class(CountedLayerInterfaceFactoryPart), pointer :: jresult
@@ -215,12 +237,15 @@ contains
         continue
         j_index = this%f_countedIndex
         do while ((j_index < j_size))
-            j_nextCountedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0()((j_index) + 1))
+            associate (jstaticref2 => j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0())
+            j_nextCountedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(jstaticref2((j_index) + 1)%v)
+            end associate
             j_countedPickedUpLayerInterfaceFactory => j_nextCountedLayerInterfaceFactory%jm_getCountedPickedUpLayerInterfaceFactory_0()
-            j_index2 = j_index2 - 1
-            jtemp4 = j_index2
             j_index2 = size(j_pickedUpLayerTypeArray, 1)
-            do while ((jtemp4 >= 0))
+            do
+                j_index2 = j_index2 - 1
+            jtemp4 = j_index2
+                if (.not. ((jtemp4 >= 0))) exit
                 if (JR_same(j_countedPickedUpLayerInterfaceFactory%jm_getPickedUpLayerType_0(), PickedUpLayerType_jcast(j_pickedUpLayerTypeArray((j_index2) + 1)%v))) then
                     if ((j_nextCountedLayerInterfaceFactory%jm_getTotal_0() > 0)) then
                         jresult => j_nextCountedLayerInterfaceFactory
@@ -230,7 +255,7 @@ contains
             end do
             j_index = j_index + 1
         end do
-        jresult => CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY()
+        jresult => CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED__aa204dec()
         return
   end function
 
@@ -251,7 +276,9 @@ contains
         continue
         j_index = this%f_countedIndex
         do while ((j_index < j_size))
-            j_nextCountedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0()((j_index) + 1))
+            associate (jstaticref3 => j_collidableDestroyableDamageableLayer%jm_getPartInterfaceArray_0())
+            j_nextCountedLayerInterfaceFactory => CountedLayerInterfaceFactoryPart_jcast(jstaticref3((j_index) + 1)%v)
+            end associate
             if ((j_nextCountedLayerInterfaceFactory%jm_getTotal_0() > 0)) then
                 if ((j_currentSlot == j_slotIndex)) then
                     jresult => j_nextCountedLayerInterfaceFactory
@@ -262,7 +289,7 @@ contains
             end if
             j_index = j_index + 1
         end do
-        jresult => CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY()
+        jresult => CountedLayerInterfaceFactoryPart_jstatic_NULL_COUNTED__aa204dec()
         return
   end function
 

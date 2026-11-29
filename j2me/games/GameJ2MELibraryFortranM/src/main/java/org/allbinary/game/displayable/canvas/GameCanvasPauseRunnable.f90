@@ -72,6 +72,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_features => Features_jm_getInstance_0()
             jtemp1 => OpenGLFeatureFactory_jm_getInstance_0()

@@ -1,106 +1,140 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package views.generic.inventory
+module InventorySearchProductUtil_m
+  use JR_m
+  use BasicArrayListD_m
+  use BasicItemView_m
+  use ItemInterface_m
+  use InventoryEntity_m
+  use InventoryEntityFactory_m
+  use XmlDocumentHelper_m
+  use LogUtil_m
+  use SearchRequest_m
+  use AbeClientInformationInterface_m
+  use StoreTransformer_m
+  use TransformDocumentInterface_m
+  use TransformStoreDocumentFactory_m
+  use TransformInfoHttpSearch_m
+  use TransformInfoInterface_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use Node_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package views.generic.inventory
-unit InventorySearchProductUtil;
+  type, extends(JObject) :: InventorySearchProductUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+    class(CommonStrings), pointer :: f_commonStrings => null()
+    character(len=:), allocatable :: f_ITEM_NOT_FOUND
+  contains
+    procedure :: jm_getProduct_3 => InventorySearchProductUtil_jm_getProduct_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(InventorySearchProductUtil), pointer, save :: InventorySearchProductUtil_jcell_instance => null()
+  logical, save :: InventorySearchProductUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, SearchRequest, AbeClientInformationInterface, CommonStrings;
+  function InventorySearchProductUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(InventorySearchProductUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (InventorySearchProductUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TInventorySearchProductUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    commonStrings: TCommonStrings;
-    ITEM_NOT_FOUND: string;
-    class var instance: TInventorySearchProductUtil;
-    procedure InitFields;
-    constructor Create;
-        class function getInstance: TInventorySearchProductUtil; static;
-        function getProduct(abeClientInformation: IAbeClientInformationInterface; searchRequest_: TSearchRequest; product: string): string; virtual;
-  end;
+  function InventorySearchProductUtil_jstatic_instance() result(jresult)
+    class(InventorySearchProductUtil), pointer :: jresult
+    if (.not. InventorySearchProductUtil_jset_instance) then
+      InventorySearchProductUtil_jset_instance = .true.
+      InventorySearchProductUtil_jcell_instance => InventorySearchProductUtil_jnew_0()
+    end if
+    jresult => InventorySearchProductUtil_jcell_instance
+  end function
 
-implementation
-uses
-  BasicArrayListD, BasicItemView, ItemInterface, InventoryEntity, InventoryEntityFactory, XmlDocumentHelper, StoreTransformer, TransformDocumentInterface, TransformStoreDocumentFactory, TransformInfoHttpSearch, TransformInfoInterface;
+  subroutine InventorySearchProductUtil_jsetstatic_instance(jvalue)
+    class(InventorySearchProductUtil), target, optional :: jvalue
+    InventorySearchProductUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      InventorySearchProductUtil_jcell_instance => jvalue
+    else
+      InventorySearchProductUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  function InventorySearchProductUtil_jnew_0() result(this)
+    class(InventorySearchProductUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'InventorySearchProductUtil'
+    this%f_ITEM_NOT_FOUND = ''
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+    this%f_commonStrings => CommonStrings_jm_getInstance_0()
+    this%f_ITEM_NOT_FOUND = 'Item Not Found.'
+  end function
 
-{AB:CODE}
+  recursive function InventorySearchProductUtil_jm_getInstance_0() result(jresult)
+    class(InventorySearchProductUtil), pointer :: jresult
+        jresult => InventorySearchProductUtil_jstatic_instance()
+        return
+  end function
 
-procedure TInventorySearchProductUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-  Self.commonStrings := TCommonStrings.getInstance();
-  Self.ITEM_NOT_FOUND := 'Item Not Found.';
-end;
-
-constructor TInventorySearchProductUtil.Create;
-begin
-  inherited Create;
-  InitFields;
-end;
-    
-
-class function TInventorySearchProductUtil.getInstance: TInventorySearchProductUtil;
-begin
-        Exit(TInventorySearchProductUtil.instance);
-end;
-    
-
-// throws Exception
-function TInventorySearchProductUtil.getProduct(abeClientInformation: IAbeClientInformationInterface; searchRequest_: TSearchRequest; product: string): string;
-var
-  inventoryEntityInterface: TInventoryEntity;
-  itemInterface_: IItemInterface;
-  viewDocumentInterface: ITransformDocumentInterface;
-  success: string;
-  outputStr: string;
-begin
-        try
-            inventoryEntityInterface := TInventoryEntityFactory.getInstance().getInventoryEntityInstance();
-            itemInterface_ := inventoryEntityInterface.getItem(product);
-            if (itemInterface_) <> (nil) then begin
-                viewDocumentInterface := TTransformStoreDocumentFactory.getInstance(searchRequest_);
-                viewDocumentInterface.getBaseNode().appendChild(TBasicItemView.Create(itemInterface_, TBasicArrayListD.Create()).toXmlNode(viewDocumentInterface.getDoc()));
-                success := TXmlDocumentHelper.toString(viewDocumentInterface.getDoc());
-                outputStr := TStoreTransformer.Create(abeClientInformation, (TJava.ToObject(TTransformInfoHttpSearch.Create(searchRequest_)) as ITransformInfoInterface)).translate(success);
-                Exit(outputStr);
-            end else begin
-                Exit(Self.ITEM_NOT_FOUND);
-            end;
-        except
-            on e: SysUtils.Exception do begin
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR) then begin
-                Self.logUtil.put(Self.commonStrings.FAILURE, TJava.Box(Self), 'getProduct', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create('Failed to getProduct');
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TInventorySearchProductUtil.instance := TInventorySearchProductUtil.Create();
-  {AB:END}
-
-end.
+  recursive function InventorySearchProductUtil_jm_getProduct_3(this, j_abeClientInformation, j_searchRequest, j_product) result(jresult)
+    class(InventorySearchProductUtil), target :: this
+    class(AbeClientInformationInterface), target, optional :: j_abeClientInformation
+    class(SearchRequest), target, optional :: j_searchRequest
+    character(len=*), intent(in) :: j_product
+    character(len=:), allocatable :: jresult
+    class(InventoryEntity), pointer :: j_inventoryEntityInterface
+    class(ItemInterface), pointer :: j_itemInterface
+    class(TransformDocumentInterface), pointer :: j_viewDocumentInterface
+    character(len=:), allocatable :: j_success
+    character(len=:), allocatable :: j_outputStr
+    class(InventoryEntityFactory), pointer :: jtemp1
+    class(Node), pointer :: jtemp2
+    class(BasicItemView), pointer :: jtemp3
+    class(StoreTransformer), pointer :: jtemp4
+    class(LogConfigTypeFactory), pointer :: jtemp5
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => InventoryEntityFactory_jm_getInstance_0()
+            j_inventoryEntityInterface => jtemp1%jm_getInventoryEntityInstance_0()
+            j_itemInterface => j_inventoryEntityInterface%jm_getItem_1(j_product)
+            if (associated(j_itemInterface)) then
+                j_viewDocumentInterface => TransformStoreDocumentFactory_jm_getInstance_1(j_searchRequest)
+                jtemp3 => BasicItemView_jnew_2(j_itemInterface, BasicArrayListD_jnew_0())
+                jtemp2 => j_viewDocumentInterface%jm_getBaseNode_0()
+                jdiscardRef => jtemp2%jm_appendChild_1(jtemp3%jm_toXmlNode_1(j_viewDocumentInterface%jm_getDoc_0()))
+                j_success = XmlDocumentHelper_jm_toString_1(j_viewDocumentInterface%jm_getDoc_0())
+                jtemp4 => StoreTransformer_jnew_2(j_abeClientInformation, TransformInfoInterface_jcast(TransformInfoHttpSearch_jnew_1(j_searchRequest)))
+                j_outputStr = jtemp4%jm_translate_1(j_success)
+                jresult = j_outputStr
+                return
+            else
+                jresult = this%f_ITEM_NOT_FOUND
+                return
+            end if
+  end function
+end module InventorySearchProductUtil_m
 

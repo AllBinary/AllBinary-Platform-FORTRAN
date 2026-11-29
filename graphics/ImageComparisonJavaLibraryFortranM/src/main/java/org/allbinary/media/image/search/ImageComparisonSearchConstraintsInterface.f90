@@ -1,47 +1,51 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image.search
+module ImageComparisonSearchConstraintsInterface_m
+  use JR_m
+  use BasicArrayList_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image.search
-unit ImageComparisonSearchConstraintsInterface;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, BasicArrayList;
-
-type
-  {AB:TYPES}
-  IImageComparisonSearchConstraintsInterface = interface(IJavaObject) ['IImageComparisonSearchConstraintsInterface']
-        function getStatisticalMatchConstraintsVector: TBasicArrayList;
-  end;
-  TImageComparisonSearchConstraintsInterface = IImageComparisonSearchConstraintsInterface;
-
-implementation
-uses
-  BasicArrayListD;
+  type, extends(JObject) :: ImageComparisonSearchConstraintsInterface
+  contains
+    procedure :: jm_getStatisticalMatchConstraintsVector_0 => ImageComparisonSearchConstraintsInterface_jm_getStatis_0c13ee56
+  end type
 
 
-{AB:CODE}
+contains
 
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
+  function ImageComparisonSearchConstraintsInterface_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageComparisonSearchConstraintsInterface), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageComparisonSearchConstraintsInterface)
+      jresult => object
+    end select
+  end function
 
-end.
+  function ImageComparisonSearchConstraintsInterface_jnew_0() result(this)
+    class(ImageComparisonSearchConstraintsInterface), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageComparisonSearchConstraintsInterface'
+  end function
+
+  recursive function ImageComparisonSearchConstraintsInterface_jm_getStatis_0c13ee56(this) result(jresult)
+    class(ImageComparisonSearchConstraintsInterface), target :: this
+    class(BasicArrayList), pointer :: jresult
+    error stop 'AbstractMethodError: ImageComparisonSearchConstraintsInterface.getStatisticalMatchConstraintsVector'
+  end function
+end module ImageComparisonSearchConstraintsInterface_m
 

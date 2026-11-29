@@ -14,6 +14,8 @@
 ! package org.allbinary.game.displayable.canvas
 module CommandFormInputProcessor_m
   use JR_m
+  use Canvas_m
+  use Command_m
   use GameCommandsFactory_m
   use Features_m
   use InputFeatureFactory_m
@@ -36,6 +38,8 @@ module CommandFormInputProcessor_m
   use BasicArrayList_m
   use BasicMenuInputProcessor_m
   use CommandRunnable_m
+  use PlayerQueue_m
+  use ThreadPool_m
   implicit none
 
   type, extends(BasicMenuInputProcessor) :: CommandFormInputProcessor
@@ -104,8 +108,11 @@ contains
     class(CommandFormInputProcessor), target :: this
     integer(4), value :: j_key
     integer(4) :: jresult
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp3
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp4
+    class(PlayerQueue), pointer :: jtemp3
+    class(PlayerQueue), pointer :: jtemp4
+    logical :: jsc_N73722
+    logical :: jsc_N73726
+    logical :: jsc_N73730
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -113,15 +120,28 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if (((((j_key == Canvas_jstatic_LEFT()) .or. (j_key == Canvas_jstatic_RIGHT())) .or. (j_key == Canvas_jstatic_UP())) .or. (j_key == Canvas_jstatic_DOWN()))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N73730 = (j_key == Canvas_jstatic_LEFT())
+        if (.not. jsc_N73730) then
+            jsc_N73730 = (j_key == Canvas_jstatic_RIGHT())
+        end if
+        jsc_N73726 = jsc_N73730
+        if (.not. jsc_N73726) then
+            jsc_N73726 = (j_key == Canvas_jstatic_UP())
+        end if
+        jsc_N73722 = jsc_N73726
+        if (.not. jsc_N73722) then
+            jsc_N73722 = (j_key == Canvas_jstatic_DOWN())
+        end if
+        if (jsc_N73722) then
             jtemp4 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-            jdiscardBoolean = jtemp4%jm_add_1(SelectSound_jm_getInstance_0())
+            call jtemp4%jm_add_1(SelectSound_jm_getInstance_0())
             jdiscardInt = this%f_form%jm_processInputKey_1(j_key)
             jresult = 1
             return
         else if ((j_key == Canvas_jstatic_FIRE())) then
             jtemp3 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-            jdiscardBoolean = jtemp3%jm_add_1(SelectSound_jm_getInstance_0())
+            call jtemp3%jm_add_1(SelectSound_jm_getInstance_0())
             jresult = this%jm_processCommand_0()
             return
         end if
@@ -137,9 +157,11 @@ contains
     class(Features), pointer :: j_features
     class(OpenGLFeatureFactory), pointer :: j_openGLFeatureFactory
     class(GameCommandsFactory), pointer :: jtemp5
-    class(PrimaryThreadPool), pointer :: jtemp6
+    class(ThreadPool), pointer :: jtemp6
     class(CommandRunnable), pointer :: jtemp7
     class(GameCommandsFactory), pointer :: jtemp8
+    logical :: jsc_N74448
+    logical :: jsc_N74452
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -147,13 +169,22 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commandCurrentSelectionForm => CommandCurrentSelectionForm_jcast(this%f_form)
         j_command => j_commandCurrentSelectionForm%jm_getSelectedCommand_0()
         call this%f_logUtil%jm_putF_3(j_command%jm_toString_0(), this, this%f_PROCESS_COMMAND)
         j_features => Features_jm_getInstance_0()
         j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
-        jtemp5 => GameCommandsFactory_jm_getInstance_0()
-        if (((SWTUtil_jstatic_isSWT() .and. j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL)) .and. (.not. JR_same(j_command, jtemp5%f_EXIT_COMMAND)))) then
+        jsc_N74452 = SWTUtil_jstatic_isSWT()
+        if (jsc_N74452) then
+            jsc_N74452 = j_features%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL)
+        end if
+        jsc_N74448 = jsc_N74452
+        if (jsc_N74448) then
+            jtemp5 => GameCommandsFactory_jm_getInstance_0()
+            jsc_N74448 = (.not. JR_same(j_command, jtemp5%f_EXIT_COMMAND))
+        end if
+        if (jsc_N74448) then
             jtemp7 => CommandRunnable_jnew_2(this, j_command)
             call jtemp7%jm_run_0()
         else
@@ -186,6 +217,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             j_motionInputsIndex = this%jm_processMotionInputs_0()
             j_list => this%jm_getGameKeyEventList_0()
@@ -225,6 +257,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_lastIndex = (this%f_motionGestureEventList%jm_size_0() - 1)
         if ((j_lastIndex >= 0)) then
             j_motionGestureEvent => MotionGestureEvent_jcast(this%f_motionGestureEventList%f_objectArray((j_lastIndex) + 1)%v)
@@ -242,7 +275,7 @@ contains
     class(MotionGestureInput), pointer :: j_motionGestureInput
     class(GPoint), pointer :: j_point
     integer(4) :: j_index
-    class(PrimaryPlayerQueueFactory), pointer :: jtemp9
+    class(PlayerQueue), pointer :: jtemp9
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -250,6 +283,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_touchMotionGestureFactory => TouchMotionGestureFactory_jm_getInstance_0()
         j_motionGestureInput => j_motionGestureEvent%jm_getMotionGesture_0()
         if (JR_same(j_motionGestureInput, j_touchMotionGestureFactory%f_RELEASED)) then
@@ -258,7 +292,7 @@ contains
                 j_index = this%f_form%jm_getSelectedIndexForPoint_1(j_point)
                 if ((j_index /= (-1))) then
                     jtemp9 => PrimaryPlayerQueueFactory_jm_getInstance_0()
-                    jdiscardBoolean = jtemp9%jm_add_1(SelectSound_jm_getInstance_0())
+                    call jtemp9%jm_add_1(SelectSound_jm_getInstance_0())
                     if ((j_index == this%f_form%jm_getSelectedIndex_0())) then
                         if (this%f_clickTimeHelper%jm_isTimeTNT_0()) then
                             jdiscardInt = this%jm_processCommand_0()

@@ -14,6 +14,7 @@
 ! package org.allbinary.game.ag.ai
 module BasicProbabilityAIDataFactory_m
   use JR_m
+  use Canvas_m
   use SmallIntegerSingletonFactory_m
   use NoTimeDelayHelper_m
   use ABHashtable_m

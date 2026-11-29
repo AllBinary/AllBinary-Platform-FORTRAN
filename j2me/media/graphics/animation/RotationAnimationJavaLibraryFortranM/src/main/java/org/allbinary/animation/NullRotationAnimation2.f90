@@ -14,6 +14,7 @@
 ! package org.allbinary.animation
 module NullRotationAnimation2_m
   use JR_m
+  use Graphics_m
   use AngleFactory_m
   use AngleInfo_m
   use CircularIndexUtil_m

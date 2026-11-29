@@ -75,6 +75,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_analogLocationInput => AnalogLocationInput_jstatic_NULL_ANALOG_LOCATION_INPUT()
         if ((j_playerInputId < this%f_list%jm_size_0())) then
             j_analogLocationInput => AnalogLocationInput_jcast(this%f_list%jm_get_1(j_playerInputId))

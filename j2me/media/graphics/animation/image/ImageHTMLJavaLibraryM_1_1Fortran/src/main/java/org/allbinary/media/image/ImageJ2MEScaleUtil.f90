@@ -1,115 +1,140 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2023 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.media.image
+module ImageJ2MEScaleUtil_m
+  use JR_m
+  use Image_m
+  use LogUtil_m
+  use PlaynImmutableImage_m
+  use PlaynMutableImage_m
+  use CanvasImage_m
+  use CanvasSurface_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2023 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.image
-unit ImageJ2MEScaleUtil;
+  type, extends(JObject) :: ImageJ2MEScaleUtil
+    class(LogUtil), pointer :: f_logUtil => null()
+  contains
+    procedure :: jm_scaleArray_3 => ImageJ2MEScaleUtil_jm_scaleArray_3
+    procedure :: jm_scale_3 => ImageJ2MEScaleUtil_jm_scale_3
+  end type
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  class(ImageJ2MEScaleUtil), pointer, save :: ImageJ2MEScaleUtil_jcell_instance => null()
+  logical, save :: ImageJ2MEScaleUtil_jset_instance = .false.
 
-interface
+contains
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, Image, LogUtil;
+  function ImageJ2MEScaleUtil_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(ImageJ2MEScaleUtil), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (ImageJ2MEScaleUtil)
+      jresult => object
+    end select
+  end function
 
-type
-  {AB:TYPES}
-  TImageJ2MEScaleUtil = class(TObject)
-  public
-    logUtil: TLogUtil;
-    class var instance: TImageJ2MEScaleUtil;
-    procedure InitFields;
-        class function getInstance: TImageJ2MEScaleUtil; static;
-        constructor Create;
-        function scaleArray(images: TArray<TImage>; width: Integer; height: Integer): TArray<TImage>; virtual;
-        function scale(image_: TImage; width: Integer; height: Integer): TImage; virtual;
-  end;
+  function ImageJ2MEScaleUtil_jstatic_instance() result(jresult)
+    class(ImageJ2MEScaleUtil), pointer :: jresult
+    if (.not. ImageJ2MEScaleUtil_jset_instance) then
+      ImageJ2MEScaleUtil_jset_instance = .true.
+      ImageJ2MEScaleUtil_jcell_instance => ImageJ2MEScaleUtil_jnew_0()
+    end if
+    jresult => ImageJ2MEScaleUtil_jcell_instance
+  end function
 
-implementation
-uses
-  PlaynImmutableImage, PlaynMutableImage, CanvasImage, CanvasSurface;
+  subroutine ImageJ2MEScaleUtil_jsetstatic_instance(jvalue)
+    class(ImageJ2MEScaleUtil), target, optional :: jvalue
+    ImageJ2MEScaleUtil_jset_instance = .true.
+    if (present(jvalue)) then
+      ImageJ2MEScaleUtil_jcell_instance => jvalue
+    else
+      ImageJ2MEScaleUtil_jcell_instance => null()
+    end if
+  end subroutine
 
+  recursive function ImageJ2MEScaleUtil_jnew_0() result(this)
+    class(ImageJ2MEScaleUtil), pointer :: this
+    allocate(this)
+    this%jclass = 'ImageJ2MEScaleUtil'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue
+  end function
 
-{AB:CODE}
+  recursive function ImageJ2MEScaleUtil_jm_getInstance_0() result(jresult)
+    class(ImageJ2MEScaleUtil), pointer :: jresult
+        jresult => ImageJ2MEScaleUtil_jstatic_instance()
+        return
+  end function
 
-procedure TImageJ2MEScaleUtil.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  recursive function ImageJ2MEScaleUtil_jm_scaleArray_3(this, j_images, j_width, j_height) result(jresult)
+    class(ImageJ2MEScaleUtil), target :: this
+    type(JRef) :: j_images(:)
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    type(JRef), allocatable :: jresult(:)
+    type(JRef), allocatable :: j_scaledImages(:)
+    integer(4) :: j_index
+    integer(4) :: jtemp1
+        j_scaledImages = JR_newRefArray(size(j_images, 1))
+        j_index = size(j_images, 1)
+        do
+            j_index = j_index - 1
+        jtemp1 = j_index
+            if (.not. ((jtemp1 >= 0))) exit
+            j_scaledImages((j_index) + 1)%v => this%jm_scale_3(Image_jcast(j_images((j_index) + 1)%v), j_width, j_height)
+        end do
+        jresult = j_scaledImages
+        return
+  end function
 
-class function TImageJ2MEScaleUtil.getInstance: TImageJ2MEScaleUtil;
-begin
-        Exit(TImageJ2MEScaleUtil.instance);
-end;
-    
-
-constructor TImageJ2MEScaleUtil.Create;
-begin
-    inherited Create;
-    InitFields;
-end;
-    
-
-// throws Exception
-function TImageJ2MEScaleUtil.scaleArray(images: TArray<TImage>; width: Integer; height: Integer): TArray<TImage>;
-var
-  scaledImages: TArray<TImage>;
-  index: Integer;
-begin
-        scaledImages := TJava.NewArray<TImage>(System.Length(images));
-        index := System.Length(images);
-        while (TJava.PreDec(index)) >= (0) do begin
-            scaledImages[index] := Self.scale(images[index], width, height);
-        end;
-        Exit(scaledImages);
-end;
-    
-
-// throws Exception
-function TImageJ2MEScaleUtil.scale(image_: TImage; width: Integer; height: Integer): TImage;
-var
-  originalPlayNImage: TImage;
-  originalHTMLImage: TPlaynImmutableImage;
-  originalHTMLImage_2: TPlaynMutableImage;
-  scaledImage: TImage;
-  htmlImage: TPlaynMutableImage;
-  canvasImage_: TCanvasImage;
-  canvasSurface_: TCanvasSurface;
-begin
-        originalPlayNImage := nil;
-        if image_.isMutable() then begin
-            originalHTMLImage_2 := TPlaynMutableImage(TJava.ToObject(image_));
-            originalPlayNImage := TImage(TJava.ToObject(originalHTMLImage_2.getImage()));
-        end else begin
-            originalHTMLImage := TPlaynImmutableImage(TJava.ToObject(image_));
-            originalPlayNImage := TImage(TJava.ToObject(originalHTMLImage.getImage()));
-        end;
-        scaledImage := TImage.createImage(width, height);
-        htmlImage := TPlaynMutableImage(TJava.ToObject(scaledImage));
-        canvasImage_ := TCanvasImage(TJava.ToObject(htmlImage.getImage()));
-        canvasSurface_ := htmlImage.getCanvasSurface(canvasImage_);
-        canvasSurface_.drawImage(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image_.getWidth(), image_.getHeight());
-        Exit(scaledImage);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TImageJ2MEScaleUtil.instance := TImageJ2MEScaleUtil.Create();
-  {AB:END}
-
-end.
+  recursive function ImageJ2MEScaleUtil_jm_scale_3(this, j_image, j_width, j_height) result(jresult)
+    class(ImageJ2MEScaleUtil), target :: this
+    class(Image), target, optional :: j_image
+    integer(4), value :: j_width
+    integer(4), value :: j_height
+    class(Image), pointer :: jresult
+    class(Image), pointer :: j_originalPlayNImage
+    class(PlaynImmutableImage), pointer :: j_originalHTMLImage
+    class(PlaynMutableImage), pointer :: j_originalHTMLImage_t2
+    class(Image), pointer :: j_scaledImage
+    class(PlaynMutableImage), pointer :: j_htmlImage
+    class(CanvasImage), pointer :: j_canvasImage
+    class(CanvasSurface), pointer :: j_canvasSurface
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        j_originalPlayNImage => null()
+        if (j_image%jm_isMutable_0()) then
+            j_originalHTMLImage_t2 => PlaynMutableImage_jcast(j_image)
+            j_originalPlayNImage => Image_jcast(j_originalHTMLImage_t2%jm_getImage_0())
+        else
+            j_originalHTMLImage => PlaynImmutableImage_jcast(j_image)
+            j_originalPlayNImage => Image_jcast(j_originalHTMLImage%jm_getImage_0())
+        end if
+        j_scaledImage => Image_jm_createImageWH_2(j_width, j_height)
+        j_htmlImage => PlaynMutableImage_jcast(j_scaledImage)
+        j_canvasImage => CanvasImage_jcast(j_htmlImage%jm_getImage_0())
+        j_canvasSurface => j_htmlImage%jm_getCanvasSurface_1(j_canvasImage)
+        call j_canvasSurface%jm_drawImage_9(j_originalPlayNImage, 0, 0, j_scaledImage%jm_getWidth_0(), j_scaledImage%jm_getHeight_0(), 0, 0, j_image%jm_getWidth_0(), j_image%jm_getHeight_0())
+        jresult => j_scaledImage
+        return
+  end function
+end module ImageJ2MEScaleUtil_m
 

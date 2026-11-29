@@ -14,6 +14,7 @@
 ! package org.allbinary.game.paint
 module OverScanColorFillPaintable_m
   use JR_m
+  use Graphics_m
   use BasicColor_m
   use ColorFillPaintable_m
   implicit none
@@ -55,6 +56,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call j_graphics%jm_setColor_1(this%f_colorP)
         call j_graphics%jm_fillRect_4((-j_graphics%jm_getClipX_0()), (-j_graphics%jm_getClipY_0()), (this%f_displayInfoSingleton%jm_getLastWidth_0() + ((j_graphics%jm_getClipX_0() * 2))), (this%f_displayInfoSingleton%jm_getLastHeight_0() + ((j_graphics%jm_getClipY_0() * 2))))
   end subroutine

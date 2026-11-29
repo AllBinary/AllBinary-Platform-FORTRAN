@@ -19,7 +19,7 @@ module MineVectorData_m
   type, extends(JObject) :: MineVectorData
   end type
 
-  integer(4), allocatable, save :: MineVectorData_jcell_points(:,:,:)
+  type(JIntArray2), allocatable, save :: MineVectorData_jcell_points(:)
   logical, save :: MineVectorData_jset_points = .false.
 
 contains
@@ -36,16 +36,16 @@ contains
   end function
 
   function MineVectorData_jstatic_points() result(jresult)
-    integer(4), allocatable :: jresult(:,:,:)
+    type(JIntArray2), allocatable :: jresult(:)
     if (.not. MineVectorData_jset_points) then
       MineVectorData_jset_points = .true.
-      MineVectorData_jcell_points = reshape([integer(4) :: [integer(4) :: 10, 5], [integer(4) :: 2, 6], [integer(4) :: 1000, 1000], [integer(4) :: 2, 2], [integer(4) :: 10, 9], [integer(4) :: 1000, 1000], [integer(4) :: 10, 2], [integer(4) :: 2, 9], [integer(4) :: 1000, 1000], [integer(4) :: 2, 5], [integer(4) :: 10, 6], [integer(4) :: 1000, 1000], [integer(4) :: 7, 9], [integer(4) :: 5, 2], [integer(4) :: 1000, 1000], [integer(4) :: 7, 2], [integer(4) :: 5, 9], [integer(4) :: 1000, 1000]], [1, 18], order=[2, 1])
+      MineVectorData_jcell_points = [JIntArray2 :: JIntArray2(reshape([integer(4) :: 10, 5, 2, 6, 1000, 1000, 2, 2, 10, 9, 1000, 1000, 10, 2, 2, 9, 1000, 1000, 2, 5, 10, 6, 1000, 1000, 7, 9, 5, 2, 1000, 1000, 7, 2, 5, 9, 1000, 1000], [18, 2], order=[2, 1]))]
     end if
     jresult = MineVectorData_jcell_points
   end function
 
   subroutine MineVectorData_jsetstatic_points(jvalue)
-    integer(4) :: jvalue(:,:,:)
+    type(JIntArray2) :: jvalue(:)
     MineVectorData_jset_points = .true.
     MineVectorData_jcell_points = jvalue
   end subroutine

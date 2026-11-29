@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.image
 module ImageRotationAnimationFactory_m
   use JR_m
+  use Image_m
   use Animation_m
   use AnimationBehaviorFactory_m
   use PrimitiveIntUtil_m
@@ -69,6 +70,7 @@ contains
     class(Animation), pointer :: jresult
     class(AngleFactory), pointer :: jtemp1
     class(AngleFactory), pointer :: jtemp2
+    logical :: jsc_N68806
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -76,7 +78,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if (((this%f_animationFactoryInitializationVisitor%f_dx /= 0) .or. (this%f_animationFactoryInitializationVisitor%f_dy /= 0))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N68806 = (this%f_animationFactoryInitializationVisitor%f_dx /= 0)
+        if (.not. jsc_N68806) then
+            jsc_N68806 = (this%f_animationFactoryInitializationVisitor%f_dy /= 0)
+        end if
+        if (jsc_N68806) then
             call this%f_animationFactoryImageScaleUtil%jm_processAdjust_1(this)
             jtemp2 => AngleFactory_jm_getInstance_0()
             jresult => AdjustedImageBaseRotationAnimation_jnew_6(this%jm_getImage_0(), AngleInfo_jm_getInstance_1(this%f_angleIncrement), jtemp2%f_TOTAL_ANGLE, this%f_animationFactoryInitializationVisitor%f_dx, this%f_animationFactoryInitializationVisitor%f_dy, this%f_animationBehaviorFactory%jm_getOrCreateInstance_0())

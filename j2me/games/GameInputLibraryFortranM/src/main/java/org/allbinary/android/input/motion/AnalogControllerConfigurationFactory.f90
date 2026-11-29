@@ -103,6 +103,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_available = j_available
         jtemp3 => AnalogControllerConfigurationEventHandler_jm_getInstance_0()
         call jtemp3%jm_fireEvent_1(this%f_analogControllerConfigurationEvent)

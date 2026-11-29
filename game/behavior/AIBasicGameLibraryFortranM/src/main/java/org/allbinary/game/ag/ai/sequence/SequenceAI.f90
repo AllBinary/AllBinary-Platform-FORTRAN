@@ -89,7 +89,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        call this%jm_getArtificialIntelligenceInterface_0()((this%f_index) + 1)%jm_processAI_1(j_layerManager)
+    integer(4), allocatable :: jdiscardIntArray(:)
+        associate (jstaticref1 => this%jm_getArtificialIntelligenceInterface_0())
+        associate (jstaticref2 => ArtificialIntelligenceInterface_jcast(jstaticref1((this%f_index) + 1)%v))
+        call jstaticref2%jm_processAI_1(j_layerManager)
+        end associate
+        end associate
   end subroutine
 
   recursive subroutine SequenceAI_jm_next_0(this)
@@ -103,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_index = this%f_index + 1
         j_artificialIntelligenceInterface => this%jm_getSelectedArtificialIntelligenceInterface_0()
         if ((j_artificialIntelligenceInterface%jm_getId_0() == ArtificialIntelligence_jstatic_AI_ID())) then
@@ -127,7 +133,9 @@ contains
   recursive function SequenceAI_jm_getSelectedArtificialIntelligenceInterface_0(this) result(jresult)
     class(SequenceAI), target :: this
     class(ArtificialIntelligenceInterface), pointer :: jresult
-        jresult => this%jm_getArtificialIntelligenceInterface_0()((this%f_index) + 1)
+        associate (jstaticref3 => this%jm_getArtificialIntelligenceInterface_0())
+        jresult => ArtificialIntelligenceInterface_jcast(jstaticref3((this%f_index) + 1)%v)
+        end associate
         return
   end function
 
@@ -150,6 +158,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringBuffer => StringMaker_jnew_0()
         jdiscardRef => j_stringBuffer%jm_append_1(this%ArrayAI%jm_toString_0())
         jdiscardRef => j_stringBuffer%jm_append_1(' Selected AI: ')

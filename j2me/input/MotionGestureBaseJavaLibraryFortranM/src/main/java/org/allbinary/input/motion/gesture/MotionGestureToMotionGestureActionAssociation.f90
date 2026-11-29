@@ -22,11 +22,11 @@ module MotionGestureToMotionGestureActionAssociation_m
     class(BasicArrayList), pointer :: f_list => null()
     class(CompleteMotionGestureInputEvent), pointer :: f_motionGestureAction => null()
   contains
-    procedure :: jm_getMotionGesture_0 => MotionGestureToMotionGestureActionAssociation_jm_getMotionGesture_0
-    procedure :: jm_setMotionGestures_1 => MotionGestureToMotionGestureActionAssociation_jm_setMotionGestures_1
-    procedure :: jm_getCommandAction_0 => MotionGestureToMotionGestureActionAssociation_jm_getCommandAction_0
-    procedure :: jm_setMotionGestureAction_1 => MotionGestureToMotionGestureActionAssociation_jm_setMotionGestureAction_1
-    procedure :: jm_isMotionGestureArrayEquals_1 => MotionGestureToMotionGestureActionAssociation_jm_isMotionGestureArrayEquals_1
+    procedure :: jm_getMotionGesture_0 => MotionGestureToMotionGestureActionAssociation_jm_getMo_2a56c471
+    procedure :: jm_setMotionGestures_1 => MotionGestureToMotionGestureActionAssociation_jm_setMo_c47eafb1
+    procedure :: jm_getCommandAction_0 => MotionGestureToMotionGestureActionAssociation_jm_getCo_fd7c799f
+    procedure :: jm_setMotionGestureAction_1 => MotionGestureToMotionGestureActionAssociation_jm_setMo_2a4f13bc
+    procedure :: jm_isMotionGestureArrayEquals_1 => MotionGestureToMotionGestureActionAssociation_jm_isMot_1b8aff44
   end type
 
 
@@ -55,33 +55,33 @@ contains
         this%f_motionGestureAction => j_commandAction
   end function
 
-  recursive function MotionGestureToMotionGestureActionAssociation_jm_getMotionGesture_0(this) result(jresult)
+  recursive function MotionGestureToMotionGestureActionAssociation_jm_getMo_2a56c471(this) result(jresult)
     class(MotionGestureToMotionGestureActionAssociation), target :: this
     class(BasicArrayList), pointer :: jresult
         jresult => this%f_list
         return
   end function
 
-  recursive subroutine MotionGestureToMotionGestureActionAssociation_jm_setMotionGestures_1(this, j_list)
+  recursive subroutine MotionGestureToMotionGestureActionAssociation_jm_setMo_c47eafb1(this, j_list)
     class(MotionGestureToMotionGestureActionAssociation), target :: this
     class(BasicArrayList), target, optional :: j_list
         this%f_list => j_list
   end subroutine
 
-  recursive function MotionGestureToMotionGestureActionAssociation_jm_getCommandAction_0(this) result(jresult)
+  recursive function MotionGestureToMotionGestureActionAssociation_jm_getCo_fd7c799f(this) result(jresult)
     class(MotionGestureToMotionGestureActionAssociation), target :: this
     class(CompleteMotionGestureInputEvent), pointer :: jresult
         jresult => this%f_motionGestureAction
         return
   end function
 
-  recursive subroutine MotionGestureToMotionGestureActionAssociation_jm_setMotionGestureAction_1(this, j_commandAction)
+  recursive subroutine MotionGestureToMotionGestureActionAssociation_jm_setMo_2a4f13bc(this, j_commandAction)
     class(MotionGestureToMotionGestureActionAssociation), target :: this
     class(CompleteMotionGestureInputEvent), target, optional :: j_commandAction
         this%f_motionGestureAction => j_commandAction
   end subroutine
 
-  recursive function MotionGestureToMotionGestureActionAssociation_jm_isMotionGestureArrayEquals_1(this, j_aList) result(jresult)
+  recursive function MotionGestureToMotionGestureActionAssociation_jm_isMot_1b8aff44(this, j_aList) result(jresult)
     class(MotionGestureToMotionGestureActionAssociation), target :: this
     class(BasicArrayList), target, optional :: j_aList
     logical :: jresult
@@ -94,7 +94,7 @@ contains
         end if
         j_i = (j_size - 1)
         do while ((j_i >= 0))
-            if ((j_aList%f_objectArray((j_i) + 1)%v /= this%f_list%f_objectArray((j_i) + 1)%v)) then
+            if ((.not. JR_same(j_aList%f_objectArray((j_i) + 1)%v, this%f_list%f_objectArray((j_i) + 1)%v))) then
                 jresult = .false.
                 return
             end if

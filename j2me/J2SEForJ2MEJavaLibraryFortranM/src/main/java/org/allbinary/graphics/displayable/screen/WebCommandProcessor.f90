@@ -16,6 +16,9 @@ module WebCommandProcessor_m
   use JR_m
   use Desktop_m
   use URI_m
+  use Canvas_m
+  use Command_m
+  use CommandListener_m
   use LogUtil_m
   use CommonStrings_m
   use BasicArrayList_m
@@ -89,6 +92,7 @@ contains
     class(CommonStrings), pointer :: j_commonStrings
     class(Desktop), pointer :: jtemp1
     class(Desktop), pointer :: jtemp2
+    logical :: jsc_N68310
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -96,12 +100,17 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
-            associate (jstatic_N66966 => Desktop_jstatic_Action())
-            jtemp1 => Desktop_jm_getDesktop_0()
-            if ((Desktop_jm_isDesktopSupported_0() .and. jtemp1%jm_isSupported_1(jstatic_N66966%f_BROWSE))) then
+            associate (jstatic_N68362 => Desktop_jstatic_Action())
+            jsc_N68310 = Desktop_jm_isDesktopSupported_0()
+            if (jsc_N68310) then
+                jtemp1 => Desktop_jm_getDesktop_0()
+                jsc_N68310 = jtemp1%jm_isSupported_1(jstatic_N68362%f_BROWSE)
+            end if
+            if (jsc_N68310) then
                 jtemp2 => Desktop_jm_getDesktop_0()
-                call jtemp2%jm_browse_1(URI_jnew_1(this%f_list%jm_removeAt_1(0)))
+                call jtemp2%jm_browse_1(URI_jnew_1(JR_toString(this%f_list%jm_removeAt_1(0))))
             end if
             end associate
   end subroutine

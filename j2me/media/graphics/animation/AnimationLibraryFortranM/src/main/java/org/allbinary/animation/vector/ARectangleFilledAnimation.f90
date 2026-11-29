@@ -2,6 +2,7 @@
 ! package org.allbinary.animation.vector
 module ARectangleFilledAnimation_m
   use JR_m
+  use Graphics_m
   use BasicColorFactory_m
   use RectangleFilledAnimation_m
   implicit none
@@ -56,6 +57,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%RectangleFilledAnimation%jm_paintXY_3(j_graphics, this%f_x, this%f_y)
   end subroutine
 end module ARectangleFilledAnimation_m

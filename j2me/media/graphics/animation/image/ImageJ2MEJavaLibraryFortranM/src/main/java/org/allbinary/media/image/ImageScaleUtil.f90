@@ -14,6 +14,7 @@
 ! package org.allbinary.media.image
 module ImageScaleUtil_m
   use JR_m
+  use Image_m
   use ImageCache_m
   implicit none
 

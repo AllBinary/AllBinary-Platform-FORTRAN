@@ -80,6 +80,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_commonSeps => CommonSeps_jm_getInstance_0()
         j_commonLabels => CommonLabels_jm_getInstance_0()
         j_stringBuffer => StringMaker_jnew_0()

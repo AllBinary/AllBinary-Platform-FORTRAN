@@ -1,67 +1,91 @@
-// Generated Code Do Not Modify
-// package org.allbinary.game.input
-unit AndroidAPI12KeyFactory;
+! Generated Code Do Not Modify
+! package org.allbinary.game.input
+module AndroidAPI12KeyFactory_m
+  use JR_m
+  use KeyEvent_m
+  use NullUtil_m
+  use AndroidAPI9KeyFactory_m
+  use AndroidGameKey_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(AndroidAPI9KeyFactory) :: AndroidAPI12KeyFactory
+  end type
 
-interface
+  class(JObject), pointer, save :: AndroidAPI12KeyFactory_jcell_instance12 => null()
+  logical, save :: AndroidAPI12KeyFactory_jset_instance12 = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, AndroidAPI9KeyFactory;
+contains
 
-type
-  {AB:TYPES}
-  TAndroidAPI12KeyFactory = class(TAndroidAPI9KeyFactory)
-  public
-    class var instance12: TObject;
-        class function getAPI12Instance: TAndroidAPI12KeyFactory; static;
-        constructor Create;
-  end;
+  function AndroidAPI12KeyFactory_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(AndroidAPI12KeyFactory), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (AndroidAPI12KeyFactory)
+      jresult => object
+    end select
+  end function
 
-implementation
-uses
-  AndroidGameKey, KeyEvent, NullUtil;
+  function AndroidAPI12KeyFactory_jstatic_instance12() result(jresult)
+    class(JObject), pointer :: jresult
+    class(NullUtil), pointer :: jtemp1
+    if (.not. AndroidAPI12KeyFactory_jset_instance12) then
+      AndroidAPI12KeyFactory_jset_instance12 = .true.
+      jtemp1 => NullUtil_jm_getInstance_0()
+    AndroidAPI12KeyFactory_jcell_instance12 => jtemp1%f_NULL_OBJECT
+    end if
+    jresult => AndroidAPI12KeyFactory_jcell_instance12
+  end function
 
+  subroutine AndroidAPI12KeyFactory_jsetstatic_instance12(jvalue)
+    class(JObject), target, optional :: jvalue
+    AndroidAPI12KeyFactory_jset_instance12 = .true.
+    if (present(jvalue)) then
+      AndroidAPI12KeyFactory_jcell_instance12 => jvalue
+    else
+      AndroidAPI12KeyFactory_jcell_instance12 => null()
+    end if
+  end subroutine
 
-{AB:CODE}
-    
+  recursive function AndroidAPI12KeyFactory_jnew_0() result(this)
+    class(AndroidAPI12KeyFactory), pointer :: this
+    allocate(this)
+    this%jclass = 'AndroidAPI12KeyFactory'
+        this%f_KEYCODE_BUTTON_1 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_1(), 'BUTTON 1')
+        this%f_KEYCODE_BUTTON_10 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_10(), 'BUTTON 10')
+        this%f_KEYCODE_BUTTON_11 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_11(), 'BUTTON 11')
+        this%f_KEYCODE_BUTTON_12 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_12(), 'BUTTON 12')
+        this%f_KEYCODE_BUTTON_13 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_13(), 'BUTTON 13')
+        this%f_KEYCODE_BUTTON_14 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_14(), 'BUTTON 14')
+        this%f_KEYCODE_BUTTON_15 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_15(), 'BUTTON 15')
+        this%f_KEYCODE_BUTTON_16 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_16(), 'BUTTON 16')
+        this%f_KEYCODE_BUTTON_2 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_2(), 'BUTTON 2')
+        this%f_KEYCODE_BUTTON_3 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_3(), 'BUTTON 3')
+        this%f_KEYCODE_BUTTON_4 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_4(), 'BUTTON 4')
+        this%f_KEYCODE_BUTTON_5 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_5(), 'BUTTON 5')
+        this%f_KEYCODE_BUTTON_6 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_6(), 'BUTTON 6')
+        this%f_KEYCODE_BUTTON_7 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_7(), 'BUTTON 7')
+        this%f_KEYCODE_BUTTON_8 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_8(), 'BUTTON 8')
+        this%f_KEYCODE_BUTTON_9 => AndroidGameKey_jnew_2(KeyEvent_jstatic_KEYCODE_BUTTON_9(), 'BUTTON 9')
+  end function
 
-class function TAndroidAPI12KeyFactory.getAPI12Instance: TAndroidAPI12KeyFactory;
-begin
-        if (TAndroidAPI12KeyFactory.instance12) = (TNullUtil.getInstance().NULL_OBJECT) then begin
-            TAndroidAPI12KeyFactory.instance12 := TAndroidAPI12KeyFactory.Create();
-        end;
-        Exit(TAndroidAPI12KeyFactory(TJava.ToObject(TAndroidAPI12KeyFactory.instance12)));
-end;
-    
+  recursive function AndroidAPI12KeyFactory_jm_getAPI12Instance_0() result(jresult)
+    class(AndroidAPI12KeyFactory), pointer :: jresult
+    class(NullUtil), pointer :: jtemp2
+        jtemp2 => NullUtil_jm_getInstance_0()
+        if (JR_same(AndroidAPI12KeyFactory_jstatic_instance12(), jtemp2%f_NULL_OBJECT)) then
+            call AndroidAPI12KeyFactory_jsetstatic_instance12(AndroidAPI12KeyFactory_jnew_0())
+        end if
+        jresult => AndroidAPI12KeyFactory_jcast(AndroidAPI12KeyFactory_jstatic_instance12())
+        return
+  end function
+end module AndroidAPI12KeyFactory_m
 
-constructor TAndroidAPI12KeyFactory.Create;
-begin
-    inherited Create;
-        Self.KEYCODE_BUTTON_1 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_1, 'BUTTON 1');
-        Self.KEYCODE_BUTTON_10 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_10, 'BUTTON 10');
-        Self.KEYCODE_BUTTON_11 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_11, 'BUTTON 11');
-        Self.KEYCODE_BUTTON_12 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_12, 'BUTTON 12');
-        Self.KEYCODE_BUTTON_13 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_13, 'BUTTON 13');
-        Self.KEYCODE_BUTTON_14 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_14, 'BUTTON 14');
-        Self.KEYCODE_BUTTON_15 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_15, 'BUTTON 15');
-        Self.KEYCODE_BUTTON_16 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_16, 'BUTTON 16');
-        Self.KEYCODE_BUTTON_2 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_2, 'BUTTON 2');
-        Self.KEYCODE_BUTTON_3 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_3, 'BUTTON 3');
-        Self.KEYCODE_BUTTON_4 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_4, 'BUTTON 4');
-        Self.KEYCODE_BUTTON_5 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_5, 'BUTTON 5');
-        Self.KEYCODE_BUTTON_6 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_6, 'BUTTON 6');
-        Self.KEYCODE_BUTTON_7 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_7, 'BUTTON 7');
-        Self.KEYCODE_BUTTON_8 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_8, 'BUTTON 8');
-        Self.KEYCODE_BUTTON_9 := TAndroidGameKey.Create(TKeyEvent.KEYCODE_BUTTON_9, 'BUTTON 9');
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  TAndroidAPI12KeyFactory.instance12 := TJava.Box(TNullUtil.getInstance().NULL_OBJECT);
-  {AB:END}
-
-end.
+function AndroidAPI12KeyFactory_jnew_0_jext() result(this)
+  use AndroidAPI12KeyFactory_m, only: JObject, AndroidAPI12KeyFactory_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => AndroidAPI12KeyFactory_jnew_0()
+end function
 

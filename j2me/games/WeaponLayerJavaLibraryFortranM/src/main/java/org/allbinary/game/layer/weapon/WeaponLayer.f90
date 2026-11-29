@@ -15,6 +15,7 @@
 module WeaponLayer_m
   use JR_m
   use GL_m
+  use Graphics_m
   use Animation_m
   use IndexedAnimation_m
   use NullAnimationFactory_m
@@ -34,6 +35,7 @@ module WeaponLayer_m
   use Movement_m
   use ViewPositionBase_m
   use CollidableWeaponBehavior_m
+  use BasicLayerProcessor_m
   implicit none
 
   type, extends(MultiPlayerGameLayer) :: WeaponLayer
@@ -99,6 +101,8 @@ contains
     select type (object)
     class is (WeaponLayer)
       jresult => object
+    class is (WeaponLayer_jas_TickableInterface)
+      jresult => object%jtarget
     end select
   end function
 
@@ -135,6 +139,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
     allocate(this)
     this%jclass = 'WeaponLayer'
     jtemp1 => NullAnimationFactory_jm_getFactoryInstance_0()
@@ -169,6 +174,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%MultiPlayerGameLayer%jm_setCollidableInferface_1(j_collidableInferface)
         this%f_collidableWeaponBehavior => CollidableWeaponBehavior_jcast(this%jm_getCollidableInferface_0())
   end subroutine
@@ -197,6 +203,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_setWeaponPropertiesP_1(j_weaponProperties)
         call this%jm_setReadyForExplosion_1(.false.)
         call this%jm_setAnimationInterface_1(this%jm_getInitAnimationInterfaceP_0())
@@ -222,12 +229,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_basicGroupFactory => BasicGroupFactory_jm_getInstance_0()
-        if ((this%f_sourceLayerInterface%jm_getGroupInterface_0()((0) + 1) == j_basicGroupFactory%f_ENEMY)) then
+        associate (jstaticref1 => this%f_sourceLayerInterface%jm_getGroupInterface_0())
+        if (JR_same(jstaticref1((0) + 1)%v, j_basicGroupFactory%f_ENEMY)) then
             call this%jm_setGroupInterface_1(j_basicGroupFactory%f_ENEMY_ARRAY)
         else
             call this%jm_setGroupInterface_1(this%f_sourceLayerInterface%jm_getGroupInterface_0())
         end if
+        end associate
   end subroutine
 
   recursive subroutine WeaponLayer_jm_processTick_1(this, j_allBinaryLayerManager)
@@ -237,6 +247,7 @@ contains
     class(IndexedAnimation), pointer :: j_indexedAnimationInterface
     integer(4) :: j_currentFrame
     class(Movement), pointer :: jtemp3
+    logical :: jsc_N74015
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -244,7 +255,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        if ((this%jm_isExhausted_0() .and. (.not. this%jm_isDestroyed_0()))) then
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jsc_N74015 = this%jm_isExhausted_0()
+        if (jsc_N74015) then
+            jsc_N74015 = (.not. this%jm_isDestroyed_0())
+        end if
+        if (jsc_N74015) then
             if (this%jm_isReadyForExplosion_0()) then
                 j_indexedAnimationInterface => IndexedAnimation_jcast(this%jm_getAnimationInterface_0())
                 j_currentFrame = j_indexedAnimationInterface%jm_getFrame_0()
@@ -294,6 +310,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jtemp4 => GameConfigurationUtil_jm_getInstance_0()
         call this%f_scoreableInterface%jm_addPoints_1((jtemp4%jm_getCompetitionValue_0() * j_total))
   end subroutine
@@ -322,6 +339,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%jm_isExhausted_0())) then
             j_total = (this%jm_getInitDamage_0() - this%f_totalDamage)
             call this%jm_givePoints_1(j_total)
@@ -335,7 +353,7 @@ contains
   recursive subroutine WeaponLayer_jm_setDestroyed_1(this, j_destroyed)
     class(WeaponLayer), target :: this
     logical, value :: j_destroyed
-    class(DestroyedLayerProcessor), pointer :: jtemp5
+    class(BasicLayerProcessor), pointer :: jtemp5
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -343,6 +361,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         this%f_destroyed = j_destroyed
         if (this%jm_isDestroyed_0()) then
             this%f_scoreableInterface => NoScoreable_jm_getInstance_0()
@@ -415,6 +434,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%jm_getViewPosition_0()
         call this%f_animationInterface%jm_paintXY_3(j_graphics, (j_viewPosition%jm_getX_0() - this%jm_getHalfWidth_0()), (j_viewPosition%jm_getY_0() - this%jm_getHalfHeight_0()))
   end subroutine
@@ -430,6 +450,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_viewPosition => this%jm_getViewPosition_0()
         call this%f_animationInterface%jm_paintThreedXYZ_4(j_graphics, (j_viewPosition%jm_getX_0() - this%jm_getHalfWidth_0()), (j_viewPosition%jm_getY_0() - this%jm_getHalfHeight_0()), (j_viewPosition%jm_getZ_0() - this%jm_getHalfDepth_0()))
   end subroutine
@@ -497,6 +518,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_initAnimationInterface%jm_set_1(j_gl)
   end subroutine
 end module WeaponLayer_m

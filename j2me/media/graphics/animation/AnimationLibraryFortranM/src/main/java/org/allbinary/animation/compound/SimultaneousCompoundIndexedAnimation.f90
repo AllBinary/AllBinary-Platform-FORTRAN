@@ -14,6 +14,7 @@
 ! package org.allbinary.animation.compound
 module SimultaneousCompoundIndexedAnimation_m
   use JR_m
+  use Graphics_m
   use Animation_m
   use AnimationBehavior_m
   use IndexedAnimation_m
@@ -32,8 +33,8 @@ module SimultaneousCompoundIndexedAnimation_m
     procedure :: jm_nextFrame_0 => SimultaneousCompoundIndexedAnimation_jm_nextFrame_0
     procedure :: jm_paintXY_3 => SimultaneousCompoundIndexedAnimation_jm_paintXY_3
     procedure :: jm_paintThreedXYZ_4 => SimultaneousCompoundIndexedAnimation_jm_paintThreedXYZ_4
-    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundIndexedAnimation_jm_getAnimationInterfaceArray_0
-    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundIndexedAnimation_jm_setAnimationInterfaceArray_1
+    procedure :: jm_getAnimationInterfaceArray_0 => SimultaneousCompoundIndexedAnimation_jm_getAnimationIn_f6371195
+    procedure :: jm_setAnimationInterfaceArray_1 => SimultaneousCompoundIndexedAnimation_jm_setAnimationIn_40036a0a
   end type
 
 
@@ -65,7 +66,7 @@ contains
     class(SimultaneousCompoundIndexedAnimation), target :: this
     integer(4), value :: j_index
     class(IndexedAnimation), pointer :: j_indexedAnimation
-    integer(4) :: j_index
+    integer(4) :: j_index_jv
     integer(4) :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -74,12 +75,14 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
-        j_index = j_index - 1
-        jtemp1 = j_index
-        j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp1 >= 0))
-            j_indexedAnimation => IndexedAnimation_jcast(Animation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
+        j_index_jv = size(this%f_animationInterfaceArray, 1)
+        do
+            j_index_jv = j_index_jv - 1
+        jtemp1 = j_index_jv
+            if (.not. ((jtemp1 >= 0))) exit
+            j_indexedAnimation => IndexedAnimation_jcast(Animation_jcast(this%f_animationInterfaceArray((j_index_jv) + 1)%v))
             call j_indexedAnimation%jm_setFrame_1(j_index)
         end do
   end subroutine
@@ -114,11 +117,13 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_indexedAnimation => IndexedAnimation_jcast(Animation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call j_indexedAnimation%jm_previousFrame_0()
         end do
@@ -148,10 +153,12 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
-        j_index = j_index - 1
-        jtemp3 = j_index
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_index = size(this%f_animationInterfaceArray, 1)
-        do while ((jtemp3 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp3 = j_index
+            if (.not. ((jtemp3 >= 0))) exit
             associate (jstaticref1 => Animation_jcast(this%f_animationInterfaceArray((j_index) + 1)%v))
             call jstaticref1%jm_nextFrame_0()
             end associate
@@ -172,6 +179,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = size(this%f_animationInterfaceArray, 1)
         j_index = 0
         do while ((j_index < j_size))
@@ -197,6 +205,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_size = size(this%f_animationInterfaceArray, 1)
         j_index = 0
         do while ((j_index < j_size))
@@ -207,14 +216,14 @@ contains
         end do
   end subroutine
 
-  recursive function SimultaneousCompoundIndexedAnimation_jm_getAnimationInterfaceArray_0(this) result(jresult)
+  recursive function SimultaneousCompoundIndexedAnimation_jm_getAnimationIn_f6371195(this) result(jresult)
     class(SimultaneousCompoundIndexedAnimation), target :: this
     type(JRef), allocatable :: jresult(:)
         jresult = this%f_animationInterfaceArray
         return
   end function
 
-  recursive subroutine SimultaneousCompoundIndexedAnimation_jm_setAnimationInterfaceArray_1(this, j_animationInterfaceArray)
+  recursive subroutine SimultaneousCompoundIndexedAnimation_jm_setAnimationIn_40036a0a(this, j_animationInterfaceArray)
     class(SimultaneousCompoundIndexedAnimation), target :: this
     type(JRef) :: j_animationInterfaceArray(:)
         this%f_animationInterfaceArray = j_animationInterfaceArray

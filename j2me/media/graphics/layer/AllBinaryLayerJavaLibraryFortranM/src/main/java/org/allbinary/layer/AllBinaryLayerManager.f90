@@ -100,6 +100,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%jm_contains_1(j_layerInterface))) then
             call this%jm_appendProcessors_1(j_layerInterface)
             call this%ABLayerManager%jm_append_1(j_layerInterface)
@@ -117,6 +118,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if ((.not. this%jm_contains_1(j_layerInterface))) then
             call this%jm_appendProcessors_1(j_layerInterface)
             call this%ABLayerManager%jm_appendAt_2(j_layerInterface, j_index)
@@ -128,7 +130,7 @@ contains
     class(AllBinaryLayer), target, optional :: j_layerInterface
     class(LayerProcessor), pointer :: j_layerProcessorInterface
     integer(4) :: j_index
-    class(LayerManager), pointer :: jtemp1
+    class(ABLayerManager), pointer :: jtemp1
     integer(4) :: jtemp2
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -137,13 +139,15 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_createLayerManagerEvent%jm_setLayerInterface_1(j_layerInterface)
         call this%f_layerManagerEventHandler%jm_fireEvent_1(this%f_createLayerManagerEvent)
         continue
-        j_index = j_index - 1
-        jtemp2 = j_index
         j_index = size(this%f_basicLayerProcessorArray, 1)
-        do while ((jtemp2 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp2 = j_index
+            if (.not. ((jtemp2 >= 0))) exit
             j_layerProcessorInterface => LayerProcessor_jcast(this%f_basicLayerProcessorArray((j_index) + 1)%v)
             if (j_layerProcessorInterface%jm_isProcessorLayer_1(j_layerInterface)) then
                 jtemp1 => j_layerProcessorInterface%jm_getLayerManager_0()
@@ -157,7 +161,7 @@ contains
     class(AllBinaryLayer), target, optional :: j_layerInterface
     class(LayerProcessor), pointer :: j_layerProcessorInterface
     integer(4) :: j_index
-    class(LayerManager), pointer :: jtemp3
+    class(ABLayerManager), pointer :: jtemp3
     integer(4) :: jtemp4
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -166,18 +170,20 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_deleteLayerManagerEvent%jm_setLayerInterface_1(j_layerInterface)
         call this%f_layerManagerEventHandler%jm_fireDeleteEvent_1(this%f_deleteLayerManagerEvent)
         continue
-        j_index = j_index - 1
-        jtemp4 = j_index
         j_index = size(this%f_basicLayerProcessorArray, 1)
-        do while ((jtemp4 >= 0))
+        do
+            j_index = j_index - 1
+        jtemp4 = j_index
+            if (.not. ((jtemp4 >= 0))) exit
             j_layerProcessorInterface => LayerProcessor_jcast(this%f_basicLayerProcessorArray((j_index) + 1)%v)
             jtemp3 => j_layerProcessorInterface%jm_getLayerManager_0()
             call jtemp3%jm_remove_1(j_layerInterface)
         end do
-        jdiscardRef => this%ABLayerManager%jm_remove_1(j_layerInterface)
+        call this%ABLayerManager%jm_remove_1(j_layerInterface)
   end subroutine
 
   recursive subroutine AllBinaryLayerManager_jm_process_0(this)
@@ -192,6 +198,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         j_size = size(this%f_basicLayerProcessorArray, 1)
         j_index = 0
@@ -207,7 +214,7 @@ contains
     class(LayerProcessor), pointer :: j_layerProcessorInterface
     integer(4) :: j_size
     integer(4) :: j_index
-    class(LayerManager), pointer :: jtemp5
+    class(ABLayerManager), pointer :: jtemp5
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -215,6 +222,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue
         j_size = size(this%f_basicLayerProcessorArray, 1)
         j_index = 0

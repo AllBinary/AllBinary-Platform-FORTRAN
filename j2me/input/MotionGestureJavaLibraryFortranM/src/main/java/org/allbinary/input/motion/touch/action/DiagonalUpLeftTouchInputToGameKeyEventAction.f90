@@ -18,6 +18,7 @@ module DiagonalUpLeftTouchInputToGameKeyEventAction_m
   use GameKeyCompleteMotionGestureInputEvent_m
   use TouchMotionGestureFactory_m
   use NullUtil_m
+  use PersistentInputMapping_m
   implicit none
 
   type, extends(GameKeyCompleteMotionGestureInputEvent) :: DiagonalUpLeftTouchInputToGameKeyEventAction
@@ -50,7 +51,7 @@ contains
     jresult => DiagonalUpLeftTouchInputToGameKeyEventAction_jcell_instance
   end function
 
-  subroutine DiagonalUpLeftTouchInputToGameKeyEventAction_jsetstatic_instance(jvalue)
+  subroutine DiagonalUpLeftTouchInputToGameKeyEventAction_jsetstati_9874120f(jvalue)
     class(JObject), target, optional :: jvalue
     DiagonalUpLeftTouchInputToGameKeyEventAction_jset_instance = .true.
     if (present(jvalue)) then
@@ -78,7 +79,7 @@ contains
     class(NullUtil), pointer :: jtemp2
         jtemp2 => NullUtil_jm_getInstance_0()
         if (JR_same(DiagonalUpLeftTouchInputToGameKeyEventAction_jstatic_instance(), jtemp2%f_NULL_OBJECT)) then
-            call DiagonalUpLeftTouchInputToGameKeyEventAction_jsetstatic_instance(DiagonalUpLeftTouchInputToGameKeyEventAction_jnew_0())
+            call DiagonalUpLeftTouchInputToGameKeyEventAction_jsetstati_9874120f(DiagonalUpLeftTouchInputToGameKeyEventAction_jnew_0())
         end if
         jresult => GameKeyCompleteMotionGestureInputEvent_jcast(DiagonalUpLeftTouchInputToGameKeyEventAction_jstatic_instance())
         return

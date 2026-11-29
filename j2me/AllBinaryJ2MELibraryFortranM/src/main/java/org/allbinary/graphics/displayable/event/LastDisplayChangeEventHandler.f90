@@ -86,6 +86,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_displayChangeEventListener => DisplayChangeEventListener_jcast(j_eventListenerInterface)
         call j_displayChangeEventListener%jm_onDisplayChangeEvent_1(DisplayChangeEvent_jcast(j_eventObject))
   end subroutine

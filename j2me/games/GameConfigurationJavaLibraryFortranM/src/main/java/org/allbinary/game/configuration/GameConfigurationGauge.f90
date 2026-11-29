@@ -14,6 +14,7 @@
 ! package org.allbinary.game.configuration
 module GameConfigurationGauge_m
   use JR_m
+  use Gauge_m
   use GameConfiguration_m
   implicit none
 
@@ -37,18 +38,18 @@ contains
   recursive function GameConfigurationGauge_jnew_1(j_gameConfiguration) result(this)
     class(GameConfiguration), target, optional :: j_gameConfiguration
     class(GameConfigurationGauge), pointer :: this
-    class(Boolean), pointer :: jtemp1
-    class(Integer), pointer :: jtemp2
-    class(Integer), pointer :: jtemp3
-    class(Integer), pointer :: jtemp4
-    class(Integer), pointer :: jtemp5
+    logical :: jtemp1
+    integer(4) :: jtemp2
+    integer(4) :: jtemp3
+    integer(4) :: jtemp4
+    integer(4) :: jtemp5
     allocate(this)
     this%jclass = 'GameConfigurationGauge'
-        jtemp2 => j_gameConfiguration%jm_getMaxValue_0()
-        jtemp3 => j_gameConfiguration%jm_getMinValue_0()
-        jtemp4 => j_gameConfiguration%jm_getValue_0()
-        jtemp5 => j_gameConfiguration%jm_getMinValue_0()
-        jtemp1 => j_gameConfiguration%jm_isModifiable_0()
+        jtemp2 = j_gameConfiguration%jm_getMaxValue_0()
+        jtemp3 = j_gameConfiguration%jm_getMinValue_0()
+        jtemp4 = j_gameConfiguration%jm_getValue_0()
+        jtemp5 = j_gameConfiguration%jm_getMinValue_0()
+        jtemp1 = j_gameConfiguration%jm_isModifiable_0()
         continue ! super()
   end function
 end module GameConfigurationGauge_m

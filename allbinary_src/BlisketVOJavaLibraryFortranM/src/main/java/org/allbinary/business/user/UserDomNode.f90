@@ -1,100 +1,102 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.business.user
+module UserDomNode_m
+  use JR_m
+  use HashMap_m
+  use EntryData_m
+  use TableMappingInterface_m
+  use DomNodeInterface_m
+  use ModDomHelper_m
+  use StringUtil_m
+  use Document_m
+  use Node_m
+  use UserData_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.business.user
-unit UserDomNode;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, TableMappingInterface, DomNodeInterface, Document, Node;
-
-type
-  {AB:TYPES}
-  TUserDomNode = class(TInterfacedObject, IDomNodeInterface)
-  public
-    dataMappingInterface: ITableMappingInterface;
-    procedure InitFields;
-    function JavaObject: TObject;
-        constructor Create(dataMappingInterface: ITableMappingInterface);
-        function toXmlNode(document_: TDocument): TNode; virtual;
-        function toXmlDoc: TDocument; virtual;
-        function view: string; virtual;
-  end;
-
-implementation
-uses
-  UserData, EntryData, ModDomHelper, StringUtil;
+  type, extends(DomNodeInterface) :: UserDomNode
+    class(TableMappingInterface), pointer :: f_dataMappingInterface => null()
+  contains
+    procedure :: jm_toXmlNode_1 => UserDomNode_jm_toXmlNode_1
+    procedure :: jm_toXmlDoc_0 => UserDomNode_jm_toXmlDoc_0
+    procedure :: jm_view_0 => UserDomNode_jm_view_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TUserDomNode.InitFields;
-begin
-  
-end;
+  function UserDomNode_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(UserDomNode), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (UserDomNode)
+      jresult => object
+    end select
+  end function
 
-function TUserDomNode.JavaObject: TObject;
-begin
-  Result := Self;
-end;
+  recursive function UserDomNode_jnew_1(j_dataMappingInterface) result(this)
+    class(TableMappingInterface), target, optional :: j_dataMappingInterface
+    class(UserDomNode), pointer :: this
+    allocate(this)
+    this%jclass = 'UserDomNode'
     
+        this%f_dataMappingInterface => j_dataMappingInterface
+  end function
 
-constructor TUserDomNode.Create(dataMappingInterface: ITableMappingInterface);
-begin
-    inherited Create;
-    InitFields;
-        Self.dataMappingInterface := dataMappingInterface;
-end;
-    
+  recursive function UserDomNode_jm_toXmlNode_1(this, j_document) result(jresult)
+    class(UserDomNode), target :: this
+    class(Document), target, optional :: j_document
+    class(Node), pointer :: jresult
+    character(len=:), allocatable :: j_EMPTY_STRING
+    class(HashMap), pointer :: j_hashMap
+    class(StringUtil), pointer :: jtemp1
+    class(EntryData), pointer :: jtemp2
+    class(EntryData), pointer :: jtemp3
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        jtemp1 => StringUtil_jm_getInstance_0()
+        j_EMPTY_STRING = jtemp1%f_EMPTY_STRING
+        j_hashMap => this%f_dataMappingInterface%jm_toHashMap_0()
+        jtemp2 => EntryData_jm_getInstance_0()
+        jdiscardRef => j_hashMap%jm_put_2(jtemp2%f_LASTMODIFIED, j_EMPTY_STRING)
+        jtemp3 => EntryData_jm_getInstance_0()
+        jdiscardRef => j_hashMap%jm_put_2(jtemp3%f_ENCRYPTION, j_EMPTY_STRING)
+        jdiscardRef => j_hashMap%jm_put_2(UserData_jstatic_PASSWORD(), j_EMPTY_STRING)
+        jresult => ModDomHelper_jm_createNameValueNodes_3(j_document, UserData_jstatic_NAME(), j_hashMap)
+        return
+  end function
 
-// throws Exception
-function TUserDomNode.toXmlNode(document_: TDocument): TNode;
-var
-  EMPTY_STRING: string;
-  hashMap_: TJavaHashMap<TObject, TObject>;
-begin
-        EMPTY_STRING := TStringUtil.getInstance().EMPTY_STRING;
-        hashMap_ := Self.dataMappingInterface.toHashMap();
-        hashMap_.put(TJava.Box(TEntryData.getInstance().LASTMODIFIED), TJava.Box(EMPTY_STRING));
-        hashMap_.put(TJava.Box(TEntryData.getInstance().ENCRYPTION), TJava.Box(EMPTY_STRING));
-        hashMap_.put(TJava.Box(TUserData.PASSWORD), TJava.Box(EMPTY_STRING));
-        Exit(TModDomHelper.createNameValueNodes(document_, TUserData.NAME, hashMap_));
-end;
-    
+  recursive function UserDomNode_jm_toXmlDoc_0(this) result(jresult)
+    class(UserDomNode), target :: this
+    class(Document), pointer :: jresult
+        jresult => null()
+        return
+  end function
 
-// throws Exception
-function TUserDomNode.toXmlDoc: TDocument;
-begin
-        Exit(nil);
-end;
-    
-
-// throws Exception
-function TUserDomNode.view: string;
-begin
-        Exit(nil);
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function UserDomNode_jm_view_0(this) result(jresult)
+    class(UserDomNode), target :: this
+    character(len=:), allocatable :: jresult
+        jresult = null()
+        return
+  end function
+end module UserDomNode_m
 

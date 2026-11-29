@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_openGLFeatureFactory => OpenGLFeatureFactory_jm_getInstance_0()
         jtemp1 => Features_jm_getInstance_0()
         if (jtemp1%jm_isFeature_1(j_openGLFeatureFactory%f_OPENGL_OPTIONS)) then

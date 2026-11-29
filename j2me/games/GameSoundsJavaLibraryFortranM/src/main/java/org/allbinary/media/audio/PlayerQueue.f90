@@ -22,6 +22,7 @@ module PlayerQueue_m
   use BasicArrayListD_m
   use Sound_m
   use NoSound_m
+  use Player_m
   implicit none
 
   type, extends(JObject) :: PlayerQueue
@@ -87,6 +88,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         continue ! try
             if ((.not. this%f_list%jm_contains_1(j_sound))) then
                 jdiscardBoolean = this%f_list%jm_add_1(j_sound)
@@ -111,6 +113,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_sound => NoSound_jm_getInstance_0()
         continue ! try
             j_played = .false.
@@ -138,6 +141,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_list%jm_clear_0()
   end subroutine
 

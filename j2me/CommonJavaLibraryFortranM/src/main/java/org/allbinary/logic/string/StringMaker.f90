@@ -63,6 +63,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_stringLength = len(j_string)
         call this%jm_ensureCapacity_1((this%f_currentLength + j_stringLength))
         call JR_getChars(j_string, 0, j_stringLength, this%f_charArray, this%f_currentLength)
@@ -83,6 +84,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_ensureCapacity_1((this%f_currentLength + 1))
         jtemp1 = this%f_currentLength
         this%f_currentLength = this%f_currentLength + 1
@@ -106,6 +108,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         call this%jm_ensureCapacity_1((this%f_currentLength + ((j_end - j_start))))
         j_index = j_start
         do while ((j_index < j_end))
@@ -129,6 +132,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%jm_append_1(JR_intString(j_b))
         jresult => this
         return
@@ -145,6 +149,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%jm_append_1(JR_intString(j_b))
         jresult => this
         return
@@ -161,6 +166,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%jm_append_1(JR_intString(j_i))
         jresult => this
         return
@@ -177,6 +183,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%jm_append_1(JR_longString(j_l))
         jresult => this
         return
@@ -193,6 +200,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         jdiscardRef => this%jm_append_1(JR_floatString(j_f))
         jresult => this
         return
@@ -218,6 +226,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         if (j_bool) then
             call this%jm_ensureCapacity_1((this%f_currentLength + 4))
             jtemp8 = this%f_currentLength
@@ -268,6 +277,7 @@ contains
     real(4) :: jdiscardFloat
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
         j_oldCapacity = size(this%f_charArray, 1)
         if ((j_minSize > j_oldCapacity)) then
             j_newCapacity = (j_oldCapacity * 3)

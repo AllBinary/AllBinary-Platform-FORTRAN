@@ -14,6 +14,8 @@
 ! package org.allbinary.game.layer
 module SpriteFactory_m
   use JR_m
+  use Image_m
+  use Sprite_m
   use LogUtil_m
   use SpriteFactoryInterface_m
   implicit none

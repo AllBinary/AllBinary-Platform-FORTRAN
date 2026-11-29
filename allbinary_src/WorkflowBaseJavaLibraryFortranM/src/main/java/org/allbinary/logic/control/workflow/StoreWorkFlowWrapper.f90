@@ -1,89 +1,79 @@
-{
+!
+! AllBinary Open License Version 1
+! Copyright (c) 2011 AllBinary
+! 
+! By agreeing to this license you and any business entity you represent are
+! legally bound to the AllBinary Open License Version 1 legal agreement.
+! 
+! You may obtain the AllBinary Open License Version 1 legal agreement from
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+! 
+! Created By: Travis Berthelot
+!  
+! Generated Code Do Not Modify
+! package org.allbinary.logic.control.workflow
+module StoreWorkFlowWrapper_m
+  use JR_m
+  use LogUtil_m
+  use CommonStrings_m
+  use LogConfigTypeFactory_m
+  use LogConfigTypes_m
+  use WorkFlowWrapper_m
+  implicit none
 
-  AllBinary Open License Version 1
-  Copyright (c) 2011 AllBinary
-  
-  By agreeing to this license you and any business entity you represent are
-  legally bound to the AllBinary Open License Version 1 legal agreement.
-  
-  You may obtain the AllBinary Open License Version 1 legal agreement from
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-  
-  Created By: Travis Berthelot
-   
-}
-// Generated Code Do Not Modify
-// package org.allbinary.logic.control.workflow
-unit StoreWorkFlowWrapper;
-
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
-
-interface
-
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, LogUtil, WorkFlowWrapper;
-
-type
-  {AB:TYPES}
-  TStoreWorkFlowWrapper = class(TWorkFlowWrapper)
-  public
-    logUtil: TLogUtil;
-    procedure InitFields;
-        constructor Create(anyType: TObject);
-        function getStoreName: string; virtual;
-  end;
-
-implementation
-uses
-  CommonStrings;
+  type, extends(WorkFlowWrapper) :: StoreWorkFlowWrapper
+  contains
+    procedure :: jm_getStoreName_0 => StoreWorkFlowWrapper_jm_getStoreName_0
+  end type
 
 
-{AB:CODE}
+contains
 
-procedure TStoreWorkFlowWrapper.InitFields;
-begin
-  Self.logUtil := TLogUtil.getInstance();
-end;
-    
+  function StoreWorkFlowWrapper_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(StoreWorkFlowWrapper), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (StoreWorkFlowWrapper)
+      jresult => object
+    end select
+  end function
 
-constructor TStoreWorkFlowWrapper.Create(anyType: TObject);
-begin
-        inherited Create(anyType);
-        InitFields;
-end;
-    
+  recursive function StoreWorkFlowWrapper_jnew_1(j_anyType) result(this)
+    class(JObject), target, optional :: j_anyType
+    class(StoreWorkFlowWrapper), pointer :: this
+    allocate(this)
+    this%jclass = 'StoreWorkFlowWrapper'
+    this%f_logUtil => LogUtil_jm_getInstance_0()
+        continue ! super()
+  end function
 
-// throws Exception
-function TStoreWorkFlowWrapper.getStoreName: string;
-var
-  helperClass: TClass;
-  method_: TMethod;
-  result_: string;
-  error: string;
-  commonStrings_: TCommonStrings;
-begin
-        try
-            helperClass := TJava.ToObject(Self.getWorkFlowObject()).ClassType;
-            method_ := helperClass.getMethod('getStoreName', nil);
-            result_ := TJava.UnboxString(TJava.ToObject(method_.invoke(Self.getWorkFlowObject(), nil)));
-            Exit(result_);
-        except
-            on e: SysUtils.Exception do begin
-            error := 'Reflection Exception';
-            if Torg.allbinary.logic.communication.log.config.type_.LogConfigTypes.LOGGING.contains(Torg.allbinary.logic.communication.log.config.type_.LogConfigTypeFactory.getInstance().SQLTAGSERROR) then begin
-                commonStrings_ := TCommonStrings.getInstance();
-                Self.logUtil.put(commonStrings_.EXCEPTION, TJava.Box(Self), 'getStoreName()', TJava.Box(e));
-            end;
-            raise SysUtils.Exception.Create(error);
-            end;
-        end;
-end;
-
-initialization
-  {AB:INITIALIZATION}
-  {AB:END}
-
-end.
+  recursive function StoreWorkFlowWrapper_jm_getStoreName_0(this) result(jresult)
+    class(StoreWorkFlowWrapper), target :: this
+    character(len=:), allocatable :: jresult
+    character(len=:), allocatable :: j_helperClass
+    class(Method), pointer :: j_method
+    character(len=:), allocatable :: j_result
+    character(len=:), allocatable :: j_error
+    class(CommonStrings), pointer :: j_commonStrings
+    class(JObject), pointer :: jtemp1
+    class(LogConfigTypeFactory), pointer :: jtemp2
+    class(JObject), pointer :: jdiscardRef
+    character(len=:), allocatable :: jdiscardString
+    integer(4) :: jdiscardInt
+    integer(8) :: jdiscardLong
+    real(4) :: jdiscardFloat
+    real(8) :: jdiscardDouble
+    logical :: jdiscardBoolean
+    integer(4), allocatable :: jdiscardIntArray(:)
+        continue ! try
+            jtemp1 => this%jm_getWorkFlowObject_0()
+            j_helperClass = JR_className(jtemp1)
+            j_method => j_helperClass%jm_getMethod_2('getStoreName', null())
+            j_result = JR_toString(j_method%jm_invoke_2(this%jm_getWorkFlowObject_0(), null()))
+            jresult = j_result
+            return
+  end function
+end module StoreWorkFlowWrapper_m
 

@@ -1,58 +1,78 @@
-{
- 
-  AllBinary Open License Version 1 
-  Copyright (c) 2002 AllBinary 
-   
-  By agreeing to this license you and any business entity you represent are 
-  legally bound to the AllBinary Open License Version 1 legal agreement. 
-   
-  You may obtain the AllBinary Open License Version 1 legal agreement from 
-  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-   
-  Created By: Travis Berthelot  
-}
-// Generated Code Do Not Modify
-// package org.allbinary.media.audio
-unit BuildingSound;
+! 
+! AllBinary Open License Version 1 
+! Copyright (c) 2002 AllBinary 
+!  
+! By agreeing to this license you and any business entity you represent are 
+! legally bound to the AllBinary Open License Version 1 legal agreement. 
+!  
+! You may obtain the AllBinary Open License Version 1 legal agreement from 
+! AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+!  
+! Created By: Travis Berthelot  
+! Generated Code Do Not Modify
+! package org.allbinary.media.audio
+module BuildingSound_m
+  use JR_m
+  use CompositeSound_m
+  use Sound_m
+  implicit none
 
-{$mode delphi}{$H+}
-{$interfaces corba}
-{$modeswitch typehelpers}
+  type, extends(CompositeSound) :: BuildingSound
+  end type
 
-interface
+  class(Sound), pointer, save :: BuildingSound_jcell_soundInterface => null()
+  logical, save :: BuildingSound_jset_soundInterface = .false.
 
-uses
-  SysUtils, Classes, Math, DateUtils, StrUtils, Character, JavaLang, JavaUtil, JavaIo, JavaNio, JavaAwtEvent, JavaNet, JavaSecurity, JavaxCrypto, CompositeSound, Sound;
+contains
 
-type
-  {AB:TYPES}
-  TBuildingSound = class(TCompositeSound)
-  public
-    class var soundInterface: TSound;
-        constructor Create;
-        class function getInstance: TSound; static;
-  end;
+  function BuildingSound_jcast(object) result(jresult)
+    class(JObject), pointer, intent(in) :: object
+    class(BuildingSound), pointer :: jresult
+    jresult => null()
+    if (.not. associated(object)) return
+    select type (object)
+    class is (BuildingSound)
+      jresult => object
+    end select
+  end function
 
-implementation
+  function BuildingSound_jstatic_soundInterface() result(jresult)
+    class(Sound), pointer :: jresult
+    if (.not. BuildingSound_jset_soundInterface) then
+      BuildingSound_jset_soundInterface = .true.
+      BuildingSound_jcell_soundInterface => BuildingSound_jnew_0()
+    end if
+    jresult => BuildingSound_jcell_soundInterface
+  end function
 
-{AB:CODE}
-    
+  subroutine BuildingSound_jsetstatic_soundInterface(jvalue)
+    class(Sound), target, optional :: jvalue
+    BuildingSound_jset_soundInterface = .true.
+    if (present(jvalue)) then
+      BuildingSound_jcell_soundInterface => jvalue
+    else
+      BuildingSound_jcell_soundInterface => null()
+    end if
+  end subroutine
 
-constructor TBuildingSound.Create;
-begin
-        inherited Create('resource:/wav/building.wav');
-end;
-    
+  recursive function BuildingSound_jnew_0() result(this)
+    class(BuildingSound), pointer :: this
+    allocate(this)
+    this%jclass = 'BuildingSound'
+        continue ! super()
+  end function
 
-class function TBuildingSound.getInstance: TSound;
-begin
-        Exit(TBuildingSound.soundInterface);
-end;
+  recursive function BuildingSound_jm_getInstance_0() result(jresult)
+    class(Sound), pointer :: jresult
+        jresult => BuildingSound_jstatic_soundInterface()
+        return
+  end function
+end module BuildingSound_m
 
-initialization
-  {AB:INITIALIZATION}
-  TBuildingSound.soundInterface := TBuildingSound.Create();
-  {AB:END}
-
-end.
+function BuildingSound_jnew_0_jext() result(this)
+  use BuildingSound_m, only: JObject, BuildingSound_jnew_0
+  implicit none
+  class(JObject), pointer :: this
+  this => BuildingSound_jnew_0()
+end function
 
