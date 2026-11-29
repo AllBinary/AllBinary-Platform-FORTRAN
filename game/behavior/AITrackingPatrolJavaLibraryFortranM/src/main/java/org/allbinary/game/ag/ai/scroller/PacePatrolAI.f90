@@ -176,7 +176,7 @@ contains
         j_index = 0
         do while ((j_index < j_size))
             j_lastTrackingEvent => TrackingEvent_jcast(this%f_trackingList%jm_get_1(0))
-            j_lastTrackingLayerInterface => j_lastTrackingEvent%jm_getLayerInterface_0()
+            j_lastTrackingLayerInterface => AllBinaryLayer_jas_LayerInterface_jnew(j_lastTrackingEvent%jm_getLayerInterface_0())
             j_x = j_lastTrackingLayerInterface%jm_getXP_0()
             j_y = j_lastTrackingLayerInterface%jm_getYP_0()
             j_yDistance = ((j_ownerLayerInterface%jm_getYP_0() - j_y) - j_ownerLayerInterface%jm_getHeight_0())

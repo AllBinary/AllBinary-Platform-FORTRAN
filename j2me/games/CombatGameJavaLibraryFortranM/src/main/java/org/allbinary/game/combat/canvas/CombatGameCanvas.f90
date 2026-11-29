@@ -30,6 +30,7 @@ module CombatGameCanvas_m
   use BasicLayerProcessor_m
   use AbeClientInformationInterface_m
   use ProgressCanvas_m
+  use BasicArrayList_m
   implicit none
 
   type, extends(AllBinaryGameCanvas) :: CombatGameCanvas
@@ -184,7 +185,7 @@ contains
   recursive subroutine CombatGameCanvas_jm_cleanupGame_0(this)
     class(CombatGameCanvas), target :: this
     integer(4) :: j_index
-    class(JObject), pointer :: jtemp5
+    class(BasicArrayList), pointer :: jtemp5
     integer(4) :: jtemp6
     class(GroupLayerManagerListener), pointer :: jtemp7
     class(GroupLayerManagerListener), pointer :: jtemp8
