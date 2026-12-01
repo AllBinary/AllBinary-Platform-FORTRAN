@@ -45,9 +45,11 @@ cp -R "$source_dir/." "$tree/"
 # its own copy out of the tree it compiles and out of the sources its jar gives its dependents, and uses the module of the
 # chosen project's jar (its pom has an optional dependency on it).
 variants_file="$(cygpath -u "${FORTRAN_VARIANTS:-G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/fortran/fortran-variants.txt}")"
-if [ -f "$variants_file" ]; then
+# A line "!<artifactId>" keeps every class of that project (a leaf project of another variant group, such as JSEGyroSensor
+# with the gyro classes, that no project of the build depends on: its own copies meet no other copy)
+if [ -f "$variants_file" ] && ! tr -d '\r' < "$variants_file" | grep -qxF "!$artifact"; then
     while read -r variant chosen reason; do
-        case "$variant" in ''|'#'*) continue ;; esac
+        case "$variant" in ''|'#'*|'!'*) continue ;; esac
         [ "$chosen" = "$artifact" ] && continue
         if [ -f "$source_dir/$variant" ]; then
             echo "Fortran $variant: compiled by $chosen ($reason), its module is used"
@@ -67,6 +69,13 @@ mkdir -p jobj
 # optional dependency of that dependency (not transitive) does not compile here but its module from its own build does
 if [ -d "$dependency_dir/mod" ]; then
     cp "$dependency_dir/mod/"*.mod jobj/ 2>/dev/null
+    # A project of another variant group (JSEGyroSensor with the gyro classes) unpacks the jar of that group to
+    # target/fortran-preferred (a second unpack execution in its pom): its modules replace the copies the other jars ship
+    preferred_dir="$dependency_dir/../../../fortran-preferred/META-INF/fortran/mod"
+    if [ -d "$preferred_dir" ]; then
+        echo "Fortran modules of the variant group: $(ls "$preferred_dir" | grep -c '\.mod$')"
+        cp "$preferred_dir/"*.mod jobj/ 2>/dev/null
+    fi
     # The runtime is compiled here from its source, so a module of the runtime from an older dependency build is removed:
     # a module compiled first (HashMap) would otherwise use the older one (Hashtable) and keep it
     # [[:space:]]* also takes the \r of a file with \r\n line ends (Cygwin sed keeps it)

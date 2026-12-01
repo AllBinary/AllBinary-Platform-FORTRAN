@@ -774,7 +774,7 @@ contains
     class(GameInfo), pointer :: jtemp3
     class(GameInfo), pointer :: jtemp4
     class(DisplayChangeEventHandler), pointer :: jtemp5
-    logical :: jsc_N93724
+    logical :: jsc_N93714
     class(ColorFillPaintableFactory), pointer :: jtemp1
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
@@ -874,12 +874,12 @@ contains
         call this%jm_init_2(j_gameLayerManager, j_buffered)
         this%f_highScoresFactoryInterface => j_highScoresFactoryInterface
         jtemp3 => this%f_gameLayerManager%jm_getGameInfo_0()
-        jsc_N93724 = JR_same(jtemp3%jm_getGameType_0(), this%f_gameTypeFactory%f_BOT)
-        if (.not. jsc_N93724) then
+        jsc_N93714 = JR_same(jtemp3%jm_getGameType_0(), this%f_gameTypeFactory%f_BOT)
+        if (.not. jsc_N93714) then
             jtemp4 => this%f_gameLayerManager%jm_getGameInfo_0()
-            jsc_N93724 = JR_same(jtemp4%jm_getGameType_0(), this%f_gameTypeFactory%f_NONE)
+            jsc_N93714 = JR_same(jtemp4%jm_getGameType_0(), this%f_gameTypeFactory%f_NONE)
         end if
-        if (jsc_N93724) then
+        if (jsc_N93714) then
             this%f_gameBehavior => DemoGameBehavior_jm_getInstance_0()
             this%f_menuBehavior => BaseMenuBehavior_jm_getInstance_0()
         else
@@ -1476,8 +1476,8 @@ contains
     class(StringMaker), pointer :: jtemp27
     class(StringMaker), pointer :: jtemp28
     class(StringMaker), pointer :: jtemp29
-    logical :: jsc_N102087
-    logical :: jsc_N102091
+    logical :: jsc_N102077
+    logical :: jsc_N102081
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -1502,15 +1502,15 @@ contains
             call j_changedGameFeatureListener%jm_remove_1(j_gameFeatureFactory%f_SOUND)
         end if
         j_sensorFeatureFactory => SensorFeatureFactory_jm_getInstance_0()
-        jsc_N102091 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_ORIENTATION_SENSORS)
-        if (.not. jsc_N102091) then
-            jsc_N102091 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_NO_ORIENTATION)
+        jsc_N102081 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_ORIENTATION_SENSORS)
+        if (.not. jsc_N102081) then
+            jsc_N102081 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_NO_ORIENTATION)
         end if
-        jsc_N102087 = jsc_N102091
-        if (.not. jsc_N102087) then
-            jsc_N102087 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)
+        jsc_N102077 = jsc_N102081
+        if (.not. jsc_N102077) then
+            jsc_N102077 = j_changedGameFeatureListener%jm_isChangedFeature_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)
         end if
-        if (jsc_N102087) then
+        if (jsc_N102077) then
             call j_changedGameFeatureListener%jm_remove_1(j_sensorFeatureFactory%f_NO_ORIENTATION)
             call j_changedGameFeatureListener%jm_remove_1(j_sensorFeatureFactory%f_ORIENTATION_SENSORS)
             call j_changedGameFeatureListener%jm_remove_1(j_sensorFeatureFactory%f_SIMULATED_ORIENTATION_SENSORS)
@@ -1653,7 +1653,7 @@ contains
     class(OperatingSystemFactory), pointer :: jtemp34
     class(TouchScreenFactory), pointer :: jtemp35
     class(InGameFeatures), pointer :: jtemp36
-    logical :: jsc_N104128
+    logical :: jsc_N104118
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -1679,12 +1679,12 @@ contains
             continue
         else if ((.not. j_isOverScan)) then
             jtemp35 => TouchScreenFactory_jm_getInstance_0()
-            jsc_N104128 = jtemp35%jm_isTouch_0()
-            if (jsc_N104128) then
+            jsc_N104118 = jtemp35%jm_isTouch_0()
+            if (jsc_N104118) then
                 jtemp36 => InGameFeatures_jnew_0()
-                jsc_N104128 = jtemp36%jm_isAny_0()
+                jsc_N104118 = jtemp36%jm_isAny_0()
             end if
-            if (jsc_N104128) then
+            if (jsc_N104118) then
                 call this%jm_addCommand_1(InGameOptionsForm_jstatic_DISPLAY())
             end if
             call this%jm_addCommand_1(j_gameCommandsFactory%f_SAVE)
@@ -1979,7 +1979,7 @@ contains
 
   recursive subroutine AllBinaryGameCanvas_jm_updateEndGameProcessor2_0(this)
     class(AllBinaryGameCanvas), target :: this
-    logical :: jsc_N107425
+    logical :: jsc_N107415
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -1988,11 +1988,11 @@ contains
     real(8) :: jdiscardDouble
     logical :: jdiscardBoolean
     integer(4), allocatable :: jdiscardIntArray(:)
-        jsc_N107425 = JR_same(this%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_END_RESULT_GAME_STATE)
-        if (.not. jsc_N107425) then
-            jsc_N107425 = JR_same(this%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_HIGH_SCORE_GAME_STATE)
+        jsc_N107415 = JR_same(this%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_END_RESULT_GAME_STATE)
+        if (.not. jsc_N107415) then
+            jsc_N107415 = JR_same(this%jm_getGameState_0(), this%f_gameStateFactory%f_SHOW_HIGH_SCORE_GAME_STATE)
         end if
-        if (jsc_N107425) then
+        if (jsc_N107415) then
             call this%jm_setEndGameProcessor_1(this%f_realEndGameProcessor)
         else
             call this%jm_setEndGameProcessor_1(Processor_jm_getInstance_0())
@@ -2083,7 +2083,7 @@ contains
     class(InputFeatureFactory), pointer :: jtemp55
     class(InitUpdatePaintable), pointer :: jtemp56
     class(MainFeatureFactory), pointer :: jtemp57
-    logical :: jsc_N108986
+    logical :: jsc_N108976
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -2117,11 +2117,11 @@ contains
             return
         end if
         call j_progressCanvas%jm_addNormalPortion_2(j_portion, 'Finishing...')
-        jsc_N108986 = this%jm_isMainCanvas_0()
-        if (.not. jsc_N108986) then
-            jsc_N108986 = (.not. this%jm_isInitialized_0())
+        jsc_N108976 = this%jm_isMainCanvas_0()
+        if (.not. jsc_N108976) then
+            jsc_N108976 = (.not. this%jm_isInitialized_0())
         end if
-        if (jsc_N108986) then
+        if (jsc_N108976) then
             jtemp57 => MainFeatureFactory_jm_getInstance_0()
             if (j_features%jm_isFeature_1(jtemp57%f_LOAD_ONDEMAND)) then
                 if (associated(this%jm_getCustomCommandListener_0())) then
@@ -2207,7 +2207,7 @@ contains
     integer(4) :: j_level
     class(GameInfo), pointer :: j_gameInfo
     integer(4) :: jtemp65
-    logical :: jsc_N110320
+    logical :: jsc_N110310
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -2218,11 +2218,11 @@ contains
     integer(4), allocatable :: jdiscardIntArray(:)
         call this%f_logUtil%jm_putF_3(this%f_commonStrings%f_START, this, this%f_commonStrings%f_LOAD)
         j_hashtable => this%jm_getLoadStateHashtable_0()
-        jsc_N110320 = associated(j_hashtable)
-        if (jsc_N110320) then
-            jsc_N110320 = (j_hashtable%jm_size_0() > 0)
+        jsc_N110310 = associated(j_hashtable)
+        if (jsc_N110310) then
+            jsc_N110310 = (j_hashtable%jm_size_0() > 0)
         end if
-        if (jsc_N110320) then
+        if (jsc_N110310) then
             j_levelAsString = JR_toString(j_hashtable%jm_get_1(GameInfo_jstatic_LEVEL_NAME()))
             jtemp65 = Integer_jm_parseInt_1(j_levelAsString)
             j_level = int(jtemp65, 4)
@@ -2294,8 +2294,8 @@ contains
         j_hashtable => this%f_stdUtil%jm_createHashtable_0()
         jtemp72 => this%f_gameLayerManager%jm_getGameInfo_0()
         j_level = jtemp72%jm_getCurrentLevel_0()
-        associate (jstatic_N111255 => GameInfo_jstatic_LEVEL_NAME())
-        jdiscardRef => j_hashtable%jm_put_2(jstatic_N111255, JR_intString(j_level))
+        associate (jstatic_N111245 => GameInfo_jstatic_LEVEL_NAME())
+        jdiscardRef => j_hashtable%jm_put_2(jstatic_N111245, JR_intString(j_level))
         end associate
         jtemp75 => StringMaker_jnew_0()
         jtemp74 => jtemp75%jm_append_1('End: ')
@@ -2506,7 +2506,7 @@ contains
     class(MyCommandsFactory), pointer :: j_myCommandsFactory
     class(ProgressCanvas), pointer :: j_progressCanvas
     class(CommandListener), pointer :: jtemp76
-    logical :: jsc_N113275
+    logical :: jsc_N113265
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -2516,11 +2516,11 @@ contains
     logical :: jdiscardBoolean
     integer(4), allocatable :: jdiscardIntArray(:)
         j_portion = 30
-        jsc_N113275 = j_isProgress
-        if (jsc_N113275) then
-            jsc_N113275 = this%jm_isMainCanvas_0()
+        jsc_N113265 = j_isProgress
+        if (jsc_N113265) then
+            jsc_N113265 = this%jm_isMainCanvas_0()
         end if
-        if (jsc_N113275) then
+        if (jsc_N113265) then
             j_myCommandsFactory => MyCommandsFactory_jm_getInstance_0()
             j_progressCanvas => ProgressCanvasFactory_jm_getInstance_0()
             call j_progressCanvas%jm_start_0()
@@ -2660,7 +2660,7 @@ contains
     class(OpenGLThreadUtil), pointer :: jtemp78
     class(GraphicsStrings), pointer :: jtemp79
     class(OpenGLThreadUtil), pointer :: jtemp80
-    logical :: jsc_N115200
+    logical :: jsc_N115190
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -2670,11 +2670,11 @@ contains
     logical :: jdiscardBoolean
     integer(4), allocatable :: jdiscardIntArray(:)
         j_features => Features_jm_getInstance_0()
-        jsc_N115200 = j_features%jm_isDefault_1(this%f_openGLFeatureFactory%f_OPENGL_AS_GAME_THREAD)
-        if (.not. jsc_N115200) then
-            jsc_N115200 = J2MEUtil_jm_isHTML_0()
+        jsc_N115190 = j_features%jm_isDefault_1(this%f_openGLFeatureFactory%f_OPENGL_AS_GAME_THREAD)
+        if (.not. jsc_N115190) then
+            jsc_N115190 = J2MEUtil_jm_isHTML_0()
         end if
-        if (jsc_N115200) then
+        if (jsc_N115190) then
             if (j_features%jm_isDefault_1(this%f_openGLFeatureFactory%f_OPENGL_AS_GAME_THREAD)) then
                 call this%f_logUtil%jm_putF_3(this%f_openGLFeatureFactory%f_OPENGL_AS_GAME_THREAD%jm_getName_0(), this, this%f_commonStrings%f_RUN)
             end if
@@ -2726,7 +2726,7 @@ contains
     class(Features), pointer :: j_features
     class(CurrentDisplayableFactory), pointer :: j_currentDisplayableFactory
     class(GameInfo), pointer :: jtemp81
-    logical :: jsc_N116220
+    logical :: jsc_N116210
     class(JObject), pointer :: jdiscardRef
     character(len=:), allocatable :: jdiscardString
     integer(4) :: jdiscardInt
@@ -2741,11 +2741,11 @@ contains
             if (j_running) then
                 continue
             else
-                jsc_N116220 = j_features%jm_isDefault_1(this%f_openGLFeatureFactory%f_OPENGL)
-                if (.not. jsc_N116220) then
-                    jsc_N116220 = SWTUtil_jstatic_isSWT()
+                jsc_N116210 = j_features%jm_isDefault_1(this%f_openGLFeatureFactory%f_OPENGL)
+                if (.not. jsc_N116210) then
+                    jsc_N116210 = SWTUtil_jstatic_isSWT()
                 end if
-                if (jsc_N116220) then
+                if (jsc_N116210) then
                     jtemp81 => this%f_gameLayerManager%jm_getGameInfo_0()
                     if ((.not. JR_same(jtemp81%jm_getGameType_0(), this%f_gameTypeFactory%f_BOT))) then
                         j_currentDisplayableFactory => CurrentDisplayableFactory_jm_getInstance_0()
@@ -3262,13 +3262,13 @@ contains
     class(AllBinaryGameCanvas), target :: this
     logical :: jresult
     class(OpenGLFeatureUtil), pointer :: jtemp92
-    logical :: jsc_N121664
+    logical :: jsc_N121654
         jtemp92 => OpenGLFeatureUtil_jm_getInstance_0()
-        jsc_N121664 = jtemp92%jm_isAnyThreed_0()
-        if (.not. jsc_N121664) then
-            jsc_N121664 = SWTUtil_jstatic_isSWT()
+        jsc_N121654 = jtemp92%jm_isAnyThreed_0()
+        if (.not. jsc_N121654) then
+            jsc_N121654 = SWTUtil_jstatic_isSWT()
         end if
-        jresult = jsc_N121664
+        jresult = jsc_N121654
         return
   end function
 

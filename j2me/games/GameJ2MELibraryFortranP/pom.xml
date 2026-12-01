@@ -107,7 +107,9 @@
         <module>../../lib/VectorThreeDimensionalLibraryFortranM</module>
         <module>../../input/AllBinaryAccelerometerSensorJavaLibraryFortranM</module>
         <module>../../input/NoGyroSensorJavaLibraryFortranM</module>
+        <!-- Fortran: NoGyro variant (user 2026-11-29); JSEGyroSensor needs the gyro classes and gfortran allows one layout per class
         <module>../../input/JSEGyroSensorJavaLibraryFortranM</module>
+        -->
         <!--
         <module>../../input/android/</module>
         <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryFortranM</module>

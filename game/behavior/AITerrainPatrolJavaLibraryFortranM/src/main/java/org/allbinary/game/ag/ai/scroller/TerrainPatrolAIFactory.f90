@@ -65,7 +65,7 @@ contains
     logical :: jdiscardBoolean
     integer(4), allocatable :: jdiscardIntArray(:)
         jtemp1 => SmallIntegerSingletonFactory_jm_getInstance_0()
-        jdiscardRef => j_hashtable%jm_put_2(BasePatrolAI_jstatic_MAX_DISTANCE(), jtemp1%jm_getAt_1(220))
+        jdiscardRef => j_hashtable%jm_put_2(BasePatrolAI_jstatic_MAX_DISTANCE(), JR_boxInt(jtemp1%jm_getAt_1(220)))
         jresult => TerrainPatrolAI_jnew_3(j_hashtable, j_ownerLayerInterface, j_gameInput)
         return
   end function

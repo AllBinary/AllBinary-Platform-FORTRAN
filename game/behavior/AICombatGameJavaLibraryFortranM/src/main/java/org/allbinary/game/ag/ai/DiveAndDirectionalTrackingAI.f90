@@ -273,7 +273,7 @@ contains
         j_ownerLayerInterface => this%jm_getOwnerLayerInterface_0()
         j_groupArray = j_layerInterface%jm_getGroupInterface_0()
         j_ownerGroupArray = j_ownerLayerInterface%jm_getGroupInterface_0()
-        if ((j_groupArray == j_ownerGroupArray)) then
+        if (JR_sameRefArray(j_groupArray, j_ownerGroupArray)) then
             return
         end if
         j_x = this%f_lastTrackingLayerInterface%jm_getXP_0()

@@ -54,7 +54,7 @@ contains
     class(SmallIntegerSingletonFactory), pointer :: j_smallIntegerSingletonFactory
     integer(4), allocatable :: j_repeatLikelyhoodIntegerArray(:)
     class(InputProbability), pointer :: j_inputProbability
-        j_likelyhoodIntegerArray = JR_newIntArray((Canvas_jstatic_KEY_NUM9() + 1), 2)
+        j_likelyhoodIntegerArray = JR_newIntArray2((Canvas_jstatic_KEY_NUM9() + 1), 2)
         j_smallIntegerSingletonFactory => SmallIntegerSingletonFactory_jm_getInstance_0()
         j_likelyhoodIntegerArray((Canvas_jstatic_UP()) + 1, (0) + 1) = j_smallIntegerSingletonFactory%jm_getAt_1(0)
         j_likelyhoodIntegerArray((Canvas_jstatic_UP()) + 1, (1) + 1) = j_smallIntegerSingletonFactory%jm_getAt_1(10)
