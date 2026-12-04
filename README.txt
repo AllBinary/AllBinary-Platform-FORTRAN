@@ -1,4 +1,4 @@
-                             AllBinary Platform FORTRAN
+                             AllBinary Platform Formula Translation (FORTRAN)
 
 What is it?
 
