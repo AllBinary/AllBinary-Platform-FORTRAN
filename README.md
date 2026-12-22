@@ -26,3 +26,18 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JohnBackus_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JohnBackus_Fortran.png" width="310" alt="John Backus — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/SheldonBest_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/SheldonBest_Fortran.png" width="310" alt="Sheldon Best — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RichardGoldberg_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RichardGoldberg_Fortran.png" width="310" alt="Richard Goldberg — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/LoisHaibt_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/LoisHaibt_Fortran.png" width="310" alt="Lois Haibt — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/HarlanHerrick_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/HarlanHerrick_Fortran.png" width="310" alt="Harlan Herrick — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RobertNelson_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RobertNelson_Fortran.png" width="310" alt="Robert Nelson — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RoyNutt_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RoyNutt_Fortran.png" width="310" alt="Roy Nutt — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/DavidSayre_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/DavidSayre_Fortran.png" width="310" alt="David Sayre — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/PeterSheridan_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/PeterSheridan_Fortran.png" width="310" alt="Peter Sheridan — Fortran"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/IrvingZiller_Fortran.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/IrvingZiller_Fortran.png" width="310" alt="Irving Ziller — Fortran"></a>
+<!-- /polyglot-cards -->
